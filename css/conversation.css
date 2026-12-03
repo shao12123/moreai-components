@@ -1,0 +1,288 @@
+/* 对话列。结构对齐 chatdemo：头像 + MoreAI、paper-exec 思考、错误卡、输入框。 */
+
+.conversation {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--bg-color-page);
+}
+
+.messages {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-6) 0 var(--space-3);
+}
+
+.messages-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(var(--messages-max-width), calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.user-msg {
+  align-self: flex-end;
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-color-container);
+}
+
+.think-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.think-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.think-name {
+  font-weight: var(--font-weight-semibold);
+}
+
+.think-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-color-secondary);
+  font-size: var(--text-body-small-size);
+  line-height: var(--text-body-small-line);
+}
+
+.think.run .think-status b {
+  color: var(--text-color-primary);
+}
+
+.think:not(.open) .think-body {
+  display: none;
+}
+
+.exec.paper-exec {
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-color-container);
+}
+
+.exec-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--success-color);
+  font-size: var(--text-body-small-size);
+  line-height: var(--text-body-small-line);
+}
+
+.exec-check {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--success-color);
+}
+
+.exec-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exec-item {
+  display: flex;
+  gap: var(--space-2);
+  color: var(--text-color-secondary);
+  font-size: var(--text-body-small-size);
+  line-height: var(--text-body-small-line);
+}
+
+.exec-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  margin-top: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--text-color-placeholder);
+}
+
+.exec-item.run .exec-copy > span {
+  color: var(--text-color-primary);
+}
+
+.exec-note {
+  display: block;
+  color: var(--text-color-placeholder);
+}
+
+.ai-reply {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.msg-actions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.msg-act {
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-color-secondary);
+}
+
+.msg-act:hover,
+.msg-act.is-on {
+  color: var(--brand-color);
+}
+
+.net-card {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--err-card);
+}
+
+.net-x {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--err-icon);
+}
+
+.net-card p {
+  margin: 0;
+}
+
+.tip {
+  padding: var(--space-3) var(--space-4) 14px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-color-secondarycontainer);
+}
+
+.tip h3 {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-title-small-size);
+  line-height: var(--text-title-small-line);
+}
+
+.tip-icon {
+  color: var(--warning-color);
+}
+
+.tip ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.ask-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: 14px var(--space-4);
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-xl);
+  background: var(--bg-color-container);
+}
+
+.ask-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.choice {
+  height: var(--field-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+}
+
+.choice.is-on,
+.choice:hover {
+  border-color: var(--brand-color);
+  background: var(--brand-soft);
+  color: var(--brand-color);
+}
+
+.composer-wrap {
+  padding-bottom: var(--space-4);
+}
+
+.composer {
+  width: min(var(--messages-max-width), calc(100% - 40px));
+  margin: 0 auto;
+  padding: var(--space-3);
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-composer);
+  background: var(--bg-color-container);
+  box-shadow: var(--shadow-composer);
+}
+
+.composer:focus-within {
+  border-color: var(--brand-color);
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  resize: none;
+  background: transparent;
+}
+
+.composer textarea:focus {
+  outline: none;
+}
+
+.composer-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-2);
+}
+
+.composer-send {
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background:
+    var(--composer-send-fill) padding-box,
+    var(--composer-send-rim) border-box;
+  color: var(--color-white-1);
+}
+
+.composer-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.composer-send:hover:not(:disabled) {
+  background:
+    linear-gradient(0deg, var(--composer-send-hover-overlay), var(--composer-send-hover-overlay)) padding-box,
+    var(--composer-send-fill) padding-box,
+    var(--color-brand-6) border-box;
+}

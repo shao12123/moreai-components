@@ -1,0 +1,68 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="50.0452" height="50.0452" viewBox="0 0 50.0452 50.0452" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1707481386">
+<mask id="mask0_0_8" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="51" height="51">
+<g id="Ellipse 1540">
+<circle cx="25.0226" cy="25.0226" r="25.0226" fill="url(#paint0_linear_0_8)"/>
+<circle cx="25.0226" cy="25.0226" r="25.0226" fill="url(#paint1_radial_0_8)"/>
+<circle cx="25.0226" cy="25.0226" r="25.0226" fill="url(#paint2_radial_0_8)"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_8)">
+<g id="Ellipse 1543">
+<circle cx="25.0226" cy="25.0226" r="25.0226" fill="url(#paint3_linear_0_8)"/>
+<circle cx="25.0226" cy="25.0226" r="25.0226" fill="url(#paint4_radial_0_8)" fill-opacity="0.4"/>
+<circle cx="25.0226" cy="25.0226" r="25.0226" fill="url(#paint5_radial_0_8)"/>
+</g>
+<g id="Ellipse 1542" opacity="0.5" filter="url(#filter0_f_0_8)">
+<ellipse cx="38.299" cy="36.1562" rx="24.1869" ry="8.93373" transform="rotate(2.20621 38.299 36.1562)" fill="url(#paint6_linear_0_8)"/>
+</g>
+<g id="Ellipse 1541" opacity="0.4" filter="url(#filter1_f_0_8)">
+<ellipse cx="24.4143" cy="25.6441" rx="24.8893" ry="13.1564" transform="rotate(30 24.4143 25.6441)" fill="url(#paint7_radial_0_8)"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_8" x="4.43407" y="17.4864" width="67.7299" height="37.3395" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="4.84674" result="effect1_foregroundBlur_0_8"/>
+</filter>
+<filter id="filter1_f_0_8" x="-6.12795" y="0.771265" width="61.0844" height="49.7456" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="4" result="effect1_foregroundBlur_0_8"/>
+</filter>
+<linearGradient id="paint0_linear_0_8" x1="40.9377" y1="3.77179" x2="11.9593" y2="45.1695" gradientUnits="userSpaceOnUse">
+<stop stop-color="#64F5FF"/>
+<stop offset="1" stop-color="#0A59F7"/>
+</linearGradient>
+<radialGradient id="paint1_radial_0_8" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(33.0262 7.54358) rotate(123.879) scale(46.5392)">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint2_radial_0_8" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(38.1779 6.89962) rotate(123.981) scale(65.3442)">
+<stop offset="0.583436" stop-color="white" stop-opacity="0"/>
+<stop offset="0.856372" stop-color="#8C3BFE"/>
+</radialGradient>
+<linearGradient id="paint3_linear_0_8" x1="40.9377" y1="3.77179" x2="11.9593" y2="45.1695" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAD8FF"/>
+<stop offset="1" stop-color="#B0A9FF"/>
+</linearGradient>
+<radialGradient id="paint4_radial_0_8" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(33.0262 7.54358) rotate(123.879) scale(46.5392)">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint5_radial_0_8" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(38.1779 6.89962) rotate(123.981) scale(65.3442)">
+<stop offset="0.557692" stop-color="#ECB8FF" stop-opacity="0"/>
+<stop offset="0.832825" stop-color="#F0C8FF"/>
+</radialGradient>
+<linearGradient id="paint6_linear_0_8" x1="38.299" y1="27.2224" x2="38.299" y2="45.0899" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ECE1FF"/>
+<stop offset="0.869768" stop-color="#BA43FF"/>
+</linearGradient>
+<radialGradient id="paint7_radial_0_8" cx="0" cy="0" r="1" gradientTransform="matrix(32.7776 -2.11716 0.473175 23.4107 20.7766 14.4807)" gradientUnits="userSpaceOnUse">
+<stop offset="0.552121" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,0 +1,155 @@
+/* 设置区块与技能市场：列表 + 卡片 + 对话框。 */
+
+.settings,
+.market {
+  padding: var(--space-8) var(--space-6) 48px;
+}
+
+.settings {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.settings-head,
+.market-head,
+.panel-head {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.settings-head p,
+.market-head p,
+.panel-head p,
+.setting-desc,
+.skill-card p,
+.state-block p {
+  margin: 0;
+  color: var(--text-color-secondary);
+}
+
+.panel {
+  background: var(--bg-color-container);
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-xl);
+}
+
+.panel-head {
+  padding: var(--space-4) var(--space-4) 0;
+}
+
+.setting-list {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 14px var(--space-4);
+  border-top: 1px solid var(--component-border);
+}
+
+.setting-title {
+  font-weight: var(--font-weight-semibold);
+}
+
+.market-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.tab {
+  height: var(--field-height);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-color-secondary);
+}
+
+.tab.is-active {
+  background: var(--bg-color-secondarycontainer);
+  color: var(--text-color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.market-search {
+  width: min(240px, 100%);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+
+.skill-card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-4);
+  border: 1px solid var(--market-skill-border);
+  border-radius: var(--radius-xl);
+  background: var(--market-skill-surface);
+  color: var(--market-skill-foreground);
+  box-shadow: var(--market-skill-featured-shadow);
+}
+
+.skill-card h3 {
+  margin: 0;
+  color: var(--market-skill-heading);
+  font-size: var(--text-title-medium-size);
+  line-height: 22px;
+}
+
+.skill-card p {
+  margin-top: var(--space-1);
+  color: var(--market-skill-muted);
+  font-size: var(--text-body-small-size);
+  line-height: 16px;
+}
+
+.skill-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: var(--radius-xl);
+  background: var(--brand-soft);
+  color: var(--brand-color);
+  font-weight: var(--font-weight-semibold);
+}
+
+.skill-card .btn {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.state-block {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  padding: var(--space-8) var(--space-4);
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-xl);
+  background: var(--bg-color-container);
+  text-align: center;
+}
+
+.state-block h2 {
+  margin: 0;
+}
+

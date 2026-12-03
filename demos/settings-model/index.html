@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模型供应商 · MOREAI</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/shell.css">
+  <link rel="stylesheet" href="../../css/settings.css">
+  <link rel="stylesheet" href="../../css/preview.css">
+</head>
+<body>
+  <header class="kit-bar">
+    <nav aria-label="组件库">
+      <a href="../../index.html">目录</a>
+      <a href="../../catalog/shell-settings.html">设置与市场</a>
+    </nav>
+    <div class="kit-actions">
+      <div class="tabs" role="tablist" aria-label="状态">
+        <button type="button" class="tab is-active" data-set-state="ready">有数据</button>
+        <button type="button" class="tab" data-set-state="empty">空</button>
+        <button type="button" class="tab" data-set-state="loading">加载</button>
+        <button type="button" class="tab" data-set-state="error">失败</button>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-org">
+        <span class="sidebar-mark" aria-hidden="true">M</span>
+        <strong>MOREAI</strong>
+      </div>
+      <nav aria-label="主导航">
+        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i>对话</button>
+        <button type="button" class="nav-item is-active"><i class="nav-dot" aria-hidden="true"></i>概览</button>
+        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i>市场</button>
+      </nav>
+      <div class="sidebar-user">
+        <span class="avatar avatar-fallback" aria-hidden="true">我</span>
+        <span><b class="text-titleSmall">当前用户</b><small>个人空间</small></span>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="settings">
+        <header class="settings-head">
+          <h1 class="text-headlineSmall">模型供应商</h1>
+          <p>新对话使用默认供应商。备用供应商只在默认不可用时启用。</p>
+        </header>
+        <div class="demo-stage" data-demo-state="ready">
+          <div class="state-panel" data-state="ready">
+            <section class="panel">
+              <ul class="setting-list">
+                <li class="setting-row">
+                  <div>
+                    <div class="setting-title">工作室默认 <span class="tag tag-brand">默认</span></div>
+                    <p class="setting-desc">新对话使用这一项</p>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" data-open-dialog="provider-dialog">更改</button>
+                </li>
+                <li class="setting-row">
+                  <div>
+                    <div class="setting-title">备用供应商</div>
+                    <p class="setting-desc">默认不可用时自动切换</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm">移除</button>
+                </li>
+              </ul>
+            </section>
+          </div>
+          <div class="state-panel" data-state="empty">
+            <div class="state-block">
+              <h2 class="text-titleMedium">还没有供应商</h2>
+              <p>添加之后，新对话才会有默认模型。</p>
+              <button type="button" class="btn btn-primary" data-open-dialog="provider-dialog">添加供应商</button>
+            </div>
+          </div>
+          <div class="state-panel" data-state="loading">
+            <div class="state-block">
+              <span class="spinner" aria-hidden="true"></span>
+              <p>正在读取供应商</p>
+            </div>
+          </div>
+          <div class="state-panel" data-state="error">
+            <div class="state-block">
+              <h2 class="text-titleMedium">供应商列表没有加载出来</h2>
+              <p>可以重试。这一步不会发出请求。</p>
+              <button type="button" class="btn btn-primary">重试</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog class="dialog" id="provider-dialog">
+    <form class="dialog-card" method="dialog">
+      <header class="dialog-head">
+        <h2 class="text-titleMedium">添加供应商</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="关闭">×</button>
+      </header>
+      <label class="field-label">名称<input class="field" type="text" placeholder="例如：工作室默认"></label>
+      <label class="field-label">地址<input class="field" type="text" placeholder="https://"></label>
+      <footer class="dialog-actions">
+        <button type="button" class="btn btn-outline" data-close-dialog>取消</button>
+        <button type="submit" class="btn btn-primary">保存</button>
+      </footer>
+    </form>
+  </dialog>
+  <script src="../../js/kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,1195 @@
+/**
+ * MOREAI 组件库唯一颜色与文字来源。
+ *
+ * 取值对齐 moreai-electron 现网（2026-12-03）：
+ *   src/styles/tokens/colors-base.light.css
+ *   src/styles/tokens/colors-base.dark.css
+ *   src/styles/tokens/colors-semantic.css
+ *   src/styles/tokens/colors-component.css
+ *   src/styles/tokens/text-styles.css
+ *
+ * 深色同时作用于 html.dark / .dark（产品）和 html.theme-dark / .scope-dark（demo）。
+ * 页面、组件、demo 只写 var(--…)。色值只允许出现在本文件。
+ * 未收录：登录页规则（第一期范围外）、.composer-send-button 外观（见 css/conversation.css）。
+ */
+
+/* ===== 基础色板 ===== */
+/* 基础色板 - Light 模式 */
+/* 该文件定义浅色模式下的纯颜色值，不带任何语义，仅在定义语义色时使用 */
+
+:root {
+  /* ========================================
+     主题色 (Brand Colors)
+     ======================================== */
+  --color-brand-12: #f3f7ff;
+  --color-brand-11: #e6eefe;
+  --color-brand-10: #dae6fe;
+  --color-brand-9: #cedefd;
+  --color-brand-8: #b5cdfd;
+  --color-brand-7: #9dbdfc;
+  --color-brand-6: #84acfb;
+  --color-brand-5: #6c9bfa;
+  --color-brand-4: #548bf9;
+  --color-brand-3: #3b7af9;
+  --color-brand-2: #236af8;
+  --color-brand-1: #0a59f7;
+
+  /* ========================================
+     功能色 - Red (Error)
+     ======================================== */
+  --color-red-12: #fef5f4;
+  --color-red-11: #fdece9;
+  --color-red-10: #fce2de;
+  --color-red-9: #fad9d4;
+  --color-red-8: #f8c6be;
+  --color-red-7: #f6b3a8;
+  --color-red-6: #f39f92;
+  --color-red-5: #f18c7d;
+  --color-red-4: #ef7967;
+  --color-red-3: #ed6651;
+  --color-red-2: #ea533c;
+  --color-red-1: #e84026;
+
+  /* ========================================
+     功能色 - Orange (Warning)
+     ======================================== */
+  --color-orange-12: #fef8f4;
+  --color-orange-11: #fdf1e9;
+  --color-orange-10: #fce9de;
+  --color-orange-9: #fbe2d3;
+  --color-orange-8: #fad4bc;
+  --color-orange-7: #f8c5a6;
+  --color-orange-6: #f6b790;
+  --color-orange-5: #f4a97a;
+  --color-orange-4: #f29a64;
+  --color-orange-3: #f18c4d;
+  --color-orange-2: #ef7d37;
+  --color-orange-1: #ed6f21;
+
+  /* ========================================
+     功能色 - Green (Success)
+     ======================================== */
+  --color-green-12: #f7fcf7;
+  --color-green-11: #eff8ef;
+  --color-green-10: #e9f5e7;
+  --color-green-9: #e0f1de;
+  --color-green-8: #d0ebce;
+  --color-green-7: #c1e4be;
+  --color-green-6: #b1ddad;
+  --color-green-5: #a2d69d;
+  --color-green-4: #93cf8d;
+  --color-green-3: #83c97d;
+  --color-green-2: #74c26c;
+  --color-green-1: #64bb5c;
+
+  /* ========================================
+     功能色 - Purple
+     ======================================== */
+  --color-purple-12: #f9f5ff;
+  --color-purple-11: #f3ebff;
+  --color-purple-10: #eee2ff;
+  --color-purple-9: #e8d8ff;
+  --color-purple-8: #ddc4ff;
+  --color-purple-7: #d1b1ff;
+  --color-purple-6: #c59dff;
+  --color-purple-5: #ba89fe;
+  --color-purple-4: #af76fe;
+  --color-purple-3: #a362fe;
+  --color-purple-2: #974ffe;
+  --color-purple-1: #8c3bfe;
+
+  /* ========================================
+     功能色 - Cyan
+     ======================================== */
+  --color-cyan-12: #f2fbfb;
+  --color-cyan-11: #e5f6f7;
+  --color-cyan-10: #d9f2f3;
+  --color-cyan-9: #ccedef;
+  --color-cyan-8: #b2e5e6;
+  --color-cyan-7: #99dcde;
+  --color-cyan-6: #80d3d6;
+  --color-cyan-5: #66cace;
+  --color-cyan-4: #4dc2c6;
+  --color-cyan-3: #33b9bd;
+  --color-cyan-2: #1ab0b5;
+  --color-cyan-1: #00a7ad;
+
+  /* ========================================
+     中性色 (Neutral Colors)
+     ======================================== */
+  --color-white-1: #ffffff;
+
+  --color-gray-1: #eef0f3;
+  --color-gray-2: #e9ebee;
+  --color-gray-3: #e3e4e7;
+  --color-gray-4: #d8d9dd;
+  --color-gray-4-border: #dcdcdc;
+  --color-gray-5: #c1c3c6;
+  --color-gray-6: #a3a4a8;
+  --color-gray-7: #888a8d;
+  --color-gray-8: #75767a;
+  --color-gray-9: #5e6063;
+  --color-gray-10: #434448;
+  --color-gray-11: #292b2e;
+  --color-gray-12: #191a1d;
+  --color-gray-13: #111216;
+  --color-gray-14: #090b0e;
+
+  /* ========================================
+     纯黑色 (用于文字/图标透明度计算)
+     ======================================== */
+  --color-black: #000000;
+
+  /* ========================================
+     Dark 模式 - 主题色 (Brand Colors)
+     ======================================== */
+  --color-brand-dark-12: #02060c;
+  --color-brand-dark-11: #050c19;
+  --color-brand-dark-10: #071225;
+  --color-brand-dark-9: #0a1831;
+  --color-brand-dark-8: #0f254a;
+  --color-brand-dark-7: #143163;
+  --color-brand-dark-6: #193d7c;
+  --color-brand-dark-5: #1d4994;
+  --color-brand-dark-4: #2255ad;
+  --color-brand-dark-3: #2762c6;
+  --color-brand-dark-2: #2c6ede;
+  --color-brand-dark-1: #317af7;
+
+  /* ========================================
+     Dark 模式 - 功能色 Red (Error)
+     ======================================== */
+  --color-red-dark-12: #0b0403;
+  --color-red-dark-11: #160706;
+  --color-red-dark-10: #210b08;
+  --color-red-dark-9: #2b0e0b;
+  --color-red-dark-8: #411611;
+  --color-red-dark-7: #571d16;
+  --color-red-dark-6: #6d241c;
+  --color-red-dark-5: #822b22;
+  --color-red-dark-4: #983227;
+  --color-red-dark-3: #ae3a2d;
+  --color-red-dark-2: #c34132;
+  --color-red-dark-1: #d94838;
+
+  /* ========================================
+     Dark 模式 - 功能色 Orange (Warning)
+     ======================================== */
+  --color-orange-dark-12: #0b0503;
+  --color-orange-dark-11: #160b07;
+  --color-orange-dark-10: #21100a;
+  --color-orange-dark-9: #2c150d;
+  --color-orange-dark-8: #422014;
+  --color-orange-dark-7: #582b1a;
+  --color-orange-dark-6: #6e3621;
+  --color-orange-dark-5: #834028;
+  --color-orange-dark-4: #994b2e;
+  --color-orange-dark-3: #af5635;
+  --color-orange-dark-2: #c5603b;
+  --color-orange-dark-1: #db6b42;
+
+  /* ========================================
+     Dark 模式 - 功能色 Green (Success)
+     ======================================== */
+  --color-green-dark-12: #050804;
+  --color-green-dark-11: #091108;
+  --color-green-dark-10: #0e190d;
+  --color-green-dark-9: #122211;
+  --color-green-dark-8: #1b3219;
+  --color-green-dark-7: #244322;
+  --color-green-dark-6: #2e542a;
+  --color-green-dark-5: #376532;
+  --color-green-dark-4: #40763b;
+  --color-green-dark-3: #498643;
+  --color-green-dark-2: #52974c;
+  --color-green-dark-1: #5ba854;
+
+  /* ========================================
+     Dark 模式 - 功能色 Purple
+     ======================================== */
+  --color-purple-dark-12: #06030b;
+  --color-purple-dark-11: #0d0717;
+  --color-purple-dark-10: #130a22;
+  --color-purple-dark-9: #190e2d;
+  --color-purple-dark-8: #261544;
+  --color-purple-dark-7: #331c5a;
+  --color-purple-dark-6: #402371;
+  --color-purple-dark-5: #4c2a87;
+  --color-purple-dark-4: #59319e;
+  --color-purple-dark-3: #6638b5;
+  --color-purple-dark-2: #723fcb;
+  --color-purple-dark-1: #7f45e2;
+
+  /* ========================================
+     Dark 模式 - 功能色 Cyan
+     ======================================== */
+  --color-cyan-dark-12: #000808;
+  --color-cyan-dark-11: #011011;
+  --color-cyan-dark-10: #011819;
+  --color-cyan-dark-9: #022021;
+  --color-cyan-dark-8: #023032;
+  --color-cyan-dark-7: #034042;
+  --color-cyan-dark-6: #045053;
+  --color-cyan-dark-5: #056063;
+  --color-cyan-dark-4: #067074;
+  --color-cyan-dark-3: #068084;
+  --color-cyan-dark-2: #079094;
+  --color-cyan-dark-1: #08a0a5;
+}
+
+/* ===== 语义色 ===== */
+/* ================================================================
+   语义色（Semantic Colors）- Light/Dark 主题切换
+   ================================================================
+   
+   该文件定义具有明确语义的颜色 Token，用于组件开发。
+   - 不同主题下，同一语义色会映射到不同的基础色
+   - 组件中应优先使用语义色，而不是直接使用基础色
+   - 遵循"关注点分离"原则，便于主题切换和维护
+   
+   ================================================================ */
+
+/* ========================================
+   Light 模式 - 语义色定义
+   ======================================== */
+
+:root {
+  /* ----------------------------------------
+     shadcn/ui 基础语义色
+     ---------------------------------------- */
+  --radius: 0.625rem;
+  --background: var(--color-white-1);
+  --foreground: var(--color-black);
+  --card: var(--color-white-1);
+  --card-foreground: var(--color-gray-14);
+  --popover: var(--color-white-1);
+  --popover-foreground: var(--color-gray-14);
+  --primary: var(--color-gray-12);
+  --primary-foreground: var(--color-gray-1);
+  --secondary: var(--color-gray-1);
+  --secondary-foreground: var(--color-gray-12);
+  --muted: var(--color-gray-1);
+  --muted-foreground: var(--color-gray-7);
+  --accent: var(--color-gray-1);
+  --accent-foreground: var(--color-gray-12);
+  --destructive: var(--color-red-1);
+  --destructive-foreground: #fff;
+  --border: var(--color-gray-4-border);
+  --input: var(--color-gray-4-border);
+  --ring: var(--color-gray-6);
+  --chart-1: var(--color-orange-1);
+  --chart-2: var(--color-cyan-1);
+  --chart-3: var(--color-gray-9);
+  --chart-4: var(--color-green-1);
+  --chart-5: var(--color-orange-3);
+  --sidebar: var(--color-gray-1);
+  /* Figma 助理chat 侧边栏 53:4259 白底 + 53:4260 渐变叠层 */
+  --sidebar-canvas: #ffffff;
+  --sidebar-gradient: linear-gradient(
+    180deg,
+    rgba(248, 250, 255, 0.8) 0%,
+    rgba(234, 242, 255, 0.8) 53.846%,
+    rgba(234, 242, 255, 0.8) 60.577%,
+    rgba(243, 243, 255, 0.8) 100%
+  );
+  /* 滚动吸顶/吸底实色：与渐变中段叠在白底上的观感一致 */
+  --sidebar-mask: #eef5ff;
+  --sidebar-foreground: var(--color-gray-14);
+  --sidebar-primary: var(--color-gray-12);
+  --sidebar-primary-foreground: var(--color-gray-1);
+  --sidebar-accent: var(--color-gray-3);
+  --sidebar-accent-active: #e5edff;
+  --sidebar-accent-foreground: var(--color-gray-12);
+  --sidebar-nav-fg: var(--color-gray-9);
+  --sidebar-border: var(--color-gray-4-border);
+  --sidebar-ring: var(--color-gray-6);
+
+  /* ----------------------------------------
+     品牌色（Brand Colors）
+     使用场景：主要按钮、链接、品牌标识等
+     ---------------------------------------- */
+  --brand-color: var(--color-brand-1);
+  --brand-color-hover: var(--color-brand-5);
+  --brand-color-active: var(--color-brand-3);
+  --brand-color-disabled: color-mix(in srgb, var(--color-brand-1) 30%, transparent);
+
+  /* ----------------------------------------
+     错误色（Error Colors）
+     使用场景：错误提示、危险操作、表单验证失败等
+     ---------------------------------------- */
+  --error-color: var(--color-red-1);
+  --error-color-hover: var(--color-red-5);
+  --error-color-active: var(--color-red-3);
+  --error-color-disabled: color-mix(in srgb, var(--color-red-1) 30%, transparent);
+
+  /* ----------------------------------------
+     警示色（Warning Colors）
+     使用场景：警告提示、需要注意的操作等
+     ---------------------------------------- */
+  --warning-color: var(--color-orange-1);
+  --warning-color-hover: var(--color-orange-5);
+  --warning-color-active: var(--color-orange-3);
+  --warning-color-disabled: color-mix(in srgb, var(--color-orange-1) 30%, transparent);
+
+  /* ----------------------------------------
+     成功色（Success Colors）
+     使用场景：成功提示、完成状态、表单验证成功等
+     ---------------------------------------- */
+  --success-color: var(--color-green-1);
+  --success-color-hover: var(--color-green-5);
+  --success-color-active: var(--color-green-3);
+  --success-color-disabled: color-mix(in srgb, var(--color-green-1) 30%, transparent);
+
+  /* ----------------------------------------
+     背景色（Background Colors）
+     使用场景：页面背景、容器背景、层级区分等
+     ---------------------------------------- */
+  --bg-color-page: var(--color-gray-2);
+  --bg-color-container: var(--color-white-1);
+  --bg-color-container-hover: var(--color-gray-1);
+  --bg-color-container-active: var(--color-gray-3);
+  --bg-color-secondarycontainer: var(--color-gray-1);
+  --bg-color-secondarycontainer-hover: var(--color-gray-2);
+  --bg-color-secondarycontainer-active: var(--color-gray-4);
+
+  /* ----------------------------------------
+     组件边框与分割线（Component Borders & Strokes）
+     ---------------------------------------- */
+  --component-stroke: var(--color-gray-4-border);
+  --component-border: var(--color-gray-4-border);
+
+  /* ----------------------------------------
+     文字颜色（Text Colors）
+     使用实色，避免 color-mix(..., transparent)：
+     LightningCSS 会编译成 @supports + #0009 一类 fallback，
+     且半透明黑在暗色 UI 上会叠成近黑（全项目 text-muted-foreground 重灾）。
+     ---------------------------------------- */
+  --text-color-primary: var(--color-black);
+  --text-color-secondary: #66686c;
+  --text-color-tertiary: #8b8e93;
+  --text-color-fourth: #b0b3b8;
+  --text-color-placeholder: #8b8e93;
+  --text-color-disabled: #b0b3b8;
+  --text-color-emphasize: var(--brand-color);
+  --text-color-brand: var(--brand-color);
+  --text-color-link: var(--brand-color);
+
+  /* ----------------------------------------
+     图标颜色（Icon Colors）
+     ---------------------------------------- */
+  --icon-color-primary: var(--color-black);
+  --icon-color-secondary: #66686c;
+  --icon-color-tertiary: #8b8e93;
+  --icon-color-fourth: #b0b3b8;
+  --icon-color-disabled: var(--icon-color-fourth);
+  --icon-color-emphasize: var(--brand-color);
+  --icon-color-sub-emphasize: color-mix(in srgb, var(--brand-color) 40%, var(--color-white-1));
+}
+
+/* ========================================
+   Dark 模式 - 语义色定义
+   ======================================== */
+
+html.dark,
+html.theme-dark,
+.dark,
+.scope-dark {
+  /* ----------------------------------------
+     shadcn/ui 基础语义色 - Dark 模式
+     ---------------------------------------- */
+  --background: var(--color-gray-14);
+  /* 主文字用纯白，避免 gray-1（#eef0f3）在部分玻璃/卡片叠层上被看成发黑 */
+  --foreground: var(--color-white-1);
+  --card: var(--color-gray-12);
+  --card-foreground: var(--color-white-1);
+  --popover: var(--color-gray-12);
+  --popover-foreground: var(--color-white-1);
+  --primary: var(--color-gray-3);
+  --primary-foreground: var(--color-gray-12);
+  --secondary: var(--color-gray-11);
+  --secondary-foreground: var(--color-white-1);
+  --muted: var(--color-gray-11);
+  /* 次要文字：实色浅灰（勿 color-mix / alpha），Electron 深色底上半透明字会叠成近黑 */
+  --muted-foreground: #c5c8ce;
+  --accent: var(--color-gray-11);
+  --accent-foreground: var(--color-white-1);
+  --destructive: var(--color-red-dark-1);
+  --destructive-foreground: #fff;
+  --border: #2a2d33;
+  --input: #34383f;
+  --ring: var(--color-gray-8);
+  --chart-1: var(--color-brand-dark-1);
+  --chart-2: var(--color-cyan-dark-1);
+  --chart-3: var(--color-orange-3);
+  --chart-4: var(--color-purple-dark-1);
+  --chart-5: var(--color-red-dark-1);
+  --sidebar: var(--color-gray-14);
+  --sidebar-canvas: var(--sidebar);
+  --sidebar-gradient: none;
+  --sidebar-mask: var(--sidebar);
+  --sidebar-foreground: var(--color-white-1);
+  --sidebar-primary: var(--color-brand-dark-1);
+  --sidebar-primary-foreground: var(--color-white-1);
+  --sidebar-accent: var(--color-gray-12);
+  --sidebar-accent-active: var(--color-brand-dark-8);
+  --sidebar-accent-foreground: var(--color-white-1);
+  /* 侧栏未选中项：实色浅灰 */
+  --sidebar-nav-fg: #b8bcc4;
+  --sidebar-border: #2a2d33;
+  --sidebar-ring: var(--color-gray-8);
+
+  /* ----------------------------------------
+     品牌色（Brand Colors）- Dark 模式
+     深色底上品牌/功能色在 dark-1 基础上再提亮约 15%，避免发灰发暗
+     ---------------------------------------- */
+  --brand-color: color-mix(in srgb, var(--color-brand-dark-1) 85%, var(--color-white-1));
+  --brand-color-hover: var(--color-brand-dark-4);
+  --brand-color-active: var(--color-brand-dark-2);
+  --brand-color-disabled: color-mix(in srgb, var(--color-brand-dark-1) 30%, transparent);
+
+  /* ----------------------------------------
+     错误色（Error Colors）- Dark 模式
+     ---------------------------------------- */
+  --error-color: color-mix(in srgb, var(--color-red-dark-1) 85%, var(--color-white-1));
+  --error-color-hover: var(--color-red-dark-4);
+  --error-color-active: var(--color-red-dark-2);
+  --error-color-disabled: color-mix(in srgb, var(--color-red-dark-1) 30%, transparent);
+
+  /* ----------------------------------------
+     警示色（Warning Colors）- Dark 模式
+     ---------------------------------------- */
+  --warning-color: color-mix(in srgb, var(--color-orange-dark-1) 85%, var(--color-white-1));
+  --warning-color-hover: var(--color-orange-dark-4);
+  --warning-color-active: var(--color-orange-dark-2);
+  --warning-color-disabled: color-mix(in srgb, var(--color-orange-dark-1) 30%, transparent);
+
+  /* ----------------------------------------
+     成功色（Success Colors）- Dark 模式
+     ---------------------------------------- */
+  --success-color: color-mix(in srgb, var(--color-green-dark-1) 85%, var(--color-white-1));
+  --success-color-hover: var(--color-green-dark-4);
+  --success-color-active: var(--color-green-dark-2);
+  --success-color-disabled: color-mix(in srgb, var(--color-green-dark-1) 30%, transparent);
+
+  /* ----------------------------------------
+     背景色（Background Colors）- Dark 模式
+     ---------------------------------------- */
+  --bg-color-page: var(--color-gray-14);
+  --bg-color-container: var(--color-gray-13);
+  --bg-color-container-hover: var(--color-gray-12);
+  --bg-color-container-active: var(--color-gray-11);
+  --bg-color-secondarycontainer: var(--color-gray-12);
+  --bg-color-secondarycontainer-hover: var(--color-gray-11);
+  --bg-color-secondarycontainer-active: var(--color-gray-9);
+
+  /* ----------------------------------------
+     组件边框与分割线 - Dark 模式
+     规范：10% 白 (#FFFFFF1A)，不用浅灰
+     ---------------------------------------- */
+  --component-stroke: #2a2d33;
+  --component-border: #2a2d33;
+
+  /* ----------------------------------------
+     文字颜色 - Dark 模式
+     与 foreground / muted-foreground 对齐，避免 text-text-* 在 Electron 暗色下掉成近黑。
+     ---------------------------------------- */
+  --text-color-primary: var(--foreground);
+  --text-color-secondary: var(--muted-foreground);
+  --text-color-tertiary: var(--muted-foreground);
+  --text-color-fourth: var(--muted-foreground);
+  --text-color-placeholder: var(--muted-foreground);
+  --text-color-disabled: var(--muted-foreground);
+  --text-color-emphasize: var(--brand-color);
+  --text-color-brand: var(--brand-color);
+  --text-color-link: var(--brand-color);
+
+  /* ----------------------------------------
+     图标颜色 - Dark 模式
+     ---------------------------------------- */
+  --icon-color-primary: var(--foreground);
+  --icon-color-secondary: var(--muted-foreground);
+  --icon-color-tertiary: var(--muted-foreground);
+  --icon-color-fourth: var(--muted-foreground);
+  --icon-color-disabled: var(--muted-foreground);
+  --icon-color-emphasize: var(--brand-color);
+  --icon-color-sub-emphasize: var(--muted-foreground);
+}
+
+/* ===== 组件色 ===== */
+/* 组件色：Badge / Chart 等场景专用 token，基于语义色扩展 */
+
+/* Chat：WorkBuddy 2x 实际截图的边框、圆角与控件测量；阴影按像素灰度衰减拟合。 */
+:root {
+  --chat-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --chat-surface: #ffffff;
+  --chat-foreground: #1a1a1a;
+  --chat-muted: #8c8c8c;
+  --chat-selected: #00bfa5;
+  --chat-control-foreground: #5e5e5e;
+  --chat-composer-border: #e6e6e6;
+  --chat-composer-focus-border: #d8d8d8;
+  --chat-composer-radius: 24px;
+  --chat-composer-shadow: 0 12px 24px rgb(0 0 0 / 2%);
+  --chat-menu-border: #dedede;
+  --chat-menu-hover: #f2f2f2;
+  --chat-menu-search: #f7f7f7;
+  --chat-menu-radius: 16px;
+  --chat-menu-shadow: 0 4px 16px rgb(0 0 0 / 6%), 0 1px 4px rgb(0 0 0 / 3%);
+  --chat-send-background: #1a1a1a;
+  --chat-send-hover: #333333;
+  --chat-send-disabled: #cccccc;
+  --chat-send-foreground: #ffffff;
+  /* 沿用 Chat 附件 SVG 原色，切换 iconfont 后保持文件类型颜色。 */
+  --chat-file-doc-foreground: #3370ff;
+  --chat-file-md-foreground: #008c91;
+  --chat-file-xlsx-foreground: #0f8204;
+  --chat-file-ppt-foreground: #e84026;
+  --chat-composer-plus-foreground: #333333;
+  /* 能力市场 Figma 3:4042；仅用于 Chat 资源菜单，不影响市场卡片。 */
+  --chat-resource-menu-hover: color-mix(in srgb, var(--color-black) 6%, var(--chat-surface));
+  --chat-resource-menu-search: color-mix(in srgb, #090b0e 4%, var(--chat-surface));
+  --chat-resource-menu-muted: #5e6063;
+  --chat-resource-menu-divider: color-mix(in srgb, var(--color-black) 8%, var(--chat-surface));
+  --chat-resource-menu-shadow:
+    inset 0 0 0 0.5px var(--component-border), 0 3px 7px rgb(0 0 0 / 5%), 0 8px 5px rgb(0 0 0 / 6%),
+    0 5px 2.5px rgb(0 0 0 / 10%);
+  --chat-resource-tooltip: #191a1d;
+  --chat-skill-chip-foreground: #1e293b;
+  --chat-skill-chip-surface: color-mix(in srgb, var(--foreground) 6%, var(--chat-surface));
+  --chat-resource-tooltip-filter: drop-shadow(0 3px 7px rgb(0 0 0 / 5%)) drop-shadow(0 8px 5px rgb(0 0 0 / 6%))
+    drop-shadow(0 5px 2.5px rgb(0 0 0 / 10%));
+  --chat-start-greeting: var(--color-gray-10);
+  --chat-start-title-gradient: linear-gradient(
+    to bottom,
+    var(--color-gray-12) 9.695%,
+    var(--color-gray-9) 28.782%,
+    var(--color-gray-12) 45.7%
+  );
+  --chat-start-background:
+    linear-gradient(rgb(10 89 247 / 4%), rgb(10 89 247 / 4%)),
+    linear-gradient(rgb(255 255 255 / 45%), rgb(255 255 255 / 45%));
+  --chat-start-active-background: color-mix(in srgb, var(--color-brand-1) 4%, var(--chat-surface));
+  --chat-figma-placeholder: color-mix(in srgb, #191a1d 40%, var(--chat-surface));
+  --chat-start-shortcut: rgb(255 255 255 / 80%);
+  --chat-start-shortcut-shadow: inset 0 0 0 0.5px var(--chat-surface), 0 4px 12px rgb(23 28 34 / 4%);
+  --chat-figma-composer-shadow:
+    inset 0 0 0 0.5px var(--chat-surface), 0 20px 48px rgb(10 24 49 / 8%), inset 0 0 12px var(--chat-surface);
+  --chat-figma-send: #165dff;
+  --chat-figma-send-hover: #1e61ea;
+  /* Figma 584:29924 发送圆钮：竖向品牌渐变 + brand6 顶沿描边。 */
+  --composer-send-from: #4a85ff;
+  --composer-send-to: #3370ff;
+  --composer-send-fill: linear-gradient(180deg, var(--composer-send-from) 0%, var(--composer-send-to) 100%);
+  --composer-send-rim: linear-gradient(180deg, var(--color-brand-6) 0%, rgb(132 172 251 / 0%) 100%);
+  --composer-send-hover-overlay: color-mix(in srgb, var(--color-brand-1) 50%, transparent);
+}
+
+
+
+html.dark,
+html.theme-dark,
+.dark,
+.scope-dark {
+  --chat-resource-menu-hover: var(--color-gray-11);
+  --chat-resource-menu-search: var(--color-gray-12);
+  --chat-resource-menu-muted: var(--text-color-secondary);
+  --chat-skill-chip-foreground: var(--foreground);
+  --chat-resource-menu-divider: var(--border);
+  --chat-resource-menu-shadow: inset 0 0 0 0.5px var(--component-border), var(--chat-menu-shadow);
+  --chat-start-greeting: var(--muted-foreground);
+  --chat-start-title-gradient: linear-gradient(
+    to bottom,
+    var(--foreground) 9.695%,
+    var(--muted-foreground) 28.782%,
+    var(--foreground) 45.7%
+  );
+  --chat-start-background: var(--color-gray-12);
+  --chat-start-active-background: var(--color-gray-12);
+  --chat-figma-placeholder: var(--text-color-placeholder);
+  --chat-figma-composer-shadow: inset 0 0 0 0.5px var(--chat-composer-border), 0 16px 40px rgb(0 0 0 / 24%);
+  --chat-start-shortcut: var(--card);
+  --chat-composer-plus-foreground: #cccccc;
+  --chat-surface: var(--card);
+  --chat-foreground: var(--foreground);
+  --chat-muted: var(--text-color-secondary);
+  --chat-selected: var(--color-green-dark-1);
+  --chat-control-foreground: var(--text-color-secondary);
+  --chat-composer-border: var(--border);
+  --chat-composer-focus-border: var(--color-gray-8);
+  --chat-composer-shadow: 0 12px 24px rgb(0 0 0 / 16%);
+  --chat-menu-border: var(--border);
+  --chat-menu-hover: var(--color-gray-11);
+  --chat-menu-search: var(--color-gray-12);
+  --chat-menu-shadow: 0 4px 16px rgb(0 0 0 / 22%), 0 1px 4px rgb(0 0 0 / 12%);
+  --chat-send-background: var(--foreground);
+  --chat-send-hover: var(--color-gray-4);
+  --chat-send-disabled: var(--color-gray-9);
+  --chat-send-foreground: var(--background);
+}
+
+/* 市场复用 Chat 中性底色；文字与背景混成实色，保留暗色对比度。 */
+:root {
+  --market-toast-action-color: var(--color-brand-1);
+  --market-toast-success-color: #0f8204;
+  --market-surface-soft: var(--chat-menu-search);
+  --market-surface-hover: color-mix(in srgb, var(--foreground) 8%, var(--background));
+  --market-text-secondary: color-mix(in srgb, var(--foreground) 70%, var(--background));
+  --market-text-tertiary: color-mix(in srgb, var(--foreground) 50%, var(--background));
+  /* Figma 83:4113：市场导航与连接器状态色。 */
+  --market-connector-border: var(--color-gray-3);
+  --market-connector-foreground: #1e293b;
+  --market-connector-muted: var(--color-gray-9);
+  --market-connector-error: #db383d;
+  --market-connector-placeholder: color-mix(in srgb, var(--color-gray-12) 40%, var(--background));
+  /* Figma 90:4309 / 211:10264：以技能稿为基准的三类资源公共外观。 */
+  --market-skill-surface: var(--background);
+  --market-skill-border: var(--color-gray-3);
+  --market-skill-foreground: #1e293b;
+  --market-skill-heading: #171717;
+  --market-skill-muted: #6b7380;
+  --market-skill-description: #616975;
+  --market-skill-action: #f1f2f4;
+  --market-skill-example: #f4f5f7;
+  --market-skill-example-text: #383d47;
+  --market-skill-brand-gradient: linear-gradient(to bottom, #4a85ff, #3370ff);
+  --market-skill-featured-shadow: 0 4px 10px rgb(0 0 0 / 5%);
+  --market-skill-dialog-shadow: 0 16px 40px rgb(15 20 36 / 18%);
+  /* Figma 240:13505：Shadow-2 中层投影，供市场资源操作菜单共用。 */
+  --market-resource-menu-shadow:
+    0 5px 5px -3px rgb(0 0 0 / 10%), 0 8px 10px 1px rgb(0 0 0 / 6%), 0 3px 14px 2px rgb(0 0 0 / 5%);
+  --market-skill-enabled: #11e097;
+  /* Figma 240:13591：概述查找的普通匹配与当前匹配。 */
+  --market-find-match: #ffe58f;
+  --market-find-active: #ffa500;
+  /* Figma 248:14518 / 248:14806 / 248:18160：导入与个人技能库。 */
+  --market-upload-surface: rgb(244 245 247 / 33%);
+  --market-upload-help: #858e9c;
+  --market-upload-error: #e84026;
+  --market-import-checkbox: #dddfe6;
+  --market-import-safe-border: #3ea837;
+  --market-import-safe-surface: #f4fff3;
+  --market-import-toast-shadow: 0 6px 15px rgb(0 0 0 / 5%), 0 16px 12px rgb(0 0 0 / 4%), 0 8px 5px rgb(0 0 0 / 8%);
+  --market-library-hover: #f3f3f3;
+  --market-connector-dots: #c3c7cf;
+  --market-connector-passed: #119405;
+  --market-connector-pending: #ed6f21;
+  --market-library-enabled: #2b7dff;
+  --market-library-disabled: #cbd5e1;
+  /* Figma 198:3203：聊天输入框的专家选择弹窗。 */
+  --market-picker-selected: #eff2f5;
+  --market-picker-tag: #f3f4f6;
+  --market-picker-tag-text: #64748b;
+  --market-picker-subtitle: #a3a3a3;
+  /* Figma 295:31714：专家目录与精选场景。 */
+  --market-expert-surface: var(--background);
+  --market-expert-scenes: #e5eaff;
+  --market-expert-panel-border: var(--border-panel-card);
+  --market-expert-scene-border: var(--color-white-1);
+  /* Figma 211:11467：专家详情标题、关闭/示例图标与头像描边。 */
+  --market-expert-detail-heading: #17171a;
+  --market-expert-detail-icon: #94a3b8;
+  --market-example-heading-icon: #17181a;
+  --market-dialog-close-icon: #98a2b3;
+  --market-library-back-icon: #283344;
+  --market-expert-detail-icon-border: rgb(0 0 0 / 5%);
+  /* 个人专家库按用户要求使用白色内容底，保留内侧柔光。 */
+  --market-expert-library-surface: var(--background);
+  --market-expert-library-inset: inset 0 0 50px rgb(255 255 255 / 30%);
+}
+
+html.dark,
+html.theme-dark,
+.dark,
+.scope-dark {
+  --market-connector-dots: var(--muted-foreground);
+  --market-connector-passed: var(--success-color);
+  --market-connector-pending: var(--warning-color);
+  --market-surface-soft: var(--chat-menu-hover);
+  --market-surface-hover: color-mix(in srgb, var(--foreground) 10%, var(--background));
+  --market-text-secondary: color-mix(in srgb, var(--foreground) 65%, var(--background));
+  --market-connector-border: var(--border);
+  --market-connector-foreground: var(--foreground);
+  --market-connector-muted: var(--muted-foreground);
+  --market-connector-error: var(--destructive);
+  --market-connector-placeholder: var(--muted-foreground);
+  --market-skill-surface: var(--background);
+  --market-skill-border: var(--border);
+  --market-skill-foreground: var(--foreground);
+  --market-skill-heading: var(--foreground);
+  --market-skill-muted: var(--muted-foreground);
+  --market-skill-description: var(--muted-foreground);
+  --market-skill-action: var(--muted);
+  --market-skill-example: var(--muted);
+  --market-skill-example-text: var(--foreground);
+  --market-resource-menu-shadow: var(--chat-menu-shadow);
+  --market-find-match: color-mix(in srgb, var(--warning-color) 25%, transparent);
+  --market-find-active: color-mix(in srgb, var(--warning-color) 55%, transparent);
+  --market-upload-surface: var(--muted);
+  --market-upload-help: var(--muted-foreground);
+  --market-import-checkbox: var(--border);
+  --market-import-safe-border: var(--success-color);
+  --market-import-safe-surface: color-mix(in srgb, var(--success-color) 10%, var(--background));
+  --market-library-hover: var(--muted);
+  --market-library-disabled: var(--border);
+  --market-picker-selected: var(--muted);
+  --market-picker-tag: var(--muted);
+  --market-picker-tag-text: var(--muted-foreground);
+  --market-picker-subtitle: var(--muted-foreground);
+  --market-expert-surface: var(--background);
+  --market-expert-scenes: var(--muted);
+  --market-expert-panel-border: var(--border);
+  --market-expert-scene-border: var(--border);
+  --market-expert-detail-heading: var(--foreground);
+  --market-expert-detail-icon: var(--muted-foreground);
+  --market-example-heading-icon: var(--foreground);
+  --market-dialog-close-icon: var(--muted-foreground);
+  --market-library-back-icon: var(--foreground);
+  --market-expert-detail-icon-border: var(--border);
+  --market-expert-library-surface: var(--background);
+  --market-expert-library-inset: none;
+}
+
+/* ========================================
+   Badge Tokens - Light
+   ======================================== */
+
+:root {
+  --badge-severity-p0-bg: var(--color-red-12);
+  --badge-severity-p0-fg: var(--color-red-1);
+  --badge-severity-p1-bg: var(--color-orange-12);
+  --badge-severity-p1-fg: var(--color-orange-1);
+  --badge-severity-p2-bg: var(--color-brand-12);
+  --badge-severity-p2-fg: var(--color-brand-1);
+  --badge-severity-default-bg: var(--color-gray-2);
+  --badge-severity-default-fg: var(--color-gray-8);
+
+  --badge-status-todo-bg: var(--color-brand-12);
+  --badge-status-todo-fg: var(--color-brand-1);
+  --badge-status-in-review-bg: var(--color-orange-12);
+  --badge-status-in-review-fg: var(--color-orange-1);
+  --badge-status-in-progress-bg: var(--color-orange-12);
+  --badge-status-in-progress-fg: var(--color-orange-2);
+  --badge-status-blocked-bg: var(--color-red-12);
+  --badge-status-blocked-fg: var(--color-red-1);
+  --badge-status-overdue-bg: var(--color-purple-12);
+  --badge-status-overdue-fg: var(--color-purple-1);
+  --badge-status-done-bg: var(--color-green-12);
+  --badge-status-done-fg: var(--color-green-1);
+  --badge-status-default-bg: var(--color-gray-2);
+  --badge-status-default-fg: var(--color-gray-8);
+
+  /* Figma `279:510` 自动化运行日志状态徽章 */
+  --badge-run-running-bg: #fff1e9;
+  --badge-run-running-fg: #ed6f21;
+  --badge-run-success-bg: #d6fbe6;
+  --badge-run-success-fg: #007d26;
+  --badge-run-failed-bg: var(--color-red-11);
+  --badge-run-failed-fg: var(--color-red-1);
+  --badge-run-skipped-bg: var(--color-gray-2);
+  --badge-run-skipped-fg: var(--color-gray-8);
+
+  /* Figma `11681:8692` 今日聚焦标签 */
+  --badge-focus-meeting-bg: #fef2f2;
+  --badge-focus-meeting-fg: #dc2626;
+  --badge-focus-reply-bg: #f9f6f1;
+  --badge-focus-reply-fg: #d97706;
+  --badge-focus-approval-bg: #f0fdfa;
+  --badge-focus-approval-fg: #0d9488;
+  --badge-focus-execute-bg: #e6f3ff;
+  --badge-focus-execute-fg: #2563eb;
+  --badge-focus-default-bg: var(--color-gray-2);
+  --badge-focus-default-fg: var(--color-gray-8);
+
+  --badge-highlight-bg: var(--color-red-12);
+  --badge-highlight-fg: var(--color-red-1);
+
+  /* Chart */
+  --chart-track: var(--color-gray-4);
+  --chart-axis-text: var(--text-color-secondary);
+  --chart-split-line: var(--color-gray-2);
+  --chart-brand: var(--color-brand-1);
+  --chart-success: #2dd4bf;
+  --chart-error: var(--color-red-1);
+  --chart-cyan: var(--color-cyan-1);
+  --chart-warning: var(--color-orange-1);
+
+  /* Figma 数据看板环图：待开始 #60A5FA / 进行中 #8CE3BE / 已阻塞 #FCD34D / 已延期 #F87171 */
+  --status-chart-done: #34d399;
+  --status-chart-in-progress: #8ce3be;
+  --status-chart-in-review: #fbbf24;
+  --status-chart-blocked: #fcd34d;
+  --status-chart-todo: #60a5fa;
+  --status-chart-backlog: #60a5fa;
+  --status-chart-overdue: #f87171;
+  --status-chart-delayed: #f87171;
+  --status-chart-paused: #ff8904;
+  --status-chart-cancelled: var(--color-gray-5);
+  --status-chart-default: var(--color-gray-6);
+
+  /* Dashboard / 导航 — Figma More_Sfle 仪表盘 */
+  --surface-metric-card: #f9fafc;
+  --surface-list-row: #f8fafc;
+  --surface-hero-glass: rgba(241, 246, 255, 0.2);
+  --surface-metric-glass: rgba(255, 255, 255, 0.4);
+  --surface-metric-inset-glow: rgba(255, 255, 255, 0.3);
+  --surface-anomaly-item: rgba(249, 250, 252, 0.4);
+  --surface-suggestion-item: rgba(255, 255, 255, 0.4);
+  --surface-suggestion-p0-bg: rgba(254, 242, 242, 0.5);
+  --surface-suggestion-p1-bg: rgba(255, 251, 235, 0.5);
+  --border-panel-card: #f1f5f9;
+  --border-suggestion-item: #eef2f7;
+  --border-metric-card: #ffffff;
+  --calendar-day-fg: #94a3b8;
+  --calendar-today-bg: #f8fafc;
+  --calendar-today-fg: #333333;
+  /* Figma `14025:3542` 一周排期任务块 — 按优先级 */
+  --calendar-task-p0-bg: #fef2f2;
+  --calendar-task-p0-fg: #f24e4e;
+  --calendar-task-p1-bg: rgba(255, 251, 235, 0.5);
+  --calendar-task-p1-fg: #ffbc10;
+  --calendar-task-p2-bg: rgba(239, 246, 255, 0.5);
+  --calendar-task-p2-fg: #2563eb;
+  --calendar-task-p3-bg: #faf5ff;
+  --calendar-task-p3-fg: #9333ea;
+  --calendar-task-uncategorized-bg: #f0fdfa;
+  --calendar-task-uncategorized-fg: #0d9488;
+  --calendar-task-title-fg: #555555;
+  --calendar-grid-line: #f0f1f3;
+  --calendar-grid-line-strong: #dee0e3;
+  --calendar-event-manual-bg: #e8f1ff;
+  --calendar-event-manual-border: #3370ff;
+  --calendar-event-manual-fg: #245bdb;
+  --calendar-event-feishu-bg: #e8f8f7;
+  --calendar-event-feishu-border: #14c0c0;
+  --calendar-event-feishu-fg: #0d7373;
+  --calendar-event-task-bg: #fff4e8;
+  --calendar-event-task-border: #fa8c16;
+  --calendar-event-task-fg: #d46b08;
+  --calendar-event-existing-bg: #f2f3f5;
+  --calendar-event-existing-border: #c9cdd4;
+  --calendar-event-existing-fg: #86909c;
+  --calendar-today-col-bg: color-mix(in srgb, #3370ff 6%, transparent);
+  --calendar-muted-day: #c0c4cc;
+  --calendar-header-fg: #646a73;
+  --calendar-day-number: #1f2329;
+  --overview-meta-divider: #cbd5e1;
+  --overview-suggestion-body: #4a4d70;
+  --overview-count-badge-bg: #f9fafb;
+  --overview-count-badge-fg: #737373;
+}
+
+/* ========================================
+   Badge / Chart Tokens - Dark
+   ======================================== */
+
+html.dark,
+html.theme-dark,
+.dark,
+.scope-dark {
+  --badge-severity-p0-bg: color-mix(in srgb, var(--color-red-dark-1) 20%, transparent);
+  --badge-severity-p0-fg: color-mix(in srgb, var(--color-red-dark-1) 88%, var(--color-white-1));
+  --badge-severity-p1-bg: color-mix(in srgb, var(--color-orange-dark-1) 20%, transparent);
+  --badge-severity-p1-fg: color-mix(in srgb, var(--color-orange-dark-1) 88%, var(--color-white-1));
+  --badge-severity-p2-bg: color-mix(in srgb, var(--color-brand-dark-1) 20%, transparent);
+  --badge-severity-p2-fg: color-mix(in srgb, var(--color-brand-dark-1) 88%, var(--color-white-1));
+  /* 实色浅灰：--text-color-secondary 在 Electron 暗色下会叠成近黑 */
+  --badge-severity-default-bg: color-mix(in srgb, var(--color-white-1) 16%, var(--card));
+  --badge-severity-default-fg: #c5c8ce;
+
+  --badge-status-todo-bg: color-mix(in srgb, var(--color-brand-dark-1) 20%, transparent);
+  --badge-status-todo-fg: color-mix(in srgb, var(--color-brand-dark-1) 88%, var(--color-white-1));
+  --badge-status-in-review-bg: color-mix(in srgb, var(--color-orange-dark-1) 20%, transparent);
+  --badge-status-in-review-fg: color-mix(in srgb, var(--color-orange-dark-1) 88%, var(--color-white-1));
+  --badge-status-in-progress-bg: color-mix(in srgb, var(--color-orange-dark-1) 20%, transparent);
+  --badge-status-in-progress-fg: color-mix(in srgb, var(--color-orange-dark-1) 88%, var(--color-white-1));
+  --badge-status-blocked-bg: color-mix(in srgb, var(--color-red-dark-1) 20%, transparent);
+  --badge-status-blocked-fg: color-mix(in srgb, var(--color-red-dark-1) 88%, var(--color-white-1));
+  --badge-status-overdue-bg: color-mix(in srgb, var(--color-purple-dark-1) 20%, transparent);
+  --badge-status-overdue-fg: color-mix(in srgb, var(--color-purple-dark-1) 88%, var(--color-white-1));
+  --badge-status-done-bg: color-mix(in srgb, var(--color-green-dark-1) 20%, transparent);
+  --badge-status-done-fg: color-mix(in srgb, var(--color-green-dark-1) 88%, var(--color-white-1));
+  --badge-status-default-bg: color-mix(in srgb, var(--color-white-1) 8%, transparent);
+  --badge-status-default-fg: var(--text-color-secondary);
+
+  /* Figma `279:510` 自动化运行日志状态徽章 */
+  --badge-run-running-bg: color-mix(in srgb, var(--color-orange-dark-1) 20%, transparent);
+  --badge-run-running-fg: color-mix(in srgb, var(--color-orange-dark-1) 88%, var(--color-white-1));
+  --badge-run-success-bg: color-mix(in srgb, #007d26 18%, transparent);
+  --badge-run-success-fg: color-mix(in srgb, #5ad08a 70%, var(--color-white-1));
+  --badge-run-failed-bg: color-mix(in srgb, var(--color-red-dark-1) 20%, transparent);
+  --badge-run-failed-fg: color-mix(in srgb, var(--color-red-dark-1) 88%, var(--color-white-1));
+  --badge-run-skipped-bg: color-mix(in srgb, var(--color-white-1) 8%, transparent);
+  --badge-run-skipped-fg: var(--text-color-secondary);
+
+  --badge-focus-meeting-bg: color-mix(in srgb, var(--color-red-dark-1) 20%, transparent);
+  --badge-focus-meeting-fg: color-mix(in srgb, var(--color-red-dark-1) 88%, var(--color-white-1));
+  --badge-focus-reply-bg: color-mix(in srgb, var(--color-orange-dark-1) 20%, transparent);
+  --badge-focus-reply-fg: color-mix(in srgb, var(--color-orange-dark-1) 88%, var(--color-white-1));
+  --badge-focus-approval-bg: color-mix(in srgb, var(--color-green-dark-1) 20%, transparent);
+  --badge-focus-approval-fg: color-mix(in srgb, var(--color-green-dark-1) 88%, var(--color-white-1));
+  --badge-focus-execute-bg: color-mix(in srgb, var(--color-orange-dark-1) 20%, transparent);
+  --badge-focus-execute-fg: color-mix(in srgb, var(--color-orange-dark-1) 88%, var(--color-white-1));
+  --badge-focus-default-bg: color-mix(in srgb, var(--color-white-1) 8%, transparent);
+  --badge-focus-default-fg: var(--text-color-secondary);
+
+  --badge-highlight-bg: color-mix(in srgb, var(--color-red-dark-1) 20%, transparent);
+  --badge-highlight-fg: color-mix(in srgb, var(--color-red-dark-1) 88%, var(--color-white-1));
+
+  --chart-track: #2a2d33;
+  --chart-axis-text: #c5c8ce;
+  --chart-split-line: #2a2d33;
+  --chart-brand: #6fa0ff;
+  --chart-success: #5eead4;
+  --chart-error: #f87171;
+  --chart-cyan: #22d3ee;
+  --chart-warning: #fb923c;
+
+  --status-chart-done: color-mix(in srgb, var(--color-green-dark-1) 70%, var(--color-white-1));
+  --status-chart-in-progress: color-mix(in srgb, var(--color-green-dark-1) 85%, var(--color-white-1));
+  --status-chart-in-review: color-mix(in srgb, var(--color-orange-dark-1) 70%, var(--color-white-1));
+  --status-chart-blocked: color-mix(in srgb, var(--color-orange-dark-1) 85%, var(--color-white-1));
+  --status-chart-todo: color-mix(in srgb, var(--color-brand-dark-1) 85%, var(--color-white-1));
+  --status-chart-backlog: color-mix(in srgb, var(--color-brand-dark-1) 85%, var(--color-white-1));
+  --status-chart-overdue: color-mix(in srgb, var(--color-red-dark-1) 85%, var(--color-white-1));
+  --status-chart-delayed: color-mix(in srgb, var(--color-red-dark-1) 85%, var(--color-white-1));
+  --status-chart-paused: color-mix(in srgb, var(--color-orange-dark-1) 85%, var(--color-white-1));
+  --status-chart-cancelled: var(--text-color-tertiary);
+  --status-chart-default: var(--text-color-secondary);
+
+  --surface-metric-card: var(--color-gray-12);
+  --surface-list-row: var(--color-gray-12);
+  --surface-hero-glass: color-mix(in srgb, var(--color-white-1) 12%, transparent);
+  --surface-metric-glass: color-mix(in srgb, var(--color-white-1) 10%, transparent);
+  --surface-metric-inset-glow: color-mix(in srgb, var(--color-white-1) 8%, transparent);
+  --surface-anomaly-item: color-mix(in srgb, var(--color-white-1) 6%, transparent);
+  --surface-suggestion-item: color-mix(in srgb, var(--color-white-1) 8%, transparent);
+  --surface-suggestion-p0-bg: color-mix(in srgb, var(--color-red-dark-1) 18%, transparent);
+  --surface-suggestion-p1-bg: color-mix(in srgb, var(--color-orange-dark-1) 18%, transparent);
+  --border-panel-card: color-mix(in srgb, var(--color-white-1) 12%, transparent);
+  --border-suggestion-item: color-mix(in srgb, var(--color-white-1) 10%, transparent);
+  --border-metric-card: color-mix(in srgb, var(--color-white-1) 20%, transparent);
+  /* 周历块：勿 color-mix(..., transparent)。LightningCSS fallback 会叠成近黑，18% 绿在卡片上发闷。
+     实色混 gray-12（与 --card 同阶），标题用实色浅灰，避免 Electron 暗色 10px 字发黑。 */
+  --calendar-day-fg: #b8bcc4;
+  --calendar-today-bg: color-mix(in srgb, var(--color-white-1) 12%, var(--color-gray-12));
+  --calendar-today-fg: #f4f5f7;
+  --calendar-task-p0-bg: color-mix(in srgb, var(--color-red-dark-1) 28%, var(--color-gray-12));
+  --calendar-task-p0-fg: color-mix(in srgb, var(--color-red-dark-1) 50%, var(--color-white-1));
+  --calendar-task-p1-bg: color-mix(in srgb, var(--color-orange-dark-1) 28%, var(--color-gray-12));
+  --calendar-task-p1-fg: color-mix(in srgb, var(--color-orange-dark-1) 50%, var(--color-white-1));
+  --calendar-task-p2-bg: color-mix(in srgb, var(--color-brand-dark-1) 28%, var(--color-gray-12));
+  --calendar-task-p2-fg: color-mix(in srgb, var(--color-brand-dark-1) 50%, var(--color-white-1));
+  --calendar-task-p3-bg: color-mix(in srgb, var(--color-purple-dark-1) 28%, var(--color-gray-12));
+  --calendar-task-p3-fg: color-mix(in srgb, var(--color-purple-dark-1) 50%, var(--color-white-1));
+  --calendar-task-uncategorized-bg: color-mix(in srgb, var(--color-green-dark-1) 28%, var(--color-gray-12));
+  --calendar-task-uncategorized-fg: color-mix(in srgb, var(--color-green-dark-1) 50%, var(--color-white-1));
+  --calendar-task-title-fg: #e8eaed;
+  --calendar-grid-line: color-mix(in srgb, var(--color-white-1) 10%, var(--color-gray-12));
+  --calendar-grid-line-strong: color-mix(in srgb, var(--color-white-1) 14%, var(--color-gray-12));
+  --calendar-event-manual-bg: color-mix(in srgb, var(--color-brand-dark-1) 28%, var(--color-gray-12));
+  --calendar-event-manual-border: color-mix(in srgb, var(--color-brand-dark-1) 70%, var(--color-white-1));
+  --calendar-event-manual-fg: color-mix(in srgb, var(--color-brand-dark-1) 45%, var(--color-white-1));
+  --calendar-event-feishu-bg: color-mix(in srgb, var(--color-cyan-dark-1) 28%, var(--color-gray-12));
+  --calendar-event-feishu-border: color-mix(in srgb, var(--color-cyan-dark-1) 70%, var(--color-white-1));
+  --calendar-event-feishu-fg: color-mix(in srgb, var(--color-cyan-dark-1) 45%, var(--color-white-1));
+  --calendar-event-task-bg: color-mix(in srgb, var(--color-orange-dark-1) 28%, var(--color-gray-12));
+  --calendar-event-task-border: color-mix(in srgb, var(--color-orange-dark-1) 70%, var(--color-white-1));
+  --calendar-event-task-fg: color-mix(in srgb, var(--color-orange-dark-1) 45%, var(--color-white-1));
+  --calendar-event-existing-bg: color-mix(in srgb, var(--color-white-1) 10%, var(--color-gray-12));
+  --calendar-event-existing-border: color-mix(in srgb, var(--color-white-1) 22%, var(--color-gray-12));
+  --calendar-event-existing-fg: #c5c8ce;
+  --calendar-today-col-bg: color-mix(in srgb, var(--color-brand-dark-1) 16%, var(--color-gray-12));
+  --calendar-muted-day: #8b8e93;
+  --calendar-header-fg: #c5c8ce;
+  --calendar-day-number: #f4f5f7;
+  --overview-meta-divider: var(--text-color-tertiary);
+  --overview-suggestion-body: var(--text-color-secondary);
+  --overview-count-badge-bg: color-mix(in srgb, var(--color-white-1) 8%, transparent);
+  --overview-count-badge-fg: var(--text-color-secondary);
+}
+
+/* ========================================
+   Scrollbar Tokens - Light/Dark
+   ======================================== */
+
+:root {
+  --scrollbar-size: 8px;
+  --scrollbar-radius: 999px;
+  --scrollbar-thumb-border: 2px;
+
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: var(--color-gray-6);
+  --scrollbar-thumb-hover: var(--color-gray-7);
+  --scrollbar-thumb-active: var(--color-gray-8);
+}
+
+html.dark,
+html.theme-dark,
+.dark,
+.scope-dark {
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: var(--color-gray-10);
+  --scrollbar-thumb-hover: var(--color-gray-9);
+  --scrollbar-thumb-active: var(--color-gray-8);
+}
+
+
+/* ===== 字阶、间距、控件。字号对齐 text-styles.css ===== */
+:root {
+  --font-sans: "HarmonyOS Sans SC", "HarmonyOS Sans", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --text-display-large-size: 64px;
+  --text-display-large-line: 76px;
+  --text-display-medium-size: 48px;
+  --text-display-medium-line: 56px;
+  --text-headline-large-size: 36px;
+  --text-headline-large-line: 44px;
+  --text-headline-medium-size: 28px;
+  --text-headline-medium-line: 36px;
+  --text-headline-small-size: 24px;
+  --text-headline-small-line: 32px;
+  --text-title-large-size: 20px;
+  --text-title-large-line: 28px;
+  --text-title-medium-size: 16px;
+  --text-title-medium-line: 24px;
+  --text-title-small-size: 14px;
+  --text-title-small-line: 22px;
+  --text-body-large-size: 16px;
+  --text-body-large-line: 24px;
+  --text-body-medium-size: 14px;
+  --text-body-medium-line: 22px;
+  --text-body-small-size: 12px;
+  --text-body-small-line: 20px;
+  --text-mark-medium-size: 14px;
+  --text-mark-medium-line: 22px;
+  --text-mark-small-size: 12px;
+  --text-mark-small-line: 20px;
+
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-composer: 20px;
+  --radius-pill: 999px;
+
+  --sidebar-width: 210px;
+  --sidebar-width-collapsed: 64px;
+  --nav-item-height: 34px;
+  --messages-max-width: 736px;
+
+  --shadow-card: 0 8px 28px rgb(0 0 0 / 8%), 0 1px 3px rgb(0 0 0 / 6%);
+  --shadow-tooltip: 0 2px 2px rgb(0 0 0 / 2%), 0 4px 8px rgb(0 0 0 / 8%);
+  --shadow-composer: 0 2px 4px rgb(0 0 0 / 4%);
+  --shadow-dialog: var(--market-skill-dialog-shadow);
+
+  --btn-primary-bg: var(--color-brand-1);
+  --btn-primary-fg: var(--color-white-1);
+  --btn-primary-hover: var(--color-brand-3);
+  --btn-primary-active: var(--color-brand-5);
+  --btn-primary-disabled-bg: var(--color-brand-10);
+  --btn-primary-disabled-fg: var(--color-white-1);
+
+  --btn-danger-bg: var(--error-color);
+  --btn-danger-hover: var(--error-color-hover);
+  --btn-danger-active: var(--error-color-active);
+  --btn-danger-disabled-bg: var(--error-color-disabled);
+  --btn-danger-fg: var(--color-white-1);
+
+  --btn-secondary-bg: var(--color-gray-3);
+  --btn-secondary-hover: var(--color-gray-4);
+  --btn-secondary-active: var(--color-gray-5);
+  --btn-secondary-disabled-bg: var(--color-gray-2);
+  --btn-secondary-fg: var(--text-color-primary);
+  --btn-secondary-disabled-fg: var(--text-color-placeholder);
+
+  --btn-outline-border: var(--color-gray-4);
+  --btn-outline-hover-bg: var(--color-gray-1);
+  --btn-outline-hover-border: var(--color-brand-1);
+  --btn-outline-active-bg: var(--color-gray-3);
+  --btn-outline-disabled-border: var(--color-gray-3);
+  --btn-outline-fg: var(--text-color-primary);
+
+  --btn-ghost-hover: var(--color-gray-1);
+  --btn-ghost-active: var(--color-gray-3);
+
+  --field-bg: transparent;
+  --field-border: var(--color-gray-4);
+  --field-disabled-bg: var(--color-gray-2);
+  --field-radius: var(--radius-md);
+  --field-height: 32px;
+
+  --tooltip-bg: var(--bg-color-container);
+  --tooltip-border: var(--color-gray-3);
+  --tooltip-fg: var(--text-color-primary);
+
+  --page: var(--bg-color-page);
+  --card: var(--bg-color-container);
+  --secondary: var(--bg-color-secondarycontainer);
+  --ink: var(--text-color-primary);
+  --sub: var(--text-color-secondary);
+  --muted: var(--text-color-placeholder);
+  --faint: var(--text-color-placeholder);
+  --line: var(--component-stroke);
+  --border: var(--component-border);
+  --brand: var(--brand-color);
+  --brand-soft: var(--color-brand-12);
+  --brand-hover: var(--brand-color-hover);
+  --brand-deep: var(--brand-color);
+  --hover: var(--color-brand-12);
+  --card-line: var(--component-border);
+  --placeholder: var(--text-color-placeholder);
+  --send: var(--brand-color);
+  --stage: var(--bg-color-page);
+  --shadow: var(--shadow-composer);
+
+  --err-card: var(--bg-color-secondarycontainer);
+  --err-text: var(--text-color-primary);
+  --err-text-2: var(--text-color-secondary);
+  --err-icon: var(--error-color);
+  --err-ok: var(--success-color);
+
+  --rt-plan-1: var(--brand-color);
+  --rt-plan-2: var(--color-purple-1);
+  --rt-plan-3: var(--color-cyan-1);
+  --avatar-fallback: var(--color-brand-10);
+  --avatar-fallback-ink: var(--brand-color);
+}
+
+html.dark,
+html.theme-dark,
+.dark,
+.scope-dark {
+  --btn-primary-bg: var(--color-brand-dark-1);
+  --btn-primary-hover: var(--color-brand-dark-3);
+  --btn-primary-active: var(--color-brand-dark-5);
+  --btn-primary-disabled-bg: var(--color-brand-dark-9);
+  --btn-secondary-bg: var(--color-gray-11);
+  --btn-secondary-hover: var(--color-gray-10);
+  --btn-secondary-active: var(--color-gray-9);
+  --btn-secondary-disabled-bg: var(--color-gray-13);
+  --btn-outline-border: var(--border);
+  --btn-outline-hover-bg: color-mix(in srgb, var(--color-white-1) 6%, transparent);
+  --btn-outline-hover-border: var(--color-brand-dark-1);
+  --btn-outline-active-bg: color-mix(in srgb, var(--color-white-1) 10%, transparent);
+  --btn-outline-disabled-border: var(--border);
+  --btn-ghost-hover: color-mix(in srgb, var(--color-white-1) 6%, transparent);
+  --btn-ghost-active: color-mix(in srgb, var(--color-white-1) 10%, transparent);
+  --field-border: var(--input);
+  --field-bg: var(--color-gray-11);
+  --field-disabled-bg: var(--color-gray-13);
+  --brand-soft: var(--color-brand-dark-8);
+  --hover: var(--color-brand-dark-8);
+  --avatar-fallback: var(--color-brand-dark-8);
+  --shadow-composer: none;
+}

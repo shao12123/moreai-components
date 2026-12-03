@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>基础组件 · MOREAI</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/preview.css">
+</head>
+<body>
+  <header class="kit-bar">
+    <nav aria-label="组件库">
+      <a href="../index.html">目录</a>
+      <a href="tokens.html">颜色与字阶</a>
+      <a href="foundations.html" aria-current="page">基础组件</a>
+      <a href="shell-app.html">应用壳</a>
+      <a href="shell-conversation.html">对话列</a>
+      <a href="shell-settings.html">设置与市场</a>
+    </nav>
+    <div class="kit-actions">
+      <span>v0.1.0</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <main class="catalog">
+    <h1 class="text-headlineSmall">基础组件</h1>
+    <p class="catalog-lead">这些零件给三条骨架用。悬停、禁用和加载都在这里。不要在 demo 里另写按钮或输入框。</p>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">按钮</h2>
+      <div class="row-gap">
+        <button type="button" class="btn btn-primary">主按钮</button>
+        <button type="button" class="btn btn-secondary">次按钮</button>
+        <button type="button" class="btn btn-outline">线框</button>
+        <button type="button" class="btn btn-ghost">幽灵</button>
+        <button type="button" class="btn btn-danger">危险</button>
+        <button type="button" class="btn btn-primary btn-sm">小尺寸</button>
+        <button type="button" class="btn btn-primary" disabled>禁用</button>
+        <button type="button" class="btn btn-outline" disabled>线框禁用</button>
+        <button type="button" class="btn btn-primary" disabled aria-busy="true" aria-label="保存中"><span class="spinner"></span></button>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">输入</h2>
+      <div class="card card-pad" style="display:grid;gap:12px;max-width:420px">
+        <label class="field-label">名称<input class="field" type="text" value="周报技能"></label>
+        <label class="field-label">占位<input class="field" type="text" placeholder="输入供应商名称"></label>
+        <label class="field-label">禁用<input class="field" type="text" value="不可编辑" disabled></label>
+        <label class="field-label">错误<input class="field" type="text" value="" placeholder="名称不能为空" aria-invalid="true"></label>
+        <label class="field-label">说明<textarea class="textarea" placeholder="这段说明会出现在卡片上"></textarea></label>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">标签、头像、卡片</h2>
+      <div class="row-gap" style="margin-bottom:16px">
+        <span class="tag">默认</span>
+        <span class="tag tag-brand">品牌</span>
+        <span class="tag tag-success">已添加</span>
+        <span class="tag tag-warning">待确认</span>
+        <span class="tag tag-error">失败</span>
+      </div>
+      <div class="row-gap" style="margin-bottom:16px">
+        <span class="avatar" role="img" aria-label="MoreAI"></span>
+        <span class="avatar avatar-lg" role="img" aria-label="MoreAI"></span>
+        <span class="avatar avatar-fallback" aria-hidden="true">我</span>
+      </div>
+      <article class="card card-pad" style="max-width:360px">
+        <h3 class="text-titleMedium">卡片标题</h3>
+        <p class="muted">卡片自己一层。里面可以放文字和按钮，不要再套一张卡片。</p>
+        <div class="row-gap" style="margin-top:12px">
+          <button type="button" class="btn btn-primary btn-sm">主操作</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-tip="次要操作">更多</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">导航项</h2>
+      <div class="card" style="max-width:220px;padding:8px">
+        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i>默认</button>
+        <button type="button" class="nav-item is-active"><i class="nav-dot" aria-hidden="true"></i>选中</button>
+        <button type="button" class="nav-item is-disabled" disabled><i class="nav-dot" aria-hidden="true"></i>禁用</button>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">对话框</h2>
+      <button type="button" class="btn btn-primary" data-open-dialog="sample-dialog">打开对话框</button>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="sample-dialog">
+    <form class="dialog-card" method="dialog">
+      <header class="dialog-head">
+        <h2 class="text-titleMedium">添加一项</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="关闭">×</button>
+      </header>
+      <label class="field-label">名称<input class="field" type="text" placeholder="例如：周报"></label>
+      <footer class="dialog-actions">
+        <button type="button" class="btn btn-outline" data-close-dialog>取消</button>
+        <button type="submit" class="btn btn-primary">保存</button>
+      </footer>
+    </form>
+  </dialog>
+  <script src="../js/kit.js"></script>
+</body>
+</html>

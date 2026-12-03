@@ -1,0 +1,113 @@
+(function () {
+  const root = document.documentElement;
+  const key = "moreai-theme";
+
+  function paintSwatches() {
+    document.querySelectorAll("[data-swatch]").forEach((el) => {
+      const probe = el.querySelector("i");
+      const label = el.querySelector(".swatch-value");
+      if (!probe || !label) return;
+      label.textContent = getComputedStyle(probe).backgroundColor;
+    });
+  }
+
+  function applyTheme(dark) {
+    root.classList.toggle("theme-dark", dark);
+    root.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem(key, dark ? "dark" : "light");
+    } catch (error) {
+      /* 文件协议下本地存储可能不可用，主题仍切到当前页。 */
+    }
+    paintSwatches();
+  }
+
+  try {
+    if (localStorage.getItem(key) === "dark") applyTheme(true);
+  } catch (error) {
+    /* 同上。 */
+  }
+
+  document.addEventListener("click", (event) => {
+    const theme = event.target.closest("[data-theme-toggle]");
+    if (theme) {
+      applyTheme(!root.classList.contains("theme-dark"));
+      return;
+    }
+
+    const stateBtn = event.target.closest("[data-set-state]");
+    if (stateBtn) {
+      const stage = document.querySelector("[data-demo-state]");
+      if (!stage) return;
+      const next = stateBtn.getAttribute("data-set-state");
+      stage.setAttribute("data-demo-state", next);
+      document.querySelectorAll("[data-set-state]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn === stateBtn);
+      });
+      return;
+    }
+
+    const opener = event.target.closest("[data-open-dialog]");
+    if (opener) {
+      const dialog = document.getElementById(opener.getAttribute("data-open-dialog"));
+      if (dialog && typeof dialog.showModal === "function") dialog.showModal();
+      return;
+    }
+
+    const closer = event.target.closest("[data-close-dialog]");
+    if (closer) {
+      closer.closest("dialog")?.close();
+      return;
+    }
+
+    const think = event.target.closest(".think-head");
+    if (think) {
+      const block = think.closest(".think");
+      const open = block.classList.toggle("open");
+      think.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
+    }
+
+    const choice = event.target.closest(".choice");
+    if (choice) {
+      const group = choice.closest(".ask-options");
+      group?.querySelectorAll(".choice").forEach((item) => item.classList.remove("is-on"));
+      choice.classList.add("is-on");
+      return;
+    }
+
+    const nav = event.target.closest(".sidebar .nav-item");
+    if (nav && !nav.classList.contains("is-disabled")) {
+      nav.parentElement.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("is-active"));
+      nav.classList.add("is-active");
+    }
+  });
+
+  document.querySelectorAll(".composer").forEach((form) => {
+    const field = form.querySelector("textarea, input");
+    const send = form.querySelector(".composer-send");
+    if (!field || !send) return;
+    const sync = () => {
+      send.disabled = field.value.trim().length === 0;
+    };
+    field.addEventListener("input", sync);
+    sync();
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = field.value.trim();
+      if (!text) return;
+      const list = form.closest(".conversation")?.querySelector(".messages-inner");
+      if (list) {
+        const row = document.createElement("div");
+        row.className = "user-msg";
+        row.textContent = text;
+        const ready = list.querySelector('.state-panel[data-state="ready"]') || list;
+        ready.appendChild(row);
+      }
+      field.value = "";
+      sync();
+    });
+  });
+
+  paintSwatches();
+})();

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>对话场景模板 · MOREAI</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/shell.css">
+  <link rel="stylesheet" href="../../css/conversation.css">
+  <link rel="stylesheet" href="../../css/preview.css">
+</head>
+<body>
+  <header class="kit-bar">
+    <nav aria-label="组件库">
+      <a href="../../index.html">目录</a>
+      <a href="../../catalog/shell-conversation.html">对话列</a>
+    </nav>
+    <div class="kit-actions">
+      <div class="tabs" role="tablist" aria-label="状态">
+        <button type="button" class="tab is-active" data-set-state="ready">完成</button>
+        <button type="button" class="tab" data-set-state="thinking">思考中</button>
+        <button type="button" class="tab" data-set-state="ask">补充信息</button>
+        <button type="button" class="tab" data-set-state="error">失败</button>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-org">
+        <span class="sidebar-mark" aria-hidden="true">M</span>
+        <strong>MOREAI</strong>
+      </div>
+      <nav aria-label="主导航">
+        <button type="button" class="nav-item is-active"><i class="nav-dot" aria-hidden="true"></i>对话</button>
+        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i>概览</button>
+        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i>市场</button>
+      </nav>
+      <div class="sidebar-user">
+        <span class="avatar avatar-fallback" aria-hidden="true">我</span>
+        <span><b class="text-titleSmall">当前用户</b><small>个人空间</small></span>
+      </div>
+    </aside>
+    <main class="main main-fill">
+      <section class="conversation" aria-label="对话">
+        <div class="messages">
+          <div class="messages-inner demo-stage" data-demo-state="ready">
+            <div class="user-msg">在这里写用户发出的那句话</div>
+            <div class="state-panel" data-state="ready">
+              <div class="think paper-think done open">
+                <button type="button" class="think-head" aria-expanded="true">
+                  <span class="think-row"><span class="avatar" role="img" aria-label="MoreAI"></span><span class="think-name">MoreAI</span></span>
+                  <span class="think-status"><b>已完成</b><span>6s</span></span>
+                </button>
+                <div class="think-body">
+                  <div class="exec paper-exec">
+                    <div class="exec-bar"><i class="exec-check" aria-hidden="true"></i><span>已执行 2 个步骤</span></div>
+                    <ul class="exec-list">
+                      <li class="exec-item done"><i class="exec-dot" aria-hidden="true"></i><div class="exec-copy"><span>步骤标题</span><small class="exec-note">这一步做了什么。</small></div></li>
+                      <li class="exec-item done"><i class="exec-dot" aria-hidden="true"></i><div class="exec-copy"><span>另一步</span><small class="exec-note">补充说明。</small></div></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <p class="ai-reply">在这里写 MoreAI 的回复。</p>
+              <div class="msg-actions">
+                <button type="button" class="msg-act">复制</button>
+                <button type="button" class="msg-act">重新生成</button>
+              </div>
+            </div>
+            <div class="state-panel" data-state="thinking">
+              <div class="think paper-think run open">
+                <button type="button" class="think-head" aria-expanded="true">
+                  <span class="think-row"><span class="avatar" role="img" aria-label="MoreAI"></span><span class="think-name">MoreAI</span></span>
+                  <span class="think-status"><b>步骤标题</b><span>2s</span></span>
+                </button>
+                <div class="think-body">
+                  <div class="exec paper-exec">
+                    <div class="exec-bar"><span class="spinner" aria-hidden="true"></span><span>正在执行</span></div>
+                    <ul class="exec-list">
+                      <li class="exec-item run"><i class="exec-dot" aria-hidden="true"></i><div class="exec-copy"><span>步骤标题</span><small class="exec-note">这一步做了什么。</small></div></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="state-panel" data-state="ask">
+              <form class="ask-card">
+                <div class="think-row"><span class="avatar" role="img" aria-label="MoreAI"></span><span class="think-name">MoreAI</span></div>
+                <p class="ai-reply">写之前需要确认的问题。</p>
+                <div class="ask-options">
+                  <button type="button" class="choice is-on">选项一</button>
+                  <button type="button" class="choice">选项二</button>
+                </div>
+                <div class="dialog-actions"><button type="button" class="btn btn-primary">按这个写</button></div>
+              </form>
+            </div>
+            <div class="state-panel" data-state="error">
+              <div class="think-row"><span class="avatar" role="img" aria-label="MoreAI"></span><span class="think-name">MoreAI</span></div>
+              <div class="net-card">
+                <i class="net-x" aria-hidden="true"></i>
+                <p>生成中断，可以重试。</p>
+                <button type="button" class="btn btn-primary btn-sm">重试</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="composer-wrap">
+          <form class="composer">
+            <textarea rows="2" aria-label="消息" placeholder="发消息给 MoreAI"></textarea>
+            <div class="composer-tools">
+              <button class="composer-send" type="submit" aria-label="发送">↑</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../../js/kit.js"></script>
+</body>
+</html>

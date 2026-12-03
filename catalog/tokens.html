@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>颜色与字阶 · MOREAI</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/preview.css">
+</head>
+<body>
+  <header class="kit-bar">
+    <nav aria-label="组件库">
+      <a href="../index.html">目录</a>
+      <a href="tokens.html" aria-current="page">颜色与字阶</a>
+      <a href="foundations.html">基础组件</a>
+      <a href="shell-app.html">应用壳</a>
+      <a href="shell-conversation.html">对话列</a>
+      <a href="shell-settings.html">设置与市场</a>
+    </nav>
+    <div class="kit-actions">
+      <span>v0.1.0</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <main class="catalog">
+    <h1 class="text-headlineSmall">颜色与字阶</h1>
+    <p class="catalog-lead">色值只定义在 tokens/tokens.css。左边跟随当前预览主题，右边固定是深色语义。整页切到深色后两列相同。色块上的数字是浏览器算出来的，不要抄回页面。</p>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">浅色</h2>
+      <div class="swatch-grid" id="light-swatches"></div>
+    </section>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">深色</h2>
+      <div class="scope-dark">
+        <div class="swatch-grid" id="dark-swatches"></div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">字阶</h2>
+      <div class="card card-pad">
+        <div class="type-row"><span class="text-headlineSmall">页面标题</span><small>headlineSmall 24 / 32</small></div>
+        <div class="type-row"><span class="text-titleLarge">区块标题</span><small>titleLarge 20 / 28</small></div>
+        <div class="type-row"><span class="text-titleMedium">卡片标题</span><small>titleMedium 16 / 24</small></div>
+        <div class="type-row"><span class="text-bodyLarge">正文大</span><small>bodyLarge 16 / 24</small></div>
+        <div class="type-row"><span class="text-bodyMedium">正文</span><small>bodyMedium 14 / 22</small></div>
+        <div class="type-row"><span class="text-bodySmall">辅助说明</span><small>bodySmall 12 / 20</small></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const tokens = [
+      ["品牌", "--brand-color"],
+      ["成功", "--success-color"],
+      ["警示", "--warning-color"],
+      ["错误", "--error-color"],
+      ["主文字", "--text-color-primary"],
+      ["次文字", "--text-color-secondary"],
+      ["占位", "--text-color-placeholder"],
+      ["禁用", "--text-color-disabled"],
+      ["页面底", "--bg-color-page"],
+      ["容器", "--bg-color-container"],
+      ["次要容器", "--bg-color-secondarycontainer"],
+      ["描边", "--component-border"],
+      ["导航选中", "--sidebar-accent-active"]
+    ];
+    function mount(id) {
+      const root = document.getElementById(id);
+      tokens.forEach(([label, name]) => {
+        const item = document.createElement("div");
+        item.className = "swatch";
+        item.setAttribute("data-swatch", name);
+        item.style.setProperty("--swatch", "var(" + name + ")");
+        item.innerHTML = "<i></i><span><b></b><code class=\"swatch-value\"></code></span>";
+        item.querySelector("b").textContent = label + " " + name;
+        root.appendChild(item);
+      });
+    }
+    mount("light-swatches");
+    mount("dark-swatches");
+  </script>
+  <script src="../js/kit.js"></script>
+</body>
+</html>
