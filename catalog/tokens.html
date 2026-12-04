@@ -11,21 +11,19 @@
 <body>
   <header class="kit-bar">
     <nav aria-label="组件库">
-      <a href="../index.html">目录</a>
+      <a href="../index.html">整页</a>
+      <a href="components.html">组件</a>
+      <a href="rules.html">规范</a>
       <a href="tokens.html" aria-current="page">颜色与字阶</a>
-      <a href="foundations.html">基础组件</a>
-      <a href="shell-app.html">应用壳</a>
-      <a href="shell-conversation.html">对话列</a>
-      <a href="shell-settings.html">设置与市场</a>
     </nav>
     <div class="kit-actions">
-      <span>v0.1.0</span>
+      <span>v0.2.0</span>
       <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
     </div>
   </header>
   <main class="catalog">
     <h1 class="text-headlineSmall">颜色与字阶</h1>
-    <p class="catalog-lead">色值只定义在 tokens/tokens.css。左边跟随当前预览主题，右边固定是深色语义。整页切到深色后两列相同。色块上的数字是浏览器算出来的，不要抄回页面。</p>
+    <p class="catalog-lead">色值、字阶、投影和壳宽只定义在 tokens/tokens.css。色块数字是浏览器算出来的，不要抄回页面。</p>
 
     <section class="specimen">
       <h2 class="text-titleLarge">浅色</h2>
@@ -41,13 +39,64 @@
 
     <section class="specimen">
       <h2 class="text-titleLarge">字阶</h2>
+      <p class="catalog-lead">字阶以 Figma 为准（高于 Electron）。Inter + 平方简；标题 EN Semi Bold / CN Medium；正文 Regular；同档中文比英文小 2px。</p>
       <div class="card card-pad">
-        <div class="type-row"><span class="text-headlineSmall">页面标题</span><small>headlineSmall 24 / 32</small></div>
-        <div class="type-row"><span class="text-titleLarge">区块标题</span><small>titleLarge 20 / 28</small></div>
-        <div class="type-row"><span class="text-titleMedium">卡片标题</span><small>titleMedium 16 / 24</small></div>
-        <div class="type-row"><span class="text-bodyLarge">正文大</span><small>bodyLarge 16 / 24</small></div>
-        <div class="type-row"><span class="text-bodyMedium">正文</span><small>bodyMedium 14 / 22</small></div>
-        <div class="type-row"><span class="text-bodySmall">辅助说明</span><small>bodySmall 12 / 20</small></div>
+        <div class="type-row"><span class="text-headlineSmall">Headline Small · 小号标题</span><small>EN 24/32 · CN 22/32</small></div>
+        <div class="type-row"><span class="text-titleLarge">Title Large · 标题大号</span><small>EN 20/28 · CN 18/28</small></div>
+        <div class="type-row"><span class="text-titleMedium">Title Medium · 标题中号</span><small>EN 16/24 · CN 14/24</small></div>
+        <div class="type-row"><span class="text-bodyLarge">Body Large · 正文大号</span><small>EN 16/24 · CN 14/24</small></div>
+        <div class="type-row"><span class="text-bodyMedium">Body Medium · 正文中号</span><small>EN 14/22 · CN 12/22</small></div>
+        <div class="type-row"><span class="text-bodySmall">Body Small · 正文小号</span><small>EN 12/20 · CN 10/20</small></div>
+        <div class="type-row"><span class="text-markSmall">Mark Small · 标记小号</span><small>EN 12/20 · CN 10/20</small></div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">应用壳</h2>
+      <p class="catalog-lead">侧栏加一块主区。主区占满侧栏以外的宽度。展开 210，收起 50。产物分栏不属于外壳。</p>
+      <div class="card card-pad">
+        <div class="type-row"><span>侧栏展开</span><small>--sidebar-width 210</small></div>
+        <div class="type-row"><span>侧栏收起</span><small>--sidebar-width-collapsed 50</small></div>
+        <div class="type-row"><span>导航项</span><small>高 34 · 间距 4 · 侧栏内边距 8</small></div>
+        <div class="type-row"><span>主区</span><small>.main · flex: 1</small></div>
+      </div>
+      <div class="shell-demo" aria-hidden="true">
+        <div class="shell-demo-row">
+          <i class="shell-demo-side"></i>
+          <i class="shell-demo-main"><span>主区</span></i>
+        </div>
+        <div class="shell-demo-row">
+          <i class="shell-demo-side is-collapsed"></i>
+          <i class="shell-demo-main"><span>主区</span></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">投影</h2>
+      <p class="catalog-lead">对齐 Figma Shadow（@td-shadow-1/2/3）。卡片 / 气泡 / 弹窗分别落到 1 / 2 / 3。</p>
+      <div class="shadow-grid">
+        <div class="shadow-item">
+          <i style="box-shadow: var(--shadow-1)"></i>
+          <div>
+            <strong>基础投影</strong>
+            <span>--shadow-1 · hover / 表格拖动</span>
+          </div>
+        </div>
+        <div class="shadow-item">
+          <i style="box-shadow: var(--shadow-2)"></i>
+          <div>
+            <strong>中层投影</strong>
+            <span>--shadow-2 · 下拉 / 气泡 / 选择器</span>
+          </div>
+        </div>
+        <div class="shadow-item">
+          <i style="box-shadow: var(--shadow-3)"></i>
+          <div>
+            <strong>上层投影</strong>
+            <span>--shadow-3 · 弹窗 / 全局提示</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>

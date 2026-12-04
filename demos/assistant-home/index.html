@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>助理 chat · MOREAI</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/shell.css">
+  <link rel="stylesheet" href="../../css/preview.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+<symbol id="icon-AIzhushou" viewBox="0 0 1024 1024"><path d="M512 149.333333a42.666667 42.666667 0 1 1 0 85.333334H128V853.333333h768v-353.322666a42.666667 42.666667 0 1 1 85.333333 0V853.333333a85.333333 85.333333 0 0 1-85.333333 85.333334H128a85.333333 85.333333 0 0 1-85.333333-85.333334V234.666667a85.333333 85.333333 0 0 1 85.333333-85.333334h384z m145.664 289.834667a42.666667 42.666667 0 1 1 60.330667 60.330667l-60.330667 60.330666 60.330667 60.330667a42.666667 42.666667 0 0 1-60.330667 60.373333l-90.496-90.538666a42.666667 42.666667 0 0 1 0-60.330667l90.496-90.496zM341.333333 426.666667a42.666667 42.666667 0 0 1 42.666667 42.666666v170.666667a42.666667 42.666667 0 0 1-85.333333 0v-170.666667a42.666667 42.666667 0 0 1 42.666666-42.666666z m462.421334-368.853334c5.290667-20.181333 34.133333-20.181333 39.466666 0v0.085334c10.325333 39.722667 27.776 71.594667 52.309334 96.213333 24.448 24.490667 56.448 41.941333 96.213333 52.309333 20.224 5.290667 20.224 34.133333 0 39.466667-39.765333 10.325333-71.722667 27.776-96.213333 52.309333-24.448 24.490667-41.984 56.448-52.309334 96.213334-5.333333 20.224-34.133333 20.224-39.466666 0-10.368-39.765333-27.818667-71.722667-52.394667-96.213334-24.448-24.448-56.405333-41.984-96.213333-52.309333-20.181333-5.333333-20.181333-34.133333 0-39.466667 39.808-10.368 71.765333-27.818667 96.213333-52.394666 24.490667-24.448 42.026667-56.405333 52.394667-96.213334z"  ></path></symbol>
+<symbol id="icon-gaishu" viewBox="0 0 1024 1024"><path d="M384 490.666667a85.333333 85.333333 0 0 1 85.333333 85.333333V853.333333a85.333333 85.333333 0 0 1-85.333333 85.333334H170.666667a85.333333 85.333333 0 0 1-85.333334-85.333334v-277.333333a85.333333 85.333333 0 0 1 85.333334-85.333333h213.333333z m469.333333 128a85.333333 85.333333 0 0 1 85.333334 85.333333V853.333333a85.333333 85.333333 0 0 1-85.333334 85.333334h-213.333333a85.333333 85.333333 0 0 1-85.333333-85.333334v-149.333333a85.333333 85.333333 0 0 1 85.333333-85.333333h213.333333zM170.666667 853.333333h213.333333v-277.333333H170.666667V853.333333z m469.333333 0h213.333333v-149.333333h-213.333333V853.333333z m213.333333-768a85.333333 85.333333 0 0 1 85.333334 85.333334v277.333333a85.333333 85.333333 0 0 1-85.333334 85.333333h-213.333333a85.333333 85.333333 0 0 1-85.333333-85.333333V170.666667a85.333333 85.333333 0 0 1 85.333333-85.333334h213.333333z m-213.333333 362.666667h213.333333V170.666667h-213.333333v277.333333zM384 85.333333a85.333333 85.333333 0 0 1 85.333333 85.333334v149.333333a85.333333 85.333333 0 0 1-85.333333 85.333333H170.666667a85.333333 85.333333 0 0 1-85.333334-85.333333V170.666667a85.333333 85.333333 0 0 1 85.333334-85.333334h213.333333zM170.666667 320h213.333333V170.666667H170.666667v149.333333z"  ></path></symbol>
+<symbol id="icon-renwuliebiao" viewBox="0 0 1024 1024"><path d="M268.501333 716.501333a42.666667 42.666667 0 1 1 60.330667 60.330667l-128 128a42.666667 42.666667 0 0 1-60.330667 0l-64-64a42.666667 42.666667 0 1 1 60.330667-60.330667l33.834667 33.834667 97.834666-97.834667zM917.333333 768a42.666667 42.666667 0 0 1 0 85.333333h-469.333333a42.666667 42.666667 0 0 1 0-85.333333h469.333333zM268.501333 417.834667a42.666667 42.666667 0 1 1 60.330667 60.330666l-128 128a42.666667 42.666667 0 0 1-60.330667 0l-64-64a42.666667 42.666667 0 1 1 60.330667-60.330666l33.834667 33.834666 97.834666-97.834666zM917.333333 469.333333a42.666667 42.666667 0 0 1 0 85.333334h-469.333333a42.666667 42.666667 0 0 1 0-85.333334h469.333333zM268.501333 119.168a42.666667 42.666667 0 1 1 60.330667 60.330667l-128 128a42.666667 42.666667 0 0 1-60.330667 0l-64-64a42.666667 42.666667 0 1 1 60.330667-60.330667L170.666667 217.002667l97.834666-97.834667zM917.333333 170.666667a42.666667 42.666667 0 0 1 0 85.333333h-469.333333a42.666667 42.666667 0 0 1 0-85.333333h469.333333z"  ></path></symbol>
+<symbol id="icon-xiaoxi" viewBox="0 0 1024 1024"><path d="M767.957333 85.333333a42.666667 42.666667 0 0 1 42.666667 42.666667v298.666667h128a42.666667 42.666667 0 0 1 42.666667 42.666666v341.333334a42.666667 42.666667 0 0 1-42.666667 42.666666h-89.002667l-51.498666 51.498667a42.666667 42.666667 0 0 1-60.330667 0L686.293333 853.333333h-217.002666a42.666667 42.666667 0 0 1-42.666667-42.666666v-128H380.288l-72.832 72.832a42.666667 42.666667 0 0 1-60.330667 0L174.293333 682.666667H85.290667a42.666667 42.666667 0 0 1-42.666667-42.666667V128a42.666667 42.666667 0 0 1 42.666667-42.666667h682.666666z m42.666667 554.666667a42.282667 42.282667 0 0 1-22.272 37.546667 42.581333 42.581333 0 0 1-20.394667 5.12h-256v85.333333h192a42.666667 42.666667 0 0 1 30.165334 12.501333l33.834666 33.834667 33.834667-33.834667 3.114667-2.816c7.594667-6.229333 17.152-9.685333 27.050666-9.685333h64v-256h-85.333333v128z m-682.666667-42.666667h64a42.666667 42.666667 0 0 1 30.165334 12.501334L277.333333 665.002667l55.168-55.168 3.114667-2.816A42.666667 42.666667 0 0 1 362.666667 597.333333h362.666666V170.666667h-597.333333v426.666666z m149.418667-256a42.666667 42.666667 0 0 1 0 85.333334h-21.333333a42.666667 42.666667 0 1 1 0-85.333334h21.333333z m149.248 0a42.666667 42.666667 0 0 1 0 85.333334h-21.333333a42.666667 42.666667 0 0 1 0-85.333334h21.333333zM576 341.333333a42.666667 42.666667 0 1 1 0 85.333334H554.666667a42.666667 42.666667 0 1 1 0-85.333334h21.333333z"  ></path></symbol>
+<symbol id="icon-xiaoxi2" viewBox="0 0 1024 1024"><path d="M938.666667 85.333333a42.666667 42.666667 0 0 1 42.666666 42.666667v640a42.666667 42.666667 0 0 1-42.666666 42.666667h-302.336l-94.165334 94.165333a42.666667 42.666667 0 0 1-60.330666 0L387.669333 810.666667H85.333333a42.666667 42.666667 0 0 1-42.666666-42.666667V128a42.666667 42.666667 0 0 1 42.666666-42.666667h853.333334zM128 725.333333h277.333333a42.666667 42.666667 0 0 1 30.165334 12.501334L512 814.336l76.501333-76.501333 3.114667-2.816A42.666667 42.666667 0 0 1 618.666667 725.333333H896V170.666667H128v554.666666z m192-320a42.666667 42.666667 0 0 1 0 85.333334h-42.624a42.666667 42.666667 0 1 1 0-85.333334H320z m213.376 0a42.666667 42.666667 0 1 1 0 85.333334H490.666667a42.666667 42.666667 0 1 1 0-85.333334h42.709333z m213.248 0a42.666667 42.666667 0 1 1 0 85.333334H704a42.666667 42.666667 0 0 1 0-85.333334h42.624z"  ></path></symbol>
+<symbol id="icon-shijian1" viewBox="0 0 1024 1024"><path d="M512 42.666667c259.2 0 469.333333 210.133333 469.333333 469.333333s-210.133333 469.333333-469.333333 469.333333S42.666667 771.2 42.666667 512 252.8 42.666667 512 42.666667z m0 85.333333a384 384 0 1 0 0 768 384 384 0 0 0 0-768z m0.213333 85.333333a42.666667 42.666667 0 0 1 42.666667 42.666667l-0.042667 213.546667H768a42.666667 42.666667 0 0 1 0 85.333333h-255.829333a42.709333 42.709333 0 0 1-42.666667-42.709333V256a42.666667 42.666667 0 0 1 42.666667-42.666667z"  ></path></symbol>
+<symbol id="icon-shipin" viewBox="0 0 1024 1024"><path d="M128 213.333333v597.333334h597.333333v-170.666667a42.666667 42.666667 0 0 1 68.266667-34.133333L896 682.666667V362.624l-102.4 76.8A42.666667 42.666667 0 0 1 725.333333 405.333333V213.333333H128z m682.666667 106.666667l102.4-76.8a42.666667 42.666667 0 0 1 68.266666 34.133333V768a42.666667 42.666667 0 0 1-68.266666 34.133333L810.666667 725.290667V810.666667a85.333333 85.333333 0 0 1-85.333334 85.333333H128a85.333333 85.333333 0 0 1-85.333333-85.333333V213.333333a85.333333 85.333333 0 0 1 85.333333-85.333333h597.333333a85.333333 85.333333 0 0 1 85.333334 85.333333v106.666667z"  ></path></symbol>
+<symbol id="icon-rili" viewBox="0 0 1024 1024"><path d="M682.666667 42.666667a42.666667 42.666667 0 0 1 42.666666 42.666666v21.333334h149.333334a85.333333 85.333333 0 0 1 85.333333 85.333333V853.333333a85.333333 85.333333 0 0 1-85.333333 85.333334h-725.333334a85.333333 85.333333 0 0 1-85.333333-85.333334V192a85.333333 85.333333 0 0 1 85.333333-85.333333H298.666667V85.333333a42.666667 42.666667 0 0 1 85.333333 0v21.333334h256V85.333333a42.666667 42.666667 0 0 1 42.666667-42.666666zM149.333333 853.333333h725.333334v-405.333333h-725.333334V853.333333z m0-490.666666h725.333334v-170.666667H725.333333V256a42.666667 42.666667 0 1 1-85.333333 0V192H384V256a42.666667 42.666667 0 0 1-85.333333 0V192H149.333333v170.666667z"  ></path></symbol>
+<symbol id="icon-wenjian2" viewBox="0 0 1024 1024"><path d="M648.362667 43.477333c8.192 1.621333 15.786667 5.717333 21.802666 11.733334l213.376 213.248c8.021333 8.021333 12.501333 18.944 12.501334 30.250666v597.248A85.418667 85.418667 0 0 1 810.666667 981.333333H213.290667a85.333333 85.333333 0 0 1-85.248-85.376v-768c0-47.104 38.144-85.248 85.248-85.248h426.752l8.32 0.768zM213.333333 895.957333H810.666667V316.330667L622.293333 128H213.290667v768z m469.418667-341.248a42.666667 42.666667 0 0 1 0 85.248H341.333333a42.581333 42.581333 0 1 1 0-85.248h341.376z m0-170.666666a42.666667 42.666667 0 0 1 0 85.248H341.333333a42.581333 42.581333 0 1 1 0-85.248h341.376z"  ></path></symbol>
+<symbol id="icon-wendang" viewBox="0 0 1024 1024"><path d="M597.333333 42.666667l1.706667 0.042666a145.066667 145.066667 0 0 1 101.162667 42.581334l153.002666 153.002666 4.949334 5.162667A145.066667 145.066667 0 0 1 896 341.333333v512a128 128 0 0 1-128 128H256a128 128 0 0 1-128-128V170.666667a128 128 0 0 1 128-128h341.333333zM256 128a42.666667 42.666667 0 0 0-42.666667 42.666667v682.666666a42.666667 42.666667 0 0 0 42.666667 42.666667h512a42.666667 42.666667 0 0 0 42.666667-42.666667V384h-170.666667a85.333333 85.333333 0 0 1-85.333333-85.333333V128H256z m426.666667 554.666667a42.666667 42.666667 0 1 1 0 85.333333H341.333333a42.666667 42.666667 0 1 1 0-85.333333h341.333334z m0-170.666667a42.666667 42.666667 0 1 1 0 85.333333H341.333333a42.666667 42.666667 0 1 1 0-85.333333h341.333334z m-256-170.666667a42.666667 42.666667 0 1 1 0 85.333334H341.333333a42.666667 42.666667 0 0 1 0-85.333334h85.333334z m213.333333-42.666666h152.917333L640 145.749333V298.666667z"  ></path></symbol>
+<symbol id="icon-xia" viewBox="0 0 1024 1024"><path d="M737.834667 353.834667a42.666667 42.666667 0 1 1 60.330666 60.330666l-256 256a42.666667 42.666667 0 0 1-60.330666 0l-256-256a42.666667 42.666667 0 1 1 60.330666-60.330666L512 579.669333l225.834667-225.834666z"  ></path></symbol>
+<symbol id="icon-xia-xiao" viewBox="0 0 1024 1024"><path d="M512.170667 213.333333a42.666667 42.666667 0 0 1 42.666666 42.666667v408.832l183.04-182.997333a42.666667 42.666667 0 1 1 60.288 60.330666l-256 256a42.666667 42.666667 0 0 1-60.330666 0l-256-256a42.666667 42.666667 0 1 1 60.330666-60.330666l183.338667 183.338666V256a42.666667 42.666667 0 0 1 42.666667-42.666667z"  ></path></symbol>
+</svg>
+
+  <header class="kit-bar">
+    <nav aria-label="组件库">
+      <a href="../../index.html">目录</a>
+      <a href="../../catalog/shell-app.html">应用壳</a>
+    </nav>
+    <div class="kit-actions">
+      <span>来源：助理 chat 首页</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-org">
+        <span class="sidebar-mark" aria-hidden="true">a</span>
+        <strong>aqua空间</strong>
+      </div>
+      <nav aria-label="主导航">
+        <button type="button" class="nav-item is-active"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-AIzhushou"></use></svg>Chat</button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-gaishu"></use></svg>仪表盘</button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-renwuliebiao"></use></svg>我的任务</button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-xiaoxi"></use></svg>消息通知<svg class="nav-glyph nav-chevron" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-xia"></use></svg></button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-shijian1"></use></svg>定时任务</button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-shipin"></use></svg>会议</button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-rili"></use></svg>日历</button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-wenjian2"></use></svg>云文档</button>
+        <button type="button" class="nav-item"><svg class="nav-glyph nav-stroke" viewBox="0 0 14 14" aria-hidden="true"><ellipse cx="7" cy="3.5" rx="5.25" ry="1.75" stroke-width="1.17"/><path d="M1.75 3.5V10.5C1.75 11.47 4.1 12.25 7 12.25S12.25 11.47 12.25 10.5V3.5" stroke-width="1.17" stroke-linecap="round"/><path d="M1.75 7C1.75 7.97 4.1 8.75 7 8.75S12.25 7.97 12.25 7" stroke-width="1.17" stroke-linecap="round"/></svg>数据库</button>
+        <button type="button" class="nav-item"><svg class="nav-glyph nav-stroke" viewBox="0 0 14 14" aria-hidden="true"><path d="M11.68 6.42V12.25H2.34V6.42" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.7 4.02C1.26 5.17 2.12 6.42 3.36 6.42c.96 0 1.75-.78 1.75-1.75 0 .97.79 1.75 1.75 1.75h.3c.96 0 1.75-.78 1.75-1.75 0 .97.79 1.75 1.75 1.75 1.24 0 2.1-1.24 1.66-2.4L11.44 1.75H2.58L1.7 4.02Z" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/></svg>应用&amp;资源<svg class="nav-glyph nav-chevron" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-xia"></use></svg></button>
+        <button type="button" class="nav-label">对话历史(2)<svg class="nav-glyph nav-chevron is-open" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-xia"></use></svg></button>
+        <button type="button" class="nav-item nav-sub">历史消息 1</button>
+        <button type="button" class="nav-item nav-sub">历史消息 2</button>
+        <button type="button" class="nav-label">项目列表(2)<svg class="nav-glyph nav-chevron is-open" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-xia"></use></svg></button>
+        <button type="button" class="nav-item nav-sub">UI测试</button>
+        <button type="button" class="nav-item nav-sub">俄罗斯方块在线对战</button>
+      </nav>
+      <div class="home-upgrade-wrap">
+        <span class="home-upgrade-glow" aria-hidden="true"></span>
+        <button type="button" class="home-upgrade">
+          <span>升级到 Pro</span>
+          <span class="home-upgrade-art" aria-hidden="true">
+            <img class="lg" src="assets/upgrade-spark.svg" alt="">
+            <img class="sm" src="assets/upgrade-spark-sm.svg" alt="">
+          </span>
+        </button>
+      </div>
+      <div class="sidebar-user">
+        <span class="avatar avatar-fallback" aria-hidden="true">T</span>
+        <span><b class="text-titleSmall">Tourists</b></span>
+      </div>
+    </aside>
+    <main class="main home">
+      <a class="home-pro" href="#pro"><img src="assets/icon-spark.svg" width="15" height="15" alt="">升级 Pro 解锁更多</a>
+      <div class="home-stage">
+        <h1 class="home-title">今天我可以帮你什么？</h1>
+        <section class="home-composer" aria-label="发消息">
+          <div class="home-modes" role="tablist">
+            <button type="button" class="home-mode is-on" role="tab" aria-selected="true">工作助手</button>
+            <button type="button" class="home-mode" role="tab" aria-selected="false">创作文档</button>
+            <button type="button" class="home-mode" role="tab" aria-selected="false">分析数据</button>
+            <button type="button" class="home-mode" role="tab" aria-selected="false">制作 PPT</button>
+            <button type="button" class="home-mode" role="tab" aria-selected="false">深度研究</button>
+            <button type="button" class="home-mode" role="tab" aria-selected="false">定时任务</button>
+          </div>
+          <div class="home-panel">
+            <span class="home-chip" hidden><img src="assets/icon-ppt.svg" width="16" height="16" alt=""><span class="home-chip-name">粗野PPT模板</span><button type="button" aria-label="移除模板"><img src="assets/icon-close.svg" width="14" height="14" alt=""></button></span>
+            <textarea rows="2" aria-label="消息" placeholder="描述你想处理的工作或问题"></textarea>
+            <div class="home-tools">
+              <div class="home-plus">
+                <button type="button" class="home-icon-btn" aria-label="添加" aria-expanded="false" aria-haspopup="menu"><img src="assets/icon-plus.svg" width="16" height="16" alt=""></button>
+                <div class="home-menu" role="menu" hidden>
+                  <button type="button" role="menuitem" data-plus="upload">上传文件</button>
+                  <button type="button" role="menuitem" data-plus="kb">知识库</button>
+                  <button type="button" role="menuitem" data-plus="template">灵感社区</button>
+                  <button type="button" role="menuitem" data-plus="tools">工具</button>
+                  <button type="button" role="menuitem" data-plus="expert">专家</button>
+                  <button type="button" role="menuitem" data-plus="skill">技能</button>
+                  <button type="button" role="menuitem" data-plus="connector">连接器</button>
+                  <div class="home-sub home-tools-sub" data-sub="tools" hidden>
+                    <button type="button">联网搜索</button>
+                    <button type="button">终端命令</button>
+                  </div>
+                  <div class="home-sub" data-sub="expert" hidden>
+                    <button type="button">还没有可召唤的专家</button>
+                  </div>
+                  <div class="home-sub" data-sub="skill" hidden>
+                    <button type="button">暂无可用技能</button>
+                    <button type="button">技能管理</button>
+                  </div>
+                  <div class="home-sub" data-sub="connector" hidden>
+                    <button type="button">还没有连接器</button>
+                  </div>
+                </div>
+              </div>
+              <div class="home-meta">
+                <span class="home-credits">
+                  <img src="assets/icon-zap.svg" width="12" height="12" alt="">
+                  <span>还剩 90 积分</span>
+                  <button type="button" class="home-linkish">升级</button>
+                  <button type="button" class="home-icon-btn" aria-label="关闭提示"><img src="assets/icon-close.svg" width="14" height="14" alt=""></button>
+                </span>
+                <div class="home-speed">
+                  <button type="button" class="home-speed-btn" aria-expanded="false">快速</button>
+                  <div class="home-menu home-speed-menu" role="menu" hidden>
+                    <button type="button" role="menuitem" class="is-on" data-speed="快速">快速</button>
+                    <button type="button" role="menuitem" data-speed="深度">深度</button>
+                  </div>
+                </div>
+                <button type="button" class="home-send is-off" aria-label="发送" disabled><img src="assets/icon-up.svg" width="16" height="16" alt=""></button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <ul class="home-suggest"></ul>
+        <h2 class="home-section">灵感发现</h2>
+        <div class="home-grid">
+          <button type="button" class="home-card"><img src="assets/inspire-1.png" alt="Nook"></button>
+          <button type="button" class="home-card"><img src="assets/inspire-2.png" alt="Youth Calm Kit"></button>
+          <button type="button" class="home-card"><img src="assets/inspire-3.png" alt="Luxury Product Intro"></button>
+          <button type="button" class="home-card"><img src="assets/inspire-4.png" alt="Life in the layers"></button>
+          <button type="button" class="home-card"><img src="assets/inspire-5.png" alt="spring"></button>
+          <button type="button" class="home-card"><img src="assets/inspire-6.png" alt="214 Birchwood Lane"></button>
+          <button type="button" class="home-card"><img src="assets/inspire-7.png" alt="Around the World in Eighty Days"></button>
+          <button type="button" class="home-card"><img src="assets/inspire-8.png" alt="warm"></button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="home-dialog" id="preview" hidden>
+    <div class="home-dialog-card" role="dialog" aria-labelledby="preview-title">
+      <header>
+        <h2 id="preview-title">模板预览</h2>
+        <button type="button" class="home-icon-btn" data-close aria-label="关闭">×</button>
+      </header>
+      <img alt="">
+      <div class="home-dialog-actions">
+        <button type="button" class="home-use">使用该模板</button>
+      </div>
+    </div>
+  </div>
+  <div class="home-dialog" id="picker" hidden>
+    <div class="home-dialog-card" role="dialog" aria-labelledby="picker-title">
+      <header>
+        <h2 id="picker-title">选择模板</h2>
+        <button type="button" class="home-icon-btn" data-close aria-label="关闭">×</button>
+      </header>
+      <div class="home-grid"></div>
+    </div>
+  </div>
+  <script src="../../js/kit.js"></script>
+  <script>
+    const modes = {
+      "工作助手": {
+        placeholder: "描述你想处理的工作或问题",
+        examples: ["帮我写一份方案", "总结这件事的要点", "做一个清晰的结构提纲", "给出下一步建议"]
+      },
+      "创作文档": {
+        placeholder: "描述你想创作的文档主题",
+        examples: ["写一份产品介绍文档", "起草一份品牌风格的方案说明", "整理一份会议纪要", "写一封客户合作邮件"]
+      },
+      "分析数据": {
+        placeholder: "描述要分析的数据或问题",
+        examples: ["分析最近的销售数据并给出结论", "对比两个季度的关键指标", "找出转化率下降的原因", "用图表总结用户增长趋势"]
+      },
+      "制作 PPT": {
+        placeholder: "描述您的演示主题",
+        examples: ["制作您品牌风格的演示文稿", "新社交媒体平台的宣传材料", "芯片行业投融资ppt", "ai人才招聘趋势报告"]
+      },
+      "深度研究": {
+        placeholder: "描述你想深度研究的课题",
+        examples: ["调研 ai人才招聘趋势并整理结论", "梳理竞品功能与定价差异", "总结行业政策对业务的影响", "研究目标用户的使用场景"]
+      },
+      "定时任务": {
+        placeholder: "描述要创建的定时任务",
+        examples: ["每周一生成一份行业周报", "每天汇总待办并提醒进度", "每月初生成经营数据简报", "定时跟进项目风险清单"]
+      }
+    };
+    const field = document.querySelector(".home-panel textarea");
+    const panel = document.querySelector(".home-panel");
+    const send = document.querySelector(".home-send");
+    const suggest = document.querySelector(".home-suggest");
+    const chip = document.querySelector(".home-chip");
+    const plus = document.querySelector(".home-plus");
+    const plusMenu = plus.querySelector(".home-menu");
+    const plusButton = plus.querySelector(".home-icon-btn");
+    const speed = document.querySelector(".home-speed");
+    const speedMenu = speed.querySelector(".home-menu");
+    const speedButton = speed.querySelector(".home-speed-btn");
+    const modeKeys = {
+      assistant: "工作助手",
+      doc: "创作文档",
+      data: "分析数据",
+      ppt: "制作 PPT",
+      research: "深度研究",
+      schedule: "定时任务"
+    };
+    const modeIds = Object.fromEntries(Object.entries(modeKeys).map(([id, label]) => [label, id]));
+    let templateMode = { mode: "assistant", templateCount: 0, autoSwitchedFrom: null };
+
+    function reduceTemplateMode(state, action) {
+      if (action.type === "manual") {
+        return { ...state, mode: action.mode, autoSwitchedFrom: null };
+      }
+      if (action.count === state.templateCount) return state;
+      if (state.templateCount === 0 && action.count > 0 && state.mode !== "ppt") {
+        return { mode: "ppt", templateCount: action.count, autoSwitchedFrom: state.mode };
+      }
+      if (action.count === 0 && state.autoSwitchedFrom) {
+        return { mode: state.autoSwitchedFrom, templateCount: 0, autoSwitchedFrom: null };
+      }
+      return { ...state, templateCount: action.count };
+    }
+
+    function renderMode() {
+      const name = modeKeys[templateMode.mode];
+      document.querySelectorAll(".home-modes .home-mode").forEach((item) => {
+        const on = item.textContent.trim() === name;
+        item.classList.toggle("is-on", on);
+        item.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const spec = modes[name];
+      field.placeholder = spec.placeholder;
+      suggest.replaceChildren();
+      spec.examples.forEach((label) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.append(label);
+        const icon = document.createElement("img");
+        icon.src = "assets/icon-arrow.svg";
+        icon.width = 12;
+        icon.height = 12;
+        icon.alt = "";
+        button.append(icon);
+        button.addEventListener("click", () => {
+          field.value = label;
+          syncSend();
+          field.focus();
+        });
+        item.append(button);
+        suggest.append(item);
+      });
+    }
+
+    function syncSend() {
+      const ready = field.value.trim().length > 0;
+      send.disabled = !ready;
+      send.classList.toggle("is-off", !ready);
+    }
+
+    function closeMenus() {
+      plusMenu.hidden = true;
+      plusButton.setAttribute("aria-expanded", "false");
+      plusMenu.querySelectorAll(".home-sub").forEach((sub) => { sub.hidden = true; });
+      speedMenu.hidden = true;
+      speedButton.setAttribute("aria-expanded", "false");
+    }
+
+    function useTemplate(name) {
+      const adding = chip.hidden;
+      chip.hidden = false;
+      chip.querySelector(".home-chip-name").textContent = name;
+      panel.classList.add("has-chip");
+      templateMode = reduceTemplateMode(templateMode, { type: "templates", count: adding ? 1 : templateMode.templateCount || 1 });
+      renderMode();
+    }
+
+    function closeDialog(dialog) {
+      dialog.hidden = true;
+    }
+
+    document.querySelectorAll(".home-modes .home-mode").forEach((button) => {
+      button.addEventListener("click", () => {
+        templateMode = reduceTemplateMode(templateMode, { type: "manual", mode: modeIds[button.textContent.trim()] });
+        renderMode();
+      });
+    });
+    chip.querySelector("button").addEventListener("click", () => {
+      chip.hidden = true;
+      panel.classList.remove("has-chip");
+      templateMode = reduceTemplateMode(templateMode, { type: "templates", count: 0 });
+      renderMode();
+    });
+    document.querySelector(".home-credits .home-icon-btn").addEventListener("click", () => {
+      document.querySelector(".home-credits").hidden = true;
+    });
+    plusButton.addEventListener("click", () => {
+      const open = plusMenu.hidden;
+      closeMenus();
+      plusMenu.hidden = !open;
+      plusButton.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    plusMenu.addEventListener("click", (event) => {
+      const item = event.target.closest("[data-plus]");
+      if (!item) return;
+      plusMenu.querySelectorAll(".home-sub").forEach((sub) => { sub.hidden = true; });
+      if (item.dataset.plus === "template") {
+        const picker = document.querySelector("#picker");
+        const grid = picker.querySelector(".home-grid");
+        grid.replaceChildren();
+        document.querySelectorAll(".home-stage .home-card").forEach((card) => {
+          const copy = card.cloneNode(true);
+          copy.addEventListener("click", () => {
+            useTemplate(copy.querySelector("img").alt);
+            closeDialog(picker);
+          });
+          grid.append(copy);
+        });
+        picker.hidden = false;
+        closeMenus();
+        return;
+      }
+      if (item.dataset.plus === "upload" || item.dataset.plus === "kb") {
+        closeMenus();
+        return;
+      }
+      const sub = plusMenu.querySelector(`[data-sub="${item.dataset.plus}"]`);
+      if (sub) sub.hidden = false;
+    });
+    speedButton.addEventListener("click", () => {
+      const open = speedMenu.hidden;
+      closeMenus();
+      speedMenu.hidden = !open;
+      speedButton.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    speedMenu.addEventListener("click", (event) => {
+      const item = event.target.closest("[data-speed]");
+      if (!item) return;
+      speedButton.textContent = item.dataset.speed;
+      speedMenu.querySelectorAll("[data-speed]").forEach((entry) => {
+        entry.classList.toggle("is-on", entry === item);
+      });
+      closeMenus();
+    });
+    const preview = document.querySelector("#preview");
+    document.querySelectorAll(".home-stage .home-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const image = card.querySelector("img");
+        preview.querySelector("img").src = image.src;
+        preview.querySelector("img").alt = image.alt;
+        preview.querySelector("h2").textContent = image.alt;
+        preview.dataset.name = image.alt;
+        preview.hidden = false;
+      });
+    });
+    preview.querySelector(".home-use").addEventListener("click", () => {
+      useTemplate(preview.dataset.name);
+      closeDialog(preview);
+    });
+    document.querySelectorAll(".home-dialog").forEach((dialog) => {
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog || event.target.closest("[data-close]")) closeDialog(dialog);
+      });
+    });
+    const inspireGrid = document.querySelector(".home-stage .home-grid");
+    const inspireCards = [...inspireGrid.children];
+    for (let i = inspireCards.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [inspireCards[i], inspireCards[j]] = [inspireCards[j], inspireCards[i]];
+    }
+    inspireCards.forEach((card) => inspireGrid.append(card));
+    field.addEventListener("input", syncSend);
+    document.addEventListener("click", (event) => {
+      if (!plus.contains(event.target) && !speed.contains(event.target)) closeMenus();
+    });
+    renderMode();
+  </script>
+</body>
+</html>

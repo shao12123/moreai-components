@@ -1,12 +1,20 @@
 /**
  * MOREAI 组件库唯一颜色与文字来源。
  *
- * 取值对齐 moreai-electron 现网（2026-12-03）：
+ * 颜色对齐 moreai-electron 现网（2026-12-03）：
  *   src/styles/tokens/colors-base.light.css
  *   src/styles/tokens/colors-base.dark.css
  *   src/styles/tokens/colors-semantic.css
  *   src/styles/tokens/colors-component.css
- *   src/styles/tokens/text-styles.css
+ *
+ * 字阶以 Figma 为准（高于 Electron text-styles.css）：
+ *   Typography · Inter / 平方简（file yqXDOTr2jDco9DVso8EVXs, node 14786:418）。
+ *   与现网不一致时（如 displayLarge 行高 72 vs 76、中文 -2px、PingFang 优先）保留 Figma。
+ *
+ * 投影以 Figma 为准：
+ *   Shadow（file yqXDOTr2jDco9DVso8EVXs, node 5002:476）→ --shadow-1 / --shadow-2 / --shadow-3。
+ *
+ * 应用壳：侧栏 + 一块主区。展开 210 / 收起 50（Figma）。主区占满剩余宽度。
  *
  * 深色同时作用于 html.dark / .dark（产品）和 html.theme-dark / .scope-dark（demo）。
  * 页面、组件、demo 只写 var(--…)。色值只允许出现在本文件。
@@ -652,11 +660,10 @@ html.theme-dark,
   --market-skill-example: #f4f5f7;
   --market-skill-example-text: #383d47;
   --market-skill-brand-gradient: linear-gradient(to bottom, #4a85ff, #3370ff);
-  --market-skill-featured-shadow: 0 4px 10px rgb(0 0 0 / 5%);
-  --market-skill-dialog-shadow: 0 16px 40px rgb(15 20 36 / 18%);
-  /* Figma 240:13505：Shadow-2 中层投影，供市场资源操作菜单共用。 */
-  --market-resource-menu-shadow:
-    0 5px 5px -3px rgb(0 0 0 / 10%), 0 8px 10px 1px rgb(0 0 0 / 6%), 0 3px 14px 2px rgb(0 0 0 / 5%);
+  --market-skill-featured-shadow: var(--shadow-1);
+  --market-skill-dialog-shadow: var(--shadow-3);
+  /* Figma Shadow @td-shadow-2：市场资源操作菜单。 */
+  --market-resource-menu-shadow: var(--shadow-2);
   --market-skill-enabled: #11e097;
   /* Figma 240:13591：概述查找的普通匹配与当前匹配。 */
   --market-find-match: #ffe58f;
@@ -668,7 +675,7 @@ html.theme-dark,
   --market-import-checkbox: #dddfe6;
   --market-import-safe-border: #3ea837;
   --market-import-safe-surface: #f4fff3;
-  --market-import-toast-shadow: 0 6px 15px rgb(0 0 0 / 5%), 0 16px 12px rgb(0 0 0 / 4%), 0 8px 5px rgb(0 0 0 / 8%);
+  --market-import-toast-shadow: var(--shadow-3);
   --market-library-hover: #f3f3f3;
   --market-connector-dots: #c3c7cf;
   --market-connector-passed: #119405;
@@ -1034,38 +1041,79 @@ html.theme-dark,
 }
 
 
-/* ===== 字阶、间距、控件。字号对齐 text-styles.css ===== */
+/* ===== 字阶、间距、控件（Figma 为准） ===== */
+/* Typography · Inter / 平方简 (node 14786:418)。
+   英文 Inter；中文 PingFang SC（平方简）。同一档中文比英文小 2px，行高共用。
+   Display / Headline / Title / Mark：EN Semi Bold、CN Medium。
+   Body / Link：EN Regular、CN Regular。
+   未写 -cn 时页面默认用 EN 档（与现有 utility class 兼容）。 */
 :root {
-  --font-sans: "HarmonyOS Sans SC", "HarmonyOS Sans", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-en: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-cn: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
 
+  /* Display */
   --text-display-large-size: 64px;
-  --text-display-large-line: 76px;
+  --text-display-large-size-cn: 62px;
+  --text-display-large-line: 72px;
   --text-display-medium-size: 48px;
+  --text-display-medium-size-cn: 46px;
   --text-display-medium-line: 56px;
+
+  /* Headline */
   --text-headline-large-size: 36px;
+  --text-headline-large-size-cn: 34px;
   --text-headline-large-line: 44px;
   --text-headline-medium-size: 28px;
+  --text-headline-medium-size-cn: 26px;
   --text-headline-medium-line: 36px;
   --text-headline-small-size: 24px;
+  --text-headline-small-size-cn: 22px;
   --text-headline-small-line: 32px;
+
+  /* Title */
   --text-title-large-size: 20px;
+  --text-title-large-size-cn: 18px;
   --text-title-large-line: 28px;
   --text-title-medium-size: 16px;
+  --text-title-medium-size-cn: 14px;
   --text-title-medium-line: 24px;
   --text-title-small-size: 14px;
+  --text-title-small-size-cn: 12px;
   --text-title-small-line: 22px;
+
+  /* Body */
   --text-body-large-size: 16px;
+  --text-body-large-size-cn: 14px;
   --text-body-large-line: 24px;
   --text-body-medium-size: 14px;
+  --text-body-medium-size-cn: 12px;
   --text-body-medium-line: 22px;
   --text-body-small-size: 12px;
+  --text-body-small-size-cn: 10px;
   --text-body-small-line: 20px;
+
+  /* Mark */
   --text-mark-medium-size: 14px;
+  --text-mark-medium-size-cn: 12px;
   --text-mark-medium-line: 22px;
   --text-mark-small-size: 12px;
+  --text-mark-small-size-cn: 10px;
   --text-mark-small-line: 20px;
 
+  /* Link（字号同 Body，单独语义档） */
+  --text-link-large-size: 16px;
+  --text-link-large-size-cn: 14px;
+  --text-link-large-line: 24px;
+  --text-link-medium-size: 14px;
+  --text-link-medium-size-cn: 12px;
+  --text-link-medium-line: 22px;
+  --text-link-small-size: 12px;
+  --text-link-small-size-cn: 10px;
+  --text-link-small-line: 20px;
+
   --font-weight-regular: 400;
+  --font-weight-medium: 500;
   --font-weight-semibold: 600;
 
   --space-1: 4px;
@@ -1083,15 +1131,27 @@ html.theme-dark,
   --radius-composer: 20px;
   --radius-pill: 999px;
 
+  /* 应用壳：侧栏 + 主区。收起宽按 Figma 50（现网代码是 64）。 */
   --sidebar-width: 210px;
-  --sidebar-width-collapsed: 64px;
+  --sidebar-width-collapsed: 50px;
+  --sidebar-pad-x: 8px;
   --nav-item-height: 34px;
+  --nav-item-gap: 4px;
   --messages-max-width: 736px;
 
-  --shadow-card: 0 8px 28px rgb(0 0 0 / 8%), 0 1px 3px rgb(0 0 0 / 6%);
-  --shadow-tooltip: 0 2px 2px rgb(0 0 0 / 2%), 0 4px 8px rgb(0 0 0 / 8%);
-  --shadow-composer: 0 2px 4px rgb(0 0 0 / 4%);
-  --shadow-dialog: var(--market-skill-dialog-shadow);
+  /* Figma Shadow (node 5002:476) — @td-shadow-1/2/3 */
+  --shadow-1: 0 1px 10px rgb(0 0 0 / 5%), 0 4px 5px rgb(0 0 0 / 8%), 0 2px 4px -1px rgb(0 0 0 / 12%);
+  --shadow-2: 0 3px 14px 2px rgb(0 0 0 / 5%), 0 8px 10px 1px rgb(0 0 0 / 6%), 0 5px 5px -3px rgb(0 0 0 / 10%);
+  --shadow-3: 0 6px 30px 5px rgb(0 0 0 / 5%), 0 16px 24px 2px rgb(0 0 0 / 4%), 0 8px 10px -5px rgb(0 0 0 / 8%);
+  --td-shadow-1: var(--shadow-1);
+  --td-shadow-2: var(--shadow-2);
+  --td-shadow-3: var(--shadow-3);
+
+  /* 语义别名：按 Figma 用途落到 1/2/3 */
+  --shadow-card: var(--shadow-1); /* 基础：hover / 轻抬升 */
+  --shadow-tooltip: var(--shadow-2); /* 中层：下拉 / 气泡 / 选择器 */
+  --shadow-dialog: var(--shadow-3); /* 上层：弹窗 / 全局提示 */
+  --shadow-composer: var(--chat-composer-shadow); /* 对话输入区沿用现网 chat token */
 
   --btn-primary-bg: var(--color-brand-1);
   --btn-primary-fg: var(--color-white-1);

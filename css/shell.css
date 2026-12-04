@@ -1,4 +1,4 @@
-/* 应用壳：左侧导航 + 主区。宽度对齐 DashboardLayout sidebar（210 / 64）。 */
+/* 应用壳：左侧导航 + 一块主区。展开 210，收起 50。主区 flex:1。 */
 
 .app {
   display: flex;
@@ -25,6 +25,10 @@
   background-color: var(--sidebar-canvas);
   background-image: var(--sidebar-gradient);
   color: var(--sidebar-foreground);
+}
+
+.sidebar.is-collapsed {
+  width: var(--sidebar-width-collapsed);
 }
 
 html.dark .sidebar,

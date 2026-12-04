@@ -1,0 +1,16 @@
+<svg
+      viewBox="0 0 14 14"
+      width="14"
+      height="14"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M1.16667 2.91667C1.16667 2.5945 1.42783 2.33333 1.75 2.33333H9.91667C10.2388 2.33333 10.5 2.5945 10.5 2.91667V5.54167L12.8333 3.79167V10.5L10.5 8.75V11.0833C10.5 11.4055 10.2388 11.6667 9.91667 11.6667H1.75C1.42783 11.6667 1.16667 11.4055 1.16667 11.0833V2.91667Z"
+        stroke="currentColor"
+        strokeWidth="1.16667"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>

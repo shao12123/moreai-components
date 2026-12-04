@@ -2,7 +2,7 @@
 
 组件库服务一件事：同学不找设计，也能搭出和 MOREAI 桌面端同一套视觉的 demo，再交给开发实现。第一期不替换 Electron 里的生产组件，也不接真实接口。
 
-视觉以 `moreai-electron` 现网 token 为准（2026-12-03 收录进 `tokens/tokens.css`）。对话结构以 `chatdemo` 已定稿的思考过程、错误卡、输入框为准，不另画一套。
+颜色以 `moreai-electron` 现网 token 为准；字阶以 Figma「Typography · Inter / 平方简」为准（与 Electron `text-styles.css` 冲突时跟 Figma）。对话结构以 `chatdemo` 已定稿的思考过程、错误卡、输入框为准，不另画一套。
 
 ## 第一期做这些
 
@@ -10,10 +10,13 @@
 
 ### Token
 
-- 现网：`src/styles/tokens/colors-base.light.css`、`colors-base.dark.css`、`colors-semantic.css`、`colors-component.css`、`text-styles.css`
+- 颜色现网：`src/styles/tokens/colors-base.light.css`、`colors-base.dark.css`、`colors-semantic.css`、`colors-component.css`
+- 字阶设计：Figma `yqXDOTr2jDco9DVso8EVXs` node `14786:418`（Inter + 平方简；中文同档 -2px）
+- 投影设计：Figma 同文件 node `5002:476` → `--shadow-1` / `--shadow-2` / `--shadow-3`（@td-shadow-1/2/3）
+- 应用壳：侧栏展开 210 / 收起 50 + 一块主区（占满剩余宽）
 - 库：`tokens/tokens.css`
 - 状态：浅色、深色（`html.dark` 与 `html.theme-dark` 同一套值）
-- 禁止：页面、组件、demo 里写死色值；禁止飞书灰和品牌色字面量
+- 禁止：页面、组件、demo 里写死色值或投影；禁止飞书灰和品牌色字面量；字阶不要回退成 Electron 的 76 行高或 HarmonyOS 优先
 
 ### 按钮 Button
 
@@ -66,10 +69,10 @@
 
 ### 应用壳 App shell
 
-- 现网：`src/layouts/DashboardLayout/index.tsx`、`components/sidebar.tsx`（展开宽 210px）
-- 库：`.app` > `.sidebar` + `.main`
-- 状态：展开。窄屏仅把导航折成横条，方便预览
-- 禁止：去掉左侧导航自己做顶栏；第一期不做收起态 64px 的完整交互（现网有，demo 先不仿）
+- 现网：`src/layouts/DashboardLayout/index.tsx`、`components/sidebar.tsx`（展开宽 210px；现网收起是 64，库按 Figma 用 50）
+- 结构：`.app` > `.sidebar` + `.main`。主区只有一块，占满侧栏以外的宽度
+- 状态：侧栏展开、侧栏收起。窄屏仅把导航折成横条，方便预览
+- 禁止：去掉左侧导航自己做顶栏；在外壳上再切对话列和产物列
 
 ### 对话列 Conversation
 

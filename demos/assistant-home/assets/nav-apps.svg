@@ -1,0 +1,23 @@
+<svg
+      viewBox="0 0 14 14"
+      width="14"
+      height="14"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M11.6781 6.41667V12.25H2.34473V6.41667"
+        stroke="currentColor"
+        strokeWidth="1.16667"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M1.70401 4.01817C1.25789 5.1735 2.1184 6.41667 3.35685 6.41667C4.32335 6.41667 5.11222 5.63316 5.11222 4.66667C5.11222 5.63316 5.89572 6.41667 6.86222 6.41667H7.15925C8.12575 6.41667 8.90925 5.63316 8.90925 4.66667C8.90925 5.63316 9.69844 6.41667 10.6649 6.41667C11.9041 6.41667 12.7654 5.17277 12.3189 4.01692L11.4432 1.75H2.57986L1.70401 4.01817Z"
+        stroke="currentColor"
+        strokeWidth="1.16667"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>

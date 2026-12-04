@@ -1,38 +1,51 @@
 # MOREAI 组件库
 
-给不依赖设计出稿的同学用。按模板搭出和桌面端同一套 token 的 demo，把页面链接和 `HANDOFF.md` 交给开发，在 `moreai-electron` 里实现。
+给不依赖设计出稿的同学用。站点三步走：
 
-当前版本见 `version.json`（0.1.0）。
+1. **整页**：在画廊找到成品页 / 模板 →「复制 Prompt」→ 交给 AGENT 改文案  
+2. **组件**：在组件画廊选零件 →「复制 Prompt」（含落点）→ 嵌进已有页  
+3. **规范**：加新功能时复制规范总包 → AGENT 按 token / 落点 / 禁止项做，缺件先停不私造  
 
-## 十分钟起一个 demo
+当前版本见 `version.json`。预览站（推送后）：https://shao12123.github.io/moreai-components/
 
-1. 克隆这个仓库。
-2. 在根目录执行 `python3 -m http.server 8765`，打开 [目录](index.html) 看颜色、基础组件和三条骨架。
-3. 按要做的页面复制模板：
-   - 普通产品页：`templates/blank-product-page`
-   - 对话场景：`templates/conversation-scenario`
-   - 设置或市场：`templates/settings-block`
-4. 放到 `demos/<名字>/`，只改标题、文案和状态里的句子。不要改 `tokens/` 和 `css/`。
-5. 写一份 `demos/<名字>/HANDOFF.md`（格式见 [docs/HANDOFF.md](docs/HANDOFF.md)），把预览链接发给开发。
+## 本地打开
 
-细则在 [docs/DEMOS.md](docs/DEMOS.md)。第一期有哪些组件、明确不做什么，在 [docs/SCOPE.md](docs/SCOPE.md)。
+```bash
+python3 -m http.server 8765
+```
+
+打开 [整页画廊](index.html)。顶栏：**整页** · **组件** · **规范** · **颜色与字阶**。
+
+## Prompt 怎么用
+
+- 整页：`prompts/*.md`（画廊卡片上复制）  
+- 组件：`prompts/components/*.md`  
+- 规范总包：`prompts/rules.md`  
+
+粘贴到 AGENT 后，先填「我要改成 / 我要做的功能」，再让它按文内路径取码。
 
 ## 目录
 
-- `tokens/tokens.css`：唯一颜色和字阶来源，对齐桌面端现网语义变量。
-- `css/`：按钮、输入、对话框、应用壳、对话列、设置 / 市场。
-- `catalog/`：可打开的预览。
-- `templates/`：复制即用的页面。
-- `demos/settings-model`、`demos/conversation-weekly`：两个示例。
+- `tokens/tokens.css`：唯一颜色、字阶、投影、壳宽  
+- `css/`：按钮、输入、对话框、应用壳、对话列、设置 / 市场  
+- `catalog/`：组件画廊、规范页、showcase  
+- `templates/`：空白整页模板  
+- `demos/`：高保真成品（如 `assistant-home`）；结构示例可留仓不进成品画廊  
+- `prompts/`：给人复制给 AGENT 的任务单  
+- `docs/SCOPE.md` / `GOVERNANCE.md`：范围、禁止项、入库规则  
 
-深色预览给 `html` 加上 `theme-dark`（预览条上的按钮会同时加上产品用的 `dark`）。两套选择器的色值相同。
+## 硬规矩（摘要）
 
-## 不要做的事
-
-页面里不要写死色值。思考过程不要另画。错误不要做成描边「重新生成」。缺组件时按 [GOVERNANCE.md](GOVERNANCE.md) 加进库，不要在 demo 里私造。
+- 颜色、阴影、圆角只写 `var(--…)`，不要写死色值  
+- 思考用 `.think.paper-think` / `.exec.paper-exec`；错误用 `.net-card`，按钮「重试」  
+- 每条 AI 输出上方要有 `.avatar` 和「MoreAI」  
+- `.kit-bar` 是预览条，不是产品界面  
+- 库里没有的零件不要私造，按 [GOVERNANCE.md](GOVERNANCE.md)  
 
 检查：
 
 ```bash
 node scripts/check-colors.mjs
 ```
+
+旧路径「复制模板到 demos + 写 HANDOFF」仍可用，见 [docs/DEMOS.md](docs/DEMOS.md)、[docs/HANDOFF.md](docs/HANDOFF.md)。新默认路径是画廊 → Prompt → AGENT。

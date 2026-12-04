@@ -1,0 +1,22 @@
+<svg
+      viewBox="0 0 14 14"
+      width="14"
+      height="14"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <ellipse cx="7" cy="3.5" rx="5.25" ry="1.75" stroke="currentColor" strokeWidth="1.16667" />
+      <path
+        d="M1.75 3.5V10.5C1.75 11.4665 4.098 12.25 7 12.25C9.902 12.25 12.25 11.4665 12.25 10.5V3.5"
+        stroke="currentColor"
+        strokeWidth="1.16667"
+        strokeLinecap="round"
+      />
+      <path
+        d="M1.75 7C1.75 7.9665 4.098 8.75 7 8.75C9.902 8.75 12.25 7.9665 12.25 7"
+        stroke="currentColor"
+        strokeWidth="1.16667"
+        strokeLinecap="round"
+      />
+    </svg>

@@ -28,10 +28,38 @@
     /* 同上。 */
   }
 
+  async function copyPrompt(btn) {
+    const path = btn.getAttribute("data-copy-prompt");
+    if (!path) return;
+    const label = btn.textContent;
+    try {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error(String(res.status));
+      const text = await res.text();
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "已复制";
+      window.setTimeout(() => {
+        btn.textContent = label;
+      }, 1600);
+    } catch (error) {
+      btn.textContent = "复制失败";
+      window.setTimeout(() => {
+        btn.textContent = label;
+      }, 1600);
+    }
+  }
+
   document.addEventListener("click", (event) => {
     const theme = event.target.closest("[data-theme-toggle]");
     if (theme) {
       applyTheme(!root.classList.contains("theme-dark"));
+      return;
+    }
+
+    const promptBtn = event.target.closest("[data-copy-prompt]");
+    if (promptBtn) {
+      event.preventDefault();
+      copyPrompt(promptBtn);
       return;
     }
 

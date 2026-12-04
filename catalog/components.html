@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>组件画廊 · MOREAI</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/conversation.css">
+  <link rel="stylesheet" href="../css/settings.css">
+  <link rel="stylesheet" href="../css/preview.css">
+</head>
+<body>
+  <header class="kit-bar">
+    <nav aria-label="组件库">
+      <a href="../index.html">整页</a>
+      <a href="components.html" aria-current="page">组件</a>
+      <a href="rules.html">规范</a>
+      <a href="tokens.html">颜色与字阶</a>
+    </nav>
+    <div class="kit-actions">
+      <span>v0.2.0</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <main class="catalog">
+    <h1 class="text-headlineSmall">组件画廊</h1>
+    <p class="catalog-lead">有了整页之后，在这里找零件。打开预览看状态；点「复制 Prompt」粘给 AGENT——里面含取码路径、落点和硬约束。粘贴后在「我要改成」里补你的文案。</p>
+
+    <section class="gallery-section" aria-labelledby="cmp-basic">
+      <div class="gallery-head">
+        <h2 id="cmp-basic" class="text-titleLarge">基础</h2>
+        <p>按钮、输入、对话框等通用零件。详细状态在 showcase 里看。</p>
+      </div>
+      <div class="page-card-grid">
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="foundations.html#button">
+            <div class="cmp-thumb-stage">
+              <button type="button" class="btn btn-primary btn-sm" tabindex="-1">主按钮</button>
+              <button type="button" class="btn btn-outline btn-sm" tabindex="-1">线框</button>
+              <button type="button" class="btn btn-ghost btn-sm" tabindex="-1">幽灵</button>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">基础 · Button</span>
+            <strong>按钮</strong>
+            <span>primary / secondary / outline / ghost / danger；小尺寸与加载态。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="foundations.html#button">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/button.md">复制 Prompt</button>
+          </div>
+        </article>
+
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="foundations.html#input">
+            <div class="cmp-thumb-stage cmp-thumb-stack">
+              <label class="field-label">名称<input class="field" type="text" value="周报技能" tabindex="-1" readonly></label>
+              <label class="field-label">错误<input class="field" type="text" placeholder="不能为空" aria-invalid="true" tabindex="-1" readonly></label>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">基础 · Input</span>
+            <strong>输入 / 文本域</strong>
+            <span>.field / .textarea；错误用 aria-invalid，不要另做描边色。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="foundations.html#input">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/input.md">复制 Prompt</button>
+          </div>
+        </article>
+
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="foundations.html#dialog">
+            <div class="cmp-thumb-stage">
+              <div class="cmp-thumb-dialog" aria-hidden="true">
+                <strong>添加一项</strong>
+                <span class="muted">对话框示意</span>
+                <div class="row-gap">
+                  <span class="btn btn-outline btn-sm">取消</span>
+                  <span class="btn btn-primary btn-sm">保存</span>
+                </div>
+              </div>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">基础 · Dialog</span>
+            <strong>对话框</strong>
+            <span>&lt;dialog class="dialog"&gt; + .dialog-card；不要用普通浮层 div 假装。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="foundations.html#dialog">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/dialog.md">复制 Prompt</button>
+          </div>
+        </article>
+
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="foundations.html#tag">
+            <div class="cmp-thumb-stage">
+              <span class="tag">默认</span>
+              <span class="tag tag-brand">品牌</span>
+              <span class="tag tag-success">已添加</span>
+              <span class="tag tag-warning">待确认</span>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">基础 · Tag</span>
+            <strong>标签</strong>
+            <span>中性 / 品牌 / 成功 / 警示 / 错误。不要给正文上标签色。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="foundations.html#tag">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/tag.md">复制 Prompt</button>
+          </div>
+        </article>
+
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="foundations.html#avatar">
+            <div class="cmp-thumb-stage">
+              <span class="avatar" role="img" aria-label="MoreAI"></span>
+              <span class="avatar avatar-lg" role="img" aria-label="MoreAI"></span>
+              <span class="avatar avatar-fallback" aria-hidden="true">我</span>
+              <span class="muted">MoreAI</span>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">基础 · Avatar</span>
+            <strong>头像</strong>
+            <span>对话里必须用 MoreAI 形象 + 名称，不要用字标代替。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="foundations.html#avatar">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/avatar.md">复制 Prompt</button>
+          </div>
+        </article>
+
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="foundations.html#nav">
+            <div class="cmp-thumb-stage cmp-thumb-stack" style="max-width:200px">
+              <button type="button" class="nav-item" tabindex="-1"><i class="nav-dot" aria-hidden="true"></i>默认</button>
+              <button type="button" class="nav-item is-active" tabindex="-1"><i class="nav-dot" aria-hidden="true"></i>选中</button>
+              <button type="button" class="nav-item is-disabled" disabled tabindex="-1"><i class="nav-dot" aria-hidden="true"></i>禁用</button>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">基础 · Nav</span>
+            <strong>导航项</strong>
+            <span>侧栏项：默认 / 悬停 / 选中 / 禁用。不要改成整条黑底或左边框。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="foundations.html#nav">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/nav.md">复制 Prompt</button>
+          </div>
+        </article>
+
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="foundations.html#card">
+            <div class="cmp-thumb-stage">
+              <article class="card card-pad" style="max-width:240px">
+                <strong class="text-titleMedium">卡片标题</strong>
+                <p class="muted" style="margin:8px 0 0">最多两层，不要卡片套卡片再套卡片。</p>
+              </article>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">基础 · Card</span>
+            <strong>卡片</strong>
+            <span>.card 容器。交互容器才用卡；装饰性框能去掉就去掉。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="foundations.html#card">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/card.md">复制 Prompt</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="cmp-shell">
+      <div class="gallery-head">
+        <h2 id="cmp-shell" class="text-titleLarge">壳与布局</h2>
+        <p>新页面先套应用壳，再往主区里放内容。</p>
+      </div>
+      <div class="page-card-grid">
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="shell-app.html">
+            <div class="cmp-thumb-stage cmp-thumb-shell" aria-hidden="true">
+              <div class="cmp-mini-app">
+                <div class="cmp-mini-side"></div>
+                <div class="cmp-mini-main"></div>
+              </div>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">壳 · App shell</span>
+            <strong>应用壳</strong>
+            <span>.app &gt; .sidebar + .main；展开 210 / 收起 50。禁止自造顶栏替掉侧栏。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="shell-app.html">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/shell.md">复制 Prompt</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="cmp-chat">
+      <div class="gallery-head">
+        <h2 id="cmp-chat" class="text-titleLarge">对话</h2>
+        <p>落在对话列里。思考、错误、提示不要另画一套。</p>
+      </div>
+      <div class="page-card-grid">
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="shell-conversation.html">
+            <div class="cmp-thumb-stage cmp-thumb-stack">
+              <div class="user-msg" style="align-self:flex-end">用户消息</div>
+              <div class="row-gap"><span class="avatar" role="img" aria-label="MoreAI"></span><span>MoreAI</span></div>
+              <div class="ai-reply">回复示意</div>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">对话 · Conversation</span>
+            <strong>对话列</strong>
+            <span>用户消息、思考、回复、操作栏、composer。每条 AI 输出上方要有头像 + MoreAI。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="shell-conversation.html">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/conversation.md">复制 Prompt</button>
+          </div>
+        </article>
+
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="shell-conversation.html#error">
+            <div class="cmp-thumb-stage">
+              <div class="net-card" style="max-width:300px">
+                <span class="net-x" aria-hidden="true"></span>
+                <p>生成失败，请重试。</p>
+                <button type="button" class="btn btn-primary btn-sm" tabindex="-1">重试</button>
+              </div>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">对话 · Error</span>
+            <strong>错误卡</strong>
+            <span>.net-card；主按钮文案必须是「重试」。不要用描边「重新生成」冒充。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="shell-conversation.html">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/error.md">复制 Prompt</button>
+          </div>
+        </article>
+
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="shell-conversation.html#tip">
+            <div class="cmp-thumb-stage cmp-thumb-stack">
+              <div class="tip">
+                <h3><span class="tip-icon" aria-hidden="true">!</span>提示</h3>
+                <ul><li>一条回复不要两个提示块。</li></ul>
+              </div>
+              <div class="ask-card">
+                <strong>需要确认</strong>
+                <div class="ask-options">
+                  <button type="button" class="choice is-on" tabindex="-1">选项 A</button>
+                  <button type="button" class="choice" tabindex="-1">选项 B</button>
+                </div>
+              </div>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">对话 · Tip / Ask</span>
+            <strong>提示块 / 补充信息卡</strong>
+            <span>.tip 与 .ask-card；一条回复不要两个提示块；失败请用错误卡。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="shell-conversation.html">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/tip-ask.md">复制 Prompt</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="cmp-settings">
+      <div class="gallery-head">
+        <h2 id="cmp-settings" class="text-titleLarge">设置与市场</h2>
+        <p>一次只做一个设置区块；市场卡尺寸不要私改。</p>
+      </div>
+      <div class="page-card-grid">
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="shell-settings.html">
+            <div class="cmp-thumb-stage">
+              <div class="panel" style="max-width:280px;width:100%">
+                <div class="setting-row">
+                  <div>
+                    <strong>条目名称</strong>
+                    <p class="muted">这条设置现在是什么。</p>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" tabindex="-1">编辑</button>
+                </div>
+              </div>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">设置 · Settings</span>
+            <strong>设置区块</strong>
+            <span>.settings / .panel / .setting-row；空、加载、失败态见 showcase。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="shell-settings.html">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/settings.md">复制 Prompt</button>
+          </div>
+        </article>
+
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="shell-settings.html#market">
+            <div class="cmp-thumb-stage">
+              <article class="skill-card" style="max-width:260px">
+                <div class="skill-icon" aria-hidden="true">周</div>
+                <div>
+                  <h3>周报</h3>
+                  <p>市场卡示意，图标 48px。</p>
+                </div>
+              </article>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">市场 · Market</span>
+            <strong>技能市场</strong>
+            <span>.market / .skill-card / .tabs；不要改标题字号和 48px 图标。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="shell-settings.html">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/market.md">复制 Prompt</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="../js/kit.js"></script>
+</body>
+</html>

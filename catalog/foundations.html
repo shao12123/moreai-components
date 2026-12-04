@@ -12,15 +12,13 @@
 <body>
   <header class="kit-bar">
     <nav aria-label="组件库">
-      <a href="../index.html">目录</a>
+      <a href="../index.html">整页</a>
+      <a href="components.html">组件</a>
+      <a href="rules.html">规范</a>
       <a href="tokens.html">颜色与字阶</a>
-      <a href="foundations.html" aria-current="page">基础组件</a>
-      <a href="shell-app.html">应用壳</a>
-      <a href="shell-conversation.html">对话列</a>
-      <a href="shell-settings.html">设置与市场</a>
     </nav>
     <div class="kit-actions">
-      <span>v0.1.0</span>
+      <span>v0.2.0</span>
       <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
     </div>
   </header>
@@ -28,7 +26,7 @@
     <h1 class="text-headlineSmall">基础组件</h1>
     <p class="catalog-lead">这些零件给三条骨架用。悬停、禁用和加载都在这里。不要在 demo 里另写按钮或输入框。</p>
 
-    <section class="specimen">
+    <section class="specimen" id="button">
       <h2 class="text-titleLarge">按钮</h2>
       <div class="row-gap">
         <button type="button" class="btn btn-primary">主按钮</button>
@@ -43,7 +41,7 @@
       </div>
     </section>
 
-    <section class="specimen">
+    <section class="specimen" id="input">
       <h2 class="text-titleLarge">输入</h2>
       <div class="card card-pad" style="display:grid;gap:12px;max-width:420px">
         <label class="field-label">名称<input class="field" type="text" value="周报技能"></label>
@@ -54,20 +52,28 @@
       </div>
     </section>
 
-    <section class="specimen">
-      <h2 class="text-titleLarge">标签、头像、卡片</h2>
-      <div class="row-gap" style="margin-bottom:16px">
+    <section class="specimen" id="tag">
+      <h2 class="text-titleLarge">标签</h2>
+      <div class="row-gap">
         <span class="tag">默认</span>
         <span class="tag tag-brand">品牌</span>
         <span class="tag tag-success">已添加</span>
         <span class="tag tag-warning">待确认</span>
         <span class="tag tag-error">失败</span>
       </div>
-      <div class="row-gap" style="margin-bottom:16px">
+    </section>
+
+    <section class="specimen" id="avatar">
+      <h2 class="text-titleLarge">头像</h2>
+      <div class="row-gap">
         <span class="avatar" role="img" aria-label="MoreAI"></span>
         <span class="avatar avatar-lg" role="img" aria-label="MoreAI"></span>
         <span class="avatar avatar-fallback" aria-hidden="true">我</span>
       </div>
+    </section>
+
+    <section class="specimen" id="card">
+      <h2 class="text-titleLarge">卡片</h2>
       <article class="card card-pad" style="max-width:360px">
         <h3 class="text-titleMedium">卡片标题</h3>
         <p class="muted">卡片自己一层。里面可以放文字和按钮，不要再套一张卡片。</p>
@@ -78,7 +84,7 @@
       </article>
     </section>
 
-    <section class="specimen">
+    <section class="specimen" id="nav">
       <h2 class="text-titleLarge">导航项</h2>
       <div class="card" style="max-width:220px;padding:8px">
         <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i>默认</button>
@@ -87,7 +93,7 @@
       </div>
     </section>
 
-    <section class="specimen">
+    <section class="specimen" id="dialog">
       <h2 class="text-titleLarge">对话框</h2>
       <button type="button" class="btn btn-primary" data-open-dialog="sample-dialog">打开对话框</button>
     </section>
