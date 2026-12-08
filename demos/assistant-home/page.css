@@ -1,5 +1,9 @@
 /* 对照 moreai-electron assistant-ppt-landing.tsx。只服务这一页。 */
 
+.app {
+  min-height: 100vh;
+}
+
 .home {
   position: relative;
   padding: 16px 36px;
@@ -521,108 +525,6 @@ html.theme-dark .home-section {
   box-shadow: 0 6px 16px rgb(16 24 40 / 12%);
   filter: brightness(1.03);
   transform: translateY(-1px);
-}
-
-.nav-glyph {
-  width: 14px;
-  height: 14px;
-  flex: none;
-  fill: currentColor;
-}
-
-.nav-glyph.nav-stroke {
-  fill: none;
-  stroke: currentColor;
-}
-
-.nav-item .nav-chevron,
-.nav-label .nav-chevron {
-  margin-left: auto;
-  color: #858e9c;
-}
-
-.nav-chevron.is-open {
-  transform: rotate(180deg);
-}
-
-.nav-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  height: 34px;
-  margin: 8px 0 0;
-  padding: 6px 12px;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: #858e9c;
-  font-size: 12px;
-  line-height: 18px;
-  text-align: left;
-}
-
-.home-upgrade-wrap {
-  position: relative;
-  margin: 8px;
-}
-
-.home-upgrade-glow {
-  position: absolute;
-  right: 6px;
-  bottom: -4px;
-  left: 6px;
-  height: 12px;
-  border-radius: 0 0 26px 26px;
-  background: linear-gradient(90deg, rgb(94 137 242 / 80%) 0%, rgb(255 102 244 / 80%) 50%, rgb(254 123 2 / 80%) 100%);
-  filter: blur(12px);
-  pointer-events: none;
-}
-
-.home-upgrade {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 50px;
-  padding: 0 48px 0 12px;
-  overflow: hidden;
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(106.73deg, #fff 0%, #fef4ff 100%);
-  box-shadow:
-    0 -0.5px 0 0 rgb(255 255 255 / 20%),
-    0 0.5px 0 0 rgb(255 102 244 / 32%),
-    0 0 0 0.5px rgb(119 119 113 / 40%);
-  color: #030303;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  text-align: left;
-}
-
-.home-upgrade-art {
-  position: absolute;
-  top: 9px;
-  right: 10px;
-  width: 40px;
-  height: 32px;
-}
-
-.home-upgrade-art .lg {
-  position: absolute;
-  top: 4px;
-  right: 9px;
-  width: 24px;
-  height: 24px;
-}
-
-.home-upgrade-art .sm {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 12px;
-  height: 12px;
 }
 
 .home-dialog {

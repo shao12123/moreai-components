@@ -4,7 +4,7 @@
 
 - 仓库：https://github.com/shao12123/moreai-components
 - 样式：`css/base.css`（`.avatar`、`.avatar-lg`、`.avatar-fallback`）
-- 形象资源：`assets/moreai-face.svg`（由 `.avatar` 使用）
+- 形象资源：`assets/moreai-face.png`（由 `.avatar` 使用；同源 chatdemo「AI形象优化」气泡角色，无字）
 - Showcase：`catalog/foundations.html#avatar`
 - 预览：https://shao12123.github.io/moreai-components/catalog/foundations.html#avatar
 

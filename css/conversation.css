@@ -286,3 +286,330 @@
     var(--composer-send-fill) padding-box,
     var(--color-brand-6) border-box;
 }
+
+/* 线上 ConversationInput variant=figma，MessageInputBase layout=composer */
+.composer.composer-figma {
+  position: relative;
+  display: flex;
+  min-height: 120px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--chat-composer-radius);
+  overflow: visible;
+  background: var(--chat-surface);
+  box-shadow: var(--chat-figma-composer-shadow);
+  transition: box-shadow 0.15s ease;
+}
+
+.composer.composer-figma:focus-within {
+  border-color: transparent;
+  box-shadow:
+    var(--chat-figma-composer-shadow),
+    0 0 0 0.5px var(--chat-composer-focus-border);
+}
+
+.composer.composer-figma textarea {
+  flex: 1;
+  min-height: 52px;
+  padding: 16px 16px 0;
+  color: var(--chat-foreground, var(--foreground));
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  resize: none;
+}
+
+.composer.composer-figma textarea::placeholder {
+  color: var(--chat-figma-placeholder);
+}
+
+.composer.composer-figma .composer-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  margin-top: auto;
+  padding: 0 16px 16px;
+  gap: 8px;
+}
+
+.composer.composer-figma .composer-plus-wrap {
+  position: relative;
+}
+
+.composer.composer-figma .composer-plus {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--chat-composer-plus-foreground);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.composer.composer-figma .composer-plus:hover,
+.composer.composer-figma .composer-plus[aria-expanded="true"] {
+  background: color-mix(in srgb, #000 6%, transparent);
+}
+
+.composer.composer-figma .composer-plus svg {
+  width: 16px;
+  height: 16px;
+}
+
+.composer-plus-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 166px;
+  padding: 10px;
+  border: 0.5px solid #dcdcdc;
+  border-radius: var(--radius-xl);
+  background: var(--chat-surface);
+  box-shadow: var(--chat-resource-menu-shadow);
+}
+
+.composer-plus-menu[hidden] {
+  display: none;
+}
+
+.composer-plus-menu > button[data-plus] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  width: 100%;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--chat-foreground, var(--foreground));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.composer-plus-menu > button[data-plus] > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.composer-plus-menu > button[data-plus]:hover,
+.composer-plus-menu > button[data-plus].is-on {
+  background: var(--chat-resource-menu-hover);
+}
+
+.composer-plus-ico {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.composer-plus-chev {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  opacity: 0.55;
+}
+
+.composer-plus-divider {
+  height: 1px;
+  margin: 2px 0;
+  background: var(--chat-resource-menu-divider);
+}
+
+.composer-plus-sub {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% + 4px);
+  z-index: 21;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 200px;
+  padding: 10px;
+  border: 0.5px solid #dcdcdc;
+  border-radius: var(--radius-xl);
+  background: var(--chat-surface);
+  box-shadow: var(--chat-resource-menu-shadow);
+}
+
+.composer-plus-sub[hidden] {
+  display: none;
+}
+
+.composer-plus-sub.is-resource {
+  width: 240px;
+  padding: 10px;
+  gap: 4px;
+}
+
+.composer-plus-sub.is-wide {
+  width: 280px;
+}
+
+.composer-plus-sub > button,
+.composer-plus-list > button,
+.composer-plus-panel-foot > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  width: 100%;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--chat-foreground, var(--foreground));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.composer-plus-sub > button:hover,
+.composer-plus-list > button:hover,
+.composer-plus-panel-foot > button:hover {
+  background: var(--chat-resource-menu-hover);
+}
+
+.composer-plus-search {
+  position: relative;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.composer-plus-search svg {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--chat-resource-menu-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.composer-plus-search input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px 0 34px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--chat-resource-menu-search);
+  color: var(--chat-foreground, var(--foreground));
+  font-size: 14px;
+  line-height: 22px;
+  outline: none;
+}
+
+.composer-plus-search input::placeholder {
+  color: var(--chat-resource-menu-muted);
+}
+
+.composer-plus-list {
+  display: flex;
+  max-height: 190px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+}
+
+.composer-plus-list > button > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.composer-plus-avatar {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 4px;
+  background: var(--tone, #3c6ee8);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.composer-plus-panel-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 0.5px solid var(--chat-resource-menu-divider);
+}
+
+.composer-plus-panel-foot svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+html.dark .composer-plus-menu,
+html.theme-dark .composer-plus-menu,
+html.dark .composer-plus-sub,
+html.theme-dark .composer-plus-sub {
+  border-color: var(--border);
+}
+
+html.dark .composer.composer-figma .composer-plus:hover,
+html.theme-dark .composer.composer-figma .composer-plus:hover,
+html.dark .composer.composer-figma .composer-plus[aria-expanded="true"],
+html.theme-dark .composer.composer-figma .composer-plus[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--color-white-1) 6%, transparent);
+}
+
+.composer.composer-figma .composer-send {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--chat-figma-send);
+  color: var(--color-white-1);
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.composer.composer-figma .composer-send svg {
+  width: 16px;
+  height: 16px;
+}
+
+.composer.composer-figma .composer-send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.composer.composer-figma .composer-send:hover:not(:disabled) {
+  background: var(--chat-figma-send-hover);
+}
+
+/* 助理首页加号容器也可挂二级菜单 */
+.home-plus {
+  position: relative;
+}
+
+.home-plus .composer-plus-menu {
+  z-index: 30;
+}

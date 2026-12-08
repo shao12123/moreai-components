@@ -146,7 +146,7 @@
           <div class="page-card-body">
             <span class="gallery-meta">基础 · Nav</span>
             <strong>导航项</strong>
-            <span>侧栏项：默认 / 悬停 / 选中 / 禁用。不要改成整条黑底或左边框。</span>
+            <span>默认 / 悬停 / 选中 / 禁用；分组与 `.nav-sub`；收起态 Tooltip + 历史/项目 `.sidebar-flyout`。不要改成整条黑底或左边框。</span>
           </div>
           <div class="page-card-actions">
             <a class="btn btn-outline btn-sm" href="foundations.html#nav">打开预览</a>
@@ -194,11 +194,31 @@
           <div class="page-card-body">
             <span class="gallery-meta">壳 · App shell</span>
             <strong>应用壳</strong>
-            <span>.app &gt; .sidebar + .main；展开 210 / 收起 50。禁止自造顶栏替掉侧栏。</span>
+            <span>.app &gt; .sidebar + 主区（首页 `.main` 落地底 / 对话内页 `.chat-workspace` Workbench 浮层）。展开 210 / 收起 64。禁止自造顶栏替掉侧栏。</span>
           </div>
           <div class="page-card-actions">
             <a class="btn btn-outline btn-sm" href="shell-app.html">打开预览</a>
             <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/shell.md">复制 Prompt</button>
+          </div>
+        </article>
+
+        <article class="page-card">
+          <a class="page-card-thumb cmp-thumb" href="shell-app.html">
+            <div class="cmp-thumb-stage cmp-thumb-shell" aria-hidden="true">
+              <div class="cmp-mini-app">
+                <div class="cmp-mini-side" style="width:18%"></div>
+                <div class="cmp-mini-main"></div>
+              </div>
+            </div>
+          </a>
+          <div class="page-card-body">
+            <span class="gallery-meta">壳 · Sidebar</span>
+            <strong>左侧工具栏</strong>
+            <span>折叠 210↔64、分组开合、个人中心；收起态普通项 Tooltip、历史/项目 hover 二级浮层。侧栏底色固定；右侧主区画布：助理首页落地洗光 vs 对话内页同款渐变+8px 浮层（见 shell-app 切换）。共用 css/shell.css + js/sidebar.js。</span>
+          </div>
+          <div class="page-card-actions">
+            <a class="btn btn-outline btn-sm" href="shell-app.html">打开预览</a>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-prompt="../prompts/components/sidebar.md">复制 Prompt</button>
           </div>
         </article>
       </div>
@@ -221,7 +241,7 @@
           <div class="page-card-body">
             <span class="gallery-meta">对话 · Conversation</span>
             <strong>对话列</strong>
-            <span>用户消息、思考、回复、操作栏、composer。每条 AI 输出上方要有头像 + MoreAI。</span>
+            <span>用户消息、思考、回复、操作栏、figma composer 与加号更多功能（含二级面板）。每条 AI 输出上方要有头像 + MoreAI。</span>
           </div>
           <div class="page-card-actions">
             <a class="btn btn-outline btn-sm" href="shell-conversation.html">打开预览</a>

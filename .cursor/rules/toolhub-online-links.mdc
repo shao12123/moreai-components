@@ -1,0 +1,21 @@
+---
+description: 本仓库收到线上项目链接时，默认用 ToolHub 查部署源码
+alwaysApply: true
+---
+
+# 线上链接默认走 ToolHub
+
+在本仓库工作期间，用户给出的 **MoreAI / 线上环境页面链接**（例如 `*.koudingvip.com/dashboard/...`），一律默认用 ToolHub 查看**当前环境部署源码**，不要只靠浏览器登录态截图或本地脏分支下结论。
+
+## 必做
+
+1. 用 ToolHub 解析链接（`parse-moreai-link` / `parse-project-link`），锁定 `environment`。
+2. 按 `toolhub-deployed-source`：对相关 App（对话 UI 通常是 `moreai-electron`）跑 `deployment_manifest.py --environment <env> --app <app> --allow-network --sync`。
+3. **只读** manifest 返回的 `source_dir`（`local_exact_clean` 或 `managed_tree_cache`）。`exact_clean_head=false` 时禁止拿用户本地工作区脏代码当线上。
+4. 结论写明：环境、App、SHA 前缀、`sha_source`、`source_mode`。
+
+## 不要
+
+- 不要用未登录的空白页截图代替源码结构。
+- 不要静默用本地 `moreai-electron` 未对齐部署的分支顶替线上。
+- 不要跳过 ToolHub 直接猜仓库路径，除非 ToolHub 阻断且已向用户说明降级原因。

@@ -13,19 +13,29 @@
 
 ```
 .app
-  .sidebar    ← 导航、用户区
-  .main       ← 唯一主区，占满侧栏以外宽度
+  .sidebar    ← 导航、用户区（底色固定：sidebar-canvas + sidebar-gradient）
+  主区二选一：
+    .main              ← 助理首页 / 普通产品页（落地底，顶满）
+    .chat-workspace    ← 对话内页（Workbench 画布 + 8px + .chat-pane-card）
 ```
 
-侧栏展开 210 / 收起 50（token）。新内容只进 `.main`，不要再切私造分栏替代壳。
+侧栏展开 210 / 收起 64（token `--sidebar-width-collapsed`）。折叠钮、个人中心菜单、收起态历史/项目 hover 浮层见 `prompts/components/sidebar.md`。新内容只进主区，不要再切私造分栏替代壳。
+
+### 主区画布双态
+
+- **助理 chat 首页**：`.main` > `.home`，白底 + 落地径向洗光；无浮层缝、无 pane card。
+- **对话内页**：`.chat-workspace` 使用与侧栏同款 `--sidebar-gradient`，`padding: 8px`，内嵌白底 `rounded-[24px]` 的 `.chat-pane-card`（可再开右侧舞台卡）。
+
+侧栏组件不随页面换色；按页面类型换主区画布。`catalog/shell-app.html` 可切换两种示意。
 
 ## 我要改成
 
-（写清：侧栏有哪些项、主区放什么）
+（写清：侧栏有哪些项、主区放什么、用落地底还是 Workbench 浮层）
 
 ## 硬约束
 
 1. 禁止去掉左侧导航自己做顶栏。
 2. 禁止在外壳上再切「对话列 + 产物列」以外的乱分栏（除非成品页已有既定主区）。
-3. `.kit-bar` 不是产品界面。
-4. 颜色只写 `var(--…)`。
+3. 禁止混用两种主区画布（首页不要套 Workbench 缝；对话内页不要用首页洗光顶满）。
+4. `.kit-bar` 不是产品界面。
+5. 颜色只写 `var(--…)`。

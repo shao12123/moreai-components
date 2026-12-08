@@ -306,7 +306,8 @@ img {
   height: 28px;
   flex: none;
   border-radius: var(--radius-pill);
-  background: var(--avatar-fallback) url("../assets/moreai-face.svg") center / cover no-repeat;
+  /* 形象同源 chatdemo AI形象优化气泡角色（裁掉 MoreAI 字） */
+  background: transparent url("../assets/moreai-face.png") center / contain no-repeat;
 }
 
 .avatar-lg {

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>对话内页 · MOREAI</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/shell.css">
+  <link rel="stylesheet" href="../../css/conversation.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+<symbol id="icon-AIzhushou" viewBox="0 0 1024 1024"><path d="M512 149.333333a42.666667 42.666667 0 1 1 0 85.333334H128V853.333333h768v-353.322666a42.666667 42.666667 0 1 1 85.333333 0V853.333333a85.333333 85.333333 0 0 1-85.333333 85.333334H128a85.333333 85.333333 0 0 1-85.333333-85.333334V234.666667a85.333333 85.333333 0 0 1 85.333333-85.333334h384z m145.664 289.834667a42.666667 42.666667 0 1 1 60.330667 60.330667l-60.330667 60.330666 60.330667 60.330667a42.666667 42.666667 0 0 1-60.330667 60.373333l-90.496-90.538666a42.666667 42.666667 0 0 1 0-60.330667l90.496-90.496zM341.333333 426.666667a42.666667 42.666667 0 0 1 42.666667 42.666666v170.666667a42.666667 42.666667 0 0 1-85.333333 0v-170.666667a42.666667 42.666667 0 0 1 42.666666-42.666666z m462.421334-368.853334c5.290667-20.181333 34.133333-20.181333 39.466666 0v0.085334c10.325333 39.722667 27.776 71.594667 52.309334 96.213333 24.448 24.490667 56.448 41.941333 96.213333 52.309333 20.224 5.290667 20.224 34.133333 0 39.466667-39.765333 10.325333-71.722667 27.776-96.213333 52.309333-24.448 24.490667-41.984 56.448-52.309334 96.213334-5.333333 20.224-34.133333 20.224-39.466666 0-10.368-39.765333-27.818667-71.722667-52.394667-96.213334-24.448-24.448-56.405333-41.984-96.213333-52.309333-20.181333-5.333333-20.181333-34.133333 0-39.466667 39.808-10.368 71.765333-27.818667 96.213333-52.394666 24.490667-24.448 42.026667-56.405333 52.394667-96.213334z"></path></symbol>
+<symbol id="icon-gaishu" viewBox="0 0 1024 1024"><path d="M384 490.666667a85.333333 85.333333 0 0 1 85.333333 85.333333V853.333333a85.333333 85.333333 0 0 1-85.333333 85.333334H170.666667a85.333333 85.333333 0 0 1-85.333334-85.333334v-277.333333a85.333333 85.333333 0 0 1 85.333334-85.333333h213.333333z m469.333333 128a85.333333 85.333333 0 0 1 85.333334 85.333333V853.333333a85.333333 85.333333 0 0 1-85.333334 85.333334h-213.333333a85.333333 85.333333 0 0 1-85.333333-85.333334v-149.333333a85.333333 85.333333 0 0 1 85.333333-85.333333h213.333333zM170.666667 853.333333h213.333333v-277.333333H170.666667V853.333333z m469.333333 0h213.333333v-149.333333h-213.333333V853.333333z m213.333333-768a85.333333 85.333333 0 0 1 85.333334 85.333334v277.333333a85.333333 85.333333 0 0 1-85.333334 85.333333h-213.333333a85.333333 85.333333 0 0 1-85.333333-85.333333V170.666667a85.333333 85.333333 0 0 1 85.333333-85.333334h213.333333z m-213.333333 362.666667h213.333333V170.666667h-213.333333v277.333333zM384 85.333333a85.333333 85.333333 0 0 1 85.333333 85.333334v149.333333a85.333333 85.333333 0 0 1-85.333333 85.333333H170.666667a85.333333 85.333333 0 0 1-85.333334-85.333333V170.666667a85.333333 85.333333 0 0 1 85.333334-85.333334h213.333333zM170.666667 320h213.333333V170.666667H170.666667v149.333333z"></path></symbol>
+<symbol id="icon-renwuliebiao" viewBox="0 0 1024 1024"><path d="M268.501333 716.501333a42.666667 42.666667 0 1 1 60.330667 60.330667l-128 128a42.666667 42.666667 0 0 1-60.330667 0l-64-64a42.666667 42.666667 0 1 1 60.330667-60.330667l33.834667 33.834667 97.834666-97.834667zM917.333333 768a42.666667 42.666667 0 0 1 0 85.333333h-469.333333a42.666667 42.666667 0 0 1 0-85.333333h469.333333zM268.501333 417.834667a42.666667 42.666667 0 1 1 60.330667 60.330666l-128 128a42.666667 42.666667 0 0 1-60.330667 0l-64-64a42.666667 42.666667 0 1 1 60.330667-60.330666l33.834667 33.834666 97.834666-97.834666zM917.333333 469.333333a42.666667 42.666667 0 0 1 0 85.333334h-469.333333a42.666667 42.666667 0 0 1 0-85.333334h469.333333zM268.501333 119.168a42.666667 42.666667 0 1 1 60.330667 60.330667l-128 128a42.666667 42.666667 0 0 1-60.330667 0l-64-64a42.666667 42.666667 0 1 1 60.330667-60.330667L170.666667 217.002667l97.834666-97.834667zM917.333333 170.666667a42.666667 42.666667 0 0 1 0 85.333333h-469.333333a42.666667 42.666667 0 0 1 0-85.333333h469.333333z"></path></symbol>
+<symbol id="icon-xiaoxi" viewBox="0 0 1024 1024"><path d="M767.957333 85.333333a42.666667 42.666667 0 0 1 42.666667 42.666667v298.666667h128a42.666667 42.666667 0 0 1 42.666667 42.666666v341.333334a42.666667 42.666667 0 0 1-42.666667 42.666666h-89.002667l-51.498666 51.498667a42.666667 42.666667 0 0 1-60.330667 0L686.293333 853.333333h-217.002666a42.666667 42.666667 0 0 1-42.666667-42.666666v-128H380.288l-72.832 72.832a42.666667 42.666667 0 0 1-60.330667 0L174.293333 682.666667H85.290667a42.666667 42.666667 0 0 1-42.666667-42.666667V128a42.666667 42.666667 0 0 1 42.666667-42.666667h682.666666z m42.666667 554.666667a42.282667 42.282667 0 0 1-22.272 37.546667 42.581333 42.581333 0 0 1-20.394667 5.12h-256v85.333333h192a42.666667 42.666667 0 0 1 30.165334 12.501333l33.834666 33.834667 33.834667-33.834667 3.114667-2.816c7.594667-6.229333 17.152-9.685333 27.050666-9.685333h64v-256h-85.333333v128z m-682.666667-42.666667h64a42.666667 42.666667 0 0 1 30.165334 12.501334L277.333333 665.002667l55.168-55.168 3.114667-2.816A42.666667 42.666667 0 0 1 362.666667 597.333333h362.666666V170.666667h-597.333333v426.666666z m149.418667-256a42.666667 42.666667 0 0 1 0 85.333334h-21.333333a42.666667 42.666667 0 1 1 0-85.333334h21.333333z m149.248 0a42.666667 42.666667 0 0 1 0 85.333334h-21.333333a42.666667 42.666667 0 0 1 0-85.333334h21.333333zM576 341.333333a42.666667 42.666667 0 1 1 0 85.333334H554.666667a42.666667 42.666667 0 1 1 0-85.333334h21.333333z"></path></symbol>
+<symbol id="icon-shijian1" viewBox="0 0 1024 1024"><path d="M512 42.666667c259.2 0 469.333333 210.133333 469.333333 469.333333s-210.133333 469.333333-469.333333 469.333333S42.666667 771.2 42.666667 512 252.8 42.666667 512 42.666667z m0 85.333333a384 384 0 1 0 0 768 384 384 0 0 0 0-768z m0.213333 85.333333a42.666667 42.666667 0 0 1 42.666667 42.666667l-0.042667 213.546667H768a42.666667 42.666667 0 0 1 0 85.333333h-255.829333a42.709333 42.709333 0 0 1-42.666667-42.709333V256a42.666667 42.666667 0 0 1 42.666667-42.666667z"></path></symbol>
+<symbol id="icon-shipin" viewBox="0 0 1024 1024"><path d="M128 213.333333v597.333334h597.333333v-170.666667a42.666667 42.666667 0 0 1 68.266667-34.133333L896 682.666667V362.624l-102.4 76.8A42.666667 42.666667 0 0 1 725.333333 405.333333V213.333333H128z m682.666667 106.666667l102.4-76.8a42.666667 42.666667 0 0 1 68.266666 34.133333V768a42.666667 42.666667 0 0 1-68.266666 34.133333L810.666667 725.290667V810.666667a85.333333 85.333333 0 0 1-85.333334 85.333333H128a85.333333 85.333333 0 0 1-85.333333-85.333333V213.333333a85.333333 85.333333 0 0 1 85.333333-85.333333h597.333333a85.333333 85.333333 0 0 1 85.333334 85.333333v106.666667z"></path></symbol>
+<symbol id="icon-rili" viewBox="0 0 1024 1024"><path d="M682.666667 42.666667a42.666667 42.666667 0 0 1 42.666666 42.666666v21.333334h149.333334a85.333333 85.333333 0 0 1 85.333333 85.333333V853.333333a85.333333 85.333333 0 0 1-85.333333 85.333334h-725.333334a85.333333 85.333333 0 0 1-85.333333-85.333334V192a85.333333 85.333333 0 0 1 85.333333-85.333333H298.666667V85.333333a42.666667 42.666667 0 0 1 85.333333 0v21.333334h256V85.333333a42.666667 42.666667 0 0 1 42.666667-42.666666zM149.333333 853.333333h725.333334v-405.333333h-725.333334V853.333333z m0-490.666666h725.333334v-170.666667H725.333333V256a42.666667 42.666667 0 1 1-85.333333 0V192H384V256a42.666667 42.666667 0 0 1-85.333333 0V192H149.333333v170.666667z"></path></symbol>
+<symbol id="icon-wenjian2" viewBox="0 0 1024 1024"><path d="M648.362667 43.477333c8.192 1.621333 15.786667 5.717333 21.802666 11.733334l213.376 213.248c8.021333 8.021333 12.501333 18.944 12.501334 30.250666v597.248A85.418667 85.418667 0 0 1 810.666667 981.333333H213.290667a85.333333 85.333333 0 0 1-85.248-85.376v-768c0-47.104 38.144-85.248 85.248-85.248h426.752l8.32 0.768zM213.333333 895.957333H810.666667V316.330667L622.293333 128H213.290667v768z m469.418667-341.248a42.666667 42.666667 0 0 1 0 85.248H341.333333a42.581333 42.581333 0 1 1 0-85.248h341.376z m0-170.666666a42.666667 42.666667 0 0 1 0 85.248H341.333333a42.581333 42.581333 0 1 1 0-85.248h341.376z"></path></symbol>
+<symbol id="icon-wendang" viewBox="0 0 1024 1024"><path d="M597.333333 42.666667l1.706667 0.042666a145.066667 145.066667 0 0 1 101.162667 42.581334l153.002666 153.002666 4.949334 5.162667A145.066667 145.066667 0 0 1 896 341.333333v512a128 128 0 0 1-128 128H256a128 128 0 0 1-128-128V170.666667a128 128 0 0 1 128-128h341.333333zM256 128a42.666667 42.666667 0 0 0-42.666667 42.666667v682.666666a42.666667 42.666667 0 0 0 42.666667 42.666667h512a42.666667 42.666667 0 0 0 42.666667-42.666667V384h-170.666667a85.333333 85.333333 0 0 1-85.333333-85.333333V128H256z m426.666667 554.666667a42.666667 42.666667 0 1 1 0 85.333333H341.333333a42.666667 42.666667 0 1 1 0-85.333333h341.333334z m0-170.666667a42.666667 42.666667 0 1 1 0 85.333333H341.333333a42.666667 42.666667 0 1 1 0-85.333333h341.333334z m-256-170.666667a42.666667 42.666667 0 1 1 0 85.333334H341.333333a42.666667 42.666667 0 0 1 0-85.333334h85.333334z m213.333333-42.666666h152.917333L640 145.749333V298.666667z"></path></symbol>
+<symbol id="icon-xia" viewBox="0 0 1024 1024"><path d="M737.834667 353.834667a42.666667 42.666667 0 1 1 60.330666 60.330666l-256 256a42.666667 42.666667 0 0 1-60.330666 0l-256-256a42.666667 42.666667 0 1 1 60.330666-60.330666L512 579.669333l225.834667-225.834666z"></path></symbol>
+<symbol id="icon-xiazai" viewBox="0 0 1024 1024"><path d="M512.170667 213.333333a42.666667 42.666667 0 0 1 42.666666 42.666667v408.832l183.04-182.997333a42.666667 42.666667 0 1 1 60.288 60.330666l-256 256a42.666667 42.666667 0 0 1-60.330666 0l-256-256a42.666667 42.666667 0 1 1 60.330666-60.330666l183.338667 183.338666V256a42.666667 42.666667 0 0 1 42.666667-42.666667zM170.666667 810.666667a42.666667 42.666667 0 0 1 42.666666-42.666667h597.333334a42.666667 42.666667 0 1 1 0 85.333333H213.333333a42.666667 42.666667 0 0 1-42.666666-42.666666z"></path></symbol>
+<!-- iconfont 项目 5245901（tip 内嵌 source） -->
+<symbol id="icon-fuzhi" viewBox="0 0 1024 1024"><path d="M857.344 64A102.656 102.656 0 0 1 960 166.656v520.021333a102.656 102.656 0 0 1-102.656 102.656H789.333333v68.010667a102.656 102.656 0 0 1-102.656 102.656H166.656A102.656 102.656 0 0 1 64 857.344V337.322667A102.656 102.656 0 0 1 166.656 234.666667H234.666667V166.656A102.656 102.656 0 0 1 337.322667 64h520.021333z m-690.688 256a17.322667 17.322667 0 0 0-17.322667 17.322667v520.021333c0 9.557333 7.765333 17.322667 17.322667 17.322667h520.021333a17.322667 17.322667 0 0 0 17.322667-17.322667V337.322667a17.322667 17.322667 0 0 0-17.322667-17.322667H166.656z m170.666667-170.666667a17.322667 17.322667 0 0 0-17.322667 17.322667V234.666667h366.677333A102.656 102.656 0 0 1 789.333333 337.322667V704h68.010667a17.322667 17.322667 0 0 0 17.322667-17.322667V166.656a17.322667 17.322667 0 0 0-17.322667-17.322667H337.322667z"></path></symbol>
+<symbol id="icon-shuaxin" viewBox="0 0 1024 1024"><path d="M127.957333 874.496v-192a42.666667 42.666667 0 0 1 42.666667-42.666667h173.568a42.666667 42.666667 0 0 1 0 85.333334H257.92c9.642667 10.453333 20.48 21.504 32.597333 32.426666C345.301333 807.381333 420.821333 853.333333 512 853.333333c188.416 0 341.333333-152.917333 341.333333-341.333333a42.666667 42.666667 0 1 1 85.333334 0c0 235.52-191.146667 426.666667-426.666667 426.666667-120.789333 0-215.936-60.8-278.826667-117.845334a587.946667 587.946667 0 0 1-19.882666-18.944v72.618667a42.666667 42.666667 0 0 1-85.333334 0zM85.333333 512A425.813333 425.813333 0 0 1 512 85.333333c140.714667 0 246.058667 58.88 315.392 116.650667 9.258667 7.765333 17.92 15.488 25.941333 23.082667V149.504a42.666667 42.666667 0 0 1 85.333334 0v192a42.666667 42.666667 0 0 1-42.666667 42.666667h-170.496a42.666667 42.666667 0 0 1 0-85.333334h81.152a473.514667 473.514667 0 0 0-33.962667-31.317333C714.026667 218.581333 627.370667 170.666667 512 170.666667c-189.866667 0-341.333333 152.832-341.333333 341.333333a42.666667 42.666667 0 1 1-85.333334 0z"></path></symbol>
+<symbol id="icon-fenxiang" viewBox="0 0 1024 1024"><path d="M896 768a42.666667 42.666667 0 0 1 42.666667 42.666667v85.333333l-0.213334 4.394667A42.666667 42.666667 0 0 1 896 938.666667H128a42.666667 42.666667 0 0 1-42.666667-42.666667v-85.333333a42.666667 42.666667 0 1 1 85.333334 0v42.666666h682.666666v-42.666666a42.666667 42.666667 0 0 1 42.666667-42.666667zM609.834667 97.834667a42.666667 42.666667 0 0 1 60.330666 0l213.333334 213.333333a42.837333 42.837333 0 0 1 10.666666 17.664l0.64 2.645333c0.725333 3.157333 1.194667 6.442667 1.194667 9.856 0 3.541333-0.512 6.954667-1.322667 10.24l-0.554666 2.176a42.282667 42.282667 0 0 1-7.04 13.525334 43.093333 43.093333 0 0 1-3.584 4.266666l-213.333334 213.333334a42.666667 42.666667 0 1 1-60.330666-60.373334l139.008-139.050666c-165.674667 4.906667-302.848 22.784-402.474667 62.208-59.221333 23.466667-102.613333 53.546667-131.242667 90.709333C186.965333 574.976 170.666667 621.525333 170.666667 682.666667a42.666667 42.666667 0 0 1-85.333334 0c0-77.482667 21.077333-142.976 62.208-196.352 40.704-52.864 98.645333-90.752 167.424-117.973334 114.090667-45.184 264.96-63.530667 436.736-68.266666l-141.866666-141.909334a42.666667 42.666667 0 0 1 0-60.330666z"></path></symbol>
+<symbol id="icon-bianji" viewBox="0 0 1024 1024"><path d="M917.333333 853.333333a42.666667 42.666667 0 0 1 0 85.333334h-768a42.666667 42.666667 0 1 1 0-85.333334h768zM615.808 128a85.376 85.376 0 0 1 120.746667 0L832 223.573333a85.333333 85.333333 0 0 1 0 120.661334l-398.592 398.762666A85.333333 85.333333 0 0 1 373.077333 768H277.333333a85.333333 85.333333 0 0 1-85.333333-85.333333v-95.018667a85.333333 85.333333 0 0 1 24.96-60.288L615.808 128zM277.333333 587.690667V682.666667h95.744l398.592-398.762667-95.488-95.573333-398.848 399.36z"></path></symbol>
+<symbol id="icon-wendang-PPT" viewBox="0 0 1024 1024"><path d="M938.666667 128a42.666667 42.666667 0 1 1 0 85.333333h-42.666667v426.666667a128 128 0 0 1-128 128h-153.002667l97.834667 97.834667a42.666667 42.666667 0 1 1-60.330667 60.330666L512 785.664l-140.501333 140.501333a42.666667 42.666667 0 1 1-60.330667-60.330666L409.002667 768H256a128 128 0 0 1-128-128V213.333333H85.333333a42.666667 42.666667 0 0 1 0-85.333333h853.333334zM213.333333 640a42.666667 42.666667 0 0 0 42.666667 42.666667h512a42.666667 42.666667 0 0 0 42.666667-42.666667V213.333333H213.333333v426.666667z"></path></symbol>
+<!-- Figma 35:2386 线性赞/踩 -->
+<symbol id="icon-zan" viewBox="0 0 16 16"><path d="M7.76823 1C8.30709 1 8.82404 1.21408 9.20508 1.59505C9.59646 1.98641 9.83682 2.50384 9.88281 3.05534L9.91341 3.42318C9.97558 4.16874 9.92147 4.91945 9.75326 5.64844L9.67188 6H13.1191C14.0034 6 14.6428 6.84501 14.4023 7.69596L12.6126 14.0293C12.4503 14.6035 11.9261 15 11.3294 15H2.66732C1.93094 15 1.33398 14.4031 1.33398 13.6667V7.0625C1.33398 6.57469 1.60034 6.1256 2.02865 5.89193L4.2487 4.68099C4.85599 4.34964 5.35673 3.85276 5.69271 3.24805L6.57878 1.65299C6.8027 1.24989 7.22771 1 7.6888 1H7.76823ZM2.66732 13.6667H11.3294L13.1198 7.33333H9.29232C8.62915 7.33333 8.13811 6.7164 8.28711 6.07031L8.45378 5.34896C8.59099 4.75441 8.63533 4.14189 8.58464 3.53385L8.55404 3.16602C8.53422 2.92877 8.43069 2.70607 8.26237 2.53776C8.13137 2.40683 7.95345 2.33333 7.76823 2.33333H7.72591L6.85872 3.89518C6.40004 4.72086 5.71587 5.39928 4.88672 5.85156L2.66732 7.0625V13.6667Z" fill="currentColor"/></symbol>
+<symbol id="icon-cai" viewBox="0 0 16 16"><path d="M11.3294 1C11.9261 1 12.4503 1.39647 12.6126 1.9707L14.4023 8.30404C14.6428 9.15499 14.0034 10 13.1191 10H9.67188L9.75326 10.3516C9.92147 11.0806 9.97558 11.8313 9.91341 12.5768L9.88281 12.9447C9.83681 13.4962 9.59643 14.0136 9.20508 14.4049C8.82403 14.7859 8.30708 15 7.76823 15H7.6888C7.22769 15 6.80269 14.75 6.57878 14.347L5.69271 12.752C5.35673 12.1472 4.85599 11.6504 4.2487 11.319L2.02865 10.1081C1.60034 9.8744 1.33398 9.42531 1.33398 8.9375V2.33333C1.33398 1.59695 1.93094 1 2.66732 1H11.3294ZM2.66732 8.9375L4.88672 10.1484C5.71587 10.6007 6.40004 11.2791 6.85872 12.1048L7.72591 13.6667H7.76823C7.95346 13.6667 8.13137 13.5932 8.26237 13.4622C8.43072 13.2939 8.53422 13.0712 8.55404 12.834L8.58464 12.4661C8.63533 11.8581 8.59099 11.2456 8.45378 10.651L8.28711 9.92969C8.13811 9.2836 8.62915 8.66667 9.29232 8.66667H13.1198L11.3294 2.33333H2.66732V8.9375Z" fill="currentColor"/></symbol>
+</svg>
+
+  <div class="app">
+    <aside class="sidebar is-collapsed" data-sidebar data-state="collapsed">
+      <div class="sidebar-org">
+        <button type="button" class="sidebar-org-main" aria-label="组织">
+          <span class="sidebar-mark" aria-hidden="true">a</span>
+          <strong class="sidebar-org-name">aqua空间</strong>
+        </button>
+        <button type="button" class="sidebar-toggle" data-sidebar-collapse aria-label="收起侧栏" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+        <button type="button" class="sidebar-expand" data-sidebar-expand aria-label="展开侧栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M14 10l3 2-3 2"/></svg>
+        </button>
+      </div>
+      <nav aria-label="主导航">
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-AIzhushou"></use></svg><span class="nav-text">Chat</span></button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-gaishu"></use></svg><span class="nav-text">仪表盘</span></button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-renwuliebiao"></use></svg><span class="nav-text">我的任务</span></button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-xiaoxi"></use></svg><span class="nav-text">消息通知</span><svg class="nav-glyph nav-chevron" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-xia"></use></svg></button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-shijian1"></use></svg><span class="nav-text">定时任务</span></button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-shipin"></use></svg><span class="nav-text">会议</span></button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-rili"></use></svg><span class="nav-text">日历</span></button>
+        <button type="button" class="nav-item"><svg class="nav-glyph" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-wenjian2"></use></svg><span class="nav-text">云文档</span></button>
+        <button type="button" class="nav-item"><svg class="nav-glyph nav-stroke" viewBox="0 0 14 14" aria-hidden="true"><ellipse cx="7" cy="3.5" rx="5.25" ry="1.75" stroke-width="1.17"/><path d="M1.75 3.5V10.5C1.75 11.47 4.1 12.25 7 12.25S12.25 11.47 12.25 10.5V3.5" stroke-width="1.17" stroke-linecap="round"/><path d="M1.75 7C1.75 7.97 4.1 8.75 7 8.75S12.25 7.97 12.25 7" stroke-width="1.17" stroke-linecap="round"/></svg><span class="nav-text">数据库</span></button>
+        <button type="button" class="nav-item"><svg class="nav-glyph nav-stroke" viewBox="0 0 14 14" aria-hidden="true"><path d="M11.68 6.42V12.25H2.34V6.42" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.7 4.02C1.26 5.17 2.12 6.42 3.36 6.42c.96 0 1.75-.78 1.75-1.75 0 .97.79 1.75 1.75 1.75h.3c.96 0 1.75-.78 1.75-1.75 0 .97.79 1.75 1.75 1.75 1.24 0 2.1-1.24 1.66-2.4L11.44 1.75H2.58L1.7 4.02Z" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-text">应用&amp;资源</span><svg class="nav-glyph nav-chevron" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-xia"></use></svg></button>
+        <button type="button" class="nav-item nav-collapsed-only" data-collapsed-flyout="history" aria-label="对话历史"><svg class="nav-glyph nav-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-width="1.75"/></svg></button>
+        <button type="button" class="nav-item nav-collapsed-only" data-collapsed-flyout="projects" aria-label="项目列表"><svg class="nav-glyph nav-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" stroke-width="1.75"/></svg></button>
+        <div class="nav-group" data-nav-group data-flyout-source="history">
+          <button type="button" class="nav-label" data-nav-group-toggle>对话历史(2)<svg class="nav-glyph nav-chevron is-open" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-xia"></use></svg></button>
+          <div class="nav-group-body">
+            <button type="button" class="nav-item nav-sub is-active"><span class="nav-text">历史消息 1</span></button>
+            <button type="button" class="nav-item nav-sub"><span class="nav-text">历史消息 2</span></button>
+          </div>
+        </div>
+        <div class="nav-group" data-nav-group data-flyout-source="projects">
+          <button type="button" class="nav-label" data-nav-group-toggle>项目列表(2)<svg class="nav-glyph nav-chevron is-open" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-xia"></use></svg></button>
+          <div class="nav-group-body">
+            <button type="button" class="nav-item nav-sub"><span class="nav-text">UI测试</span></button>
+            <button type="button" class="nav-item nav-sub"><span class="nav-text">俄罗斯方块在线对战</span></button>
+          </div>
+        </div>
+      </nav>
+      <div class="home-upgrade-wrap">
+        <span class="home-upgrade-glow" aria-hidden="true"></span>
+        <button type="button" class="home-upgrade">
+          <span>升级到 Pro</span>
+          <span class="home-upgrade-art" aria-hidden="true">
+            <img class="lg" src="assets/upgrade-spark.svg" alt="">
+            <img class="sm" src="assets/upgrade-spark-sm.svg" alt="">
+          </span>
+        </button>
+      </div>
+      <div class="sidebar-user" data-user-menu>
+        <button type="button" class="sidebar-user-trigger" data-user-menu-trigger aria-expanded="false" aria-haspopup="menu">
+          <span class="sidebar-user-avatar" aria-hidden="true"><img class="is-light" src="../../assets/sidebar-user-avatar-icon.svg" alt="" width="14" height="14"><img class="is-dark" src="../../assets/sidebar-user-avatar-icon-dark.svg" alt="" width="14" height="14"></span>
+          <span class="sidebar-user-meta"><b class="text-titleSmall">Tourists</b></span>
+          <svg class="sidebar-user-chevron" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-xia"></use></svg>
+        </button>
+        <div class="user-menu" role="menu" aria-label="个人中心">
+          <div class="user-menu-head">
+            <span class="sidebar-user-avatar is-menu" aria-hidden="true"><img class="is-light" src="../../assets/sidebar-user-avatar-icon.svg" alt="" width="16" height="16"><img class="is-dark" src="../../assets/sidebar-user-avatar-icon-dark.svg" alt="" width="16" height="16"></span>
+            <span class="user-menu-name">Tourists</span>
+          </div>
+          <div class="user-menu-plan">
+            <div class="user-menu-stats">
+              <div class="user-menu-stat"><span>套餐</span><strong>体验版</strong></div>
+              <div class="user-menu-stat"><span>积分余额</span><strong>99999</strong></div>
+            </div>
+            <div class="user-menu-actions">
+              <button type="button" class="user-menu-cta is-upgrade">升级套餐</button>
+              <button type="button" class="user-menu-cta is-buy">购买积分</button>
+            </div>
+          </div>
+          <div class="user-menu-list">
+            <button type="button" class="user-menu-item" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.1.7.7 1.2 1.5 1.3H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>系统设置</span></button>
+            <button type="button" class="user-menu-item" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg><span>AI 日志</span></button>
+            <div class="user-menu-item" data-user-submenu role="menuitem" tabindex="0" aria-haspopup="menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>
+              <span>语言切换</span>
+              <span class="user-menu-item-meta"><span data-menu-label>简体中文</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+              <div class="user-menu-sub" role="menu">
+                <button type="button" class="user-menu-sub-item is-on" data-menu-value="简体中文">简体中文<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+                <button type="button" class="user-menu-sub-item" data-menu-value="English">English</button>
+              </div>
+            </div>
+            <div class="user-menu-item" data-user-submenu role="menuitem" tabindex="0" aria-haspopup="menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg>
+              <span>外观模式</span>
+              <span class="user-menu-item-meta"><span data-menu-label>浅色模式</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+              <div class="user-menu-sub" role="menu">
+                <button type="button" class="user-menu-sub-item is-on" data-menu-value="浅色模式">浅色模式<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
+                <button type="button" class="user-menu-sub-item" data-menu-value="深色模式">深色模式</button>
+                <button type="button" class="user-menu-sub-item" data-menu-value="跟随系统">跟随系统</button>
+              </div>
+            </div>
+            <div class="user-menu-divider" aria-hidden="true"></div>
+            <button type="button" class="user-menu-item" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>退出</span></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="chat-workspace">
+    <div class="chat-stage" data-chat-stage>
+    <div class="chat-stage-split" data-stage-split data-open="false">
+    <main class="main main-fill chat-main chat-pane-card">
+      <header class="chat-head">
+        <h1>Create a theme PowerPoint based on the public information this year.</h1>
+        <button type="button" class="chat-open-panel" data-open-stage aria-label="Open side panel" title="Open side panel">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11.375 1.167c.805 0 1.458.653 1.458 1.458v8.75c0 .805-.653 1.458-1.458 1.458h-8.75c-.805 0-1.458-.653-1.458-1.458v-8.75c0-.805.653-1.458 1.458-1.458h8.75ZM2.625 2.333a.292.292 0 0 0-.292.292v8.75c0 .161.131.292.292.292h8.75a.292.292 0 0 0 .292-.292v-8.75a.292.292 0 0 0-.292-.292h-8.75ZM9.917 3.5c.322 0 .583.261.583.583v5.834a.583.583 0 1 1-1.167 0V4.083c0-.322.261-.583.583-.583Z" fill="currentColor"/></svg>
+        </button>
+      </header>
+      <section class="conversation" aria-label="Conversation">
+        <div class="messages">
+          <div class="messages-inner">
+            <div class="user-turn">
+              <div class="user-msg">Create a theme PowerPoint based on the public information this year.</div>
+              <div class="user-meta">
+                <time datetime="2025-12-02T16:35">Dec 2, 16:35</time>
+                <div class="user-meta-btns">
+                  <button type="button" class="turn-icon-btn" aria-label="Copy" title="Copy">
+                    <svg class="turn-glyph" viewBox="0 0 1024 1024" width="14" height="14" aria-hidden="true"><use href="#icon-fuzhi"></use></svg>
+                  </button>
+                  <button type="button" class="turn-icon-btn" aria-label="Edit" title="Edit">
+                    <svg class="turn-glyph" viewBox="0 0 1024 1024" width="14" height="14" aria-hidden="true"><use href="#icon-bianji"></use></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="think paper-think done open" data-think>
+              <div class="think-row">
+                <span class="ai-face" data-scheme="2" data-state="idle" aria-hidden="true">
+                  <span class="ai-face-rig">
+                    <span class="ai-face-art">
+                      <svg class="ai-face-orb" viewBox="28 27.5 104 104" width="50.0452" height="50.0452" aria-hidden="true">
+                        <g filter="url(#ai-blob-shade)">
+                          <path d="M80 45.125C84.9976 39.4588 92.4898 36.3704 100.263 37.1064C110.226 38.0499 118.558 45.0772 121.169 54.7383L131.169 91.7383C134.627 104.534 127.057 117.711 114.262 121.169C107.018 123.127 99.6536 121.549 93.998 117.491C89.9933 120.367 85.1229 122 80 122C74.8769 122 70.0058 120.367 66.001 117.491C60.3456 121.549 52.9815 123.127 45.7383 121.169C32.9426 117.711 25.3728 104.534 28.8311 91.7383L38.8311 54.7383L38.958 54.2871C41.7034 44.859 49.9299 38.0352 59.7373 37.1064C67.5102 36.3704 75.0024 39.4588 80 45.125Z" fill="#8479FF"></path>
+                        </g>
+                      </svg>
+                      <span class="ai-blink">
+                        <span class="ai-sclera">
+                          <svg class="ai-blob-eyes" viewBox="28 27.5 104 104" width="50.0452" height="50.0452" aria-hidden="true">
+                            <ellipse cx="65" cy="76" rx="12" ry="14" fill="#F7F7F8"></ellipse>
+                            <ellipse cx="95" cy="76" rx="12" ry="14" fill="#F7F7F8"></ellipse>
+                          </svg>
+                        </span>
+                        <span class="ai-pupil">
+                          <svg class="ai-blob-eyes" viewBox="28 27.5 104 104" width="50.0452" height="50.0452" aria-hidden="true">
+                            <ellipse cx="65" cy="76" rx="6" ry="7" fill="#1C1B24"></ellipse>
+                            <ellipse cx="95" cy="76" rx="6" ry="7" fill="#1C1B24"></ellipse>
+                          </svg>
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <span class="think-name">MoreAI</span>
+              </div>
+              <button type="button" class="think-head" aria-expanded="true" data-think-toggle>
+                <span class="think-status"><b>Thought</b><span>2m 12s</span><svg class="think-chevron" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-xia"></use></svg></span>
+              </button>
+              <div class="think-body">
+                <ul class="think-steps">
+                  <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Read role tools</span><p class="think-step-n">Load tools allowed for the current role.</p></div></li>
+                  <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Create delivery target</span><p class="think-step-n">Create the output target for this deck. The file is ready after final assembly.</p></div></li>
+                  <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Prepare PPT and analyze the request</span><p class="think-step-n">Organize theme, audience, and page structure for full-page generation.</p></div></li>
+                  <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Load slide skill</span><p class="think-step-n">Load the full-page image skill, then generate and bind pages.</p></div></li>
+                  <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Parse attachment</span><p class="think-step-n">Read materials from the first attachment.</p></div></li>
+                  <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Parse attachment</span><p class="think-step-n">Read another attachment to fill in needed facts.</p></div></li>
+                  <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Load skill resources</span><p class="think-step-n">Read layout and validation notes.</p></div></li>
+                  <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Load skill resources</span><p class="think-step-n">Read the binding script and confirm how each page image is placed.</p></div></li>
+                  <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Write text file</span><p class="think-step-n">Write the slide list, validate it, then generate images.</p></div></li>
+                  <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Generate slide images</span><p class="think-step-n">Generate all missing pages from the list — 10 pages total.</p>
+                    <div class="think-thumbs-wrap" data-thumbs-wrap>
+                      <div class="think-thumbs-viewport"><div class="think-thumbs-shell"><div class="think-thumbs-head">
+                        <button type="button" class="think-thumb" data-thumb-index="0" data-thumb-src="./assets/thinking/ppt-thumb.png" data-thumb-name="Cover.png" aria-label="View Cover.png" aria-pressed="false"><img src="./assets/thinking/ppt-thumb.png" alt=""></button>
+                        <button type="button" class="think-thumb" data-thumb-index="1" data-thumb-src="./assets/thinking/ppt-thumb.png" data-thumb-name="Page 2.png" aria-label="View Page 2.png" aria-pressed="false"><img src="./assets/thinking/ppt-thumb.png" alt=""></button>
+                        <button type="button" class="think-thumb" data-thumb-index="2" data-thumb-src="./assets/thinking/ppt-thumb.png" data-thumb-name="Page 3.png" aria-label="View Page 3.png" aria-pressed="false"><img src="./assets/thinking/ppt-thumb.png" alt=""></button>
+                        <span class="think-thumb is-failed" role="img" aria-label="Image generation failed"><svg class="think-fail-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18.19 12.9765C18.8194 12.97 19.4439 13.0885 20.0273 13.3249C20.6106 13.5613 21.1414 13.911 21.5887 14.3538C22.0361 14.7966 22.3913 15.3237 22.6336 15.9046C22.876 16.4856 23.0008 17.1088 23.0008 17.7382C23.0008 18.3677 22.876 18.9909 22.6336 19.5719C22.3913 20.1528 22.0361 20.6799 21.5887 21.1227C21.1414 21.5655 20.6106 21.9152 20.0273 22.1516C19.4439 22.388 18.8194 22.5064 18.19 22.5C16.9356 22.4871 15.7369 21.9798 14.8543 21.0882C13.9718 20.1966 13.4768 18.9928 13.4768 17.7382C13.4768 16.4837 13.9718 15.2799 14.8543 14.3883C15.7369 13.4967 16.9356 12.9894 18.19 12.9765ZM16.286 2.5C17.2965 2.5 18.2656 2.90141 18.9801 3.61592C19.6946 4.33044 20.096 5.29953 20.096 6.31V12.35C19.4842 12.1336 18.8399 12.0232 18.191 12.0235V6.31C18.191 5.80476 17.9903 5.32022 17.633 4.96296C17.2758 4.6057 16.7912 4.405 16.286 4.405H4.8575C4.35226 4.405 3.86772 4.6057 3.51046 4.96296C3.1532 5.32022 2.9525 5.80476 2.9525 6.31V17.7385C2.9525 18.2437 3.1532 18.7283 3.51046 19.0855C3.86772 19.4428 4.35226 19.6435 4.8575 19.6435H12.8025C13.0512 20.3462 13.4351 20.9933 13.9325 21.5485H4.857C4.35666 21.5485 3.86122 21.45 3.39897 21.2585C2.93672 21.067 2.51671 20.7864 2.16292 20.4326C1.80913 20.0788 1.52849 19.6588 1.33702 19.1965C1.14555 18.7343 1.047 18.2388 1.047 17.7385V6.31C1.047 5.80958 1.14558 5.31406 1.33711 4.85175C1.52864 4.38943 1.80938 3.96937 2.16327 3.61557C2.51717 3.26177 2.9373 2.98114 3.39967 2.78973C3.86203 2.59832 4.35758 2.49987 4.858 2.5H16.286ZM19.975 15.595C19.9279 15.595 19.8813 15.6043 19.8378 15.6223C19.7943 15.6403 19.7548 15.6667 19.7215 15.7L18.191 17.235L16.66 15.7C16.5928 15.6329 16.5016 15.5953 16.4066 15.5954C16.3117 15.5954 16.2206 15.6333 16.1535 15.7005C16.0864 15.7677 16.0488 15.8589 16.0488 15.9539C16.0489 16.0488 16.0868 16.1399 16.154 16.207L17.688 17.738L16.154 19.269C16.1122 19.3106 16.0814 19.3618 16.0642 19.4182C16.047 19.4745 16.044 19.5343 16.0555 19.5921C16.067 19.6499 16.0926 19.704 16.13 19.7495C16.1674 19.795 16.2155 19.8306 16.27 19.853C16.3135 19.871 16.3601 19.8803 16.4072 19.8803C16.4543 19.8803 16.501 19.871 16.5445 19.853C16.5877 19.8348 16.627 19.8083 16.66 19.775L18.191 18.241L19.7215 19.775C19.7716 19.8252 19.8355 19.8595 19.9052 19.8734C19.9748 19.8873 20.0469 19.8802 20.1125 19.853C20.1557 19.8348 20.195 19.8083 20.228 19.775C20.2614 19.7419 20.288 19.7025 20.3061 19.6591C20.3242 19.6156 20.3335 19.5691 20.3335 19.522C20.3335 19.4749 20.3242 19.4284 20.3061 19.3849C20.288 19.3415 20.2614 19.3021 20.228 19.269L18.694 17.738L20.228 16.2065C20.2948 16.1392 20.3323 16.0483 20.3323 15.9535C20.3323 15.8587 20.2948 15.7678 20.228 15.7005C20.1948 15.6672 20.1554 15.6408 20.112 15.6228C20.0685 15.6048 20.022 15.595 19.975 15.595ZM15.658 8.7315C15.8015 8.5815 16.0345 8.5815 16.178 8.7315C16.247 8.8035 16.286 8.9015 16.286 9.003V12.3505C14.067 13.135 12.4765 15.2505 12.4765 17.738H9.139C9.11396 17.738 9.08905 17.7344 9.065 17.7275L5.1335 17.717C5.05874 17.7152 4.98777 17.6838 4.93612 17.6297C4.88448 17.5756 4.85639 17.5033 4.858 17.4285C4.858 17.3525 4.887 17.279 4.938 17.2255L8.737 11.7565C8.8805 11.6065 9.1135 11.6065 9.257 11.7565L11.0095 13.5875L15.658 8.7315ZM6.2855 6.31C6.66443 6.31 7.02783 6.46053 7.29578 6.72847C7.56372 6.99641 7.71425 7.35982 7.71425 7.73875C7.71425 8.11768 7.56372 8.48109 7.29578 8.74903C7.02783 9.01697 6.66443 9.1675 6.2855 9.1675C5.90664 9.1675 5.54329 9.017 5.2754 8.7491C5.0075 8.48121 4.857 8.11786 4.857 7.739C4.857 7.36014 5.0075 6.99679 5.2754 6.7289C5.54329 6.461 5.90664 6.31 6.2855 6.31Z" fill="currentColor"/></svg></span>
+                      </div><div class="think-thumbs-more" aria-hidden="false"><div class="think-thumbs-clip"><div class="think-thumbs-extra">
+                        <button type="button" class="think-thumb" data-thumb-index="4" data-thumb-src="./assets/thinking/ppt-thumb.png" data-thumb-name="Page 5.png" aria-label="View Page 5.png" aria-pressed="false"><img src="./assets/thinking/ppt-thumb.png" alt=""></button>
+                        <button type="button" class="think-thumb" data-thumb-index="5" data-thumb-src="./assets/thinking/ppt-thumb.png" data-thumb-name="Page 6.png" aria-label="View Page 6.png" aria-pressed="false"><img src="./assets/thinking/ppt-thumb.png" alt=""></button>
+                        <button type="button" class="think-thumb" data-thumb-index="6" data-thumb-src="./assets/thinking/ppt-thumb.png" data-thumb-name="Page 7.png" aria-label="View Page 7.png" aria-pressed="false"><img src="./assets/thinking/ppt-thumb.png" alt=""></button>
+                        <button type="button" class="think-thumb" data-thumb-index="7" data-thumb-src="./assets/thinking/ppt-thumb.png" data-thumb-name="Page 8.png" aria-label="View Page 8.png" aria-pressed="false"><img src="./assets/thinking/ppt-thumb.png" alt=""></button>
+                        <button type="button" class="think-thumb" data-thumb-index="8" data-thumb-src="./assets/thinking/ppt-thumb.png" data-thumb-name="Page 9.png" aria-label="View Page 9.png" aria-pressed="false"><img src="./assets/thinking/ppt-thumb.png" alt=""></button>
+                        <button type="button" class="think-thumb" data-thumb-index="9" data-thumb-src="./assets/thinking/ppt-thumb.png" data-thumb-name="End.png" aria-label="View End.png" aria-pressed="false"><img src="./assets/thinking/ppt-thumb.png" alt=""></button>
+                      </div></div></div></div></div>
+                      <button type="button" class="think-thumbs-toggle" data-thumbs-toggle aria-expanded="true"><span class="think-thumbs-toggle-label">Collapse</span><span class="think-thumbs-toggle-ico" aria-hidden="true"><svg class="is-collapse" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M5.685 7.1125C5.78092 7.03453 5.90232 6.99485 6.02578 7.00113C6.14923 7.00741 6.26598 7.0592 6.3535 7.1465L8.8535 9.6465C8.94458 9.7408 8.99498 9.8671 8.99384 9.9982C8.9927 10.1293 8.94011 10.2547 8.84741 10.3474C8.75471 10.4401 8.6293 10.4927 8.4982 10.4938C8.3671 10.495 8.2408 10.4446 8.1465 10.3535L6 8.207L3.8535 10.3535C3.7592 10.4446 3.6329 10.495 3.5018 10.4938C3.3707 10.4927 3.24529 10.4401 3.15259 10.3474C3.05989 10.2547 3.0073 10.1293 3.00616 9.9982C3.00502 9.8671 3.05542 9.7408 3.1465 9.6465L5.6465 7.1465L5.6845 7.1125H5.685ZM8.1465 1.6465C8.19262 1.59874 8.2478 1.56065 8.3088 1.53445C8.3698 1.50824 8.43541 1.49445 8.5018 1.49387C8.56819 1.4933 8.63403 1.50595 8.69548 1.53109C8.75692 1.55623 8.81275 1.59336 8.8597 1.6403C8.90664 1.68725 8.94377 1.74307 8.96891 1.80452C8.99405 1.86597 9.0067 1.93181 9.00613 1.9982C9.00555 2.06459 8.99175 2.1302 8.96555 2.1912C8.93935 2.2522 8.90125 2.30738 8.8535 2.3535L6.3535 4.8535C6.25974 4.94724 6.13258 4.99989 6 4.99989C5.86742 4.99989 5.74026 4.94724 5.6465 4.8535L3.1465 2.3535C3.09874 2.30738 3.06065 2.2522 3.03445 2.1912C3.00824 2.1302 2.99445 2.06459 2.99387 1.9982C2.9933 1.93181 3.00595 1.86597 3.03109 1.80452C3.05623 1.74307 3.09336 1.68725 3.1403 1.6403C3.18725 1.59336 3.24307 1.55623 3.30452 1.53109C3.36597 1.50595 3.43181 1.4933 3.4982 1.49387C3.56459 1.49445 3.6302 1.50824 3.6912 1.53445C3.7522 1.56065 3.80738 1.59874 3.8535 1.6465L6 3.793L8.1465 1.6465Z" fill="currentColor"/></svg><svg class="is-expand" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8.1465 7.1465C8.19262 7.09874 8.2478 7.06065 8.3088 7.03445C8.3698 7.00824 8.43541 6.99445 8.5018 6.99387C8.56819 6.9933 8.63403 7.00595 8.69548 7.03109C8.75692 7.05623 8.81275 7.09336 8.8597 7.1403C8.90664 7.18725 8.94377 7.24307 8.96891 7.30452C8.99405 7.36597 9.0067 7.43181 9.00613 7.4982C9.00555 7.56459 8.99176 7.6302 8.96555 7.6912C8.93935 7.7522 8.90125 7.80738 8.8535 7.8535L6.3535 10.3535C6.25974 10.4472 6.13258 10.4999 6 10.4999C5.86742 10.4999 5.74026 10.4472 5.6465 10.3535L3.1465 7.8535C3.05542 7.7592 3.00502 7.6329 3.00616 7.5018C3.0073 7.3707 3.05989 7.2453 3.15259 7.15259C3.24529 7.05989 3.3707 7.0073 3.5018 7.00616C3.6329 7.00502 3.7592 7.05542 3.8535 7.1465L6 9.293L8.1465 7.1465ZM5.6845 1.6125C5.78046 1.53439 5.90197 1.49463 6.02554 1.50091C6.14911 1.50719 6.26596 1.55906 6.3535 1.6465L8.8535 4.1465C8.94458 4.2408 8.99498 4.3671 8.99384 4.4982C8.9927 4.6293 8.94011 4.7547 8.84741 4.84741C8.7547 4.94011 8.6293 4.9927 8.4982 4.99384C8.3671 4.99498 8.2408 4.94458 8.1465 4.8535L6 2.707L3.8535 4.8535C3.7592 4.94458 3.6329 4.99498 3.5018 4.99384C3.3707 4.9927 3.24529 4.94011 3.15259 4.84741C3.05989 4.7547 3.0073 4.6293 3.00616 4.4982C3.00502 4.3671 3.05542 4.2408 3.1465 4.1465L5.6465 1.6465L5.6845 1.6125Z" fill="currentColor"/></svg></span></button>
+                    </div>
+                  </div></li>
+                  <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Assemble presentation</span><p class="think-step-n">Place every page image into a 16:9 PPT.</p></div></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="assistant-turn" data-assistant-turn>
+              <p class="ai-reply">Your new full deck “2026 AI &amp; Technology Breakthroughs” has been saved with 10 slides.</p>
+
+              <div class="file-card" data-file-card data-stage-artifact="ppt" role="button" tabindex="0" aria-pressed="false" aria-label="V1-2026 AI &amp; Technology Breakthroughs.pptx">
+                <span class="file-card-icon file-card-icon-ppt" aria-hidden="true">
+                  <svg viewBox="0 0 1024 1024" width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-wendang-PPT"></use></svg>
+                </span>
+                <span class="file-card-copy">
+                  <strong>V1-2026 AI &amp; Technology Breakthroughs.pptx</strong>
+                  <small>10 pages</small>
+                </span>
+                <span class="file-card-rail">
+                  <button type="button" class="file-card-dl" aria-label="Download file" data-file-download>
+                    <svg viewBox="0 0 1024 1024" width="14" height="14"><use href="#icon-xiazai"></use></svg>
+                  </button>
+                </span>
+              </div>
+
+              <div class="turn-actions-wrap">
+                <p class="chat-credits">Used 29.09 credits</p>
+                <div class="turn-actions">
+                  <div class="turn-actions-btns">
+                    <button type="button" class="turn-icon-btn" aria-label="Copy" title="Copy" data-copy>
+                      <svg class="turn-glyph" viewBox="0 0 1024 1024" width="14" height="14" aria-hidden="true"><use href="#icon-fuzhi"></use></svg>
+                    </button>
+                    <button type="button" class="turn-icon-btn" aria-label="Regenerate" title="Regenerate">
+                      <svg class="turn-glyph" viewBox="0 0 1024 1024" width="14" height="14" aria-hidden="true"><use href="#icon-shuaxin"></use></svg>
+                    </button>
+                    <button type="button" class="turn-icon-btn" aria-label="Helpful" title="Helpful" data-feedback="up" aria-pressed="false">
+                      <svg class="turn-glyph" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><use href="#icon-zan"></use></svg>
+                    </button>
+                    <button type="button" class="turn-icon-btn" aria-label="Not helpful" title="Not helpful" data-feedback="down" aria-pressed="false">
+                      <svg class="turn-glyph" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><use href="#icon-cai"></use></svg>
+                    </button>
+                    <button type="button" class="turn-icon-btn" aria-label="Share" title="Share">
+                      <svg class="turn-glyph" viewBox="0 0 1024 1024" width="14" height="14" aria-hidden="true"><use href="#icon-fenxiang"></use></svg>
+                    </button>
+                  </div>
+                  <time class="chat-time" datetime="2025-12-02T16:42">Dec 2, 16:42</time>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-bottom-fade" aria-hidden="true"></div>
+        </div>
+        <div class="composer-dock" data-composer-dock>
+          <button type="button" class="chat-jump-latest" data-jump-latest hidden aria-label="Scroll to latest" title="Scroll to latest">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.00308 3.33301C8.37113 3.33318 8.66909 3.63191 8.66909 4V10.3877L11.5285 7.52832C11.7888 7.26802 12.2115 7.26799 12.4718 7.52832C12.7321 7.78866 12.7321 8.21135 12.4718 8.47168L8.47183 12.4717C8.2115 12.732 7.78882 12.732 7.52847 12.4717L3.52847 8.47168C3.26812 8.21133 3.26812 7.78867 3.52847 7.52832C3.78882 7.26802 4.2115 7.26799 4.47183 7.52832L7.33609 10.3926V4C7.33609 3.63181 7.63489 3.33301 8.00308 3.33301Z" fill="currentColor"/></svg>
+          </button>
+          <div class="composer-wrap">
+          <form class="composer composer-figma" aria-label="Send a message" data-composer>
+            <textarea rows="2" aria-label="Message" placeholder="Ask me anything" data-composer-input></textarea>
+            <div class="composer-tools">
+              <div class="composer-plus-wrap" data-composer-plus>
+                <button type="button" class="composer-plus" aria-label="Add files or capabilities" aria-expanded="false" aria-haspopup="menu">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+                </button>
+              </div>
+              <button class="composer-send" type="submit" aria-label="Send message" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+        </div>
+      </section>
+    </main>
+    <aside class="img-preview chat-stage-panel" data-stage-panel id="imgPreview" aria-label="Side panel" hidden>
+      <div class="img-preview-bar">
+        <div class="img-preview-tab">
+          <span class="img-preview-tab-main">
+            <i class="img-preview-favicon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="1.5" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="4" cy="4.5" r="1" fill="currentColor"/><path d="M1.8 9.2 4.2 6.4l1.6 1.6 2-2.4 2.4 3.6H1.8Z" fill="currentColor"/></svg>
+            </i>
+            <span class="img-preview-title" id="imgPreviewName">Preview</span>
+          </span>
+          <button class="img-preview-close" id="imgPreviewClose" type="button" aria-label="Close panel">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9.504 3.671a.583.583 0 0 1 .825.825L7.825 7l2.504 2.504a.583.583 0 1 1-.825.825L7 7.825 4.496 10.329a.583.583 0 1 1-.825-.825L6.175 7 3.671 4.496a.583.583 0 0 1 .825-.825L7 6.175l2.504-2.504Z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <div class="img-preview-tools">
+          <button class="img-preview-tool" id="imgPreviewCollapse" type="button" aria-label="Collapse">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11.375 1.167c.805 0 1.458.653 1.458 1.458v8.75c0 .805-.653 1.458-1.458 1.458h-8.75c-.805 0-1.458-.653-1.458-1.458v-8.75c0-.805.653-1.458 1.458-1.458h8.75ZM2.625 2.333a.292.292 0 0 0-.292.292v8.75c0 .161.131.292.292.292h8.75a.292.292 0 0 0 .292-.292v-8.75a.292.292 0 0 0-.292-.292h-8.75ZM4.083 3.5c.322 0 .584.261.584.583v5.834a.583.583 0 1 1-1.167 0V4.083c0-.322.261-.583.583-.583Z" fill="currentColor" fill-opacity=".6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="img-preview-body">
+        <div class="img-preview-frame" data-stage-view="image"><img id="imgPreviewSrc" alt=""></div>
+        <div class="stage-ppt" data-stage-view="ppt" hidden>
+          <div class="stage-ppt-card">
+            <span class="file-card-icon file-card-icon-ppt" aria-hidden="true"><svg viewBox="0 0 1024 1024" width="20" height="20" fill="currentColor"><use href="#icon-wendang-PPT"></use></svg></span>
+            <div>
+              <strong id="stagePptTitle">V1-2026 AI &amp; Technology Breakthroughs.pptx</strong>
+              <p>10 pages</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+      <div class="chat-stage-handle" data-stage-handle hidden role="separator" aria-orientation="vertical" aria-label="Resize side panel" aria-valuemin="340">
+        <span class="chat-stage-handle-line" aria-hidden="true"></span>
+      </div>
+    </div>
+    </div>
+    </div>
+  </div>
+  <svg class="ai-blob-defs" width="0" height="0" aria-hidden="true"><defs><filter id="ai-blob-shade" x="27.9938" y="36.9991" width="104.012" height="85.0068" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset/><feGaussianBlur stdDeviation="16"/><feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/><feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_4"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset/><feGaussianBlur stdDeviation="5.5"/><feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/><feBlend mode="normal" in2="effect1_innerShadow_0_4" result="effect2_innerShadow_0_4"/></filter></defs></svg>
+  <script src="../../js/sidebar.js"></script>
+  <script src="../../js/composer-plus.js"></script>
+  <script>
+    (function () {
+      /* MoreAI 默认态：眨眼 + 近距跟指针（同源 AI形象优化） */
+      var faceReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var facePointer = { x: 0, y: 0, on: false, bound: false };
+      var faceBlink = { phase: "wait", next: 0, t0: 0, dur: 70, double: false, thinking: false, rest: false };
+      var faceSprings = new WeakMap();
+      var faceRaf = 0;
+
+      function faceEase(t, out) {
+        return out ? 1 - Math.pow(1 - t, 3) : t * t;
+      }
+
+      function faceBlinkScale(now) {
+        if (faceReduced || faceBlink.rest) return 1;
+        if (!faceBlink.next) faceBlink.next = now + 900;
+        if (faceBlink.phase === "wait") {
+          if (now < faceBlink.next) return 1;
+          faceBlink.phase = "close";
+          faceBlink.t0 = now;
+          faceBlink.dur = 70;
+        }
+        var p = Math.min(1, (now - faceBlink.t0) / faceBlink.dur);
+        if (faceBlink.phase === "close") {
+          if (p >= 1) {
+            faceBlink.phase = "open";
+            faceBlink.t0 = now;
+            faceBlink.dur = faceBlink.double ? 70 : 160;
+            return 0.08;
+          }
+          return 1 + (0.08 - 1) * faceEase(p, false);
+        }
+        if (p >= 1) {
+          if (faceBlink.double) {
+            faceBlink.double = false;
+            faceBlink.phase = "close";
+            faceBlink.t0 = now;
+            faceBlink.dur = 70;
+            return 1;
+          }
+          faceBlink.phase = "wait";
+          faceBlink.double = Math.random() < 0.25;
+          faceBlink.next = now + 2800 + Math.random() * 2800;
+          return 1;
+        }
+        return 0.08 + 0.92 * faceEase(p, true);
+      }
+
+      function tickAiFaces(now) {
+        var faces = Array.prototype.slice.call(document.querySelectorAll(".ai-face"));
+        if (!faces.length) { faceRaf = 0; return; }
+        var blink = faceBlinkScale(now);
+        faces.forEach(function (el) {
+          var state = el.dataset.state || "idle";
+          var spring = faceSprings.get(el) || { x: 0, y: 0, t: now, state: state, shut: 1 };
+          spring.state = state;
+          var tx = 0;
+          var ty = 0;
+          var tracked = false;
+          if (!faceReduced && state !== "error" && state !== "thinking" && facePointer.on) {
+            var rect = el.getBoundingClientRect();
+            var dx = facePointer.x - (rect.left + rect.width / 2);
+            var dy = facePointer.y - (rect.top + rect.height / 2);
+            var dist = Math.hypot(dx, dy);
+            var near = 112;
+            if (dist < near) {
+              var edge = dist <= near - 36 ? 1 : (near - dist) / 36;
+              var reach = Math.min(1, dist / 72) * 4.5 * edge;
+              var angle = Math.atan2(dy, dx);
+              tx = Math.cos(angle) * reach;
+              ty = Math.sin(angle) * reach;
+              tracked = dist > 0.5;
+            }
+          }
+          var lookReach = Math.hypot(tx, ty);
+          if (lookReach > 4.5) {
+            tx *= 4.5 / lookReach;
+            ty *= 4.5 / lookReach;
+          }
+          var dt = Math.min(48, Math.max(0, now - (spring.t || now)));
+          spring.t = now;
+          var k = 1 - Math.exp(-dt / 110);
+          spring.x += (tx - spring.x) * (dt ? k : 0);
+          spring.y += (ty - spring.y) * (dt ? k : 0);
+          faceSprings.set(el, spring);
+          var pupils = el.querySelectorAll(".ai-pupil");
+          if (pupils.length) {
+            var unit = 50.0452 / 104;
+            var maxLead = 6 * unit;
+            var sx = spring.x;
+            var sy = spring.y;
+            var pdx = spring.x * 0.45;
+            var pdy = spring.y * 0.45;
+            var lead = Math.hypot(pdx, pdy);
+            if (lead > maxLead) {
+              pdx *= maxLead / lead;
+              pdy *= maxLead / lead;
+            }
+            var homeX = !tracked ? 4 * unit : 0;
+            var scleraTf = "translate(" + sx.toFixed(3) + "px, " + sy.toFixed(3) + "px)";
+            var pupilTf = "translate(" + (sx + pdx + homeX).toFixed(3) + "px, " + (sy + pdy).toFixed(3) + "px)";
+            el.querySelectorAll(".ai-sclera").forEach(function (node) { node.style.transform = scleraTf; });
+            pupils.forEach(function (node) { node.style.transform = pupilTf; });
+          }
+          var open = spring.shut * blink;
+          el.querySelectorAll(".ai-blink").forEach(function (layer) {
+            layer.style.transform = "scaleY(" + open.toFixed(3) + ")";
+          });
+        });
+        faceRaf = requestAnimationFrame(tickAiFaces);
+      }
+
+      function mountAiFaces() {
+        if (!document.querySelector(".ai-face")) return;
+        if (!facePointer.bound) {
+          facePointer.bound = true;
+          window.addEventListener("pointermove", function (event) {
+            facePointer.x = event.clientX;
+            facePointer.y = event.clientY;
+            facePointer.on = true;
+          });
+          window.addEventListener("pointerleave", function () { facePointer.on = false; });
+        }
+        if (!faceRaf) faceRaf = requestAnimationFrame(tickAiFaces);
+      }
+
+      mountAiFaces();
+
+      document.querySelectorAll("[data-think]").forEach(function (root) {
+        var btn = root.querySelector("[data-think-toggle]");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          var open = root.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      });
+
+      document.querySelectorAll("[data-thumbs-toggle]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var wrap = btn.closest("[data-thumbs-wrap]");
+          if (!wrap) return;
+          var collapsed = wrap.classList.toggle("is-collapsed");
+          btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+          var label = btn.querySelector(".think-thumbs-toggle-label");
+          if (label) label.textContent = collapsed ? "Expand" : "Collapse";
+          var more = wrap.querySelector(".think-thumbs-more");
+          if (more) more.setAttribute("aria-hidden", collapsed ? "true" : "false");
+        });
+      });
+
+      /* 右侧产物舞台 + Scroll to latest */
+      var appRoot = document.querySelector(".app");
+      var chatStage = document.querySelector("[data-chat-stage]");
+      var stageSplit = document.querySelector("[data-stage-split]");
+      var stageHandle = document.querySelector("[data-stage-handle]");
+      var imgPreview = document.getElementById("imgPreview");
+      var imgPreviewName = document.getElementById("imgPreviewName");
+      var imgPreviewSrc = document.getElementById("imgPreviewSrc");
+      var stageImageView = document.querySelector('[data-stage-view="image"]');
+      var stagePptView = document.querySelector('[data-stage-view="ppt"]');
+      var openStageBtn = document.querySelector("[data-open-stage]");
+      var stageState = { open: false, mode: "ppt", index: -1, src: "", name: "", lastMode: "ppt" };
+      var PPT_PANEL_MIN = 340;
+      var CONV_MIN = 340;
+      var PPT_GAP = 8;
+      var savedPanelWidth = null;
+
+      function syncThumbSelection() {
+        document.querySelectorAll("[data-thumb-index]").forEach(function (btn) {
+          var on = stageState.open && stageState.mode === "image" && String(stageState.index) === btn.getAttribute("data-thumb-index");
+          btn.classList.toggle("is-on", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+
+      function syncFileCardSelection() {
+        document.querySelectorAll("[data-file-card]").forEach(function (card) {
+          var on = stageState.open && stageState.mode === "ppt" && card.getAttribute("data-stage-artifact") === "ppt";
+          card.classList.toggle("is-selected", on);
+          card.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+
+      function syncOpenStageBtn() {
+        if (!openStageBtn) return;
+        openStageBtn.hidden = !!stageState.open;
+      }
+
+      function applySavedPanelWidth() {
+        if (!chatStage) return;
+        if (savedPanelWidth == null) {
+          chatStage.removeAttribute("data-user-sized");
+          chatStage.style.removeProperty("--ppt-sidebar-width");
+          return;
+        }
+        chatStage.setAttribute("data-user-sized", "true");
+        chatStage.style.setProperty("--ppt-sidebar-width", savedPanelWidth + "px");
+      }
+
+      function clampPanelWidth(width, stageWidth) {
+        var max = stageWidth - PPT_GAP - CONV_MIN;
+        return Math.min(Math.max(max, PPT_PANEL_MIN), Math.max(PPT_PANEL_MIN, width));
+      }
+
+      function paintStage() {
+        if (!appRoot || !imgPreview) return;
+        if (stageSplit) stageSplit.setAttribute("data-open", stageState.open ? "true" : "false");
+        if (stageHandle) stageHandle.hidden = !stageState.open;
+        if (!stageState.open) {
+          appRoot.classList.remove("is-preview");
+          imgPreview.hidden = true;
+          syncThumbSelection();
+          syncFileCardSelection();
+          syncOpenStageBtn();
+          return;
+        }
+        appRoot.classList.add("is-preview");
+        imgPreview.hidden = false;
+        applySavedPanelWidth();
+        var isPpt = stageState.mode === "ppt";
+        if (stageImageView) stageImageView.hidden = isPpt;
+        if (stagePptView) stagePptView.hidden = !isPpt;
+        if (imgPreviewName) {
+          imgPreviewName.textContent = isPpt
+            ? (stageState.name || "V1-2026 AI & Technology Breakthroughs.pptx")
+            : (stageState.name || "Preview");
+        }
+        if (!isPpt && imgPreviewSrc) {
+          imgPreviewSrc.src = stageState.src || "";
+          imgPreviewSrc.alt = stageState.name || "";
+        }
+        syncThumbSelection();
+        syncFileCardSelection();
+        syncOpenStageBtn();
+      }
+
+      if (stageHandle && chatStage && imgPreview) {
+        stageHandle.addEventListener("mousedown", function (event) {
+          if (!stageState.open) return;
+          event.preventDefault();
+          var startX = event.clientX;
+          var startWidth = imgPreview.getBoundingClientRect().width;
+          var pending = startWidth;
+          var rafId = 0;
+          var mask = document.createElement("div");
+          mask.className = "chat-stage-resize-mask";
+          document.body.appendChild(mask);
+          imgPreview.style.pointerEvents = "none";
+          chatStage.setAttribute("data-resizing", "true");
+
+          var flush = function () {
+            rafId = 0;
+            savedPanelWidth = pending;
+            applySavedPanelWidth();
+          };
+
+          var onMove = function (moveEvent) {
+            var stageWidth = chatStage.clientWidth || window.innerWidth;
+            pending = clampPanelWidth(startWidth + (startX - moveEvent.clientX), stageWidth);
+            if (rafId === 0) rafId = window.requestAnimationFrame(flush);
+          };
+
+          var onUp = function () {
+            if (rafId !== 0) window.cancelAnimationFrame(rafId);
+            savedPanelWidth = pending;
+            applySavedPanelWidth();
+            chatStage.removeAttribute("data-resizing");
+            imgPreview.style.removeProperty("pointer-events");
+            document.body.style.removeProperty("cursor");
+            document.body.style.removeProperty("user-select");
+            if (mask.parentNode) mask.parentNode.removeChild(mask);
+            document.removeEventListener("mousemove", onMove);
+            document.removeEventListener("mouseup", onUp);
+          };
+
+          document.body.style.cursor = "col-resize";
+          document.body.style.userSelect = "none";
+          document.addEventListener("mousemove", onMove);
+          document.addEventListener("mouseup", onUp);
+        });
+      }
+
+      function openStage(mode, opts) {
+        opts = opts || {};
+        stageState.open = true;
+        stageState.mode = mode || "ppt";
+        stageState.lastMode = stageState.mode;
+        stageState.src = opts.src || "";
+        stageState.name = opts.name || "";
+        stageState.index = typeof opts.index === "number" ? opts.index : -1;
+        paintStage();
+      }
+
+      function closeStage() {
+        if (!stageState.open) return;
+        stageState.open = false;
+        paintStage();
+      }
+
+      function openImagePreview(src, name, index) {
+        openStage("image", { src: src, name: name, index: index });
+      }
+
+      function openPptStage() {
+        var card = document.querySelector('[data-file-card][data-stage-artifact="ppt"]');
+        var title = card ? ((card.querySelector("strong") || {}).textContent || "").trim() : "";
+        openStage("ppt", { name: title || "V1-2026 AI & Technology Breakthroughs.pptx" });
+      }
+
+      document.querySelectorAll("[data-thumb-index]").forEach(function (btn) {
+        btn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          openImagePreview(
+            btn.getAttribute("data-thumb-src"),
+            btn.getAttribute("data-thumb-name"),
+            Number(btn.getAttribute("data-thumb-index"))
+          );
+        });
+      });
+
+      var closeBtn = document.getElementById("imgPreviewClose");
+      var collapseBtn = document.getElementById("imgPreviewCollapse");
+      if (closeBtn) closeBtn.addEventListener("click", closeStage);
+      if (collapseBtn) collapseBtn.addEventListener("click", closeStage);
+      if (openStageBtn) {
+        openStageBtn.addEventListener("click", function () {
+          if (stageState.lastMode === "image" && stageState.src) {
+            openStage("image", { src: stageState.src, name: stageState.name, index: stageState.index });
+          } else {
+            openPptStage();
+          }
+        });
+      }
+      window.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeStage();
+      });
+      syncOpenStageBtn();
+
+      document.querySelectorAll("[data-file-card]").forEach(function (card) {
+        var setRail = function (on) {
+          card.classList.toggle("is-rail-on", on);
+        };
+        card.addEventListener("mouseenter", function () { setRail(true); });
+        card.addEventListener("mouseleave", function () { setRail(false); });
+        card.addEventListener("focusin", function () { setRail(true); });
+        card.addEventListener("focusout", function (e) {
+          if (!card.contains(e.relatedTarget)) setRail(false);
+        });
+        var activate = function () {
+          if (card.getAttribute("data-stage-artifact") === "ppt") {
+            if (stageState.open && stageState.mode === "ppt") closeStage();
+            else openPptStage();
+          }
+        };
+        card.addEventListener("click", function (e) {
+          if (e.target.closest("[data-file-download]")) return;
+          activate();
+        });
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activate();
+          }
+        });
+        var dl = card.querySelector("[data-file-download]");
+        if (dl) {
+          dl.addEventListener("click", function (e) {
+            e.stopPropagation();
+          });
+        }
+      });
+
+      /* Scroll to latest */
+      var messagesEl = document.querySelector(".chat-main .messages");
+      var jumpBtn = document.querySelector("[data-jump-latest]");
+      var composerDock = document.querySelector("[data-composer-dock]");
+      var JUMP_THRESHOLD = 80;
+
+      function distanceFromBottom(el) {
+        return el.scrollHeight - el.scrollTop - el.clientHeight;
+      }
+
+      function syncJumpLatest() {
+        if (!messagesEl || !jumpBtn) return;
+        var show = distanceFromBottom(messagesEl) > JUMP_THRESHOLD;
+        jumpBtn.hidden = !show;
+        if (composerDock) composerDock.classList.toggle("is-jump-visible", show);
+      }
+
+      if (messagesEl) {
+        messagesEl.addEventListener("scroll", syncJumpLatest, { passive: true });
+        window.addEventListener("resize", syncJumpLatest);
+        syncJumpLatest();
+      }
+      if (jumpBtn && messagesEl) {
+        jumpBtn.addEventListener("click", function () {
+          messagesEl.scrollTo({ top: messagesEl.scrollHeight, behavior: "smooth" });
+        });
+      }
+
+      document.querySelectorAll("[data-assistant-turn]").forEach(function (turn) {
+        var feedback = null;
+        turn.querySelectorAll("[data-feedback]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var next = btn.getAttribute("data-feedback");
+            feedback = feedback === next ? null : next;
+            turn.querySelectorAll("[data-feedback]").forEach(function (b) {
+              b.setAttribute("aria-pressed", feedback === b.getAttribute("data-feedback") ? "true" : "false");
+              b.classList.toggle("is-on", feedback === b.getAttribute("data-feedback"));
+            });
+          });
+        });
+        var copyBtn = turn.querySelector("[data-copy]");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            var text = (turn.querySelector(".ai-reply") || {}).textContent || "";
+            if (navigator.clipboard && text.trim()) navigator.clipboard.writeText(text.trim());
+          });
+        }
+      });
+
+      var form = document.querySelector("[data-composer]");
+      if (!form) return;
+      var input = form.querySelector("[data-composer-input]");
+      var send = form.querySelector(".composer-send");
+      function sync() {
+        send.disabled = !(input.value || "").trim();
+      }
+      input.addEventListener("input", sync);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (send.disabled) return;
+        input.value = "";
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

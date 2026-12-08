@@ -117,10 +117,17 @@
           </div>
         </div>
         <div class="composer-wrap">
-          <form class="composer">
-            <textarea rows="2" aria-label="消息" placeholder="发消息给 MoreAI"></textarea>
+          <form class="composer composer-figma" aria-label="发消息">
+            <textarea rows="2" aria-label="消息" placeholder="有什么想问的"></textarea>
             <div class="composer-tools">
-              <button class="composer-send" type="submit" aria-label="发送">↑</button>
+              <div class="composer-plus-wrap" data-composer-plus>
+                <button type="button" class="composer-plus" aria-label="添加文件或能力" aria-expanded="false" aria-haspopup="menu">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+                </button>
+              </div>
+              <button class="composer-send" type="submit" aria-label="发送消息" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+              </button>
             </div>
           </form>
         </div>
@@ -128,5 +135,6 @@
     </main>
   </div>
   <script src="../js/kit.js"></script>
+  <script src="../js/composer-plus.js"></script>
 </body>
 </html>
