@@ -1,0 +1,44 @@
+{
+  "name": "@moreai/ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MOREAI Web Components（Lit 3，light DOM，ESM + IIFE）。当前只有 mai-button。",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/types/register.d.ts",
+      "default": "./dist/mai.esm.js"
+    },
+    "./register": {
+      "types": "./dist/types/register.d.ts",
+      "default": "./dist/mai.esm.js"
+    },
+    "./iife": "./dist/mai.iife.js",
+    "./ui.css": "./dist/ui.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@moreai/tokens": "workspace:*",
+    "happy-dom": "^21.0.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@moreai/tokens": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@moreai/tokens": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,142 @@
+/* @moreai/ui 组件样式（light DOM，随 dist/ui.css 发布）。
+   颜色只引用 tokens/tokens.css 的变量，不写色值。
+   选择器挂在 mai-button 下，避免和画廊里的 .btn 互相覆盖。 */
+
+mai-button {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+mai-button > .mai-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  height: var(--field-height);
+  padding: 5px var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--btn-outline-fg);
+  font: inherit;
+  line-height: var(--text-body-medium-line);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+mai-button > .mai-btn-sm {
+  height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-body-small-size);
+  line-height: var(--text-body-small-line);
+}
+
+mai-button > .mai-btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+mai-button > .mai-btn-primary:hover:not(:disabled) {
+  background: var(--btn-primary-hover);
+}
+
+mai-button > .mai-btn-primary:active:not(:disabled) {
+  background: var(--btn-primary-active);
+}
+
+mai-button > .mai-btn-primary:disabled {
+  background: var(--btn-primary-disabled-bg);
+  color: var(--btn-primary-disabled-fg);
+}
+
+mai-button > .mai-btn-danger {
+  background: var(--btn-danger-bg);
+  color: var(--btn-danger-fg);
+}
+
+mai-button > .mai-btn-danger:hover:not(:disabled) {
+  background: var(--btn-danger-hover);
+}
+
+mai-button > .mai-btn-danger:disabled {
+  background: var(--btn-danger-disabled-bg);
+}
+
+mai-button > .mai-btn-secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-fg);
+}
+
+mai-button > .mai-btn-secondary:hover:not(:disabled) {
+  background: var(--btn-secondary-hover);
+}
+
+mai-button > .mai-btn-secondary:disabled {
+  background: var(--btn-secondary-disabled-bg);
+  color: var(--btn-secondary-disabled-fg);
+}
+
+mai-button > .mai-btn-outline {
+  border-color: var(--btn-outline-border);
+  background: transparent;
+  color: var(--btn-outline-fg);
+}
+
+mai-button > .mai-btn-outline:hover:not(:disabled) {
+  border-color: var(--btn-outline-hover-border);
+  background: var(--btn-outline-hover-bg);
+  color: var(--brand-color);
+}
+
+mai-button > .mai-btn-outline:disabled {
+  border-color: var(--btn-outline-disabled-border);
+  color: var(--text-color-placeholder);
+}
+
+mai-button > .mai-btn-ghost {
+  background: transparent;
+  color: var(--text-color-primary);
+}
+
+mai-button > .mai-btn-ghost:hover:not(:disabled) {
+  background: var(--btn-ghost-hover);
+}
+
+mai-button > .mai-btn-ghost:disabled {
+  color: var(--text-color-placeholder);
+}
+
+mai-button > .mai-btn:disabled,
+mai-button > .mai-btn[aria-busy='true'] {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+mai-button > .mai-btn:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 2px;
+}
+
+mai-button .mai-btn__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+mai-button .mai-btn__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  border-radius: var(--radius-pill);
+  animation: mai-btn-spin 0.8s linear infinite;
+}
+
+@keyframes mai-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

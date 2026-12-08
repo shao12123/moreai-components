@@ -1,0 +1,17 @@
+{
+  "name": "moreai-components",
+  "version": "0.2.0",
+  "private": true,
+  "description": "MOREAI 组件库：静态画廊 + Web Components（Lit 3，light DOM）",
+  "type": "module",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @moreai/ui build",
+    "test": "pnpm --filter @moreai/ui test",
+    "typecheck": "pnpm --filter @moreai/ui typecheck",
+    "check": "node scripts/check-colors.mjs"
+  }
+}

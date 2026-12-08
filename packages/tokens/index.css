@@ -1,0 +1,4 @@
+/* @moreai/tokens 入口。
+   色值只允许出现在仓库根目录 tokens/tokens.css。这里不复制、不改写。
+   深色同时作用于 html.dark / html.theme-dark，与静态画廊同一套变量。 */
+@import "../../tokens/tokens.css";

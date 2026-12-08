@@ -1,0 +1,14 @@
+{
+  "name": "@moreai/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MOREAI 设计令牌。唯一色值来源仍是仓库根目录 tokens/tokens.css，本包只做再导出。",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "files": ["index.css"],
+  "exports": {
+    ".": "./index.css",
+    "./tokens.css": "./index.css",
+    "./package.json": "./package.json"
+  }
+}

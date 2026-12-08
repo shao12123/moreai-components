@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../css/shell.css">
   <link rel="stylesheet" href="../../css/settings.css">
   <link rel="stylesheet" href="../../css/preview.css">
+  <link rel="stylesheet" href="../../packages/components/dist/ui.css">
 </head>
 <body>
   <header class="kit-bar">
@@ -48,13 +49,14 @@
           <h2 class="text-titleMedium">内容标题</h2>
           <p class="muted">从这里填需求。需要对话或设置列表时，改用另外两份模板，不要在这张卡片里重做骨架。</p>
           <div class="row-gap" style="margin-top:16px">
-            <button type="button" class="btn btn-primary">主操作</button>
-            <button type="button" class="btn btn-outline">次操作</button>
+            <mai-button>主操作</mai-button>
+            <mai-button variant="outline">次操作</mai-button>
           </div>
         </section>
       </div>
     </main>
   </div>
+  <script src="../../packages/components/dist/mai.iife.js"></script>
   <script src="../../js/kit.js"></script>
 </body>
 </html>

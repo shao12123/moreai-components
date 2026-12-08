@@ -14,7 +14,7 @@
 python3 -m http.server 8765
 ```
 
-打开 [整页画廊](index.html)。顶栏：**整页** · **组件** · **规范** · **颜色与字阶**。
+打开 [整页画廊](index.html)。顶栏：**整页** · **组件** · **组件库** · **规范** · **颜色与字阶**。
 
 ## Prompt 怎么用
 
@@ -23,6 +23,18 @@ python3 -m http.server 8765
 - 规范总包：`prompts/rules.md`  
 
 粘贴到 AGENT 后，先填「我要改成 / 我要做的功能」，再让它按文内路径取码。
+
+## Web Components
+
+仓库里另有一个不发布的组件包，目前只有按钮。静态画廊仍走 `css/`，两边互不影响。
+
+```bash
+pnpm install
+pnpm build
+pnpm test
+```
+
+用法见 [packages/components/README.md](packages/components/README.md)。顶栏「组件库」是演示页：`library/index.html`，按钮在 `library/button.html`。本地要先 `pnpm build`，页面才会加载 `packages/components/dist/`。
 
 ## 目录
 

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mai-button · MOREAI</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="./dist/ui.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 32px;
+      font-family: var(--font-sans);
+      color: var(--text-color-primary);
+      background: var(--bg-color-page);
+    }
+    h1 { font-size: var(--text-headline-small-size); font-weight: var(--font-weight-semibold); }
+    p { color: var(--text-color-secondary); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: 16px 0 28px; }
+  </style>
+</head>
+<body>
+  <p><button type="button" id="theme">浅色 / 深色</button></p>
+  <h1>mai-button</h1>
+  <p>构建后打开本页。样式来自 tokens，不依赖画廊的 css/base.css。</p>
+
+  <div class="row">
+    <mai-button>保存</mai-button>
+    <mai-button variant="secondary">次按钮</mai-button>
+    <mai-button variant="outline">线框</mai-button>
+    <mai-button variant="ghost">幽灵</mai-button>
+    <mai-button variant="danger">删除</mai-button>
+  </div>
+  <div class="row">
+    <mai-button size="sm">小尺寸</mai-button>
+    <mai-button variant="outline" size="sm">取消</mai-button>
+    <mai-button disabled>禁用</mai-button>
+    <mai-button loading>保存中</mai-button>
+  </div>
+
+  <script src="./dist/mai.iife.js"></script>
+  <script>
+    document.getElementById('theme').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      document.documentElement.classList.toggle('theme-dark');
+    });
+  </script>
+</body>
+</html>
