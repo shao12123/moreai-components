@@ -4,7 +4,7 @@
 
 ## 现状
 
-公共组件目前只有按钮 `mai-button`。清单以 [packages/components/catalog.md](packages/components/catalog.md) 为准。没列在清单里的，就还没有。
+公共组件以 [packages/components/catalog.md](packages/components/catalog.md) 为准。没列在清单里的，就还没有。
 
 ## 目录
 
@@ -30,7 +30,7 @@ pnpm build
 pnpm test
 ```
 
-展示页依赖 `packages/components/dist/`。没构建过，按钮不会注册，样式也不会上来。
+展示页依赖 `packages/components/dist/`。没构建过，自定义元素不会注册，样式也不会上来。
 
 ## 展示页
 

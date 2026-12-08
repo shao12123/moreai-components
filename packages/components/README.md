@@ -1,8 +1,9 @@
 # @moreai/ui
 
-MOREAI Web Components（Lit 3，light DOM）。当前只有按钮，其余组件后续再加。
+MOREAI Web Components（Lit 3，light DOM）。当前有按钮和标签，其余组件后续再加。
 
 - `mai-button`：对齐本仓库 `css/base.css` 的 `.btn`。五变体、`sm`、禁用、加载。颜色只走 `tokens/tokens.css`。
+- `mai-tag`：对齐本仓库 `css/base.css` 的 `.tag`。中性 / 品牌 / 成功 / 警示 / 错误。颜色只走 `tokens/tokens.css`。
 
 ## 构建
 
@@ -14,7 +15,7 @@ pnpm --filter @moreai/ui test
 
 产物：
 
-- `dist/mai.esm.js` / `dist/mai.iife.js`（IIFE 会自动注册 `mai-button`）
+- `dist/mai.esm.js` / `dist/mai.iife.js`（IIFE 会自动注册 `mai-button`、`mai-tag`）
 - `dist/ui.css`
 - `dist/types`
 
@@ -31,6 +32,11 @@ pnpm --filter @moreai/ui test
 <mai-button variant="outline" size="sm">取消</mai-button>
 <mai-button variant="danger" disabled>删除</mai-button>
 <mai-button loading>保存中</mai-button>
+<mai-tag>默认</mai-tag>
+<mai-tag variant="brand">品牌</mai-tag>
+<mai-tag variant="success">已添加</mai-tag>
+<mai-tag variant="warning">待确认</mai-tag>
+<mai-tag variant="error">失败</mai-tag>
 ```
 
 本地预览：构建后打开 `packages/components/demo.html`。

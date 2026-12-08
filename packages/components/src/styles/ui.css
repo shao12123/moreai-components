@@ -1,6 +1,6 @@
 /* @moreai/ui 组件样式（light DOM，随 dist/ui.css 发布）。
    颜色只引用 tokens/tokens.css 的变量，不写色值。
-   选择器挂在 mai-button 下，避免和画廊里的 .btn 互相覆盖。 */
+   选择器挂在 mai-button / mai-tag 下，避免和画廊里的 .btn / .tag 互相覆盖。 */
 
 mai-button {
   display: inline-flex;
@@ -139,4 +139,44 @@ mai-button .mai-btn__spinner {
   to {
     transform: rotate(360deg);
   }
+}
+
+mai-tag {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+mai-tag > .mai-tag {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--badge-severity-default-bg);
+  color: var(--badge-severity-default-fg);
+  font-size: var(--text-mark-small-size);
+  line-height: var(--text-mark-small-line);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+mai-tag > .mai-tag-brand {
+  background: var(--badge-severity-p2-bg);
+  color: var(--badge-severity-p2-fg);
+}
+
+mai-tag > .mai-tag-success {
+  background: var(--badge-status-done-bg);
+  color: var(--badge-status-done-fg);
+}
+
+mai-tag > .mai-tag-warning {
+  background: var(--badge-severity-p1-bg);
+  color: var(--badge-severity-p1-fg);
+}
+
+mai-tag > .mai-tag-error {
+  background: var(--badge-severity-p0-bg);
+  color: var(--badge-severity-p0-fg);
 }

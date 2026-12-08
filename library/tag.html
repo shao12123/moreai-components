@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>标签 · 组件库 · MOREAI</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body>
+  <header class="kit-bar">
+    <nav aria-label="组件库">
+      <a href="../index.html">整页</a>
+      <a href="../catalog/components.html">组件</a>
+      <a href="index.html" aria-current="page">组件库</a>
+      <a href="../catalog/rules.html">规范</a>
+      <a href="../catalog/tokens.html">颜色与字阶</a>
+    </nav>
+    <div class="kit-actions">
+      <span>v0.2.0</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <div class="lib-app">
+    <nav class="lib-side" aria-label="组件演示">
+      <p class="lib-side-label">基础</p>
+      <a class="nav-item" href="button.html">按钮</a>
+      <a class="nav-item" href="tag.html" aria-current="page">标签</a>
+    </nav>
+    <main class="lib-main">
+      <div class="lib-page">
+        <header class="lib-head">
+          <div>
+            <p class="lib-kicker">基础 · Tag</p>
+            <h1 class="text-headlineSmall">标签</h1>
+          </div>
+          <p class="lib-lead"><code>mai-tag</code>。视觉对齐 <code>.tag</code>，颜色只走 token。五个状态：中性、品牌、成功、警示、错误。贴在短状态旁，不要把标签色用到正文上。</p>
+        </header>
+
+        <section aria-labelledby="tag-features">
+          <h2 id="tag-features" class="text-titleLarge lib-section-title">特性演示</h2>
+          <div class="lib-features">
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">变体</h3>
+              <p>五个变体，对齐画廊 <code>.tag</code>。不要另写彩色字叠彩色底。</p>
+              <div class="lib-stage">
+                <mai-tag>中性</mai-tag>
+                <mai-tag variant="brand">品牌</mai-tag>
+                <mai-tag variant="success">成功</mai-tag>
+                <mai-tag variant="warning">警示</mai-tag>
+                <mai-tag variant="error">错误</mai-tag>
+              </div>
+            </article>
+
+            <article class="lib-feature">
+              <h3 class="text-titleMedium">状态</h3>
+              <p>状态就是这五个语义，没有悬停色，也没有禁用色。</p>
+              <div class="lib-stage">
+                <mai-tag>默认</mai-tag>
+                <mai-tag variant="success">已添加</mai-tag>
+                <mai-tag variant="warning">待确认</mai-tag>
+                <mai-tag variant="error">失败</mai-tag>
+              </div>
+            </article>
+
+            <article class="lib-feature">
+              <h3 class="text-titleMedium">落点</h3>
+              <p>贴在标题或元信息旁。旁边的正文保持正文字色。</p>
+              <div class="lib-stage">
+                <span class="text-titleMedium">工作室默认</span>
+                <mai-tag variant="brand">默认</mai-tag>
+                <span>市场</span>
+                <mai-tag variant="success">已添加</mai-tag>
+              </div>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">切换</h3>
+              <p>改 <code>variant</code> 会换语义色，文案留在标签里。点下面的按钮试一次。</p>
+              <div class="lib-stage" id="variant-switch">
+                <mai-tag id="live-tag">状态</mai-tag>
+                <mai-button type="button" variant="outline" size="sm" data-variant="neutral">中性</mai-button>
+                <mai-button type="button" variant="outline" size="sm" data-variant="brand">品牌</mai-button>
+                <mai-button type="button" variant="outline" size="sm" data-variant="success">成功</mai-button>
+                <mai-button type="button" variant="outline" size="sm" data-variant="warning">警示</mai-button>
+                <mai-button type="button" variant="outline" size="sm" data-variant="error">错误</mai-button>
+                <span class="lib-note">当前变体 <strong id="live-variant">neutral</strong></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="lib-usage" aria-labelledby="tag-usage">
+          <h2 id="tag-usage" class="text-titleLarge lib-section-title">用法</h2>
+          <pre class="lib-code"><code>&lt;mai-tag&gt;默认&lt;/mai-tag&gt;
+&lt;mai-tag variant="brand"&gt;品牌&lt;/mai-tag&gt;
+&lt;mai-tag variant="success"&gt;已添加&lt;/mai-tag&gt;
+&lt;mai-tag variant="warning"&gt;待确认&lt;/mai-tag&gt;
+&lt;mai-tag variant="error"&gt;失败&lt;/mai-tag&gt;</code></pre>
+        </section>
+
+        <section class="lib-spec" aria-labelledby="tag-spec">
+          <h2 id="tag-spec" class="text-titleLarge lib-section-title">规格</h2>
+          <p>标签实际用到的 token。高 22px，和画廊 <code>.tag</code> 一致，不是 token。深色和默认解析结果一样时，深色列写「默认」。</p>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">token</th>
+                  <th scope="col">名称</th>
+                  <th scope="col">默认值</th>
+                  <th scope="col">深色值</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="lib-group"><th colspan="4" scope="colgroup">尺寸</th></tr>
+                <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>水平内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-mark-small-size" data-kind="text"><td><code>--text-mark-small-size</code></td><td>字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-mark-small-line" data-kind="text"><td><code>--text-mark-small-line</code></td><td>行高</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--font-weight-semibold" data-kind="text"><td><code>--font-weight-semibold</code></td><td>字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+
+                <tr class="lib-group"><th colspan="4" scope="colgroup">中性</th></tr>
+                <tr data-token="--badge-severity-default-bg" data-kind="color"><td><code>--badge-severity-default-bg</code></td><td>背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--badge-severity-default-fg" data-kind="color"><td><code>--badge-severity-default-fg</code></td><td>文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+
+                <tr class="lib-group"><th colspan="4" scope="colgroup">品牌</th></tr>
+                <tr data-token="--badge-severity-p2-bg" data-kind="color"><td><code>--badge-severity-p2-bg</code></td><td>背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--badge-severity-p2-fg" data-kind="color"><td><code>--badge-severity-p2-fg</code></td><td>文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+
+                <tr class="lib-group"><th colspan="4" scope="colgroup">成功</th></tr>
+                <tr data-token="--badge-status-done-bg" data-kind="color"><td><code>--badge-status-done-bg</code></td><td>背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--badge-status-done-fg" data-kind="color"><td><code>--badge-status-done-fg</code></td><td>文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+
+                <tr class="lib-group"><th colspan="4" scope="colgroup">警示</th></tr>
+                <tr data-token="--badge-severity-p1-bg" data-kind="color"><td><code>--badge-severity-p1-bg</code></td><td>背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--badge-severity-p1-fg" data-kind="color"><td><code>--badge-severity-p1-fg</code></td><td>文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+
+                <tr class="lib-group"><th colspan="4" scope="colgroup">错误</th></tr>
+                <tr data-token="--badge-severity-p0-bg" data-kind="color"><td><code>--badge-severity-p0-bg</code></td><td>背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--badge-severity-p0-fg" data-kind="color"><td><code>--badge-severity-p0-fg</code></td><td>文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../js/kit.js"></script>
+  <script src="spec.js"></script>
+  <script>
+    document.getElementById("variant-switch").addEventListener("click", (event) => {
+      const host = event.target.closest("mai-button");
+      if (!host) return;
+      const next = host.getAttribute("data-variant");
+      if (!next) return;
+      document.getElementById("live-tag").variant = next;
+      document.getElementById("live-variant").textContent = next;
+    });
+  </script>
+</body>
+</html>

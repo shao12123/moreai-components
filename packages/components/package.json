@@ -2,7 +2,7 @@
   "name": "@moreai/ui",
   "version": "0.1.0",
   "private": true,
-  "description": "MOREAI Web Components（Lit 3，light DOM，ESM + IIFE）。当前只有 mai-button。",
+  "description": "MOREAI Web Components（Lit 3，light DOM，ESM + IIFE）。当前有 mai-button、mai-tag。",
   "type": "module",
   "files": ["dist"],
   "exports": {

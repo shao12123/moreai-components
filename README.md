@@ -26,7 +26,7 @@ python3 -m http.server 8765
 
 ## Web Components
 
-仓库里另有一个不发布的组件包，目前只有按钮。静态画廊仍走 `css/`，两边互不影响。
+仓库里另有一个不发布的组件包，目前有按钮和标签。静态画廊仍走 `css/`，两边互不影响。
 
 ```bash
 pnpm install
@@ -34,7 +34,7 @@ pnpm build
 pnpm test
 ```
 
-用法见 [packages/components/README.md](packages/components/README.md)。顶栏「组件库」是演示页：`library/index.html`，按钮在 `library/button.html`。本地要先 `pnpm build`，页面才会加载 `packages/components/dist/`。
+用法见 [packages/components/README.md](packages/components/README.md)。顶栏「组件库」是演示页：`library/index.html`，按钮在 `library/button.html`，标签在 `library/tag.html`。本地要先 `pnpm build`，页面才会加载 `packages/components/dist/`。
 
 ## 目录
 
