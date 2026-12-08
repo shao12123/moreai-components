@@ -8,3 +8,4 @@
 | --- | --- | --- | --- |
 | 按钮 | `mai-button` | 操作按钮。变体 primary / secondary / outline / ghost / danger，尺寸 md / sm，支持 disabled、loading、type。视觉对齐 `css/base.css` 的 `.btn`，颜色只走 token。 | [library/button.html](../../library/button.html) |
 | 标签 | `mai-tag` | 短状态标签。变体 neutral / brand / success / warning / error。视觉对齐 `css/base.css` 的 `.tag`，颜色只走 token。不要把标签色用到正文上。 | [library/tag.html](../../library/tag.html) |
+| 图标 | `mai-icon` | iconfont 图标。内部是 svg + use。`name` 用字形类名，尺寸 sm / md / lg，单色图标继承当前文字色。字形更新见 [CHANGELOG.md](src/icons/CHANGELOG.md)。全部图标从展示页进入清单。 | [library/icon.html](../../library/icon.html) |

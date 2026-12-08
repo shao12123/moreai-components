@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图标清单 · 组件库 · MOREAI</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body>
+  <header class="kit-bar">
+    <nav aria-label="组件库">
+      <a href="../index.html">整页</a>
+      <a href="../catalog/components.html">组件</a>
+      <a href="index.html" aria-current="page">组件库</a>
+      <a href="../catalog/rules.html">规范</a>
+      <a href="../catalog/tokens.html">颜色与字阶</a>
+    </nav>
+    <div class="kit-actions">
+      <span>v0.2.0</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <div class="lib-app">
+    <nav class="lib-side" aria-label="组件演示">
+      <p class="lib-side-label">基础</p>
+      <a class="nav-item" href="button.html">按钮</a>
+      <a class="nav-item" href="tag.html">标签</a>
+      <a class="nav-item" href="icon.html" aria-current="page">图标</a>
+    </nav>
+    <main class="lib-main">
+      <div class="lib-page lib-page--wide">
+        <header class="lib-head">
+          <div class="lib-back">
+            <mai-button variant="ghost" size="sm" id="icon-back">
+              <mai-icon name="zuo-xiao" size="sm"></mai-icon>
+              返回
+            </mai-button>
+          </div>
+          <div>
+            <p class="lib-kicker">基础 · Icon</p>
+            <h1 class="text-headlineSmall">图标清单</h1>
+          </div>
+          <p class="lib-lead">iconfont 项目 5245901 的全部图标。每项是图形、中文名和 icon 名称。可按中文名或 <code>icon-</code> 名称搜索。</p>
+        </header>
+        <div class="lib-icon-tools">
+          <label class="field-label" for="icon-query">搜索</label>
+          <input id="icon-query" class="field" type="search" placeholder="中文名或 icon 名称" autocomplete="off" enterkeyhint="search">
+          <p id="icon-count" class="lib-note" aria-live="polite">读取中</p>
+        </div>
+        <div class="lib-icons lib-icon-catalog" id="icon-grid" aria-live="polite"></div>
+        <p id="icon-empty" class="lib-note" hidden>没有匹配的图标。</p>
+      </div>
+    </main>
+  </div>
+  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../js/kit.js"></script>
+  <script>
+    document.getElementById("icon-back").addEventListener("click", () => {
+      location.href = "icon.html";
+    });
+
+    const grid = document.getElementById("icon-grid");
+    const query = document.getElementById("icon-query");
+    const count = document.getElementById("icon-count");
+    const empty = document.getElementById("icon-empty");
+    const items = [];
+
+    function iconLabel(fontClass) {
+      return "icon-" + fontClass;
+    }
+
+    function matches(item, text) {
+      if (!text) return true;
+      return item.name.toLowerCase().includes(text) || item.iconName.toLowerCase().includes(text);
+    }
+
+    function applyFilter() {
+      const text = query.value.trim().toLowerCase();
+      let shown = 0;
+      for (const item of items) {
+        const visible = matches(item, text);
+        item.el.hidden = !visible;
+        if (visible) shown += 1;
+      }
+      count.textContent = shown + " / " + items.length;
+      empty.hidden = shown !== 0 || items.length === 0;
+    }
+
+    const glyphs = window.MoreAI && Array.isArray(MoreAI.ICON_CATALOG) ? MoreAI.ICON_CATALOG : null;
+    if (!glyphs) {
+      count.textContent = "图标清单没有读到。";
+    } else {
+      const fragment = document.createDocumentFragment();
+      for (const glyph of glyphs) {
+        const iconName = iconLabel(glyph.fontClass);
+        const item = document.createElement("figure");
+        item.className = "lib-icon";
+        const icon = document.createElement("mai-icon");
+        icon.name = glyph.fontClass;
+        icon.label = glyph.name;
+        const caption = document.createElement("figcaption");
+        const title = document.createElement("strong");
+        title.textContent = glyph.name;
+        const code = document.createElement("code");
+        code.textContent = iconName;
+        caption.append(title, code);
+        item.append(icon, caption);
+        fragment.append(item);
+        items.push({ el: item, name: glyph.name, iconName: iconName });
+      }
+      grid.append(fragment);
+      applyFilter();
+    }
+
+    query.addEventListener("input", applyFilter);
+  </script>
+</body>
+</html>

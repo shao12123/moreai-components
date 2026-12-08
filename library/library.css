@@ -52,6 +52,10 @@ body:has(.lib-app) {
   max-width: 960px;
 }
 
+.lib-page--wide {
+  max-width: none;
+}
+
 .lib-kicker {
   margin: 0 0 var(--space-2);
   color: var(--text-color-secondary);
@@ -75,6 +79,10 @@ body:has(.lib-app) {
   display: grid;
   gap: var(--space-3);
   margin-bottom: var(--space-8);
+}
+
+.lib-back {
+  justify-self: start;
 }
 
 .lib-usage {
@@ -219,6 +227,71 @@ body:has(.lib-app) {
 
 .lib-same {
   color: var(--text-color-placeholder);
+}
+
+.lib-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: var(--space-2);
+}
+
+.lib-icon {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-md);
+  background: var(--bg-color-container);
+  text-align: center;
+}
+
+.lib-icon figcaption {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  min-width: 0;
+  color: var(--text-color-secondary);
+  font-size: var(--text-mark-small-size);
+  line-height: var(--text-mark-small-line);
+}
+
+.lib-icon strong,
+.lib-icon code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib-icon code {
+  color: var(--text-color-placeholder);
+}
+
+.lib-icon-tools {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.lib-icon-tools .field {
+  max-width: 360px;
+}
+
+.lib-icon-catalog {
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+}
+
+.lib-icon-catalog mai-icon {
+  color: var(--icon-color-secondary);
+  font-size: var(--text-headline-medium-size);
+}
+
+.lib-icon-catalog .lib-icon code {
+  overflow: visible;
+  text-overflow: unset;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .lib-probe-frame {

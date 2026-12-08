@@ -1,6 +1,6 @@
 /* @moreai/ui 组件样式（light DOM，随 dist/ui.css 发布）。
    颜色只引用 tokens/tokens.css 的变量，不写色值。
-   选择器挂在 mai-button / mai-tag 下，避免和画廊里的 .btn / .tag 互相覆盖。 */
+   选择器挂在组件标签下，避免和画廊里的同名 class 互相覆盖。 */
 
 mai-button {
   display: inline-flex;
@@ -179,4 +179,29 @@ mai-tag > .mai-tag-warning {
 mai-tag > .mai-tag-error {
   background: var(--badge-severity-p0-bg);
   color: var(--badge-severity-p0-fg);
+}
+
+mai-icon {
+  display: inline-flex;
+  vertical-align: middle;
+  color: inherit;
+  font-size: var(--text-title-medium-size);
+  line-height: 1;
+}
+
+mai-icon[size="sm"] {
+  font-size: var(--text-title-small-size);
+}
+
+mai-icon[size="lg"] {
+  font-size: var(--text-title-large-size);
+}
+
+mai-icon > .mai-icon,
+mai-icon > .mai-icon use {
+  display: block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  fill: currentColor;
 }

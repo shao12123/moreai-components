@@ -1,0 +1,626 @@
+{
+  "projectId": "5245901",
+  "name": "MoreAI",
+  "fontFamily": "iconfont",
+  "cssPrefix": "icon-",
+  "downloaded": "2026-12-08",
+  "timestamp": "1796726239446",
+  "count": 123,
+  "glyphs": [
+    {
+      "name": "项目历史",
+      "fontClass": "xiangmulishi",
+      "unicode": "e742"
+    },
+    {
+      "name": "白天模式",
+      "fontClass": "baitianmoshi",
+      "unicode": "e73c"
+    },
+    {
+      "name": "退出登录",
+      "fontClass": "tuichudenglu",
+      "unicode": "e73d"
+    },
+    {
+      "name": "语言切换",
+      "fontClass": "yuyanqiehuan",
+      "unicode": "e73e"
+    },
+    {
+      "name": "外观模式",
+      "fontClass": "waiguanmoshi",
+      "unicode": "e73f"
+    },
+    {
+      "name": "AI日志",
+      "fontClass": "AIrizhi",
+      "unicode": "e740"
+    },
+    {
+      "name": "检查更新",
+      "fontClass": "jianchagengxin",
+      "unicode": "e741"
+    },
+    {
+      "name": "系统设置",
+      "fontClass": "xitongshezhi",
+      "unicode": "e73b"
+    },
+    {
+      "name": "视觉编辑",
+      "fontClass": "shijuebianji",
+      "unicode": "e6c7"
+    },
+    {
+      "name": "phone",
+      "fontClass": "phone",
+      "unicode": "e736"
+    },
+    {
+      "name": "mail",
+      "fontClass": "mail",
+      "unicode": "e738"
+    },
+    {
+      "name": "微信",
+      "fontClass": "weixin",
+      "unicode": "e739"
+    },
+    {
+      "name": "Google",
+      "fontClass": "Google",
+      "unicode": "e73a"
+    },
+    {
+      "name": "预览-关闭",
+      "fontClass": "yulan-guanbi",
+      "unicode": "e737"
+    },
+    {
+      "name": "星星",
+      "fontClass": "xingxing",
+      "unicode": "e734"
+    },
+    {
+      "name": "星星填充",
+      "fontClass": "xingxingtianchong",
+      "unicode": "e735"
+    },
+    {
+      "name": "facebook",
+      "fontClass": "facebook",
+      "unicode": "e72f"
+    },
+    {
+      "name": "in",
+      "fontClass": "in",
+      "unicode": "e730"
+    },
+    {
+      "name": "ins",
+      "fontClass": "ins",
+      "unicode": "e731"
+    },
+    {
+      "name": "youtube",
+      "fontClass": "youtube",
+      "unicode": "e732"
+    },
+    {
+      "name": "x",
+      "fontClass": "x",
+      "unicode": "e733"
+    },
+    {
+      "name": "Windows下载",
+      "fontClass": "Windowsxiazai",
+      "unicode": "e72e"
+    },
+    {
+      "name": "附件",
+      "fontClass": "fujian",
+      "unicode": "e72c"
+    },
+    {
+      "name": "mac下载",
+      "fontClass": "macxiazai",
+      "unicode": "e72d"
+    },
+    {
+      "name": "connector-connecting",
+      "fontClass": "connector-connecting",
+      "unicode": "e6eb"
+    },
+    {
+      "name": "connector-connecting",
+      "fontClass": "connector-connecting1",
+      "unicode": "e6ec"
+    },
+    {
+      "name": "设置",
+      "fontClass": "shezhi1",
+      "unicode": "e6ea"
+    },
+    {
+      "name": "左-小",
+      "fontClass": "zuo-xiao1",
+      "unicode": "e6e3"
+    },
+    {
+      "name": "箭头右上小",
+      "fontClass": "jiantouyoushangxiao",
+      "unicode": "e6e4"
+    },
+    {
+      "name": "上传",
+      "fontClass": "shangchuan1",
+      "unicode": "e6e5"
+    },
+    {
+      "name": "安全",
+      "fontClass": "anquan",
+      "unicode": "e6e6"
+    },
+    {
+      "name": "提示",
+      "fontClass": "tishi",
+      "unicode": "e6e7"
+    },
+    {
+      "name": "等待",
+      "fontClass": "dengdai",
+      "unicode": "e6e8"
+    },
+    {
+      "name": "加载",
+      "fontClass": "jiazai",
+      "unicode": "e6e9"
+    },
+    {
+      "name": "拖拽-横向",
+      "fontClass": "tuozhuai-hengxiang",
+      "unicode": "e6c6"
+    },
+    {
+      "name": "专家",
+      "fontClass": "zhuanjia",
+      "unicode": "e6e0"
+    },
+    {
+      "name": "连接",
+      "fontClass": "lianjie",
+      "unicode": "e6e1"
+    },
+    {
+      "name": "技能",
+      "fontClass": "jineng",
+      "unicode": "e6e2"
+    },
+    {
+      "name": "取消置顶",
+      "fontClass": "quxiaozhiding",
+      "unicode": "e6de"
+    },
+    {
+      "name": "置顶",
+      "fontClass": "zhiding",
+      "unicode": "e6df"
+    },
+    {
+      "name": "箭头右上大",
+      "fontClass": "jiantouyoushangda",
+      "unicode": "e6c5"
+    },
+    {
+      "name": "关闭-大",
+      "fontClass": "guanbi-da",
+      "unicode": "e6c4"
+    },
+    {
+      "name": "上传",
+      "fontClass": "shangchuan",
+      "unicode": "e6c3"
+    },
+    {
+      "name": "校验-小",
+      "fontClass": "xiaoyan-xiao",
+      "unicode": "e6c2"
+    },
+    {
+      "name": "文档-PPT",
+      "fontClass": "wendang-PPT",
+      "unicode": "e6c0"
+    },
+    {
+      "name": "刷新",
+      "fontClass": "shuaxin",
+      "unicode": "e6c1"
+    },
+    {
+      "name": "分享",
+      "fontClass": "fenxiang",
+      "unicode": "e6bf"
+    },
+    {
+      "name": "无日志",
+      "fontClass": "wurizhi",
+      "unicode": "e6be"
+    },
+    {
+      "name": "文件缺失",
+      "fontClass": "wenjianqueshi",
+      "unicode": "e6bd"
+    },
+    {
+      "name": "复制",
+      "fontClass": "fuzhi",
+      "unicode": "e6bc"
+    },
+    {
+      "name": "代码文件",
+      "fontClass": "daima-wenjian",
+      "unicode": "e6bb"
+    },
+    {
+      "name": "缩小",
+      "fontClass": "suoxiao",
+      "unicode": "e6b9"
+    },
+    {
+      "name": "放大",
+      "fontClass": "fangda",
+      "unicode": "e6ba"
+    },
+    {
+      "name": "多选填充",
+      "fontClass": "duoxuantianchong",
+      "unicode": "e6b4"
+    },
+    {
+      "name": "选中",
+      "fontClass": "xuanzhong",
+      "unicode": "e6b5"
+    },
+    {
+      "name": "添加1",
+      "fontClass": "tianjia1",
+      "unicode": "e6b6"
+    },
+    {
+      "name": "单选",
+      "fontClass": "danxuan",
+      "unicode": "e6b7"
+    },
+    {
+      "name": "帮助",
+      "fontClass": "bangzhu",
+      "unicode": "e6b8"
+    },
+    {
+      "name": "视频",
+      "fontClass": "shipin",
+      "unicode": "e6b1"
+    },
+    {
+      "name": "消息2",
+      "fontClass": "xiaoxi2",
+      "unicode": "e6b2"
+    },
+    {
+      "name": "电话",
+      "fontClass": "dianhua",
+      "unicode": "e6b3"
+    },
+    {
+      "name": "日历",
+      "fontClass": "rili",
+      "unicode": "e6b0"
+    },
+    {
+      "name": "减",
+      "fontClass": "jian",
+      "unicode": "e6ae"
+    },
+    {
+      "name": "添加2",
+      "fontClass": "tianjia2",
+      "unicode": "e6af"
+    },
+    {
+      "name": "添加项目",
+      "fontClass": "tianjiaxiangmu",
+      "unicode": "e6ac"
+    },
+    {
+      "name": "设置",
+      "fontClass": "shezhi",
+      "unicode": "e6ad"
+    },
+    {
+      "name": "右-小",
+      "fontClass": "you-xiao",
+      "unicode": "e6a8"
+    },
+    {
+      "name": "左-小",
+      "fontClass": "zuo-xiao",
+      "unicode": "e6a9"
+    },
+    {
+      "name": "上-小",
+      "fontClass": "shang-xiao",
+      "unicode": "e6aa"
+    },
+    {
+      "name": "下-小",
+      "fontClass": "xia-xiao",
+      "unicode": "e6ab"
+    },
+    {
+      "name": "消息",
+      "fontClass": "xiaoxi",
+      "unicode": "e6a4"
+    },
+    {
+      "name": "概述",
+      "fontClass": "gaishu",
+      "unicode": "e6a5"
+    },
+    {
+      "name": "人群",
+      "fontClass": "renqun",
+      "unicode": "e6a6"
+    },
+    {
+      "name": "AI助手",
+      "fontClass": "AIzhushou",
+      "unicode": "e6a7"
+    },
+    {
+      "name": "任务列表",
+      "fontClass": "renwuliebiao",
+      "unicode": "e6a0"
+    },
+    {
+      "name": "搜索",
+      "fontClass": "sousuo",
+      "unicode": "e6a1"
+    },
+    {
+      "name": "文件2",
+      "fontClass": "wenjian2",
+      "unicode": "e6a2"
+    },
+    {
+      "name": "代码编辑器",
+      "fontClass": "daimabianjiqi",
+      "unicode": "e6a3"
+    },
+    {
+      "name": "全局放大",
+      "fontClass": "quanjufangda",
+      "unicode": "e69f"
+    },
+    {
+      "name": "时间1",
+      "fontClass": "shijian1",
+      "unicode": "e69e"
+    },
+    {
+      "name": "减少",
+      "fontClass": "jianshao",
+      "unicode": "e69d"
+    },
+    {
+      "name": "下载",
+      "fontClass": "xiazai",
+      "unicode": "e69c"
+    },
+    {
+      "name": "上",
+      "fontClass": "shang",
+      "unicode": "e698"
+    },
+    {
+      "name": "下",
+      "fontClass": "xia",
+      "unicode": "e699"
+    },
+    {
+      "name": "左",
+      "fontClass": "zuo",
+      "unicode": "e69a"
+    },
+    {
+      "name": "右",
+      "fontClass": "you",
+      "unicode": "e69b"
+    },
+    {
+      "name": "文档-md",
+      "fontClass": "wendang-md",
+      "unicode": "e697"
+    },
+    {
+      "name": "文档-xlsx",
+      "fontClass": "wendang-xlsx",
+      "unicode": "e696"
+    },
+    {
+      "name": "文档-pdf",
+      "fontClass": "wendang-pdf",
+      "unicode": "e695"
+    },
+    {
+      "name": "编辑",
+      "fontClass": "bianji",
+      "unicode": "e694"
+    },
+    {
+      "name": "图片",
+      "fontClass": "tupian",
+      "unicode": "e693"
+    },
+    {
+      "name": "收起",
+      "fontClass": "shouqi",
+      "unicode": "e68f"
+    },
+    {
+      "name": "收起2",
+      "fontClass": "shouqi2",
+      "unicode": "e690"
+    },
+    {
+      "name": "展开",
+      "fontClass": "zhankai",
+      "unicode": "e691"
+    },
+    {
+      "name": "展开2",
+      "fontClass": "zhankai2",
+      "unicode": "e692"
+    },
+    {
+      "name": "文档",
+      "fontClass": "wendang",
+      "unicode": "e68e"
+    },
+    {
+      "name": "历史记录",
+      "fontClass": "lishijilu",
+      "unicode": "e68d"
+    },
+    {
+      "name": "加",
+      "fontClass": "jia",
+      "unicode": "e68c"
+    },
+    {
+      "name": "更多",
+      "fontClass": "gengduo",
+      "unicode": "e68b"
+    },
+    {
+      "name": "信息填充",
+      "fontClass": "xinxitianchong",
+      "unicode": "e683"
+    },
+    {
+      "name": "开始",
+      "fontClass": "kaishi",
+      "unicode": "e684"
+    },
+    {
+      "name": "信息",
+      "fontClass": "xinxi",
+      "unicode": "e685"
+    },
+    {
+      "name": "暂停",
+      "fontClass": "zanting",
+      "unicode": "e686"
+    },
+    {
+      "name": "收起1",
+      "fontClass": "shouqi1",
+      "unicode": "e687"
+    },
+    {
+      "name": "报错",
+      "fontClass": "baocuo",
+      "unicode": "e688"
+    },
+    {
+      "name": "预览-打开",
+      "fontClass": "yulan-dakai",
+      "unicode": "e689"
+    },
+    {
+      "name": "展开1",
+      "fontClass": "zhankai1",
+      "unicode": "e68a"
+    },
+    {
+      "name": "关闭",
+      "fontClass": "guanbi",
+      "unicode": "e676"
+    },
+    {
+      "name": "铅笔",
+      "fontClass": "qianbi",
+      "unicode": "e677"
+    },
+    {
+      "name": "关闭填充",
+      "fontClass": "guanbitianchong",
+      "unicode": "e678"
+    },
+    {
+      "name": "思考",
+      "fontClass": "sikao",
+      "unicode": "e679"
+    },
+    {
+      "name": "注意填充",
+      "fontClass": "zhuyitianchong",
+      "unicode": "e67a"
+    },
+    {
+      "name": "删除2",
+      "fontClass": "shanchu2",
+      "unicode": "e67b"
+    },
+    {
+      "name": "校验",
+      "fontClass": "xiaoyan",
+      "unicode": "e67c"
+    },
+    {
+      "name": "校验填充",
+      "fontClass": "xiaoyantianchong",
+      "unicode": "e67d"
+    },
+    {
+      "name": "注意",
+      "fontClass": "zhuyi",
+      "unicode": "e67e"
+    },
+    {
+      "name": "删除1",
+      "fontClass": "shanchu1",
+      "unicode": "e67f"
+    },
+    {
+      "name": "关闭-小",
+      "fontClass": "guanbi-xiao",
+      "unicode": "e680"
+    },
+    {
+      "name": "拖拽",
+      "fontClass": "tuozhuai",
+      "unicode": "e681"
+    },
+    {
+      "name": "报错填充",
+      "fontClass": "baocuotianchong",
+      "unicode": "e682"
+    },
+    {
+      "name": "锁定",
+      "fontClass": "suoding",
+      "unicode": "e673"
+    },
+    {
+      "name": "解锁",
+      "fontClass": "jiesuo",
+      "unicode": "e674"
+    },
+    {
+      "name": "整理",
+      "fontClass": "zhengli",
+      "unicode": "e675"
+    }
+  ]
+}

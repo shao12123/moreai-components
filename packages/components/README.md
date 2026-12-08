@@ -1,9 +1,10 @@
 # @moreai/ui
 
-MOREAI Web Components（Lit 3，light DOM）。当前有按钮和标签，其余组件后续再加。
+MOREAI Web Components（Lit 3，light DOM）。已有组件以 [catalog.md](catalog.md) 为准。
 
 - `mai-button`：对齐本仓库 `css/base.css` 的 `.btn`。五变体、`sm`、禁用、加载。颜色只走 `tokens/tokens.css`。
 - `mai-tag`：对齐本仓库 `css/base.css` 的 `.tag`。中性 / 品牌 / 成功 / 警示 / 错误。颜色只走 `tokens/tokens.css`。
+- `mai-icon`：iconfont 项目 5245901。内部是 svg + use，`name` 用字形类名。更新记录见 [src/icons/CHANGELOG.md](src/icons/CHANGELOG.md)。
 
 ## 构建
 
@@ -15,7 +16,7 @@ pnpm --filter @moreai/ui test
 
 产物：
 
-- `dist/mai.esm.js` / `dist/mai.iife.js`（IIFE 会自动注册 `mai-button`、`mai-tag`）
+- `dist/mai.esm.js` / `dist/mai.iife.js`（IIFE 会自动注册清单里的组件）
 - `dist/ui.css`
 - `dist/types`
 
@@ -37,6 +38,7 @@ pnpm --filter @moreai/ui test
 <mai-tag variant="success">已添加</mai-tag>
 <mai-tag variant="warning">待确认</mai-tag>
 <mai-tag variant="error">失败</mai-tag>
+<mai-icon name="sousuo" label="搜索"></mai-icon>
 ```
 
 本地预览：构建后打开 `packages/components/demo.html`。
