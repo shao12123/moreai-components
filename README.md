@@ -2,7 +2,7 @@
 
 给不依赖设计出稿的同学用。站点三步走：
 
-1. **整页**：在画廊找到成品页 / 模板 →「复制 Prompt」→ 交给 AGENT 改文案  
+1. **整页**：在画廊找高保真成品页 →「复制 Prompt」→ 交给 AGENT 改文案  
 2. **组件**：在组件画廊选零件 →「复制 Prompt」（含落点）→ 嵌进已有页  
 3. **规范**：加新功能时复制规范总包 → AGENT 按 token / 落点 / 禁止项做，缺件先停不私造  
 
@@ -41,8 +41,8 @@ pnpm test
 - `tokens/tokens.css`：唯一颜色、字阶、投影、壳宽  
 - `css/`：按钮、输入、对话框、应用壳、对话列、设置 / 市场  
 - `catalog/`：组件画廊、规范页、showcase  
-- `templates/`：空白整页模板  
-- `demos/`：高保真成品（如 `assistant-home`）；结构示例可留仓不进成品画廊  
+- `templates/`：内部骨架（不进整页画廊）  
+- `demos/`：高保真成品（`assistant-home`、`conversation-detail`）；结构示例可留仓不进成品画廊  
 - `prompts/`：给人复制给 AGENT 的任务单  
 - `docs/SCOPE.md` / `GOVERNANCE.md`：范围、禁止项、入库规则  
 
