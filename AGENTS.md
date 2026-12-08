@@ -1,6 +1,6 @@
 # MOREAI 组件库
 
-给在这个仓库里改代码的 AGENT。静态画廊还在，不要删 `catalog/`、`templates/`、`demos/`、`css/`、`tokens/` 里已有内容。Web Components 是后加的，不发布 npm。
+组件库不发布 npm。
 
 ## 现状
 
@@ -45,7 +45,7 @@ pnpm test
 
 ## 画廊和模板
 
-做 `catalog/`、`templates/`、`demos/` 里的产品页时，清单里已有的零件用组件库，不要用 `.btn` 再做一颗按钮。引用：
+做 `catalog/`、`templates/`、`demos/` 里的产品页时，先查 [packages/components/catalog.md](packages/components/catalog.md)。清单里已有的零件用组件库，不要用 `css/` 里的静态样式再做一套。引用：
 
 ```html
 <link rel="stylesheet" href="…/tokens/tokens.css">
@@ -57,7 +57,7 @@ pnpm test
 
 ## 不要私造公共组件
 
-缺输入框、对话框、导航项，不代表可以加 `mai-input`、`mai-dialog`、`mai-nav-item`。公共组件必须先问，得到人为明确授权之后才能做。授权之前：
+页面上缺某个零件，不代表可以补一个公共组件。公共组件必须先问，得到人为明确授权之后才能做。授权之前：
 
 - 不要新建 `mai-*` 文件，不要改 `register.ts` 去注册新标签
 - 不要补展示页、测试、样式来「先把组件做出来」
