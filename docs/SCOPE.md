@@ -29,9 +29,9 @@
 ### 输入 Input / 文本域 Textarea
 
 - 现网：`src/components/input.tsx`、`src/components/textarea.tsx`（本地对照 SHA 前缀 c356b3cd，部署可能不完全一致）
-- 库：`.field`、`.textarea`、`.field-label`（无 `mai-input`）
-- 状态：默认、聚焦、禁用；错误 `aria-invalid` 或单行 `data-status="error"`；单行另有 `data-status="success|warning"`（对齐线上 Input）；`.textarea` 仅 `aria-invalid`
-- 禁止：另做一套描边色；聚焦不用品牌色；擅自加前缀后缀 / 密码壳 / Select / 三向标签 / `mai-*`
+- 库：`mai-input`、`mai-textarea`（可选 `label` 在组件内渲染标签；展示页 [library/input.html](../library/input.html)）；静态 `.field` / `.textarea` 仍可供旧页过渡，新产品页优先 `mai-*`
+- 状态：默认、聚焦、禁用；错误 `invalid`（→ `aria-invalid`）或单行 `status="error"`；单行另有 `status="success|warning"`（对齐线上 Input）；`mai-textarea` 仅 `invalid`
+- 禁止：另做一套描边色；聚焦不用品牌色；擅自加前缀后缀 / 密码壳 / Select / 三向标签
 
 ### 对话框 Dialog
 
@@ -107,9 +107,9 @@
 ### 思考过程 Thinking
 
 - 视觉与交互真源：[`chatdemo/Thinking场景.html`](https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html)（等待 / 进行中 / 完成 / 异常 / 生图流）。**不**把整页场景迁进本仓；库页只做可搬运零件切片。
-- 分层：`library/thinking.html` = 各态标本 + 用法；Thinking 场景 = 完整流程预览；`demos/conversation-detail` = 对话工作台挂载同一套零件（不是 Thinking 态目录）。
-- 共用：[`css/thinking.css`](../css/thinking.css) + [`js/thinking.js`](../js/thinking.js)（`MoreAIThinking.mount`）
-- 契约：`.think.paper-think`；进行中 = `.think-clock-row` + `.think-stage-head`；完成/异常收口 = `.think-done-head`「已完成 用时…」；步骤 `data-s=done|run|fail` 三层 icon；可选 `.think-thumbs-wrap` / `.is-progress`
+- 分层：`library/thinking.html` = 各态标本 + 用法；Thinking 场景 = 完整流程预览；`demos/conversation-detail` = 对话工作台挂载（可仍用静态 `.think` 过渡，新产品优先 `mai-thinking`）。
+- 库：`mai-thinking`（`phase` / `open` / `clock` / `stage` / `steps`；样式随 `@moreai/ui` 打入 `thinking.css`）；生图展开 / aurora 仍用 [`js/thinking.js`](../js/thinking.js)；头像 [`js/ai-face.js`](../js/ai-face.js)
+- 契约：内部仍是 `.think.paper-think`；进行中 = 计时行 + stage 头；完成/异常收口 =「已完成 用时…」；步骤 `done|run|fail` 三层 icon；可选 thumbs 子节点
 - 禁止：产品演示用 `.exec-list` / `.exec-dot`；自造蓝圈 loading / 红字 Stopped 头；用对话内页冒充 Thinking 完整预览；只在某 demo 页内私写半套
 
 ### 文件卡 File card

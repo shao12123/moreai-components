@@ -9,3 +9,6 @@
 | 按钮 | `mai-button` | 操作按钮。变体 primary / secondary / outline / ghost / danger / brand-outline / danger-outline / link / danger-ghost；尺寸 md / sm / lg / icon；支持 disabled、loading（左侧 spinner+文案）、type、slot 内 16px 图标。对齐 `.btn` 与线上 `button-variants` 交集；库名 primary/danger ↔ 线上 default/destructive。不做 pill/正圆 icon。 | [library/button.html](../../library/button.html) |
 | 标签 | `mai-tag` | 短状态标签。变体 neutral / brand / success / warning / error。视觉对齐 `css/base.css` 的 `.tag`，颜色只走 token。不要把标签色用到正文上。 | [library/tag.html](../../library/tag.html) |
 | 图标 | `mai-icon` | iconfont 图标。内部是 svg + use。`name` 用字形类名，尺寸 sm / md / lg，单色图标继承当前文字色。字形更新见 [CHANGELOG.md](src/icons/CHANGELOG.md)。全部图标从展示页进入清单。 | [library/icon.html](../../library/icon.html) |
+| 输入 | `mai-input` | 单行输入。对齐 `.field` 与线上 `Input`：默认 / 聚焦 / 禁用；错误 `invalid` 或 `status="error"`；另有 `status="success\|warning"`。可选 `label`（组件内标签）。不做前缀后缀、密码壳、Select。 | [library/input.html](../../library/input.html) |
+| 文本域 | `mai-textarea` | 多行输入。对齐 `.textarea` 与线上 `Textarea`：默认 / 聚焦 / 禁用；仅 `invalid`（无 success / warning）。可选 `label`。 | [library/input.html](../../library/input.html) |
+| 思考过程 | `mai-thinking` | 对话思考切片。`phase`：waiting / running / done；可选 `open`、`clock`、`stage`、`steps` JSON；也可塞入 `li.think-step` 子节点（生图格）。开合内建；生图 aurora 需 `js/thinking.js`，头像需 `js/ai-face.js`。 | [library/thinking.html](../../library/thinking.html) |

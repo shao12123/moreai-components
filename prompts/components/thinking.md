@@ -3,8 +3,9 @@
 ## 取码
 
 - 仓库：https://github.com/shao12123/moreai-components
-- 样式：`css/thinking.css`
-- 脚本：`js/thinking.js` → `MoreAIThinking.mount` / `mountAll`
+- 组件：`mai-thinking`（`@moreai/ui`，样式已含 thinking / ai-face）
+- 脚本（生图展开 / aurora）：`js/thinking.js` → `MoreAIThinking.mount`
+- 脚本（动态头像）：`js/ai-face.js` → `MoreAIFace.mount`
 - Showcase：`library/thinking.html`（各态切片）
 - 完整流程预览（真源）：https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html
 - 库预览：https://shao12123.github.io/moreai-components/library/thinking.html
@@ -13,22 +14,17 @@
 
 由对话列挂载，不要另画一套列表：
 
-```
-.think.paper-think[data-think][.open|.is-waiting|.done]
-  .think-row → .ai-face + .think-name
-  <!-- 进行中 -->
-  .think-clock-row > .think-clock（思考中 N秒）
-  button.think-stage-head[data-think-toggle] > .think-stage-title.think-shine-ink + chev
-  <!-- 完成 / 异常收口同一头 -->
-  button.think-done-head[data-think-toggle] > .think-clock（已完成 用时…）+ chev
-  .think-body > ul.think-steps > li.think-step[data-s=done|run|fail]
-    .think-step-ico 内三层 .think-step-layer.is-run|.is-done|.is-fail
-    可选 .think-thumbs-wrap + .is-progress / .is-failed
+```html
+<mai-thinking
+  phase="running"
+  open
+  clock="思考中 12秒"
+  stage="生成大纲"
+  steps='[{"status":"done","title":"读取角色工具","note":"已完成。"},{"status":"run","title":"生成大纲...","note":"整理结构与要点。"}]'
+></mai-thinking>
 ```
 
-```js
-MoreAIThinking.mountAll(document);
-```
+`phase`：`waiting` | `running` | `done`。复杂生图格可直接塞 `<li class="think-step">…</li>` 子节点（有子节点时忽略 `steps`）。
 
 ## 我要改成
 
@@ -40,4 +36,4 @@ MoreAIThinking.mountAll(document);
 2. 进行中用灰弧 `.think-step-spin` + 标题扫光；不要自造蓝圈。
 3. 异常结束仍用「已完成 用时…」+ 步骤 `fail` 红叉；不要红字 Stopped 头。
 4. 完整多场景时序看 Thinking 场景页，不要用对话内页代替。
-5. 样式走共用 `css/thinking.css`，不要只写在某个 demo 的 `page.css`。
+5. 优先 `mai-thinking`；不要只在某个 demo 的 `page.css` 私写半套。

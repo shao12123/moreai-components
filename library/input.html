@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
   <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
   <link rel="stylesheet" href="library.css">
 </head>
 <body data-lib-page="input">
@@ -32,7 +33,7 @@
             <p class="lib-kicker">基础 · Input</p>
             <h1 class="text-headlineSmall">输入 / 文本域</h1>
           </div>
-          <p class="lib-lead">静态 class <code>.field</code> / <code>.textarea</code> / <code>.field-label</code>。对齐线上 <code>Input</code> / <code>Textarea</code> 交集：错误用 <code>aria-invalid</code> 或 <code>data-status=&quot;error&quot;</code>；单行另有 success / warning。聚焦走品牌色。不做前缀后缀、密码壳、Select、三向标签。</p>
+          <p class="lib-lead"><code>mai-input</code> / <code>mai-textarea</code>。对齐线上 <code>Input</code> / <code>Textarea</code>（本地对照 moreai-electron <code>c356b3cd</code>）：错误用 <code>invalid</code> 或单行 <code>status=&quot;error&quot;</code>；单行另有 success / warning。聚焦走品牌色。<code>label</code> 可选（有则组件内渲染标签）。不做前缀后缀、密码壳、Select、三向标签。</p>
         </header>
 
         <section aria-labelledby="features">
@@ -40,37 +41,37 @@
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">默认与占位</h3>
-              <p>有值与占位态。颜色只写 var(--…)。</p>
+              <p>有标签 / 仅控件。颜色只写 var(--…)。</p>
               <div class="lib-stage">
-                <label class="field-label" style="min-width:280px">名称<input class="field" type="text" value="周报技能"></label>
-                <label class="field-label" style="min-width:280px">占位<input class="field" type="text" placeholder="输入供应商名称"></label>
+                <mai-input style="min-width:280px" label="名称" value="周报技能"></mai-input>
+                <mai-input style="min-width:280px" placeholder="输入供应商名称"></mai-input>
               </div>
             </article>
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">禁用</h3>
-              <p>不可编辑时用 disabled。</p>
+              <p>不可编辑时用 <code>disabled</code>。</p>
               <div class="lib-stage">
-                <label class="field-label" style="min-width:280px">禁用<input class="field" type="text" value="不可编辑" disabled></label>
+                <mai-input style="min-width:280px" label="禁用" value="不可编辑" disabled></mai-input>
               </div>
             </article>
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">校验状态（单行）</h3>
-              <p>错误可用 <code>aria-invalid</code> 或 <code>data-status=&quot;error&quot;</code>（同色）。成功 / 警示只走 <code>data-status</code>，对齐线上 Input；不要另做描边色。</p>
+              <p>错误可用 <code>invalid</code> 或 <code>status=&quot;error&quot;</code>（同色）。成功 / 警示只走 <code>status</code>，对齐线上 Input；不要另做描边色。</p>
               <div class="lib-stage">
-                <label class="field-label" style="min-width:280px">错误<input class="field" type="text" placeholder="名称不能为空" aria-invalid="true"></label>
-                <label class="field-label" style="min-width:280px">成功<input class="field" type="text" value="校验通过" data-status="success"></label>
-                <label class="field-label" style="min-width:280px">警示<input class="field" type="text" value="建议修改" data-status="warning"></label>
+                <mai-input style="min-width:280px" label="错误" placeholder="名称不能为空" invalid></mai-input>
+                <mai-input style="min-width:280px" label="成功" value="校验通过" status="success"></mai-input>
+                <mai-input style="min-width:280px" label="警示" value="建议修改" status="warning"></mai-input>
               </div>
             </article>
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">文本域</h3>
-              <p>多行用 <code>.textarea</code>。线上 Textarea 仅支持 <code>aria-invalid</code>，不加 success / warning。</p>
+              <p>多行用 <code>mai-textarea</code>。线上 Textarea 仅支持 <code>invalid</code>，不加 success / warning。</p>
               <div class="lib-stage">
-                <label class="field-label" style="min-width:280px">说明<textarea class="textarea" placeholder="这段说明会出现在卡片上"></textarea></label>
-                <label class="field-label" style="min-width:280px">错误<textarea class="textarea" placeholder="不能为空" aria-invalid="true"></textarea></label>
+                <mai-textarea style="min-width:280px" label="说明" placeholder="这段说明会出现在卡片上"></mai-textarea>
+                <mai-textarea style="min-width:280px" label="错误" placeholder="不能为空" invalid></mai-textarea>
               </div>
             </article>
           </div>
@@ -78,11 +79,13 @@
 
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;label class="field-label"&gt;名称&lt;input class="field" type="text"&gt;&lt;/label&gt;
-&lt;input class="field" aria-invalid="true"&gt;
-&lt;input class="field" data-status="success"&gt;
-&lt;input class="field" data-status="warning"&gt;
-&lt;label class="field-label"&gt;说明&lt;textarea class="textarea"&gt;&lt;/textarea&gt;&lt;/label&gt;</code></pre>
+          <pre class="lib-code"><code>&lt;mai-input label="名称" value="周报技能"&gt;&lt;/mai-input&gt;
+&lt;mai-input placeholder="输入供应商名称"&gt;&lt;/mai-input&gt;
+&lt;mai-input invalid&gt;&lt;/mai-input&gt;
+&lt;mai-input status="success" value="校验通过"&gt;&lt;/mai-input&gt;
+&lt;mai-input status="warning" value="建议修改"&gt;&lt;/mai-input&gt;
+&lt;mai-textarea label="说明" placeholder="这段说明会出现在卡片上"&gt;&lt;/mai-textarea&gt;
+&lt;mai-textarea invalid&gt;&lt;/mai-textarea&gt;</code></pre>
         </section>
 
         <section class="lib-spec" aria-labelledby="spec">
@@ -105,11 +108,16 @@
                 <tr data-token="--field-bg" data-kind="color"><td><code>--field-bg</code></td><td>背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--field-border" data-kind="color"><td><code>--field-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--field-disabled-bg" data-kind="color"><td><code>--field-disabled-bg</code></td><td>禁用背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>水平内边距（单行）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-3" data-kind="text"><td><code>--space-3</code></td><td>水平内边距（多行）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+
+                <tr class="lib-group"><th colspan="4" scope="colgroup">状态色</th></tr>
                 <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>聚焦</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--error-color" data-kind="color"><td><code>--error-color</code></td><td>错误</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--success-color" data-kind="color"><td><code>--success-color</code></td><td>成功</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--warning-color" data-kind="color"><td><code>--warning-color</code></td><td>警示</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-placeholder" data-kind="color"><td><code>--text-color-placeholder</code></td><td>占位</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>标签文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
               </tbody>
             </table>
           </div>
@@ -117,6 +125,7 @@
       </div>
     </main>
   </div>
+  <script src="../packages/components/dist/mai.iife.js"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
