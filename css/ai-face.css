@@ -1,0 +1,140 @@
+/* MoreAI 动态形象（chatdemo AI形象优化 scheme=2）。SVG 内色为定稿素材，勿另造一套。 */
+
+.ai-face {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  vertical-align: middle;
+  pointer-events: none;
+}
+
+.ai-face-rig {
+  position: absolute;
+  inset: 0;
+  transform-origin: 18px 18.7px;
+}
+
+.ai-face-art {
+  position: absolute;
+  left: 1.15px;
+  top: 1.82px;
+  width: 50.0452px;
+  height: 50.0452px;
+  transform: scale(0.6733, 0.6731);
+  transform-origin: top left;
+}
+
+.ai-face-orb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 50.0452px;
+  height: 50.0452px;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ai-blink,
+.ai-shut,
+.ai-fail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50.0452px;
+  height: 50.0452px;
+  pointer-events: none;
+}
+
+.ai-blink {
+  transform-origin: 50% 46.6%;
+}
+
+.ai-shut,
+.ai-fail {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ai-sclera,
+.ai-pupil {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.ai-blob-eyes {
+  display: block;
+  overflow: visible;
+}
+
+/* 身体素材已含眼睛：默认藏叠层眨眼，避免双眼重叠；完成用闭眼，失败用短线 */
+.ai-face[data-scheme="2"] .ai-blink {
+  opacity: 0;
+}
+
+.ai-face[data-scheme="2"][data-state="done"] .ai-blink {
+  opacity: 0;
+}
+
+.ai-face[data-scheme="2"][data-state="done"] .ai-shut {
+  opacity: 1;
+}
+
+.ai-face[data-scheme="2"][data-state="error"] .ai-blink,
+.ai-face[data-scheme="2"][data-state="error"] .ai-shut {
+  opacity: 0;
+}
+
+.ai-face[data-scheme="2"][data-state="error"] .ai-fail {
+  opacity: 1;
+}
+
+.ai-face[data-scheme="2"][data-state="error"] .ai-face-rig {
+  animation: ai-face-wobble 1.05s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.ai-face[data-scheme="2"][data-state="thinking"] .ai-face-rig {
+  animation: ai-face-think 1.6s ease-in-out infinite;
+}
+
+.ai-face[data-scheme="2"][data-state="done"] .ai-face-rig {
+  animation: ai-face-hop 0.62s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.ai-face[data-scheme="2"][data-state="streaming"] .ai-blink {
+  transform-origin: 50% 46.6%;
+}
+
+@keyframes ai-face-wobble {
+  0% { transform: none; }
+  16% { transform: translateX(-4px) rotate(-8deg); }
+  32% { transform: translateX(3px) rotate(6deg); }
+  48% { transform: translateX(-2px) rotate(-4deg); }
+  64% { transform: translateX(2px) rotate(2deg); }
+  80% { transform: translateX(-1px) rotate(-1deg); }
+  100% { transform: none; }
+}
+
+@keyframes ai-face-hop {
+  0% { transform: none; }
+  12% { transform: translateY(2px) scale(1.08, 0.9); }
+  40% { transform: translateY(-6px) scale(0.94, 1.08); }
+  62% { transform: translateY(0) scale(1.04, 0.96); }
+  82% { transform: translateY(-2px) scale(0.99, 1.02); }
+  100% { transform: none; }
+}
+
+@keyframes ai-face-think {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-face-rig {
+    animation: none !important;
+  }
+}

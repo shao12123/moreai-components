@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工作台分栏 · 组件 · MOREAI</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/chat-stage.css">
+  <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="library.css">
+  <style>
+    .cmp-stage-live {
+      width: 100%;
+      max-width: 920px;
+      height: 480px;
+      display: flex;
+      border: 1px solid var(--component-border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--sidebar-canvas);
+    }
+    .cmp-stage-live__rail {
+      width: 40px;
+      flex: none;
+      border-right: 1px solid var(--component-border);
+      background: var(--sidebar-canvas);
+    }
+    .cmp-stage-live .chat-workspace {
+      flex: 1;
+      min-width: 0;
+    }
+    .cmp-stage-demo-body {
+      flex: 1;
+      min-height: 0;
+      padding: var(--space-4, 16px);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3, 12px);
+      overflow: auto;
+    }
+    .cmp-stage-demo-fill {
+      width: 100%;
+      min-height: 120px;
+      flex: 1;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--text-color-primary) 4%, transparent);
+    }
+  </style>
+</head>
+<body data-lib-page="chat-stage">
+  <header class="kit-bar">
+    <nav aria-label="站点">
+      <a href="../index.html">整页</a>
+      <a href="../catalog/components.html" aria-current="page">组件</a>
+      <a href="../catalog/rules.html">规范</a>
+      <a href="../catalog/tokens.html">颜色与字阶</a>
+    </nav>
+    <div class="kit-actions">
+      <span>v0.2.2</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <div class="lib-app">
+    <nav class="lib-side" data-lib-side aria-label="组件演示"></nav>
+    <main class="lib-main">
+      <div class="lib-page">
+        <header class="lib-head">
+          <div>
+            <p class="lib-kicker">对话 · Chat stage</p>
+            <h1 class="text-headlineSmall">工作台分栏</h1>
+          </div>
+          <p class="lib-lead">挂在应用壳<strong>主区槽位</strong>里，不是外壳第三栏。共用 <code>css/chat-stage.css</code> + <code>js/chat-stage.js</code>：顶栏 <code>.chat-open-panel</code> 打开；产物列 <code>.img-preview-bar</code> 内 X / 收起 icon 关闭；拖缝 ≥340。文件卡零件见 <a href="file-card.html">文件卡</a>；整页场景见 <a href="../demos/conversation-detail/index.html">对话内页成品</a>。</p>
+        </header>
+
+        <section aria-labelledby="features">
+          <h2 id="features" class="text-titleLarge lib-section-title">特性演示</h2>
+          <div class="lib-features">
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">整台（开合 + 拖缝）</h3>
+              <p>顶栏右侧 <code>.chat-open-panel</code> 打开；面板顶栏 X / 收起 icon 关闭（勿用文字「关闭」）；拖缝改宽；Esc 亦可。左窄条仅示意应用壳侧栏，不算第三栏。</p>
+              <div class="lib-stage" style="align-items:stretch">
+                <div class="cmp-stage-live" data-chat-stage-root aria-label="工作台分栏标本">
+                  <div class="cmp-stage-live__rail" aria-hidden="true"></div>
+                  <div class="chat-workspace">
+                    <div class="chat-stage" data-chat-stage>
+                      <div class="chat-stage-split" data-stage-split data-open="false">
+                        <main class="main chat-main chat-pane-card">
+                          <header class="chat-head">
+                            <h1>对话列</h1>
+                            <button type="button" class="chat-open-panel" data-open-stage aria-label="打开产物列" title="打开产物列">
+                              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11.375 1.167c.805 0 1.458.653 1.458 1.458v8.75c0 .805-.653 1.458-1.458 1.458h-8.75c-.805 0-1.458-.653-1.458-1.458v-8.75c0-.805.653-1.458 1.458-1.458h8.75ZM2.625 2.333a.292.292 0 0 0-.292.292v8.75c0 .161.131.292.292.292h8.75a.292.292 0 0 0 .292-.292v-8.75a.292.292 0 0 0-.292-.292h-8.75ZM9.917 3.5c.322 0 .583.261.583.583v5.834a.583.583 0 1 1-1.167 0V4.083c0-.322.261-.583.583-.583Z" fill="currentColor"/></svg>
+                            </button>
+                          </header>
+                          <div class="cmp-stage-demo-body">
+                            <p style="margin:0;color:var(--text-color-secondary);font-size:13px;line-height:20px">占位消息区。点顶栏图标打开右侧产物列后可拖缝。</p>
+                            <div class="cmp-stage-demo-fill" aria-hidden="true"></div>
+                          </div>
+                        </main>
+                        <aside class="img-preview chat-stage-panel" data-stage-panel aria-label="产物列" hidden>
+                          <div class="img-preview-bar">
+                            <div class="img-preview-tab">
+                              <span class="img-preview-tab-main">
+                                <i class="img-preview-favicon" aria-hidden="true">
+                                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="1.5" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="4" cy="4.5" r="1" fill="currentColor"/><path d="M1.8 9.2 4.2 6.4l1.6 1.6 2-2.4 2.4 3.6H1.8Z" fill="currentColor"/></svg>
+                                </i>
+                                <span class="img-preview-title">Preview</span>
+                              </span>
+                              <button class="img-preview-close" type="button" data-stage-close aria-label="Close panel">
+                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9.504 3.671a.583.583 0 0 1 .825.825L7.825 7l2.504 2.504a.583.583 0 1 1-.825.825L7 7.825 4.496 10.329a.583.583 0 1 1-.825-.825L6.175 7 3.671 4.496a.583.583 0 0 1 .825-.825L7 6.175l2.504-2.504Z" fill="currentColor"/></svg>
+                              </button>
+                            </div>
+                            <div class="img-preview-tools">
+                              <button class="img-preview-tool" type="button" data-stage-close aria-label="Collapse">
+                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11.375 1.167c.805 0 1.458.653 1.458 1.458v8.75c0 .805-.653 1.458-1.458 1.458h-8.75c-.805 0-1.458-.653-1.458-1.458v-8.75c0-.805.653-1.458 1.458-1.458h8.75ZM2.625 2.333a.292.292 0 0 0-.292.292v8.75c0 .161.131.292.292.292h8.75a.292.292 0 0 0 .292-.292v-8.75a.292.292 0 0 0-.292-.292h-8.75ZM4.083 3.5c.322 0 .584.261.584.583v5.834a.583.583 0 1 1-1.167 0V4.083c0-.322.261-.583.583-.583Z" fill="currentColor" fill-opacity=".6"/></svg>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="img-preview-body">
+                            <div class="cmp-stage-demo-fill" aria-hidden="true"></div>
+                          </div>
+                        </aside>
+                        <div class="chat-stage-handle" data-stage-handle hidden role="separator" aria-orientation="vertical" aria-label="调整产物列宽度" aria-valuemin="340">
+                          <span class="chat-stage-handle-line" aria-hidden="true"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="lib-usage" aria-labelledby="usage">
+          <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
+          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="…/css/chat-stage.css"&gt;
+&lt;!-- … --&gt;
+.app
+  .sidebar[data-sidebar]
+  .chat-workspace
+    .chat-stage[data-chat-stage]
+      .chat-stage-split[data-stage-split][data-open="false|true"]
+        .main.chat-main.chat-pane-card
+          .chat-head > button.chat-open-panel[data-open-stage]
+        aside.img-preview.chat-stage-panel[data-stage-panel]
+          .img-preview-bar
+            .img-preview-tab > .img-preview-close[data-stage-close]
+            .img-preview-tools > .img-preview-tool[data-stage-close]
+        .chat-stage-handle[data-stage-handle]
+&lt;script src="…/js/chat-stage.js"&gt;&lt;/script&gt;
+&lt;script&gt;MoreAIChatStage.mount(document.querySelector("[data-chat-stage]"));&lt;/script&gt;</code></pre>
+        </section>
+
+        <section class="lib-spec" aria-labelledby="spec">
+          <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
+          <p>本页演示实际用到的 token。深色和默认解析结果一样时，深色列写「默认」。拖缝蓝线为成品字面量 <code>#3370ff</code>。</p>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">token</th>
+                  <th scope="col">名称</th>
+                  <th scope="col">默认值</th>
+                  <th scope="col">深色值</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="lib-group"><th colspan="4" scope="colgroup">画布</th></tr>
+                <tr data-token="--sidebar-canvas" data-kind="color"><td><code>--sidebar-canvas</code></td><td>工作台底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--sidebar-gradient" data-kind="text"><td><code>--sidebar-gradient</code></td><td>工作台底渐变</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>浮层卡</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>卡边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>工作台内边距 / 列缝</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr class="lib-group"><th colspan="4" scope="colgroup">文字 / 图标</th></tr>
+                <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>顶栏标题 / 打开钮</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>关闭 / 收起 icon</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-title-medium-size" data-kind="text"><td><code>--text-title-medium-size</code></td><td>顶栏标题字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-title-medium-line" data-kind="text"><td><code>--text-title-medium-line</code></td><td>顶栏标题行高</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--font-weight-semibold" data-kind="text"><td><code>--font-weight-semibold</code></td><td>顶栏标题字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="lib-note" style="margin-top:var(--space-3)">会话锁：默认约 15:32；右栏最小 340px、缝 8px；宽屏对话列锁 480。pane 圆角成品 24px（尚未入 token）。拖缝后宽写入运行时 <code>--ppt-sidebar-width</code>，非设计 token。</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../js/kit.js"></script>
+  <script src="side-nav.js"></script>
+  <script src="../js/chat-stage.js"></script>
+  <script src="spec.js"></script>
+  <script>
+    if (window.MoreAIChatStage) {
+      MoreAIChatStage.mount(document.querySelector("[data-chat-stage]"), { open: false });
+    }
+  </script>
+</body>
+</html>

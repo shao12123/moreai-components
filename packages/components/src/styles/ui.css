@@ -34,6 +34,25 @@ mai-button > .mai-btn-sm {
   line-height: var(--text-body-small-line);
 }
 
+mai-button > .mai-btn-lg {
+  height: 40px;
+  padding: var(--space-2) var(--space-6);
+  border-radius: 10px;
+  font-size: var(--text-body-large-size);
+  line-height: var(--text-body-large-line);
+}
+
+html.dark mai-button > .mai-btn-lg,
+html.theme-dark mai-button > .mai-btn-lg {
+  border-radius: var(--radius-sm);
+}
+
+mai-button > .mai-btn-icon {
+  width: var(--field-height);
+  height: var(--field-height);
+  padding: var(--space-2);
+}
+
 mai-button > .mai-btn-primary {
   background: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
@@ -52,6 +71,11 @@ mai-button > .mai-btn-primary:disabled {
   color: var(--btn-primary-disabled-fg);
 }
 
+/* loading：浅底 + 正文色，对齐线上 data-loading + Figma */
+mai-button > .mai-btn-primary[aria-busy='true']:disabled {
+  color: var(--text-color-primary);
+}
+
 mai-button > .mai-btn-danger {
   background: var(--btn-danger-bg);
   color: var(--btn-danger-fg);
@@ -59,6 +83,10 @@ mai-button > .mai-btn-danger {
 
 mai-button > .mai-btn-danger:hover:not(:disabled) {
   background: var(--btn-danger-hover);
+}
+
+mai-button > .mai-btn-danger:active:not(:disabled) {
+  background: var(--btn-danger-active);
 }
 
 mai-button > .mai-btn-danger:disabled {
@@ -72,6 +100,10 @@ mai-button > .mai-btn-secondary {
 
 mai-button > .mai-btn-secondary:hover:not(:disabled) {
   background: var(--btn-secondary-hover);
+}
+
+mai-button > .mai-btn-secondary:active:not(:disabled) {
+  background: var(--btn-secondary-active);
 }
 
 mai-button > .mai-btn-secondary:disabled {
@@ -91,9 +123,53 @@ mai-button > .mai-btn-outline:hover:not(:disabled) {
   color: var(--brand-color);
 }
 
+mai-button > .mai-btn-outline:active:not(:disabled) {
+  border-color: var(--btn-outline-hover-border);
+  background: var(--btn-outline-active-bg);
+  color: var(--brand-color);
+}
+
 mai-button > .mai-btn-outline:disabled {
   border-color: var(--btn-outline-disabled-border);
   color: var(--text-color-placeholder);
+}
+
+mai-button > .mai-btn-brand-outline {
+  border-color: var(--brand-color);
+  background: transparent;
+  color: var(--brand-color);
+}
+
+mai-button > .mai-btn-brand-outline:hover:not(:disabled) {
+  background: var(--btn-outline-hover-bg);
+}
+
+mai-button > .mai-btn-brand-outline:active:not(:disabled) {
+  background: var(--btn-outline-active-bg);
+}
+
+mai-button > .mai-btn-brand-outline:disabled {
+  border-color: var(--brand-color-disabled);
+  color: var(--brand-color-disabled);
+}
+
+mai-button > .mai-btn-danger-outline {
+  border-color: var(--error-color);
+  background: transparent;
+  color: var(--error-color);
+}
+
+mai-button > .mai-btn-danger-outline:hover:not(:disabled) {
+  background: var(--btn-outline-hover-bg);
+}
+
+mai-button > .mai-btn-danger-outline:active:not(:disabled) {
+  background: var(--btn-outline-active-bg);
+}
+
+mai-button > .mai-btn-danger-outline:disabled {
+  border-color: var(--btn-outline-disabled-border);
+  color: var(--error-color);
 }
 
 mai-button > .mai-btn-ghost {
@@ -105,8 +181,46 @@ mai-button > .mai-btn-ghost:hover:not(:disabled) {
   background: var(--btn-ghost-hover);
 }
 
+mai-button > .mai-btn-ghost:active:not(:disabled) {
+  background: var(--btn-ghost-active);
+}
+
 mai-button > .mai-btn-ghost:disabled {
   color: var(--text-color-placeholder);
+}
+
+mai-button > .mai-btn-link {
+  background: transparent;
+  color: var(--brand-color);
+}
+
+mai-button > .mai-btn-link:hover:not(:disabled) {
+  color: var(--brand-color-hover);
+}
+
+mai-button > .mai-btn-link:active:not(:disabled) {
+  color: var(--brand-color-active);
+}
+
+mai-button > .mai-btn-link:disabled {
+  color: var(--text-color-placeholder);
+}
+
+mai-button > .mai-btn-danger-ghost {
+  background: transparent;
+  color: var(--error-color);
+}
+
+mai-button > .mai-btn-danger-ghost:hover:not(:disabled) {
+  background: var(--btn-ghost-hover);
+}
+
+mai-button > .mai-btn-danger-ghost:active:not(:disabled) {
+  background: var(--btn-ghost-active);
+}
+
+mai-button > .mai-btn-danger-ghost:disabled {
+  color: var(--error-color);
 }
 
 mai-button > .mai-btn:disabled,
@@ -126,9 +240,17 @@ mai-button .mai-btn__content {
   gap: var(--space-2);
 }
 
+mai-button .mai-btn__content svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
 mai-button .mai-btn__spinner {
   width: 16px;
   height: 16px;
+  flex-shrink: 0;
   border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
   border-top-color: currentColor;
   border-radius: var(--radius-pill);

@@ -1,0 +1,242 @@
+/* 文件卡 FileArtifact — 对话产物 / 输入区 attach。标本 library/file-card.html */
+
+.file-card {
+  --file-card-border: #eef0f3;
+  --file-card-hover-bg: rgba(9, 11, 14, 0.04);
+  --file-card-selected-border: #3370ff;
+  --file-card-selected-bg: var(--color-brand-12, #f3f7ff);
+  --file-card-rail-bg: #f5f5f6;
+  --file-card-title: #1e293b;
+  --file-card-meta: rgba(0, 0, 0, 0.4);
+
+  position: relative;
+  display: flex;
+  width: 300px;
+  max-width: 100%;
+  flex-shrink: 0;
+  align-items: center;
+  margin-top: 12px;
+  padding: 7px 12px;
+  border: 1px solid var(--file-card-border);
+  border-radius: 12px;
+  background: var(--bg-color-container);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.file-card:hover:not(.is-disabled):not([aria-disabled="true"]):not(.is-selected) {
+  background: var(--file-card-hover-bg);
+}
+
+.file-card.is-selected {
+  border-color: var(--file-card-selected-border);
+  background: var(--file-card-selected-bg);
+}
+
+.file-card.is-selected:hover:not(.is-disabled):not([aria-disabled="true"]) {
+  background: var(--file-card-selected-bg);
+}
+
+.file-card.is-disabled,
+.file-card[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.file-card-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: inherit;
+}
+
+.file-card-icon svg,
+.file-card-icon img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 16px;
+  max-height: 16px;
+  object-fit: contain;
+}
+
+.file-card-icon svg {
+  fill: currentColor;
+}
+
+/* 色底对齐 Figma；glyph 用 assets/file-type/*.svg 自带色 */
+.file-card-icon-md {
+  background: rgba(224, 247, 245, 1);
+  color: #008c91;
+}
+
+.file-card-icon-docx {
+  background: var(--color-brand-11, #e6eefe);
+  color: #3370ff;
+}
+
+.file-card-icon-pdf {
+  background: rgba(253, 236, 232, 1);
+  color: #e84026;
+}
+
+.file-card-icon-png {
+  background: rgba(255, 237, 213, 1);
+  color: #ed6f21;
+}
+
+.file-card-icon-xlsx {
+  background: rgba(220, 252, 231, 1);
+  color: #0f8204;
+}
+
+.file-card-icon-ppt,
+.file-card-icon-pptx {
+  background: rgba(253, 236, 232, 1);
+  color: #da0843;
+}
+
+.file-card-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  margin-left: 12px;
+}
+
+.file-card-copy strong {
+  overflow: hidden;
+  color: var(--file-card-title);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-card-copy small {
+  overflow: hidden;
+  color: var(--file-card-meta);
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-card-rail {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  width: 56px;
+  height: 49px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  background: linear-gradient(270deg, var(--file-card-rail-bg) 78.06%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 0.15s ease;
+}
+
+.file-card.is-selected .file-card-rail {
+  background: linear-gradient(270deg, var(--file-card-selected-bg) 78.06%, transparent 100%);
+}
+
+.file-card.is-rail-on .file-card-rail,
+.file-card:hover:not(.is-disabled):not([aria-disabled="true"]) .file-card-rail,
+.file-card:focus-within:not(.is-disabled):not([aria-disabled="true"]) .file-card-rail {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.file-card.is-rail-on .file-card-copy,
+.file-card:hover:not(.is-disabled):not([aria-disabled="true"]) .file-card-copy,
+.file-card:focus-within:not(.is-disabled):not([aria-disabled="true"]) .file-card-copy {
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.75rem), transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.75rem), transparent);
+}
+
+.file-card-dl,
+.file-card-remove {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-color-secondary);
+  cursor: pointer;
+}
+
+.file-card-dl:hover,
+.file-card-remove:hover {
+  background: var(--file-card-hover-bg);
+}
+
+.file-card-dl svg,
+.file-card-remove svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* 输入区 compact attach：标题 + 关闭，无副文案 */
+.file-card.file-card--attach {
+  width: auto;
+  min-width: 160px;
+  max-width: 280px;
+  margin-top: 0;
+  padding: 4px 4px 4px 8px;
+  gap: 0;
+}
+
+.file-card.file-card--attach .file-card-copy {
+  margin-left: 8px;
+  margin-right: 4px;
+}
+
+.file-card.file-card--attach .file-card-copy small {
+  display: none;
+}
+
+.file-card.file-card--attach .file-card-rail {
+  position: static;
+  width: auto;
+  height: auto;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  background: transparent;
+}
+
+.file-card.file-card--attach .file-card-remove {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+}
+
+.file-card.file-card--attach .file-card-remove:hover {
+  background: color-mix(in srgb, var(--text-color-primary) 8%, transparent);
+}
+
+.file-card.file-card--attach .file-card-copy,
+.file-card.file-card--attach.is-rail-on .file-card-copy,
+.file-card.file-card--attach:hover .file-card-copy,
+.file-card.file-card--attach:focus-within .file-card-copy {
+  mask-image: none;
+  -webkit-mask-image: none;
+}

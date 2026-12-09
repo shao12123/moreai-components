@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>头像 · 组件 · MOREAI</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/ai-face.css">
+  <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body data-lib-page="avatar">
+  <header class="kit-bar">
+    <nav aria-label="站点">
+      <a href="../index.html">整页</a>
+      <a href="../catalog/components.html" aria-current="page">组件</a>
+      <a href="../catalog/rules.html">规范</a>
+      <a href="../catalog/tokens.html">颜色与字阶</a>
+    </nav>
+    <div class="kit-actions">
+      <span>v0.2.2</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <div class="lib-app">
+    <nav class="lib-side" data-lib-side aria-label="组件演示"></nav>
+    <main class="lib-main">
+      <div class="lib-page">
+        <header class="lib-head">
+          <div>
+            <p class="lib-kicker">基础 · Avatar</p>
+            <h1 class="text-headlineSmall">头像</h1>
+          </div>
+          <p class="lib-lead">对话里的 MoreAI 用动态 <code>.ai-face</code>（chatdemo「AI形象优化」scheme=2）：眨眼、跟指针、五态。用户用 <code>.avatar-fallback</code>。不要用静态 PNG / 字标冒充 MoreAI。定稿对照 <a href="https://shao12123.github.io/chatdemo/AI%E5%BD%A2%E8%B1%A1%E4%BC%98%E5%8C%96.html" target="_blank" rel="noopener noreferrer">AI形象优化</a>。</p>
+        </header>
+
+        <section aria-labelledby="features">
+          <h2 id="features" class="text-titleLarge lib-section-title">特性演示</h2>
+          <div class="lib-features">
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">MoreAI 动态形象</h3>
+              <p>切换 <code>data-state</code>：idle / thinking / streaming / done / error。idle 可跟指针并眨眼；系统「减少动态效果」时关闭跟指针与晃动。</p>
+              <div class="lib-stage" style="flex-direction:column;align-items:flex-start;gap:var(--space-4)">
+                <div class="row-gap" style="align-items:center;flex-wrap:wrap" data-face-stage>
+                  <span data-ai-face-host></span>
+                  <span>MoreAI</span>
+                </div>
+                <div class="row-gap" style="flex-wrap:wrap" role="group" aria-label="形象状态" data-face-states>
+                  <button type="button" class="btn btn-primary btn-sm" data-face-state="idle">idle</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-face-state="thinking">thinking</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-face-state="streaming">streaming</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-face-state="done">done</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-face-state="error">error</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="lib-feature">
+              <h3 class="text-titleMedium">用户字标</h3>
+              <p>仅用于用户等非 MoreAI 身份。</p>
+              <div class="lib-stage">
+                <span class="avatar avatar-fallback" aria-hidden="true">我</span>
+              </div>
+            </article>
+
+            <article class="lib-feature">
+              <h3 class="text-titleMedium">画廊缩略（静态）</h3>
+              <p>列表/卡片可用静态 <code>.avatar</code>；正式对话输出上方请用 <code>.ai-face</code>。</p>
+              <div class="lib-stage">
+                <span class="avatar" role="img" aria-label="MoreAI"></span>
+                <span class="avatar avatar-lg" role="img" aria-label="MoreAI"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="lib-usage" aria-labelledby="usage">
+          <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
+          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="…/css/ai-face.css"&gt;
+&lt;div data-host&gt;&lt;/div&gt;
+&lt;script src="…/js/ai-face.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  MoreAIFace.renderInto(document.querySelector("[data-host]"), "idle");
+  // MoreAIFace.setState(faceEl, "thinking" | "streaming" | "done" | "error");
+&lt;/script&gt;
+
+&lt;span class="avatar avatar-fallback" aria-hidden="true"&gt;我&lt;/span&gt;</code></pre>
+        </section>
+
+        <section class="lib-spec" aria-labelledby="spec">
+          <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
+          <p>本页演示实际用到的 token。深色和默认解析结果一样时，深色列写「默认」。形象素材色来自定稿 SVG/PNG，不另写品牌色字面量。</p>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">token</th>
+                  <th scope="col">名称</th>
+                  <th scope="col">默认值</th>
+                  <th scope="col">深色值</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="lib-group"><th colspan="4" scope="colgroup">尺寸</th></tr>
+                <tr data-token="--space-8" data-kind="text"><td><code>--space-8</code></td><td>静态 .avatar 边长</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>字标圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--avatar-fallback" data-kind="color"><td><code>--avatar-fallback</code></td><td>字标底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--avatar-fallback-ink" data-kind="color"><td><code>--avatar-fallback-ink</code></td><td>字标字色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../js/kit.js"></script>
+  <script src="side-nav.js"></script>
+  <script src="../js/ai-face.js"></script>
+  <script src="spec.js"></script>
+  <script>
+    (function () {
+      var host = document.querySelector("[data-ai-face-host]");
+      if (!host || !window.MoreAIFace) return;
+      MoreAIFace.orbSrc = new URL("../assets/moreai-orb.png", window.location.href).href;
+      var face = MoreAIFace.renderInto(host, "idle");
+      var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-face-state]"));
+      function syncButtons(state) {
+        buttons.forEach(function (btn) {
+          var on = btn.getAttribute("data-face-state") === state;
+          btn.classList.toggle("btn-primary", on);
+          btn.classList.toggle("btn-outline", !on);
+        });
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var state = btn.getAttribute("data-face-state");
+          MoreAIFace.setState(face, state);
+          syncButtons(state);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+/* MoreAI thinking: fold head + thumbs expand (≥2 rows) + progress aurora.
+ * Thumbs motion / aurora 对齐 chatdemo/Thinking场景.html */
+(function (global) {
+  var THUMB_PX = 86;
+  var THUMBS_MOTION_MS = 500;
+  var THUMBS_FADE_MS = 120;
+  var reduced =
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function bindToggle(root) {
+    var btn = root.querySelector("[data-think-toggle]");
+    if (!btn || btn.__moreaiThinkBound) return;
+    btn.__moreaiThinkBound = true;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = root.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  function isThumbVisible(el) {
+    return getComputedStyle(el).display !== "none";
+  }
+
+  function countThumbRows(wrap) {
+    var thumbs = wrap.querySelectorAll(".think-thumb");
+    var tops = [];
+    for (var i = 0; i < thumbs.length; i++) {
+      if (!isThumbVisible(thumbs[i])) continue;
+      var top = Math.round(thumbs[i].offsetTop);
+      if (tops.indexOf(top) === -1) tops.push(top);
+    }
+    return tops.length;
+  }
+
+  function syncThumbsToggle(wrap) {
+    if (!wrap) return;
+    var btn = wrap.querySelector("[data-thumbs-toggle]");
+    if (!btn) return;
+    var wasCollapsed = wrap.classList.contains("is-collapsed");
+    wrap.classList.remove("is-collapsed", "is-animating");
+    var rows = countThumbRows(wrap);
+    if (wasCollapsed) wrap.classList.add("is-collapsed");
+    var show = rows >= 2;
+    btn.hidden = !show;
+    btn.setAttribute("aria-hidden", show ? "false" : "true");
+    if (!show) {
+      wrap.classList.remove("is-collapsed");
+      btn.setAttribute("aria-expanded", "true");
+      var label = btn.querySelector(".think-thumbs-toggle-label");
+      if (label) label.textContent = "收起";
+      var more = wrap.querySelector(".think-thumbs-more");
+      if (more) more.setAttribute("aria-hidden", "false");
+    }
+  }
+
+  function thumbsFadeKey(el) {
+    if (el.classList.contains("is-progress")) return "progress";
+    if (el.classList.contains("is-failed")) return "fail";
+    return "i-" + (el.getAttribute("aria-label") || el.dataset.thumbIndex || "");
+  }
+
+  function flushThumbsFade(wrap) {
+    wrap.querySelectorAll(".think-thumb.is-fading").forEach(function (el) {
+      el.style.transition = "none";
+      el.style.opacity = "";
+      el.classList.remove("is-fading");
+    });
+    void wrap.offsetWidth;
+  }
+
+  function captureThumbsRects(wrap) {
+    flushThumbsFade(wrap);
+    var map = {};
+    wrap.querySelectorAll(".think-thumb").forEach(function (el) {
+      if (!isThumbVisible(el)) return;
+      var r = el.getBoundingClientRect();
+      if (r.width < 1 && r.height < 1) return;
+      map[thumbsFadeKey(el)] = { left: r.left, top: r.top };
+    });
+    return map;
+  }
+
+  function spawnThumbGhost(el, first) {
+    var ghost = document.createElement("i");
+    ghost.className = "think-thumb-ghost";
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.style.left = first.left + "px";
+    ghost.style.top = first.top + "px";
+    var img = el.querySelector("img");
+    if (img) {
+      var src = img.currentSrc || img.getAttribute("src") || "";
+      if (src) ghost.innerHTML = '<img src="' + src + '" alt="">';
+    } else if (el.classList.contains("is-failed")) {
+      ghost.classList.add("is-failed-ghost");
+    } else {
+      ghost.classList.add("is-progress-ghost");
+    }
+    document.body.appendChild(ghost);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        ghost.classList.add("is-out");
+      });
+    });
+    setTimeout(function () {
+      ghost.remove();
+    }, THUMBS_FADE_MS + 40);
+  }
+
+  function playThumbsFade(wrap, firstMap) {
+    if (reduced || !firstMap) return;
+    wrap.querySelectorAll(".think-thumb").forEach(function (el) {
+      if (!isThumbVisible(el)) return;
+      var first = firstMap[thumbsFadeKey(el)];
+      if (!first) return;
+      var last = el.getBoundingClientRect();
+      if (last.width < 1 && last.height < 1) return;
+      var dx = first.left - last.left;
+      var dy = first.top - last.top;
+      if (Math.abs(dy) < 20 && Math.hypot(dx, dy) < THUMB_PX * 0.45) return;
+      spawnThumbGhost(el, first);
+      el.classList.add("is-fading");
+      el.style.transition = "none";
+      el.style.opacity = "0";
+      void el.offsetWidth;
+      el.style.transition = "opacity " + THUMBS_FADE_MS + "ms ease";
+      el.style.opacity = "1";
+      setTimeout(function () {
+        el.style.transition = "";
+        el.style.opacity = "";
+        el.classList.remove("is-fading");
+      }, THUMBS_FADE_MS + 40);
+    });
+  }
+
+  function armHeightEnd(more, onDone) {
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      if (more) more.removeEventListener("transitionend", onEnd);
+      onDone();
+    }
+    function onEnd(event) {
+      if (event.target !== more || event.propertyName !== "grid-template-rows") return;
+      finish();
+    }
+    if (more && !reduced) {
+      more.addEventListener("transitionend", onEnd);
+      setTimeout(finish, THUMBS_MOTION_MS + 40);
+    } else {
+      finish();
+    }
+  }
+
+  function toggleThumbsExpand(btn) {
+    var wrap = btn.closest("[data-thumbs-wrap]");
+    if (!wrap || wrap.classList.contains("is-animating")) return;
+    var willExpand = wrap.classList.contains("is-collapsed");
+    var more = wrap.querySelector(".think-thumbs-more");
+    btn.setAttribute("aria-expanded", willExpand ? "true" : "false");
+    var label = btn.querySelector(".think-thumbs-toggle-label");
+    if (label) label.textContent = willExpand ? "收起" : "展开";
+    if (more) more.setAttribute("aria-hidden", willExpand ? "false" : "true");
+
+    if (reduced) {
+      wrap.classList.add("is-animating");
+      wrap.classList.toggle("is-collapsed", !willExpand);
+      wrap.classList.remove("is-animating");
+      mountThinkAurora();
+      return;
+    }
+
+    if (willExpand) {
+      wrap.classList.add("is-animating");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          var beforeHeight = captureThumbsRects(wrap);
+          wrap.classList.remove("is-collapsed");
+          playThumbsFade(wrap, beforeHeight);
+          armHeightEnd(more, function () {
+            var beforeMerge = captureThumbsRects(wrap);
+            wrap.classList.remove("is-animating");
+            playThumbsFade(wrap, beforeMerge);
+          });
+          mountThinkAurora();
+        });
+      });
+      return;
+    }
+
+    var beforeCollapse = captureThumbsRects(wrap);
+    wrap.classList.add("is-animating");
+    void wrap.offsetWidth;
+    wrap.classList.add("is-collapsed");
+    playThumbsFade(wrap, beforeCollapse);
+    armHeightEnd(more, function () {
+      wrap.classList.remove("is-animating");
+    });
+    mountThinkAurora();
+  }
+
+  function bindThumbs(btn) {
+    if (!btn || btn.__moreaiThumbsBound) return;
+    btn.__moreaiThumbsBound = true;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      toggleThumbsExpand(btn);
+    });
+  }
+
+  /* —— Progress aurora (MIT Lucian #319 · MoreAI palette) —— */
+  var AURORA_ORBIT_R = Math.sqrt(0.5 / Math.PI);
+  var AURORA_ORBIT_T = 10;
+  var auroraState = {
+    root: null,
+    cv: null,
+    cx: null,
+    gr: null,
+    probe: null,
+    bg: [243, 247, 255],
+    col: [
+      [10, 89, 247],
+      [74, 133, 255],
+      [123, 142, 245],
+      [155, 122, 232],
+      [132, 112, 224],
+    ],
+    peak: 0.4,
+    blobs: [0, 1, 2, 3, 4].map(function (i) {
+      return {
+        bx: 0.2 + ((i * 0.37) % 0.7),
+        by: 0.25 + ((i * 0.53) % 0.6),
+        r: 0.38 + (i % 3) * 0.08,
+        ph: i * 1.7,
+        sp: 0.18 + i * 0.03,
+      };
+    }),
+    follow: {
+      x: 0.5 + AURORA_ORBIT_R * Math.cos(Math.PI / 4),
+      y: 0.5 - AURORA_ORBIT_R * Math.sin(Math.PI / 4),
+    },
+    t: 0,
+    last: 0,
+    raf: 0,
+    vis: true,
+    grain: "",
+    reduced: reduced,
+    themeBound: false,
+    io: null,
+  };
+
+  function auroraOrbitAt(t) {
+    var th = Math.PI / 4 + (t / AURORA_ORBIT_T) * Math.PI * 2;
+    return {
+      x: 0.5 + AURORA_ORBIT_R * Math.cos(th),
+      y: 0.5 - AURORA_ORBIT_R * Math.sin(th),
+    };
+  }
+
+  function auroraParseColor(raw, fallback) {
+    var value = String(raw || "").trim();
+    if (!value) return fallback;
+    var hex = value.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (hex) {
+      var h = hex[1];
+      if (h.length === 3) h = h.split("").map(function (ch) { return ch + ch; }).join("");
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+    var rgb = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+    return rgb ? [+rgb[1], +rgb[2], +rgb[3]] : fallback;
+  }
+
+  function auroraReadVar(root, name, fallback) {
+    var direct = auroraParseColor(getComputedStyle(root).getPropertyValue(name), null);
+    if (direct) return direct;
+    var probe = auroraState.probe;
+    if (!probe) return fallback;
+    if (probe.parentElement !== root) root.appendChild(probe);
+    probe.style.color = "";
+    probe.style.color = "var(" + name + ")";
+    return auroraParseColor(getComputedStyle(probe).color, fallback);
+  }
+
+  function auroraLoadPalette() {
+    var root = auroraState.root;
+    if (!root) return;
+    auroraState.bg = auroraReadVar(root, "--aurora-bg", [243, 247, 255]);
+    auroraState.col = ["--aurora-c1", "--aurora-c2", "--aurora-c3", "--aurora-c4", "--aurora-c5"].map(function (name, i) {
+      return auroraReadVar(root, name, auroraState.col[i] || [10, 89, 247]);
+    });
+    var peakRaw = getComputedStyle(root).getPropertyValue("--aurora-peak").trim();
+    var peak = Number(peakRaw);
+    var dark =
+      document.documentElement.classList.contains("theme-dark") ||
+      document.documentElement.classList.contains("dark");
+    auroraState.peak = Number.isFinite(peak) ? peak : dark ? 0.85 : 0.4;
+  }
+
+  function auroraEnsureGrain() {
+    if (auroraState.grain) return auroraState.grain;
+    var n = document.createElement("canvas");
+    n.width = n.height = 96;
+    var c = n.getContext("2d");
+    var d = c.createImageData(96, 96);
+    for (var i = 0; i < d.data.length; i += 4) {
+      var v = Math.random() * 255;
+      d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
+      d.data[i + 3] = 255;
+    }
+    c.putImageData(d, 0, 0);
+    auroraState.grain = n.toDataURL();
+    return auroraState.grain;
+  }
+
+  function auroraDraw() {
+    var cx = auroraState.cx;
+    if (!cx) return;
+    var S = 72;
+    var bg = auroraState.bg;
+    var col = auroraState.col;
+    var blobs = auroraState.blobs;
+    var follow = auroraState.follow;
+    var t = auroraState.t;
+    var peak = auroraState.peak;
+    var ptr = auroraOrbitAt(t);
+    var dark =
+      document.documentElement.classList.contains("theme-dark") ||
+      document.documentElement.classList.contains("dark");
+    cx.globalCompositeOperation = "source-over";
+    cx.fillStyle = "rgb(" + bg.map(Math.round).join(",") + ")";
+    cx.fillRect(0, 0, S, S);
+    cx.globalCompositeOperation = dark ? "lighter" : "source-over";
+    blobs.forEach(function (b, i) {
+      var x = b.bx + Math.sin(t * b.sp + b.ph) * 0.18;
+      var y = b.by + Math.cos(t * b.sp * 0.8 + b.ph * 1.3) * 0.16;
+      x += (ptr.x - x) * 0.18;
+      y += (ptr.y - y) * 0.18;
+      if (i === 0) {
+        x = follow.x;
+        y = follow.y;
+      }
+      var c = col[i] || col[0];
+      var g = cx.createRadialGradient(x * S, y * S, 0, x * S, y * S, b.r * S);
+      g.addColorStop(0, "rgba(" + c.map(Math.round).join(",") + "," + peak + ")");
+      g.addColorStop(1, "rgba(" + c.map(Math.round).join(",") + ",0)");
+      cx.fillStyle = g;
+      cx.fillRect(0, 0, S, S);
+    });
+  }
+
+  function auroraFrame(now) {
+    auroraState.raf = 0;
+    var root = auroraState.root;
+    if (!root || !root.isConnected || !auroraState.vis) return;
+    var dt = Math.min(0.05, Math.max(0, (now - auroraState.last) / 1000));
+    auroraState.last = now;
+    auroraState.t += dt;
+    var aim = auroraOrbitAt(auroraState.t);
+    var k = 1 - Math.pow(0.15, dt);
+    auroraState.follow.x += (aim.x - auroraState.follow.x) * k;
+    auroraState.follow.y += (aim.y - auroraState.follow.y) * k;
+    auroraDraw();
+    auroraState.raf = requestAnimationFrame(auroraFrame);
+  }
+
+  function auroraRun() {
+    if (auroraState.reduced) {
+      auroraDraw();
+      return;
+    }
+    if (!auroraState.raf && auroraState.vis && auroraState.root) {
+      auroraState.last = performance.now();
+      auroraState.raf = requestAnimationFrame(auroraFrame);
+    }
+  }
+
+  function mountThinkAurora() {
+    var candidates = document.querySelectorAll(".think-thumb.is-progress[data-aurora]");
+    var root = null;
+    for (var i = 0; i < candidates.length; i++) {
+      if (getComputedStyle(candidates[i]).display !== "none") {
+        root = candidates[i];
+        break;
+      }
+    }
+    if (!root) {
+      auroraState.root = null;
+      auroraState.cv = null;
+      auroraState.cx = null;
+      if (auroraState.raf) {
+        cancelAnimationFrame(auroraState.raf);
+        auroraState.raf = 0;
+      }
+      return;
+    }
+    var cv = root.querySelector("canvas");
+    var gr = root.querySelector(".think-aurora-gr");
+    if (!cv || !gr) return;
+    auroraState.root = root;
+    auroraState.cv = cv;
+    auroraState.cx = cv.getContext("2d");
+    auroraState.gr = gr;
+    if (!auroraState.probe) {
+      var probe = document.createElement("div");
+      probe.style.cssText =
+        "position:absolute;left:-9999px;top:0;width:1px;height:1px;pointer-events:none;";
+      auroraState.probe = probe;
+    }
+    if (auroraState.probe.parentElement !== root) root.appendChild(auroraState.probe);
+    gr.style.backgroundImage = "url(" + auroraEnsureGrain() + ")";
+    auroraState.vis = true;
+    auroraLoadPalette();
+    if (!auroraState.themeBound) {
+      auroraState.themeBound = true;
+      var mo = new MutationObserver(function () {
+        if (!auroraState.root) return;
+        auroraLoadPalette();
+        auroraDraw();
+      });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    }
+    if ("IntersectionObserver" in window) {
+      if (auroraState.io) auroraState.io.disconnect();
+      auroraState.io = new IntersectionObserver(function (entries) {
+        auroraState.vis = entries[0].isIntersecting;
+        auroraRun();
+      });
+      auroraState.io.observe(root);
+    }
+    auroraDraw();
+    auroraRun();
+  }
+
+  function mount(root) {
+    if (!root) return null;
+    bindToggle(root);
+    root.querySelectorAll("[data-thumbs-toggle]").forEach(bindThumbs);
+    root.querySelectorAll("[data-thumbs-wrap]").forEach(syncThumbsToggle);
+    mountThinkAurora();
+    return root;
+  }
+
+  function mountAll(scope) {
+    var root = scope && scope.querySelectorAll ? scope : document;
+    root.querySelectorAll("[data-think]").forEach(mount);
+    mountThinkAurora();
+  }
+
+  function syncAllThumbs(scope) {
+    var root = scope && scope.querySelectorAll ? scope : document;
+    root.querySelectorAll("[data-thumbs-wrap]").forEach(syncThumbsToggle);
+    mountThinkAurora();
+  }
+
+  var resizeTimer = 0;
+  function onResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      syncAllThumbs(document);
+    }, 120);
+  }
+
+  global.MoreAIThinking = {
+    mount: mount,
+    mountAll: mountAll,
+    syncThumbsToggle: syncThumbsToggle,
+    syncAllThumbs: syncAllThumbs,
+    mountThinkAurora: mountThinkAurora,
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      mountAll(document);
+      window.addEventListener("resize", onResize);
+    });
+  } else {
+    mountAll(document);
+    window.addEventListener("resize", onResize);
+  }
+})(typeof window !== "undefined" ? window : this);

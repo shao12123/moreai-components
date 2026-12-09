@@ -1,0 +1,739 @@
+/* 思考过程 — 契约对齐 chatdemo/Thinking场景.html；标本 library/thinking.html */
+
+.think.paper-think {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: auto;
+  max-width: min(600px, 100%);
+}
+
+.think.paper-think .think-clock-row + .think-stage-msg,
+.think.paper-think .think-clock-row + .think-stage-head {
+  margin-top: 0;
+}
+
+.think.paper-think .think-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+}
+
+.think.paper-think .think-name {
+  color: var(--text-color-primary);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.think.paper-think .think-clock-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(130, 138, 153, 1);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: var(--font-weight-regular);
+}
+
+.think.paper-think .think-clock {
+  white-space: nowrap;
+}
+
+.think.paper-think .think-done-head,
+.think.paper-think .think-stage-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: var(--text-color-primary);
+  cursor: pointer;
+}
+
+.think.paper-think .think-done-head {
+  color: rgba(130, 138, 153, 1);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.think.paper-think .think-stage-title,
+.think.paper-think .think-stage-msg {
+  margin: 0;
+  color: var(--text-color-primary);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: var(--font-weight-regular);
+}
+
+.think.paper-think .think-chev-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.think.paper-think .think-chev {
+  flex: none;
+  color: var(--text-color-primary);
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.think.paper-think .think-done-head .think-chev {
+  color: rgba(130, 138, 153, 1);
+}
+
+.think.paper-think.open .think-chev {
+  transform: rotate(90deg);
+}
+
+.think.paper-think:not(.open) .think-body {
+  display: none;
+}
+
+.think.paper-think .think-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  margin-top: 0;
+}
+
+.think-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.think-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Figma：图标轨 14；竖线不穿进 gap */
+.think-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 26px;
+  bottom: 0;
+  width: 1px;
+  background: var(--text-color-placeholder);
+  transform: translateX(-50%);
+}
+
+.think-step-ico {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  flex: none;
+  background: var(--bg-color-container);
+}
+
+.think-step-layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  transition:
+    opacity 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.5s cubic-bezier(0.34, 1.7, 0.5, 1);
+  pointer-events: none;
+}
+
+.think-step-layer.is-run {
+  transform: translate(-50%, -50%) scale(0.4);
+}
+
+.think-step[data-s="run"] .think-step-layer.is-run,
+.think-step[data-s="done"] .think-step-layer.is-done,
+.think-step[data-s="fail"] .think-step-layer.is-fail,
+.think-step[data-s="abort"] .think-step-layer.is-fail {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.think-step-ico svg {
+  display: block;
+}
+
+.think-step-spin {
+  animation: think-spin 0.8s linear infinite;
+  transform-origin: center;
+}
+
+.think-step-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+.think-step-t {
+  color: var(--text-color-primary);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: var(--font-weight-regular);
+}
+
+.think-step-n,
+.think-step-agent {
+  margin: 0;
+  width: 100%;
+  color: color-mix(in srgb, var(--text-color-primary) 40%, transparent);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: var(--font-weight-regular);
+}
+
+.think-step-agent {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.think-step-agent b {
+  font-weight: var(--font-weight-regular);
+  flex: none;
+  white-space: nowrap;
+}
+
+.think-step-agent span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 扫光：等待文案 / 进行中阶段与步骤标题 */
+.think-shine {
+  color: rgba(152, 162, 179, 1);
+}
+
+.think-shine-ink {
+  color: var(--text-color-primary);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .think-shine {
+    background-image: linear-gradient(
+      100deg,
+      rgba(152, 162, 179, 1) 0 36%,
+      #ffffff 50%,
+      rgba(152, 162, 179, 1) 64% 100%
+    );
+    background-size: 280% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: think-shine 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .think-shine-ink {
+    background-image: linear-gradient(
+      100deg,
+      var(--text-color-primary) 0 36%,
+      #c2bebe 50%,
+      var(--text-color-primary) 64% 100%
+    );
+    background-size: 280% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: think-shine 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+
+@keyframes think-shine {
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes think-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.think-thumbs-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.think-thumbs-viewport {
+  position: relative;
+  width: 100%;
+}
+
+.think-thumbs-shell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+}
+
+/* 稳态展开用 contents；动画中必须实体盒，否则 grid 高度 transition 无效 */
+.think-thumbs-wrap:not(.is-collapsed):not(.is-animating) .think-thumbs-head,
+.think-thumbs-wrap:not(.is-collapsed):not(.is-animating) .think-thumbs-more,
+.think-thumbs-wrap:not(.is-collapsed):not(.is-animating) .think-thumbs-clip,
+.think-thumbs-wrap:not(.is-collapsed):not(.is-animating) .think-thumbs-extra {
+  display: contents;
+}
+
+.think-thumbs-wrap.is-collapsed .think-thumbs-shell,
+.think-thumbs-wrap.is-animating .think-thumbs-shell {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.think-thumbs-wrap.is-collapsed .think-thumbs-head,
+.think-thumbs-wrap.is-animating .think-thumbs-head,
+.think-thumbs-wrap.is-collapsed .think-thumbs-extra,
+.think-thumbs-wrap.is-animating .think-thumbs-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+}
+
+.think-thumbs-more {
+  display: grid;
+  grid-template-rows: 1fr;
+  width: 100%;
+  transition: grid-template-rows 0.5s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.think-thumbs-wrap.is-collapsed .think-thumbs-more {
+  grid-template-rows: 0fr;
+}
+
+.think-thumbs-clip {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 收起：进度在首行末；展开：进度在全部图末尾（双份 DOM） */
+.think-thumbs-wrap:not(.is-collapsed) .think-progress-only-collapsed,
+.think-thumbs-wrap.is-collapsed .think-progress-only-expanded {
+  display: none !important;
+}
+
+.think-thumb.is-fading {
+  pointer-events: none;
+}
+
+.think-thumb-ghost {
+  position: fixed;
+  width: 86px;
+  height: 86px;
+  margin: 0;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 1;
+  box-sizing: border-box;
+  transition: opacity 0.12s ease;
+  background: var(--color-brand-12, #f3f7ff);
+}
+
+.think-thumb-ghost.is-out {
+  opacity: 0;
+}
+
+.think-thumb-ghost img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.think-thumb-ghost.is-progress-ghost {
+  border: 1px solid transparent;
+}
+
+.think-thumb-ghost.is-failed-ghost {
+  background: color-mix(in srgb, var(--error-color) 12%, var(--bg-color-container));
+  border-color: transparent;
+}
+
+.think-thumbs-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-color-container) 10%, transparent) 0%,
+    color-mix(in srgb, var(--bg-color-container) 70%, transparent) 100%
+  );
+}
+
+.think-thumbs-wrap.is-animating .think-thumbs-fade {
+  animation: think-thumbs-fade-pulse 0.5s linear forwards;
+}
+
+@keyframes think-thumbs-fade-pulse {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.think-thumbs-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-color-primary);
+  font: inherit;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.think-thumbs-toggle[hidden] {
+  display: none !important;
+}
+
+.think-thumbs-toggle-ico {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.think-thumbs-toggle-ico svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.think-thumbs-toggle-ico .is-expand {
+  opacity: 0;
+}
+
+.think-thumbs-wrap.is-collapsed .think-thumbs-toggle-ico .is-collapse {
+  opacity: 0;
+}
+
+.think-thumbs-wrap.is-collapsed .think-thumbs-toggle-ico .is-expand {
+  opacity: 1;
+}
+
+.think-thumb {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: none;
+  background: var(--color-brand-12, #f3f7ff);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.think-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.think-thumb.is-on {
+  border-color: var(--brand-color);
+}
+
+.think-thumb.is-on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--brand-color) 20%, transparent);
+  pointer-events: none;
+}
+
+.think-thumb.is-failed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--error-color) 12%, var(--bg-color-container));
+  color: var(--error-color);
+  cursor: default;
+}
+
+.think-fail-ico {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* 生成中占位格 + aurora（Lucian #319 MIT · MoreAI 色板） */
+.think-thumb.is-progress {
+  --aurora-bg: #f3f7ff;
+  --aurora-c1: #0a59f7;
+  --aurora-c2: #4a85ff;
+  --aurora-c3: #7b8ef5;
+  --aurora-c4: #9b7ae8;
+  --aurora-c5: #8470e0;
+  --aurora-peak: 0.4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--component-border);
+  cursor: default;
+  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  background: var(--aurora-bg);
+  overflow: hidden;
+}
+
+.think-thumb.is-progress canvas {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  filter: blur(10px) saturate(1.12);
+  pointer-events: none;
+}
+
+.think-thumb.is-progress .think-aurora-gr {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.think-thumb.is-progress .think-aurora-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.think-thumb.is-progress b {
+  font-weight: var(--font-weight-medium);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.think-thumb.is-progress .think-progress-label {
+  position: relative;
+  display: inline-block;
+  font-weight: var(--font-weight-medium);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.think-thumb.is-progress .think-dots {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  display: inline-block;
+  width: 3ch;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.think-thumb.is-progress .think-dots i {
+  display: inline;
+  font-style: normal;
+  opacity: 0;
+  animation: think-dot 1.4s linear infinite;
+}
+
+.think-thumb.is-progress .think-dots i:nth-child(1) {
+  animation-name: think-dot-1;
+}
+
+.think-thumb.is-progress .think-dots i:nth-child(2) {
+  animation-name: think-dot-2;
+}
+
+.think-thumb.is-progress .think-dots i:nth-child(3) {
+  animation-name: think-dot-3;
+}
+
+@keyframes think-dot-1 {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  12%,
+  76% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes think-dot-2 {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  28%,
+  76% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes think-dot-3 {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  44%,
+  76% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .think-shine,
+  .think-shine-ink,
+  .think-step-spin {
+    animation: none;
+  }
+
+  .think-shine,
+  .think-shine-ink {
+    -webkit-text-fill-color: unset;
+    color: inherit;
+    background: none;
+  }
+
+  .think-step-layer,
+  .think-chev {
+    transition: none;
+  }
+
+  .think-thumb.is-progress .think-dots i {
+    opacity: 1;
+    animation: none;
+  }
+
+  .think-thumbs-more,
+  .think-thumbs-fade,
+  .think-thumb-ghost {
+    transition: none;
+    animation: none;
+  }
+}
+
+html.dark .think.paper-think .think-clock-row,
+html.theme-dark .think.paper-think .think-clock-row,
+html.dark .think.paper-think .think-done-head,
+html.theme-dark .think.paper-think .think-done-head,
+html.dark .think.paper-think .think-done-head .think-chev,
+html.theme-dark .think.paper-think .think-done-head .think-chev {
+  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+}
+
+html.dark .think-step:not(:last-child)::before,
+html.theme-dark .think-step:not(:last-child)::before {
+  background: var(--component-border);
+}
+
+html.dark .think-step-n,
+html.theme-dark .think-step-n,
+html.dark .think-step-agent,
+html.theme-dark .think-step-agent {
+  color: color-mix(in srgb, var(--text-color-primary) 40%, transparent);
+}
+
+html.dark .think-thumb.is-progress,
+html.theme-dark .think-thumb.is-progress {
+  --aurora-bg: #0a1831;
+  --aurora-c1: #317af7;
+  --aurora-c2: #2255ad;
+  --aurora-c3: #5b6ef0;
+  --aurora-c4: #7f45e2;
+  --aurora-c5: #6a5ad6;
+  --aurora-peak: 0.85;
+  background: var(--aurora-bg);
+  color: color-mix(in srgb, #ffffff 70%, transparent);
+}
+
+html.dark .think-thumb.is-progress .think-aurora-gr,
+html.theme-dark .think-thumb.is-progress .think-aurora-gr {
+  opacity: 0.096;
+}

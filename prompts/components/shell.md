@@ -5,11 +5,12 @@
 - 仓库：https://github.com/shao12123/moreai-components
 - 样式：`css/shell.css` + `tokens/tokens.css`
 - 结构参考：`catalog/shell-app.html` 或 `templates/blank-product-page/index.html`
-- 预览：https://shao12123.github.io/moreai-components/catalog/shell-app.html
+- Showcase：`library/shell.html`
+- 预览：https://shao12123.github.io/moreai-components/library/shell.html
 
 ## 落点
 
-整页最外层必须是：
+整页最外层必须是**两栏**：
 
 ```
 .app
@@ -19,12 +20,14 @@
     .chat-workspace    ← 对话内页（Workbench 画布 + 8px + .chat-pane-card）
 ```
 
-侧栏展开 210 / 收起 64（token `--sidebar-width-collapsed`）。折叠钮、个人中心菜单、收起态历史/项目 hover 浮层见 `prompts/components/sidebar.md`。新内容只进主区，不要再切私造分栏替代壳。
+侧栏展开 210 / 收起 64（token `--sidebar-width-collapsed`）。折叠钮、个人中心菜单、收起态历史/项目 hover 浮层见 `prompts/components/sidebar.md`。新内容只进主区。
+
+对话内页若要「对话列 + 产物列」，在主区槽位里嵌工作台分栏（见 `prompts/components/chat-stage.md`），**不要**把产物列做成与侧栏同级的外壳第三栏。
 
 ### 主区画布双态
 
 - **助理 chat 首页**：`.main` > `.home`，白底 + 落地径向洗光；无浮层缝、无 pane card。
-- **对话内页**：`.chat-workspace` 使用与侧栏同款 `--sidebar-gradient`，`padding: 8px`，内嵌白底 `rounded-[24px]` 的 `.chat-pane-card`（可再开右侧舞台卡）。
+- **对话内页**：`.chat-workspace` 使用与侧栏同款 `--sidebar-gradient`，`padding: 8px`，内嵌白底 `rounded-[24px]` 的 `.chat-pane-card`（可再开右侧舞台卡，属工作台分栏）。
 
 侧栏组件不随页面换色；按页面类型换主区画布。`catalog/shell-app.html` 可切换两种示意。
 
@@ -35,7 +38,7 @@
 ## 硬约束
 
 1. 禁止去掉左侧导航自己做顶栏。
-2. 禁止在外壳上再切「对话列 + 产物列」以外的乱分栏（除非成品页已有既定主区）。
+2. 禁止在外壳上再切「对话列 + 产物列」（那是主区内的工作台分栏，不是壳）。
 3. 禁止混用两种主区画布（首页不要套 Workbench 缝；对话内页不要用首页洗光顶满）。
 4. `.kit-bar` 不是产品界面。
 5. 颜色只写 `var(--…)`。

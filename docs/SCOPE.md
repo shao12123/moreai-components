@@ -13,7 +13,7 @@
 - 颜色现网：`src/styles/tokens/colors-base.light.css`、`colors-base.dark.css`、`colors-semantic.css`、`colors-component.css`
 - 字阶设计：Figma `yqXDOTr2jDco9DVso8EVXs` node `14786:418`（Inter + 平方简；中文同档 -2px）
 - 投影设计：Figma 同文件 node `5002:476` → `--shadow-1` / `--shadow-2` / `--shadow-3`（@td-shadow-1/2/3）
-- 应用壳：侧栏展开 210 / 收起 64 + 一块主区（占满剩余宽）
+- 应用壳：侧栏展开 210 / 收起 64 + 一块主区（占满剩余宽）；对话内页主区内的产物列属工作台分栏，不算壳第三栏
 - 库：`tokens/tokens.css`
 - 状态：浅色、深色（`html.dark` 与 `html.theme-dark` 同一套值）
 - 禁止：页面、组件、demo 里写死色值或投影；禁止飞书灰和品牌色字面量；字阶不要回退成 Electron 的 76 行高或 HarmonyOS 优先
@@ -21,23 +21,25 @@
 ### 按钮 Button
 
 - 现网：`src/components/button.tsx`、`src/components/button-variants.ts`
-- 库：`.btn` 及 `.btn-primary` / `.btn-secondary` / `.btn-outline` / `.btn-ghost` / `.btn-danger`，尺寸 `.btn-sm`
-- 状态：默认、悬停、按下、禁用、加载（`aria-busy` + `.spinner`）
-- 禁止：一张卡上放两个主按钮；自造圆角或高度；危险操作用品牌色
+- 库：`.btn` / `mai-button`：primary / secondary / outline / ghost / danger / brand-outline / danger-outline / link / danger-ghost；尺寸 sm / md / lg / icon（`.btn-sm` / `.btn-lg` / `.btn-icon`）
+- 映射：库 `primary`↔线上 `default`，`danger`↔`destructive`，`danger-outline`↔`destructive-outline`，`danger-ghost`↔`destructive-ghost`
+- 状态：默认、悬停、按下、禁用、加载（左侧 spinner + 文案，`aria-busy`）
+- 禁止：一张卡上放两个主按钮；自造圆角或高度；危险操作用品牌色；擅自加线上没有的 pill / 正圆 icon
 
 ### 输入 Input / 文本域 Textarea
 
-- 现网：`src/components/input.tsx`
-- 库：`.field`、`.textarea`、`.field-label`
-- 状态：默认、聚焦、禁用、错误（`aria-invalid="true"`）
-- 禁止：另做一套描边色；聚焦不用品牌色
+- 现网：`src/components/input.tsx`、`src/components/textarea.tsx`（本地对照 SHA 前缀 c356b3cd，部署可能不完全一致）
+- 库：`.field`、`.textarea`、`.field-label`（无 `mai-input`）
+- 状态：默认、聚焦、禁用；错误 `aria-invalid` 或单行 `data-status="error"`；单行另有 `data-status="success|warning"`（对齐线上 Input）；`.textarea` 仅 `aria-invalid`
+- 禁止：另做一套描边色；聚焦不用品牌色；擅自加前缀后缀 / 密码壳 / Select / 三向标签 / `mai-*`
 
 ### 对话框 Dialog
 
-- 现网：`src/components/dialog.tsx`
-- 库：`<dialog class="dialog">` + `.dialog-card`
-- 状态：关闭、打开
-- 禁止：用普通浮层 div 假装对话框；遮罩自己写色值
+- 现网：`src/components/dialog.tsx`（Content / Header / Footer / Title / Description；`showCloseButton`；宽度靠 className）
+- 库：`<dialog class="dialog">` + `.dialog-card` + `.dialog-desc`；宽度 `.dialog--sm|md|lg`；无 `mai-dialog`
+- 映射：`.dialog-desc`↔`DialogDescription`；省略关闭钮↔`showCloseButton={false}`；页脚 `.btn-danger`↔`destructive`（非红主题壳）
+- 状态：关闭、打开；带说明、无关闭、危险确认、尺寸档
+- 禁止：用普通浮层 div 假装对话框；遮罩自己写色值；擅自加 TDesign theme 图标 / 分割线 / 全屏
 
 ### 标签 Tag
 
@@ -48,17 +50,11 @@
 
 ### 头像 Avatar
 
-- 现网：`src/components/avatar.tsx`；MoreAI 形象 `public/moreai-face-0.svg`（库内 `assets/moreai-face.svg`）
-- 库：`.avatar`（MoreAI）、`.avatar-fallback`（用户字）
-- 状态：形象、字标
-- 禁止：对话里用字标代替 MoreAI；漏掉名称「MoreAI」
-
-### 导航项 Nav item
-
-- 现网：`src/layouts/DashboardLayout/components/sidebar-nav.tsx`（展开高 34px、圆角 8px；选中 `--sidebar-accent-active` + 品牌色）
-- 库：`.nav-item`、`.is-active`、`.is-disabled`；分组 `.nav-label` / `.nav-group`；收起位 `.nav-collapsed-only[data-collapsed-flyout]` + `.sidebar-flyout`（历史/项目二级列表）
-- 状态：默认、悬停、选中、禁用；分组开合（仅 UI）；收起态普通项 Tooltip、历史/项目 hover `.sidebar-flyout`
-- 禁止：选中态改成整条黑底或左边框；收起态自造二级抽屉。库里的圆点只是示意，落地用 `layouts/DashboardLayout/components/icons`
+- 现网：`src/components/avatar.tsx`；定稿动效 chatdemo「AI形象优化」scheme=2（库内 `assets/moreai-orb.png` + `.ai-face`）
+- 库：对话 MoreAI 用 `.ai-face[data-scheme="2"]` + `js/ai-face.js`（`idle` / `thinking` / `streaming` / `done` / `error`；眨眼、idle 跟指针）；用户用 `.avatar-fallback`；画廊缩略可用静态 `.avatar`
+- 预览：[`library/avatar.html`](../library/avatar.html)；对话内页 [`demos/conversation-detail`](../demos/conversation-detail/) 已挂同一套（`assistant-home` 无对话形象）
+- 状态：MoreAI 五态 + 用户字标；`prefers-reduced-motion` 关闭跟指针与晃动
+- 禁止：对话里用字标或静态 PNG 冒充 MoreAI；漏掉名称「MoreAI」；搬 scheme 1/3 或浮层 `drag`（未收进库）；整页再抄一份 `.ai-face` 样式/脚本
 
 ### 卡片 Card
 
@@ -67,39 +63,76 @@
 - 状态：默认
 - 禁止：卡片套卡片再套卡片。最多两层
 
+### 工具栏 Toolbar（原导航项 + 左侧工具栏）
+
+- 现网：`sidebar-nav.tsx`、`sidebar.tsx` / `sidebar-toggle.tsx` / `sidebar-user.tsx`（展开 210；收起 64；收起方钮 34×34；子项 `pl-[34px]`）
+- 库预览：[`library/sidebar.html`](../library/sidebar.html)；集成标本：[`demos/conversation-detail/index.html`](../demos/conversation-detail/index.html)、[`demos/assistant-home/index.html`](../demos/assistant-home/index.html)
+- 结构源：[`partials/toolbar.html`](../partials/toolbar.html)（图标缺省时补 [`partials/toolbar-icons.svg`](../partials/toolbar-icons.svg)）；页面写 `<div data-partial="toolbar" data-partial-state="expanded|collapsed">`，由 [`js/partial-sources.js`](../js/partial-sources.js) + [`js/partials.js`](../js/partials.js) 注入（改 partial 后跑 `python3 scripts/sync-partial-sources.py`）。禁止在整页/「整栏」再手写一份侧栏树。
+- 库：整栏 `.sidebar[data-sidebar]`；`.sidebar-nav-primary` + `.sidebar-nav-secondary`（收起态 gap 16）；导航 `.nav-item` / `.is-active` / `.is-disabled`；可展开 `.nav-group` + `data-nav-group-toggle`；历史/项目 `.nav-label` / `.nav-sub`；收起位 `.nav-collapsed-only[data-collapsed-flyout]` + `.sidebar-flyout`；脚本 `js/sidebar.js`
+- 状态：导航默认/悬停/选中/禁用；分组开合；侧栏展开/收起；收起态整栏 hover 时组织钮 36×36 内字标↔展开图标（对齐线上）；普通项 Tooltip、历史/项目 hover 浮层；升级区（展开可见）；底部个人中心
+- 禁止：选中整条黑底或左边框；收起自造二级抽屉；去掉侧栏改顶栏；收起宽写回 50；接真实路由/账单；浮层色写死 hex；library「整栏」与 demos 各维护一份侧栏 HTML
+
 ### 应用壳 App shell
 
-- 现网：`src/layouts/DashboardLayout/index.tsx`、`components/sidebar.tsx` / `sidebar-toggle.tsx` / `sidebar-user.tsx`（展开 210；收起 64 = `w-16`）；对话主区对照 `workbench-pane-card.tsx`（`WorkbenchShell` + `WorkbenchPaneCard`）
-- 结构：`.app` > `.sidebar[data-sidebar]` + 主区（`.main` 或 `.chat-workspace`）。主区只有一块，占满侧栏以外的宽度。脚本 `js/sidebar.js`
+- 现网：`src/layouts/DashboardLayout/index.tsx`；对话主区对照 `workbench-pane-card.tsx`（`WorkbenchShell` + `WorkbenchPaneCard`）
+- 结构：`.app` > `.sidebar[data-sidebar]` + 主区（`.main` 或 `.chat-workspace`）。主区只有一块，占满工具栏以外的宽度。工具栏细节见上一节
+- 预览：[`library/shell.html`](../library/shell.html)（两栏示意；主区内嵌工作台分栏见下一节，不算外壳第三栏）
 - 侧栏底色固定：`--sidebar-canvas` + `--sidebar-gradient`（不随页面换色）
 - 主区画布双态：
   - 助理 chat 首页：`.main` > `.home`，白底 + 落地径向洗光，顶满、无 8px 浮层缝
   - 对话内页：`.chat-workspace` 同款 `--sidebar-gradient`，`padding: 8px`，内嵌 `.chat-pane-card`（白底 `rounded-[24px]`）
-- 状态：侧栏展开、侧栏收起（`.is-collapsed`，组织区悬停展开）；收起态普通项 Tooltip、历史/项目 hover `.sidebar-flyout`；底部个人中心菜单（`.user-menu`，Figma `728:1551`：默认人形头像、套餐/积分、双 CTA、设置项、语言子菜单、外观子菜单「浅色 / 深色 / 跟随系统」）；窄屏仅把导航折成横条，方便预览；catalog `shell-app.html` 可切换两种主区画布示意
-- 临时 token：`--sidebar-upgrade-*`、`--sidebar-plan-cta`、`--sidebar-muted-label`（Pro 卡与升级 CTA 渐变，写在 `tokens/tokens.css`）
-- 禁止：去掉左侧导航自己做顶栏；在外壳上再切对话列和产物列；收起宽写回 50；接真实路由 / 组织切换 / 账单 / 通知角标；自造个人中心菜单色值字面量；把首页落地洗光与对话内页 Workbench 浮层混用
+- 临时 token：`--sidebar-upgrade-*`、`--sidebar-plan-cta`、`--sidebar-muted-label`
+- 禁止：在外壳上再切对话列和产物列；把首页落地洗光与对话内页 Workbench 浮层混用；catalog `shell-app.html` 可切换两种主区画布示意
+
+### 工作台分栏 Chat stage
+
+- 现网 / 成品：对话内页 stage（`workbench-pane-card` + ConversationDetail）；库标本 [`library/chat-stage.html`](../library/chat-stage.html)（可开合 + 拖缝）
+- 结构：挂在应用壳**主区槽位**内 — `.chat-workspace` > `.chat-stage` > `.chat-stage-split[data-open]` + `.chat-main.chat-pane-card` + `.chat-stage-panel` + `.chat-stage-handle`
+- 共用：[`css/chat-stage.css`](../css/chat-stage.css) + [`js/chat-stage.js`](../js/chat-stage.js)（`MoreAIChatStage.mount` / `setOpen`）；不要并进 `css/shell.css`。产物文件卡见 [`library/file-card.html`](../library/file-card.html)；整页场景数据仍在 [`demos/conversation-detail`](../demos/conversation-detail/)
+- 打开入口：`.chat-head` 内 `.chat-open-panel[data-open-stage]`（14×14 侧栏形 SVG，对齐线上 Open side panel）；不要用 `.btn` 文案「打开产物列」冒充
+- 产物列 chrome：`.img-preview-bar`（tab 标题 + `.img-preview-close` X + `.img-preview-tool` 收起 icon，均 `data-stage-close`）；不要用文字「关闭」冒充
+- 尺度：默认约 15:32，右栏 ≥340，缝 8px；会话锁宽 340 / 480
+- 状态：产物列收起 / 展开；拖拽改宽
+- 禁止：把产物列做成与侧栏同级的外壳第三栏；在应用壳示意里画成三格线框；整页再抄一份分栏壳样式/拖缝脚本；打开/关闭入口改成文字按钮
 
 ### 对话列 Conversation
 
-- 现网结构：`chatdemo/conversations.html`、`chatdemo/三个路线方案.html` 的 `routeThinkHtml`；产品输入框 `src/pages/Dashboard/Conversations/ConversationDetail/components/conversation-input.tsx`；加号菜单 `composer-plus-menu.tsx`；对话内页壳对照 `workbench-pane-card.tsx` + ConversationDetail stage
-- 库：`.conversation`、`.messages-inner`、`.user-msg`、`.think.paper-think`、`.exec.paper-exec`、`.ai-reply`、`.msg-actions` / `.turn-actions`、`.composer.composer-figma`、`.composer-plus-menu`（二级：Tools / Experts / Skills / Connectors）；脚本 `js/composer-plus.js`
-- 对话内页成品（`demos/conversation-detail/`）：默认侧栏收起 64（对齐 `/dashboard/chat`）；主列 `.chat-pane-card`（白底 `rounded-[24px]`）；`Scroll to latest`；顶栏 `Open side panel`（舞台收起时）；右侧 demo 展示 `.chat-stage-panel`（文件卡 / 缩略图打开；默认 15:32，会话锁 340/480，右栏 ≥340，缝 8px；`.chat-stage-handle` 可拖）；文件卡副文案 `10 pages` 与选中描边；底部 `.chat-bottom-fade`；chat chrome 英文。打开舞台不另改侧栏。
-- 状态：用户消息、思考进行中、思考完成（可收起）、回复、操作栏；composer 默认 / 聚焦；加号菜单展开与二级资源面板；舞台展开 / 收起 / 拖拽改宽
-- 禁止：自造思考列表；漏掉任一条 AI 输出上方的头像 +「MoreAI」；思考过程不用 `.exec-list` / `.exec-dot`；加号菜单缺图标 / 缺二级面板；把 queue / Stop-Resume / 标注全套塞进未截图范围
+- 现网结构：`chatdemo/conversations.html`、`chatdemo/三个路线方案.html` 的 `routeThinkHtml`；Thinking 基线 `chatdemo/Thinking场景.html`；产品输入框 `conversation-input.tsx`；加号菜单 `composer-plus-menu.tsx`；对话内页壳对照 `workbench-pane-card.tsx` + ConversationDetail stage
+- 库标本：[`library/conversation.html`](../library/conversation.html)（可交互一轮）；编排挂载思考 / 文件卡 / `.ai-face` / composer
+- 库：`.conversation`、`.messages-inner`、`.user-msg` / `.user-turn`、`.ai-reply`、`.msg-actions` / `.turn-actions`、`.composer.composer-figma`、`.composer-plus-menu`；脚本 `js/composer-plus.js`。思考与文件卡见下两节
+- 对话内页成品（`demos/conversation-detail/`）：默认侧栏收起 64；主列 `.chat-pane-card`；`Scroll to latest`；顶栏 Open side panel；右侧 `.chat-stage-panel`；底部 `.chat-bottom-fade`；chat chrome 英文。挂共用 `css/thinking.css` + `css/file-card.css` + 对应 JS
+- 状态：用户消息、思考进行中/完成/异常、回复、操作栏；composer；加号菜单；舞台开合
+- 禁止：自造思考列表；漏掉 AI 上方动态 `.ai-face` +「MoreAI」；产品思考用 `.exec-list` / `.exec-dot`；加号菜单缺图标 / 二级面板；library 与 demo 各维护一份 think/file 样式
+
+### 思考过程 Thinking
+
+- 视觉与交互真源：[`chatdemo/Thinking场景.html`](https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html)（等待 / 进行中 / 完成 / 异常 / 生图流）。**不**把整页场景迁进本仓；库页只做可搬运零件切片。
+- 分层：`library/thinking.html` = 各态标本 + 用法；Thinking 场景 = 完整流程预览；`demos/conversation-detail` = 对话工作台挂载同一套零件（不是 Thinking 态目录）。
+- 共用：[`css/thinking.css`](../css/thinking.css) + [`js/thinking.js`](../js/thinking.js)（`MoreAIThinking.mount`）
+- 契约：`.think.paper-think`；进行中 = `.think-clock-row` + `.think-stage-head`；完成/异常收口 = `.think-done-head`「已完成 用时…」；步骤 `data-s=done|run|fail` 三层 icon；可选 `.think-thumbs-wrap` / `.is-progress`
+- 禁止：产品演示用 `.exec-list` / `.exec-dot`；自造蓝圈 loading / 红字 Stopped 头；用对话内页冒充 Thinking 完整预览；只在某 demo 页内私写半套
+
+### 文件卡 File card
+
+- 现网 / 设计：Figma MoreAI 典型场景 FileArtifact（Normal / Hover 下载轨 / Active 蓝边 / Disable）；类型 md/docx/pdf/png/xlsx/pptx
+- 库：[`library/file-card.html`](../library/file-card.html)；共用 [`css/file-card.css`](../css/file-card.css) + [`js/file-card.js`](../js/file-card.js)（`MoreAIFileCard.mount`）
+- 类型 icon：[`assets/file-type/`](../assets/file-type/)（md / docx / pdf / png / xlsx / pptx，Figma 矢量）
+- 契约：`.file-card` + `.file-card-icon-*` + `.file-card-rail` / `.file-card-dl`；输入区 `.file-card--attach` + `.file-card-remove`
+- 状态：默认、悬停下载、选中、禁用；attach 可移除
+- 禁止：整页再抄一份文件卡样式；用 `.btn` 文案冒充下载/关闭 icon
 
 ### 错误卡 Error card
 
-- 现网：`chatdemo/生成异常与恢复.html` 的 `.net-card`
-- 库：`.net-card`、`.net-x`、主按钮文案「重试」
-- 状态：失败待重试
-- 禁止：白底描边「重新生成」；红边失败框。操作栏里的「重新生成」是另一套，不能拿来替代错误卡
+- 现网 / 完整预览：`chatdemo/生成异常与恢复.html`（`.net-wrap` / `.net-card` / `.act-primary`「重试」）
+- 库：[`library/error.html`](../library/error.html)；共用 [`css/error-card.css`](../css/error-card.css) + [`js/error-card.js`](../js/error-card.js)（`MoreAIErrorCard.mount`；`conversation.css` 已 `@import`）
+- 契约：`.net-wrap` → `.net-card` → `.net-main`（`.msg-tone` + 文案）+ `.net-actions`（`.act-primary` + `.net-x`）；可选 `.net-status`
+- 状态：失败可重试、重连中 + status、已恢复（绿勾约 1s 收起）、× 关闭；旁系 `.msg-notice` +「继续生成」（非错误卡）
+- 禁止：白底描边「重新生成」；红边失败框；用 `.btn` 冒充主按钮；把用户停止 / 达上限写成错误卡。操作栏「重新生成」是另一套
 
 ### 提示块 Tip / 补充信息卡 Ask
 
-- 现网：`chatdemo/docs/CHATDEMO-STANDARDS.md` §8.1；补充信息卡见同仓库 `askCard`
-- 库：`.tip`、`.ask-card`、`.choice`
-- 状态：提示、单选确认
-- 禁止：一条回复两个提示块；提示块表达失败
+- **暂不入库**：无 `library/tip-ask.html` / prompt；对话 demo 里若仍挂 `.tip` / `.ask-card` 仅作场景零件，不算组件库交付
+- 真源仍见 chatdemo §8.1（`tip_block`）与 `模糊需求场景.html`（完整 `article.ask`）
 
 ### 设置区块 Settings
 

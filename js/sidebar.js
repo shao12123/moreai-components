@@ -7,10 +7,15 @@
     if (!sidebar) return;
     sidebar.classList.toggle("is-collapsed", collapsed);
     sidebar.setAttribute("data-state", collapsed ? "collapsed" : "expanded");
+    if (!collapsed) sidebar.classList.remove("is-hover");
     var expand = sidebar.querySelector("[data-sidebar-expand]");
     var collapse = sidebar.querySelector("[data-sidebar-collapse]");
     if (expand) expand.hidden = !collapsed;
     if (collapse) collapse.hidden = collapsed;
+    var org = sidebar.querySelector("[data-sidebar-org]");
+    if (org) {
+      org.setAttribute("aria-label", collapsed ? "展开侧栏" : "组织");
+    }
     closeUserMenus(sidebar);
     closeAllFlyouts();
   }
@@ -181,6 +186,7 @@
 
     var collapseBtn = sidebar.querySelector("[data-sidebar-collapse]");
     var expandBtn = sidebar.querySelector("[data-sidebar-expand]");
+    var orgBtn = sidebar.querySelector("[data-sidebar-org]");
     if (collapseBtn) {
       collapseBtn.addEventListener("click", function () {
         closeAllFlyouts();
@@ -189,6 +195,20 @@
     }
     if (expandBtn) {
       expandBtn.addEventListener("click", function () {
+        closeAllFlyouts();
+        setCollapsed(sidebar, false);
+      });
+    }
+    // 收起态：整栏 hover 切换字标/展开图标；点组织钮展开（对齐线上 OrganizationSwitcher）
+    sidebar.addEventListener("mouseenter", function () {
+      if (sidebar.classList.contains("is-collapsed")) sidebar.classList.add("is-hover");
+    });
+    sidebar.addEventListener("mouseleave", function () {
+      sidebar.classList.remove("is-hover");
+    });
+    if (orgBtn) {
+      orgBtn.addEventListener("click", function () {
+        if (!sidebar.classList.contains("is-collapsed")) return;
         closeAllFlyouts();
         setCollapsed(sidebar, false);
       });
@@ -269,6 +289,8 @@
   }
 
   function boot() {
+    // 页面上还有未展开的 data-partial 时，交给 js/partials.js 插入后再 init
+    if (document.querySelector("[data-partial]")) return;
     document.querySelectorAll("[data-sidebar]").forEach(initSidebar);
   }
 

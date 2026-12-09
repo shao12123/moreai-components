@@ -1224,6 +1224,7 @@ html.theme-dark,
   --err-text-2: var(--text-color-secondary);
   --err-icon: var(--error-color);
   --err-ok: var(--success-color);
+  --err-x-hover: color-mix(in srgb, var(--text-color-primary) 6%, transparent);
 
   --rt-plan-1: var(--brand-color);
   --rt-plan-2: var(--color-purple-1);
@@ -1258,4 +1259,5 @@ html.theme-dark,
   --hover: var(--color-brand-dark-8);
   --avatar-fallback: var(--color-brand-dark-8);
   --shadow-composer: none;
+  --err-x-hover: rgba(255, 255, 255, 0.08);
 }

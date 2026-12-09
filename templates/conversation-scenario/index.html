@@ -98,10 +98,14 @@
             </div>
             <div class="state-panel" data-state="error">
               <div class="think-row"><span class="avatar" role="img" aria-label="MoreAI"></span><span class="think-name">MoreAI</span></div>
-              <div class="net-card">
-                <i class="net-x" aria-hidden="true"></i>
-                <p>生成中断，可以重试。</p>
-                <button type="button" class="btn btn-primary btn-sm">重试</button>
+              <div class="net-wrap">
+                <div class="net-card failed">
+                  <p class="net-main"><i class="msg-tone" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.33" fill="currentColor"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg></i><span>生成中断，可以重试。</span></p>
+                  <div class="net-actions">
+                    <button type="button" class="act-primary">重试</button>
+                    <button type="button" class="net-x" aria-label="关闭"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

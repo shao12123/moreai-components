@@ -1,12 +1,15 @@
-在我的 MOREAI demo 里使用「左侧工具栏 / 侧栏」组件（折叠 + 个人中心菜单）。
+在我的 MOREAI demo 里使用「工具栏」（左侧侧栏 + 导航项）。
 
 ## 取码
 
 - 仓库：https://github.com/shao12123/moreai-components
-- 样式：`css/shell.css` + `tokens/tokens.css`（`--sidebar-width` 210 / `--sidebar-width-collapsed` 64）
+- 样式：`css/shell.css` + `tokens/tokens.css`（`--sidebar-width` 210 / `--sidebar-width-collapsed` 64；收起方钮 34；`.nav-sub` 缩进 34）
+- 结构源：`partials/toolbar.html`（页面用 `data-partial="toolbar"` + `js/partial-sources.js` + `js/partials.js`；改完跑 `python3 scripts/sync-partial-sources.py`；勿在整页/「整栏」再抄一份侧栏）
 - 脚本：`js/sidebar.js`（折叠、分组开合、选中、用户菜单、收起态 hover 浮层）
-- 结构参考：`catalog/shell-app.html`、`demos/conversation-detail/index.html`、`demos/assistant-home/index.html`
-- Prompt 对照：`prompts/components/shell.md`（整页外壳）、本文件（侧栏交互态）
+- Showcase：`library/sidebar.html`
+- 集成标本：`demos/conversation-detail/index.html`、`demos/assistant-home/index.html`
+- 预览：https://shao12123.github.io/moreai-components/library/sidebar.html
+- 对照：`prompts/components/shell.md`（整页外壳）、本文件（工具栏）
 
 ## 落点
 
@@ -14,37 +17,28 @@
 .app
   .sidebar[data-sidebar]
     .sidebar-org（折叠 / 展开钮）
-    nav（.nav-item / .nav-label / .nav-group[data-flyout-source]）
-      .nav-collapsed-only[data-collapsed-flyout]  ← 仅收起态可见
-    .home-upgrade-wrap（可选 Pro 卡）
+    nav
+      .sidebar-nav-primary
+        .nav-item | .nav-group[data-nav-group]（消息 / 应用等可展开）
+      .sidebar-nav-secondary
+        .nav-collapsed-only[data-collapsed-flyout]  ← 仅收起态可见
+        .nav-group[data-flyout-source]（对话历史 / 项目）
+    .home-upgrade-wrap（可选 Pro 卡；收起隐藏）
     .sidebar-user[data-user-menu] + .user-menu
-  .main | .chat-workspace   ← 主区画布按页面类型二选一，见下
+  .main | .chat-workspace
 ```
 
-收起态加 `.is-collapsed`，`data-state="collapsed"`。文案与分组列表隐藏；保留图标导航、历史/项目图标位、底部头像；组织区悬停出展开钮。
-
-收起态 hover（对照线上）：普通 `.nav-item` 用 `title` Tooltip；「对话历史 / 项目列表」用 `.sidebar-flyout` Popover（`data-collapsed-flyout` ↔ `data-flyout-source`，列表取自对应 `.nav-group` 的 `.nav-sub`）。
-
-## 主区画布（侧栏右侧，按页面类型）
-
-侧栏本身颜色固定：`--sidebar-canvas` + `--sidebar-gradient`（`css/shell.css`）。**不要**为首页/对话内页改侧栏底色；变的是右侧主区。
-
-| 页面 | 主区落点 | 背景 | 与侧栏关系 |
-|---|---|---|---|
-| 助理 chat 首页 | `.main` > `.home` | 白底 + 落地径向洗光（本页 `page.css` `.home::before`） | 主区顶满，**无** 8px Workbench 缝；不套白圆角浮层卡 |
-| 对话内页 | `.chat-workspace` | 与侧栏同款 `--sidebar-gradient`；`padding: 8px`；内嵌 `.chat-pane-card` | 白卡片浮在画布上，侧栏与卡片间约 8px 缝 |
-
-对照线上：landing 透明壳；ConversationDetail 用 `WorkbenchShell` + `WorkbenchPaneCard`。预览切换见 `catalog/shell-app.html`。
+收起态加 `.is-collapsed`，`data-state="collapsed"`。普通项 Tooltip；「对话历史 / 项目列表」用 `.sidebar-flyout`。主区与次区分段间距对齐线上 16px。
 
 ## 我要改成
 
-（写清：导航项、默认展开或收起、用户菜单文案是否 Tourists / 体验版）
+（写清：有哪些导航项、哪一项选中、默认展开或收起、是否含消息/应用/历史/项目分组、用户菜单文案）
 
 ## 硬约束
 
-1. 收起宽必须是 64（不要再用 50）。
-2. 个人中心菜单只做静态示意：默认人形头像、套餐/积分、升级套餐、购买积分、系统设置、AI 日志、语言子菜单、外观子菜单（浅色 / 深色 / 跟随系统）、退出。Web demo 不放「检查更新」（线上仅 Electron）。
-3. 禁止接真实路由、组织切换 API、账单请求、通知角标数据。
-4. 颜色只写 `var(--…)`；Pro 卡与升级 CTA 用已登记的 `--sidebar-upgrade-*` / `--sidebar-plan-cta`。
-5. 禁止把首页落地洗光套到对话内页，或把对话内页 Workbench 浮层缝套到助理首页。
+1. 收起宽必须是 64；收起导航方钮 34×34；子项缩进 34。
+2. 选中不要改成整条黑底或左边框；浮层悬停用 `--sidebar-accent-active`，不要写死 hex。
+3. 个人中心菜单只做静态示意。Web demo 不放「检查更新」。
+4. 禁止接真实路由、组织切换 API、账单请求、通知角标数据。
+5. 颜色只写 `var(--…)`。
 6. `.kit-bar` 不是产品界面。

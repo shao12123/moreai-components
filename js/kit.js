@@ -88,9 +88,11 @@
       return;
     }
 
-    const think = event.target.closest(".think-head");
+    const think = event.target.closest("[data-think-toggle], .think-head, .think-done-head, .think-stage-head");
     if (think) {
+      if (think.__moreaiThinkBound) return; /* js/thinking.js 已绑 */
       const block = think.closest(".think");
+      if (!block) return;
       const open = block.classList.toggle("open");
       think.setAttribute("aria-expanded", open ? "true" : "false");
       return;

@@ -48,6 +48,7 @@ html.theme-dark .sidebar {
 }
 
 .sidebar-org-main {
+  position: relative;
   display: flex;
   min-width: 0;
   flex: 1;
@@ -77,6 +78,21 @@ html.theme-dark .sidebar {
   color: var(--color-white-1);
   font-size: var(--text-mark-small-size);
   font-weight: var(--font-weight-semibold);
+  transition: opacity 0.15s ease;
+}
+
+.sidebar-org-expand-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: none;
+  width: 16px;
+  height: 16px;
+  color: var(--sidebar-nav-fg);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.15s ease;
 }
 
 .sidebar-org-name,
@@ -89,8 +105,7 @@ html.theme-dark .sidebar {
   white-space: nowrap;
 }
 
-.sidebar-toggle,
-.sidebar-expand {
+.sidebar-toggle {
   display: grid;
   width: 28px;
   height: 28px;
@@ -104,34 +119,47 @@ html.theme-dark .sidebar {
   cursor: pointer;
 }
 
-.sidebar-toggle:hover,
-.sidebar-expand:hover {
-  background: var(--sidebar-accent);
-  color: var(--sidebar-foreground);
+.sidebar-toggle:hover {
+  background: var(--sidebar-accent-active);
+  color: var(--brand-color);
 }
 
-.sidebar-toggle svg,
-.sidebar-expand svg {
+.sidebar-toggle svg {
   width: 16px;
   height: 16px;
 }
 
-.sidebar-expand {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: none;
-  transform: translate(-50%, -50%);
-}
-
+/* 收起态对照线上 OrganizationSwitcher：整栏 hover 时字标↔展开图标同热区 36×36 */
 .sidebar.is-collapsed .sidebar-org {
   justify-content: center;
-  padding-inline: var(--space-2);
+  padding: var(--space-2) var(--space-1);
 }
 
 .sidebar.is-collapsed .sidebar-org-main {
+  flex: none;
+  width: 36px;
+  height: 36px;
   justify-content: center;
-  padding: 5px;
+  padding: 0;
+  border-radius: var(--radius-md);
+}
+
+.sidebar.is-collapsed .sidebar-org-main:hover,
+.sidebar.is-collapsed.is-hover .sidebar-org-main {
+  background: var(--sidebar-accent-active);
+  color: var(--brand-color);
+}
+
+.sidebar.is-collapsed .sidebar-mark {
+  width: 21px;
+  height: 21px;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 12px;
+}
+
+.sidebar.is-collapsed .sidebar-org-expand-icon {
+  display: block;
 }
 
 .sidebar.is-collapsed .sidebar-org-name,
@@ -140,14 +168,15 @@ html.theme-dark .sidebar {
   display: none;
 }
 
-.sidebar.is-collapsed .sidebar-org:hover .sidebar-mark,
-.sidebar.is-collapsed .sidebar-org:focus-within .sidebar-mark {
-  visibility: hidden;
+.sidebar.is-collapsed.is-hover .sidebar-mark,
+.sidebar.is-collapsed .sidebar-org-main:focus-visible .sidebar-mark {
+  opacity: 0;
 }
 
-.sidebar.is-collapsed .sidebar-org:hover .sidebar-expand,
-.sidebar.is-collapsed .sidebar-org:focus-within .sidebar-expand {
-  display: grid;
+.sidebar.is-collapsed.is-hover .sidebar-org-expand-icon,
+.sidebar.is-collapsed .sidebar-org-main:focus-visible .sidebar-org-expand-icon {
+  opacity: 1;
+  color: var(--brand-color);
 }
 
 .sidebar nav {
@@ -263,7 +292,19 @@ html.theme-dark .sidebar {
 }
 
 .nav-item.nav-sub {
-  padding-left: 12px;
+  padding-left: 34px;
+}
+
+.sidebar-nav-primary,
+.sidebar-nav-secondary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.sidebar-nav-secondary {
+  margin-top: var(--space-1);
 }
 
 .nav-collapsed-only {
@@ -275,10 +316,22 @@ html.theme-dark .sidebar {
 .sidebar.is-collapsed nav {
   align-items: center;
   padding-inline: var(--space-2);
+  gap: var(--space-4);
+}
+
+.sidebar.is-collapsed .sidebar-nav-primary,
+.sidebar.is-collapsed .sidebar-nav-secondary {
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sidebar.is-collapsed .sidebar-nav-secondary {
+  margin-top: 0;
 }
 
 .sidebar.is-collapsed .nav-item {
-  width: 40px;
+  width: 34px;
+  height: 34px;
   justify-content: center;
   padding-inline: 0;
 }
@@ -286,9 +339,17 @@ html.theme-dark .sidebar {
 .sidebar.is-collapsed .nav-text,
 .sidebar.is-collapsed .nav-chevron,
 .sidebar.is-collapsed .nav-label,
-.sidebar.is-collapsed .nav-group,
+.sidebar.is-collapsed .nav-group-body,
 .sidebar.is-collapsed .nav-sub {
   display: none;
+}
+
+/* 收起时保留分组入口图标（消息 / 应用），只藏文案与子项 */
+.sidebar.is-collapsed .nav-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .sidebar.is-collapsed .nav-collapsed-only {
@@ -340,13 +401,13 @@ html.theme-dark .sidebar {
 }
 
 .sidebar-flyout-item:hover {
-  background: #f2f3ff;
-  color: var(--brand-color, #0a59f7);
+  background: var(--sidebar-accent-active);
+  color: var(--brand-color);
 }
 
 .sidebar-flyout-item.is-on {
-  background: #f2f3ff;
-  color: var(--brand-color, #0a59f7);
+  background: var(--sidebar-accent-active);
+  color: var(--brand-color);
 }
 
 .sidebar.is-collapsed .nav-item.nav-collapsed-only.is-flyout-open,

@@ -5,10 +5,11 @@ alwaysApply: true
 
 # MOREAI 组件库
 
+- 建/改组件：遵守 `moreai-component-complete`（完整可用 + 与整页共用同一实现；标本可点，禁止线框/文字钮冒充线上 icon）。
 - 搭页面先选模板：`templates/blank-product-page`、`templates/conversation-scenario`、`templates/settings-block`。新 demo 放在 `demos/<名字>/`。
 - 只改文案和场景数据。不要改 `tokens/tokens.css` 和 `css/`，除非这个任务就是在加组件。
 - 颜色、阴影、圆角只写 `var(--…)`。不要写死品牌色或中性灰。
-- 思考过程用 `.think.paper-think` 和 `.exec.paper-exec`。错误用 `.net-card`，主按钮文案是「重试」。
-- 每一条 AI 输出上方都有 `.avatar` 和「MoreAI」。
+- 思考过程挂共用 Thinking（`.think.paper-think` 步骤线，`css/thinking.css`）；产品不要用 `.exec-list` / `.exec-dot`。文件卡挂 `css/file-card.css`。错误用 `.net-card`，主按钮文案是「重试」。
+- 每一条 AI 输出上方都有动态 `.ai-face` 和「MoreAI」（`css/ai-face.css` + `js/ai-face.js`）；用户用 `.avatar-fallback`。
 - 库里没有的零件不要在 demo 里私造。先停下来，按 `GOVERNANCE.md` 补 showcase 和 `docs/SCOPE.md`。
 - `.kit-bar` 是预览条，不是产品界面。

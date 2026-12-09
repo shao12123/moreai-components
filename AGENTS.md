@@ -10,10 +10,19 @@
 
 - `packages/components/`：组件库源码，包名 `@moreai/ui`。组件在 `src/components/`，样式在 `src/styles/ui.css`，入口 `src/register.ts`。组件清单是 `catalog.md`。
 - `packages/tokens/`：包名 `@moreai/tokens`。只再导出根目录 `tokens/tokens.css`，不在这里写新色值。
-- `library/`：组件库展示页。概览 `library/index.html`，每个组件单独一页。
+- `library/`：组件预览页（一页一组件）。从 `catalog/components.html` 点「打开预览」进入；概览 `library/index.html`。
 - `tokens/tokens.css`：颜色、字阶、间距、圆角的唯一来源。
 - `css/`：静态画廊仍在用的零件样式。组件库样式选择器挂在 `mai-*` 下，不要和 `.btn` 互相覆盖。
 - `catalog/`、`templates/`、`demos/`：画廊页、模板、成品。产品区能用组件库时就用，不要再手写一套。
+- `partials/`：跨页复用的 HTML 片段（当前试点：`toolbar.html`）。`library` 集成标本与 `demos` 整页用 `data-partial` + [`js/partials.js`](js/partials.js) 加载，不要再各抄一份 DOM。
+- `js/partial-sources.js`：由 [`scripts/sync-partial-sources.py`](scripts/sync-partial-sources.py) 从 `partials/` 生成，供 `file://` 打开时注入（不依赖 `fetch`）。
+
+## 共享片段
+
+- 集成级标本（如工具栏「整栏」）与成品整页必须挂同一 `partials/*.html`，通过 `<div data-partial="name" data-partial-state="expanded|collapsed">` 引入。
+- `library` 里原子演示（单行 `.nav-item`、单独分组）可保留本地 HTML，不强制进 partial。
+- 改完 `partials/` 后必须跑 `python3 scripts/sync-partial-sources.py`，再提交生成的 `js/partial-sources.js`。`file://` 预览依赖这份产物；HTTP 下 `partials.js` 仍可 fallback `fetch`。
+- 脚本顺序：`partial-sources.js` → `partials.js` → `sidebar.js`（或其它 init）。有未展开的 `data-partial` 时，`sidebar.js` 会跳过自动 boot，由 partials 插入后再 `MoreAISidebar.init`。
 
 ## 技术栈
 
@@ -34,14 +43,22 @@ pnpm test
 
 ## 展示页
 
-顶栏「组件库」进 `library/index.html`。每个组件一页，至少这四段，顺序固定：
+顶栏「组件」进画廊；预览落点是 `library/<name>.html`（也可从概览 `library/index.html` 进）。每个组件一页，至少这四段，顺序固定：
 
 1. **标题**：组件名，以及它是做什么的。
-2. **特性演示**：把变体、状态、交互分开演。不要只放一张静态图。
+2. **特性演示**：把变体、状态、交互分开演。不要只放一张静态图；必须可点可用，不是线框。
 3. **用法**：可复制的标记示例。用法是倒数第二节，不要放在标题下面。
 4. **规格**：放在最后。列出这个组件实际用到的 token，四列：`token`、名称、默认值、深色值。深色解析结果和默认一样时，深色列写「默认」，不要把同一个值再抄一遍。
 
 规格表用 `library/spec.js` 从 `tokens/tokens.css` 读默认和深色，不要把色值写进 HTML 或 CSS。章节之间用已有的 `library.css` 分隔，不要让标题贴住上一节的结尾。
+
+### 完整度与整页绑定（默认）
+
+建/改组件时默认满足（详见 `.cursor/rules/moreai-component-complete.mdc`），用户不必每次再强调：
+
+- **完整**：共用 `css/` + `js/`（或 `partials/`）+ 可交互标本 + 用法 + 规格 + SCOPE/prompt；入口 chrome 用线上同款 icon/class，禁止文字钮冒充。
+- **可搬运**：按用法链上共用资源后，拷进任意页面应能独立跑，不依赖某 demo 页内私货半套。
+- **与整页**：`library` 定义实现，`demos` 挂同一套；禁止整页再抄一份样式/脚本/HTML。收工前对照成品扫开合等入口。
 
 ## 画廊和模板
 

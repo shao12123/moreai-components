@@ -43,8 +43,8 @@
   .composer
 ```
 - 思考：`.think.paper-think` + `.exec.paper-exec`
-- 错误：`.net-card`，主按钮文案「重试」
-- 一条回复不要两个 `.tip`；失败不用 tip 表达
+- 错误：`.net-wrap` / `.net-card` + `.act-primary`「重试」；见 `library/error.html`
+- 提示块 / 补充卡暂不入库；失败不用 tip 表达
 
 ### 设置 / 市场（在 `.main` 内）
 - 设置：`.settings` > `.panel` > `.setting-row`；一次只做一个区块

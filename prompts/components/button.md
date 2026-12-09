@@ -3,9 +3,11 @@
 ## 取码
 
 - 仓库：https://github.com/shao12123/moreai-components
-- 样式：`css/base.css`（`.btn`、`.btn-primary` / `.btn-secondary` / `.btn-outline` / `.btn-ghost` / `.btn-danger`、`.btn-sm`、加载用 `aria-busy` + `.spinner`）
-- Showcase：`catalog/foundations.html#button`
-- 预览：https://shao12123.github.io/moreai-components/catalog/foundations.html#button
+- 样式：`css/base.css`（`.btn` 变体：primary / secondary / outline / ghost / danger / brand-outline / danger-outline / link / danger-ghost；尺寸：默认 md、`.btn-sm` / `.btn-lg` / `.btn-icon`；加载：`aria-busy` + 左侧 `.spinner` 并排文案）
+- Web Component：`mai-button`（`variant` / `size` / `loading` / `disabled` / `type`；默认 slot 可放 16px 图标）
+- Showcase：`library/button.html`
+- 预览：https://shao12123.github.io/moreai-components/library/button.html
+- 线上映射：`primary`↔`default`，`danger`↔`destructive`，`danger-outline`↔`destructive-outline`，`danger-ghost`↔`destructive-ghost`
 
 ## 落点
 
@@ -17,7 +19,7 @@
 
 ## 硬约束
 
-1. 一张卡 / 一个操作区最多一个主按钮（`.btn-primary`）。
-2. 危险操作用 `.btn-danger`，不要用品牌色冒充危险。
+1. 一张卡 / 一个操作区最多一个主按钮（`.btn-primary` / `variant="primary"`）。
+2. 危险操作用 `.btn-danger` / `danger*`，不要用品牌色冒充危险。
 3. 不要自造圆角、高度或写死色值；只用 `var(--…)`。
-4. 缺变体先停，按 `GOVERNANCE.md` / `docs/SCOPE.md`，不要私造新按钮样式。
+4. 缺变体先停，按 `GOVERNANCE.md` / `docs/SCOPE.md`，不要私造新按钮样式（含 pill、正圆 icon）。

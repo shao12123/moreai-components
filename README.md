@@ -14,7 +14,7 @@
 python3 -m http.server 8765
 ```
 
-打开 [整页画廊](index.html)。顶栏：**整页** · **组件** · **组件库** · **规范** · **颜色与字阶**。
+打开 [整页画廊](index.html)。顶栏：**整页** · **组件** · **规范** · **颜色与字阶**。
 
 ## Prompt 怎么用
 
@@ -24,9 +24,9 @@ python3 -m http.server 8765
 
 粘贴到 AGENT 后，先填「我要改成 / 我要做的功能」，再让它按文内路径取码。
 
-## Web Components
+## 组件预览（一页一组件）
 
-仓库里另有一个不发布的组件包，目前有按钮和标签。静态画廊仍走 `css/`，两边互不影响。
+「组件」画廊负责找零件 + 复制 Prompt；点「打开预览」进入 `library/<name>.html`（特性演示 / 用法 / 规格）。已迁入的 Web Component（按钮、标签）在预览页用 `mai-*`；其余先用静态 `css/` class。包不发布 npm。
 
 ```bash
 pnpm install
@@ -34,7 +34,7 @@ pnpm build
 pnpm test
 ```
 
-用法见 [packages/components/README.md](packages/components/README.md)。顶栏「组件库」是演示页：`library/index.html`，按钮在 `library/button.html`，标签在 `library/tag.html`。本地要先 `pnpm build`，页面才会加载 `packages/components/dist/`。
+用法见 [packages/components/README.md](packages/components/README.md)。`mai-*` 预览页需先 `pnpm build` 以加载 `packages/components/dist/`。
 
 ## 目录
 
@@ -49,8 +49,9 @@ pnpm test
 ## 硬规矩（摘要）
 
 - 颜色、阴影、圆角只写 `var(--…)`，不要写死色值  
-- 思考用 `.think.paper-think` / `.exec.paper-exec`；错误用 `.net-card`，按钮「重试」  
-- 每条 AI 输出上方要有 `.avatar` 和「MoreAI」  
+- 思考用 `.think.paper-think`；错误用 `.net-card` + `.act-primary`「重试」（`css/error-card.css`）  
+- 每条 AI 输出上方要有动态 `.ai-face`（`css/ai-face.css` + `js/ai-face.js`）和「MoreAI」；用户用 `.avatar-fallback`  
+
 - `.kit-bar` 是预览条，不是产品界面  
 - 库里没有的零件不要私造，按 [GOVERNANCE.md](GOVERNANCE.md)  
 

@@ -66,4 +66,20 @@ describe('mai-button', () => {
     expect(button?.classList.contains('mai-btn-sm')).toBe(true);
     expect(el.getAttribute('variant')).toBe('danger');
   });
+
+  it('扩展变体与尺寸 class', async () => {
+    const el = make();
+    el.variant = 'brand-outline';
+    el.size = 'lg';
+    await el.updateComplete;
+    const button = el.querySelector('button');
+    expect(button?.classList.contains('mai-btn-brand-outline')).toBe(true);
+    expect(button?.classList.contains('mai-btn-lg')).toBe(true);
+
+    el.variant = 'danger-ghost';
+    el.size = 'icon';
+    await el.updateComplete;
+    expect(button?.classList.contains('mai-btn-danger-ghost')).toBe(true);
+    expect(button?.classList.contains('mai-btn-icon')).toBe(true);
+  });
 });

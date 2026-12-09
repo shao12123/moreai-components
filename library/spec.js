@@ -5,6 +5,28 @@
   var darkSrc =
     "<!DOCTYPE html><html class='dark theme-dark'><head><link rel='stylesheet' href='../tokens/tokens.css'></head><body><div id='p'></div></body></html>";
 
+  var NAME_HINTS = {
+    "--err-card": "错误卡底",
+    "--err-text": "错误卡文案",
+    "--err-text-2": "关闭 / 状态次要",
+    "--err-icon": "失败 icon",
+    "--err-ok": "已恢复 icon",
+    "--err-x-hover": "关闭钮悬停底",
+    "--error-color": "错误色",
+    "--success-color": "成功色",
+    "--warning-color": "提示灯泡",
+    "--bg-color-secondarycontainer": "次要容器底",
+    "--bg-color-container": "卡片底",
+    "--text-color-primary": "主要文字",
+    "--text-color-secondary": "次要文字",
+    "--text-color-fourth": "列表点",
+    "--brand-color": "品牌 / 选中",
+    "--brand-soft": "选中选项底",
+    "--component-border": "描边",
+    "--color-brand-12": "品牌浅底",
+    "--text-color-placeholder": "占位 / 次级",
+  };
+
   function frame(srcdoc) {
     var el = document.createElement("iframe");
     el.className = "lib-probe-frame";
@@ -60,6 +82,7 @@
   }
 
   function paint(cell, value, kind, isDefault) {
+    if (!cell) return;
     cell.replaceChildren();
     if (isDefault) {
       var sameLabel = document.createElement("span");
@@ -82,6 +105,37 @@
     cell.appendChild(wrap);
   }
 
+  function buildSpecTables() {
+    document.querySelectorAll("[data-spec-table]").forEach(function (host) {
+      if (host.querySelector("table")) return;
+      var raw = host.getAttribute("data-tokens") || "";
+      var tokens = raw.split(",").map(function (t) { return t.trim(); }).filter(Boolean);
+      if (!tokens.length) return;
+      var wrap = document.createElement("div");
+      wrap.className = "lib-table-wrap";
+      var table = document.createElement("table");
+      table.className = "lib-table";
+      table.innerHTML =
+        "<thead><tr><th scope='col'>token</th><th scope='col'>名称</th><th scope='col'>默认值</th><th scope='col'>深色值</th></tr></thead>";
+      var tbody = document.createElement("tbody");
+      tokens.forEach(function (token) {
+        var tr = document.createElement("tr");
+        tr.setAttribute("data-token", token);
+        tr.setAttribute("data-kind", "color");
+        var name = NAME_HINTS[token] || token.replace(/^--/, "");
+        tr.innerHTML =
+          "<td><code>" + token + "</code></td>" +
+          "<td>" + name + "</td>" +
+          "<td data-value='light'>读取中</td>" +
+          "<td data-value='dark'>读取中</td>";
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      host.appendChild(wrap);
+    });
+  }
+
   function fill(lightDoc, darkDoc) {
     document.querySelectorAll("[data-token]").forEach(function (row) {
       var token = row.getAttribute("data-token");
@@ -94,6 +148,7 @@
   }
 
   function start() {
+    buildSpecTables();
     if (!document.querySelector("[data-token]")) return;
     Promise.all([frame(lightSrc), frame(darkSrc)]).then(function (docs) {
       fill(docs[0], docs[1]);
