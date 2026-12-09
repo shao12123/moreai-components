@@ -1,0 +1,24 @@
+在我的 MOREAI demo 里加入「灵感社区」成品页。
+
+## 取码
+
+- 仓库：https://github.com/shao12123/moreai-components
+- 成品：`demos/inspire/index.html`
+- 样式：`css/inspire.css` + `js/inspire.js`
+- 壳：`partials/toolbar.html`（侧栏「应用&资源 → 灵感社区」）
+- 线上对照：`https://moreaita.koudingvip.com/dashboard/inspire`（结构参考 moreai-electron `Dashboard/Inspire`；部署 SHA 未用 ToolHub 对齐时注明）
+
+## 落点
+
+整页主区：PPT演示 / 收藏 Tab、分类 chips、搜索、模板网格、预览弹层（封面 + 缩略轨 + 收藏 +「使用该模板」）。
+
+## 我要改成
+
+（写清：模板文案/封面；是否默认进收藏 Tab）
+
+## 硬约束
+
+1. 这是灵感社区成品页，不是 PPT 编辑器。
+2. 颜色只写 `var(--…)`；交互用共用 `css/inspire.css` / `js/inspire.js`。
+3. 「使用该模板」可不跳转对话，但文案与弹层结构要对齐线上。
+4. 不要新增 `mai-*`。

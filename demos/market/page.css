@@ -1,0 +1,10 @@
+.main-fill {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-fill > .market-page {
+  flex: 1;
+}

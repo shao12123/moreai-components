@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>技能市场 · 组件 · MOREAI</title>
-    <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
-  <link rel="stylesheet" href="../css/settings.css">
+  <link rel="stylesheet" href="../css/market.css">
   <link rel="stylesheet" href="../css/preview.css">
   <link rel="stylesheet" href="library.css">
 </head>
@@ -33,60 +33,56 @@
             <p class="lib-kicker">市场 · Market</p>
             <h1 class="text-headlineSmall">技能市场</h1>
           </div>
-          <p class="lib-lead"><code>.market</code> / <code>.skill-card</code> / <code>.tabs</code>。不要改标题字号和 48px 图标尺寸；不要在卡片里接安装接口。</p>
+          <p class="lib-lead">浏览态：专家 / 技能 / 连接器 Tab + 48px 图标卡 + 预览弹层。完整成品见 <a href="../demos/market/index.html">demos/market</a>。不要改图标 48px；不要在卡片里接安装接口。</p>
         </header>
 
         <section aria-labelledby="features">
           <h2 id="features" class="text-titleLarge lib-section-title">特性演示</h2>
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">技能卡</h3>
-              <p>图标 48px。</p>
-              <div class="lib-stage">
-                <article class="skill-card" style="max-width:280px">
-                  <div class="skill-icon" aria-hidden="true">周</div>
-                  <div>
-                    <h3>周报</h3>
-                    <p>市场卡示意，图标 48px。</p>
-                  </div>
-                </article>
+              <h3 class="text-titleMedium">Tab + 技能卡</h3>
+              <p>图标 48px；「添加」仅静态。</p>
+              <div class="lib-stage" style="align-items:stretch">
+                <div class="market-tabs" style="margin-bottom:12px">
+                  <button type="button" class="market-tab is-on">专家</button>
+                  <button type="button" class="market-tab">技能</button>
+                  <button type="button" class="market-tab">连接器</button>
+                </div>
+                <div class="market-grid" style="width:100%">
+                  <button type="button" class="market-card">
+                    <span class="market-card-icon">周</span>
+                    <span class="market-card-body"><strong>周报助手</strong><p>整理本周进展、风险与下周计划。</p></span>
+                    <span class="market-card-add">添加</span>
+                  </button>
+                  <button type="button" class="market-card">
+                    <span class="market-card-icon">表</span>
+                    <span class="market-card-body"><strong>表格透视</strong><p>快速做维度切片与结论。</p></span>
+                    <span class="market-card-add">添加</span>
+                  </button>
+                </div>
               </div>
             </article>
           </div>
         </section>
 
-        <section class="lib-usage" aria-labelledby="usage">
+        <section aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>.market / .skill-card / .tabs</code></pre>
+          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="css/market.css"&gt;
+&lt;script src="js/market.js"&gt;&lt;/script&gt;
+
+&lt;section class="market-page" data-market&gt;…&lt;/section&gt;
+MoreAIMarket.mount(el, MARKET_DATA);</code></pre>
         </section>
 
-        <section class="lib-spec" aria-labelledby="spec">
+        <section aria-labelledby="spec">
           <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
-          <p>本页演示实际用到的 token。深色和默认解析结果一样时，深色列写「默认」。</p>
-          <div class="lib-table-wrap">
-            <table class="lib-table">
-              <thead>
-                <tr>
-                  <th scope="col">token</th>
-                  <th scope="col">名称</th>
-                  <th scope="col">默认值</th>
-                  <th scope="col">深色值</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="lib-group"><th colspan="4" scope="colgroup">市场</th></tr>
-                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>卡片</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>强调</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <div data-spec-table data-tokens="--market-skill-surface,--market-skill-border,--market-skill-heading,--market-skill-muted,--brand-color,--brand-soft,--bg-color-container,--component-border"></div>
         </section>
       </div>
     </main>
   </div>
-    <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
+  <script src="../js/kit.js"></script>
 </body>
 </html>

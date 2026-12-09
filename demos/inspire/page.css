@@ -1,0 +1,12 @@
+/* 灵感社区页：仅场景壳，零件样式见 css/inspire.css */
+
+.main-fill {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-fill > .inspire {
+  flex: 1;
+}

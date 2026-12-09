@@ -1,0 +1,551 @@
+/* 灵感社区 — 对齐 Dashboard/Inspire + ppt-template-preview-dialog；标本 demos/inspire */
+
+.inspire {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  padding: 20px 20px 22px;
+  background: var(--bg-color-page);
+  font-family: "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+}
+
+.inspire-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.inspire-tabs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.inspire-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: var(--font-weight-regular);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.inspire-tab:hover {
+  color: var(--text-color-primary);
+}
+
+.inspire-tab.is-on {
+  color: var(--text-color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.inspire-tab svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.inspire-search {
+  position: relative;
+  width: min(236px, 100%);
+  flex: none;
+}
+
+.inspire-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+  color: var(--text-color-secondary);
+  pointer-events: none;
+}
+
+.inspire-search input {
+  width: 100%;
+  height: 32px;
+  padding: 0 12px 0 34px;
+  border: 1px solid var(--component-border);
+  border-radius: 8px;
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.inspire-search input::placeholder {
+  color: var(--text-color-secondary);
+}
+
+.inspire-search input:focus {
+  outline: none;
+  border-color: var(--brand-color);
+}
+
+.inspire-chips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 20px;
+  min-height: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+.inspire-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.inspire-chip {
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-color-secondary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.inspire-chip:hover {
+  background: var(--bg-color-secondarycontainer);
+  color: var(--text-color-primary);
+}
+
+.inspire-chip.is-on {
+  background: var(--bg-color-secondarycontainer);
+  color: var(--text-color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.inspire-grid {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  margin-top: 16px;
+  column-gap: 18px;
+  row-gap: 40px;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(284px, calc((100% - 54px) / 4))), 1fr)
+  );
+}
+
+.inspire-grid.is-fav {
+  margin-top: 20px;
+}
+
+.inspire-card {
+  min-width: 0;
+}
+
+.inspire-card-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.inspire-card-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bg-color-secondarycontainer);
+}
+
+.inspire-card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inspire-card-fav {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-color-container) 88%, transparent);
+  color: var(--text-color-secondary);
+  cursor: pointer;
+}
+
+.inspire-card-fav.is-on,
+.inspire-card-fav[aria-pressed="true"] {
+  color: var(--brand-color);
+}
+
+.inspire-card-title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-color-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inspire-empty,
+.inspire-miss {
+  margin-top: 20px;
+  color: var(--text-color-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.inspire-empty[hidden],
+.inspire-miss[hidden],
+.inspire-grid[hidden],
+.inspire-chips[hidden] {
+  display: none !important;
+}
+
+.inspire-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 280px;
+  text-align: center;
+}
+
+.inspire-empty strong {
+  color: var(--text-color-primary);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.inspire-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 60;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--text-color-primary);
+  color: var(--bg-color-container);
+  font-size: 13px;
+  line-height: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.inspire-toast.is-on {
+  opacity: 1;
+}
+
+/* 预览弹层 */
+.inspire-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.inspire-dialog[hidden] {
+  display: none !important;
+}
+
+.inspire-dialog-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: min(1060px, calc(100vw - 48px));
+  height: min(550px, calc(100dvh - 48px));
+  max-width: calc(100vw - 48px);
+  padding: 10px;
+  border: 0;
+  border-radius: 21px;
+  background: var(--bg-color-container);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+}
+
+.inspire-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--text-color-primary) 6%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--text-color-primary) 6%, transparent);
+}
+
+.inspire-stage-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 11px;
+  min-height: 0;
+  padding: 14px;
+}
+
+.inspire-stage-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 11px;
+  background: var(--bg-color-container);
+}
+
+.inspire-stage-main img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inspire-thumbs-wrap {
+  position: relative;
+  flex: none;
+  height: 80px;
+  margin: 0 -14px;
+  width: calc(100% + 28px);
+}
+
+.inspire-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 80px;
+  padding: 0 14px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.inspire-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.inspire-thumb {
+  position: relative;
+  flex: none;
+  width: 133px;
+  height: 74px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.inspire-thumb::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.inspire-thumb:hover::after,
+.inspire-thumb.is-on::after {
+  border-color: var(--brand-color);
+}
+
+.inspire-thumb span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--text-color-primary) 12%, transparent);
+  border-radius: 7px;
+  background: var(--bg-color-container);
+}
+
+.inspire-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inspire-strip-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+}
+
+.inspire-strip-nav[hidden] {
+  display: none;
+}
+
+.inspire-strip-nav.prev {
+  left: 6px;
+}
+
+.inspire-strip-nav.next {
+  right: 6px;
+}
+
+.inspire-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 265px;
+  max-width: 265px;
+  flex: none;
+  min-width: 0;
+  padding: 18px 18px 19px;
+  background: var(--bg-color-container);
+}
+
+.inspire-side-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-color-secondary);
+  cursor: pointer;
+}
+
+.inspire-side-close:hover {
+  background: var(--bg-color-secondarycontainer);
+  color: var(--text-color-primary);
+}
+
+.inspire-side h2 {
+  margin: 0 28px 0 0;
+  color: var(--text-color-primary);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: var(--font-weight-semibold);
+  word-break: break-word;
+}
+
+.inspire-side-desc {
+  margin: 11px 0 0;
+  color: color-mix(in srgb, var(--text-color-primary) 40%, transparent);
+  font-size: 12px;
+  line-height: 20px;
+  word-break: break-word;
+}
+
+.inspire-side-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 11px;
+}
+
+.inspire-icon-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--component-border);
+  border-radius: 999px;
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+  cursor: pointer;
+}
+
+.inspire-icon-btn:hover {
+  background: var(--bg-color-secondarycontainer);
+}
+
+.inspire-icon-btn.is-on {
+  background: color-mix(in srgb, var(--brand-color) 12%, transparent);
+  color: var(--brand-color);
+}
+
+.inspire-use {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 36px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #4a85ff 0%, #3370ff 100%);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.inspire-use:hover {
+  filter: brightness(0.96);
+}
+
+@media (max-width: 900px) {
+  .inspire-dialog-card {
+    flex-direction: column;
+    height: min(90dvh, 720px);
+  }
+
+  .inspire-side {
+    width: 100%;
+    max-width: none;
+  }
+}

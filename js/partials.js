@@ -105,9 +105,13 @@
   }
 
   function boot() {
-    mount().catch(function (err) {
-      console.error("[MoreAIPartials]", err);
-    });
+    mount()
+      .then(function () {
+        document.dispatchEvent(new CustomEvent("moreai-partials-ready"));
+      })
+      .catch(function (err) {
+        console.error("[MoreAIPartials]", err);
+      });
   }
 
   if (document.readyState === "loading") {

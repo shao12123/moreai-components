@@ -155,14 +155,9 @@
           </div>
         </section>
 
-        <section aria-labelledby="usage">
+        <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="css/thinking.css"&gt;
-&lt;script src="js/ai-face.js"&gt;&lt;/script&gt;
-&lt;script src="js/thinking.js"&gt;&lt;/script&gt;
-
-&lt;!-- 进行中 --&gt;
-&lt;div class="think paper-think open" data-think&gt;
+          <pre class="lib-code"><code>&lt;div class="think paper-think open" data-think&gt;
   &lt;div class="think-row"&gt;…ai-face…&lt;span class="think-name"&gt;MoreAI&lt;/span&gt;&lt;/div&gt;
   &lt;div class="think-clock-row"&gt;&lt;span class="think-clock"&gt;思考中 12秒&lt;/span&gt;&lt;/div&gt;
   &lt;button type="button" class="think-stage-head" data-think-toggle&gt;
@@ -171,26 +166,48 @@
   &lt;div class="think-body"&gt;…think-steps…&lt;/div&gt;
 &lt;/div&gt;
 
-&lt;!-- 完成 / 异常收口 --&gt;
 &lt;button type="button" class="think-done-head" data-think-toggle&gt;
   &lt;span class="think-clock"&gt;已完成 用时1分34秒&lt;/span&gt;…chev…
-&lt;/button&gt;
-
-MoreAIThinking.mountAll(document);</code></pre>
+&lt;/button&gt;</code></pre>
         </section>
 
-        <section aria-labelledby="spec">
+        <section class="lib-spec" aria-labelledby="spec">
           <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
-          <p class="lib-lead">本页演示实际用到的 token。完整场景预览：<a href="https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html" target="_blank" rel="noopener noreferrer">Thinking 场景</a>。</p>
-          <div data-spec-table data-tokens="--bg-color-container,--text-color-primary,--text-color-placeholder,--success-color,--error-color,--brand-color,--color-brand-12,--component-border"></div>
+          <p>本页演示实际用到的 token。深色和默认解析结果一样时，深色列写「默认」。</p>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">token</th>
+                  <th scope="col">名称</th>
+                  <th scope="col">默认值</th>
+                  <th scope="col">深色值</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="lib-group"><th colspan="4" scope="colgroup">表面</th></tr>
+                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>容器背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+
+                <tr class="lib-group"><th colspan="4" scope="colgroup">文字</th></tr>
+                <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>主文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-placeholder" data-kind="color"><td><code>--text-color-placeholder</code></td><td>占位 / 次要</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+
+                <tr class="lib-group"><th colspan="4" scope="colgroup">状态色</th></tr>
+                <tr data-token="--error-color" data-kind="color"><td><code>--error-color</code></td><td>异常</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>品牌强调</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-brand-12" data-kind="color"><td><code>--color-brand-12</code></td><td>品牌浅底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
       </div>
     </main>
   </div>
-  <script src="side-nav.js"></script>
   <script src="../js/ai-face.js"></script>
   <script src="../js/thinking.js"></script>
-  <script src="spec.js"></script>
   <script src="../js/kit.js"></script>
+  <script src="side-nav.js"></script>
+  <script src="spec.js"></script>
 </body>
 </html>

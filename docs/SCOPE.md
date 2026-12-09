@@ -143,14 +143,21 @@
 
 ### 技能市场 Market
 
-- 现网：`src/pages/Dashboard/Market/shared/components/market-resource-card.tsx`、`skills/components/market-skill-card.tsx`
-- 库：`.market`、`.skill-card`、`.tabs`
-- 状态：有卡片、空、加载、失败；添加打开对话框
-- 禁止：改市场卡片的标题字号和 48px 图标尺寸；在卡片里接安装接口
+- 现网：`src/pages/Dashboard/Market/`（experts / skills / connectors）；共用卡 `shared/components/market-resource-card.tsx`
+- 成品：[`demos/market/`](../demos/market/)；共用 [`css/market.css`](../css/market.css) + [`js/market.js`](../js/market.js)；标本 [`library/market.html`](../library/market.html)
+- 状态：三 Tab 浏览、搜索、卡片网格、预览弹层（假数据）
+- 禁止：改市场卡片的标题字号和 48px 图标尺寸；在卡片里接安装 / 上传 / 导入 / 自定义 MCP 接口
+
+### 灵感社区 Inspire（成品页）
+
+- 现网：`src/pages/Dashboard/Inspire/index.tsx` + `ppt-templates/*`（预览弹层）
+- 成品：[`demos/inspire/`](../demos/inspire/)；共用 [`css/inspire.css`](../css/inspire.css) + [`js/inspire.js`](../js/inspire.js)
+- 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格、预览弹层（缩略轨 + 收藏 + 使用该模板）
+- 禁止：做成 PPT 编辑器或落地页编辑器；接真实模板下载 / 上架接口
 
 ## 明确不做
 
-- Office / 云文档编辑器、PPT 落地页和模板编辑器、Excalidraw、会议房间、日历全月视图、数据库、代码编辑器
+- Office / 云文档编辑器、PPT 落地页和模板编辑器（**灵感社区浏览成品页除外**）、Excalidraw、会议房间、日历全月视图、数据库、代码编辑器
 - 登录页（现网 `.login-page` 规则未收进 token 的组件层）
 - 把本库发布成 npm，或让 Electron 直接 import
 - 拖拽搭建器
