@@ -247,6 +247,10 @@ body:has(.lib-app) {
   text-align: center;
 }
 
+.lib-icon[hidden] {
+  display: none !important;
+}
+
 .lib-icon figcaption {
   display: grid;
   gap: var(--space-1);
