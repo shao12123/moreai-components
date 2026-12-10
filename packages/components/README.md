@@ -17,6 +17,7 @@ pnpm --filter @moreai/ui test
 产物：
 
 - `dist/mai.esm.js` / `dist/mai.iife.js`（IIFE 会自动注册清单里的组件）
+- `dist/mai-button.js` 等 6 个按需入口，以及它们共用的 `dist/chunks/*.js`（部署时要连 chunks 一起带上）
 - `dist/ui.css`
 - `dist/types`
 
@@ -41,6 +42,22 @@ pnpm --filter @moreai/ui test
 <mai-icon name="sousuo" label="搜索"></mai-icon>
 ```
 
+按需加载（ESM）：只注册你导入的组件，其余标签不会注册。
+
+```html
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="./dist/ui.css">
+<script type="module" src="./dist/mai-thinking.js"></script>
+
+<mai-thinking phase="done" clock="已完成 用时1分34秒" steps='[{"status":"done","title":"起草回答","note":"归纳机会与风险。"}]'></mai-thinking>
+```
+
+- 入口和 `dist/chunks/` 是相对引用，整个 `dist/` 目录一起部署、一起升级。
+- 样式仍只有一份 `ui.css`，按需的是 JS；组件样式没拆。
+- 走打包器时写 `import '@moreai/ui/mai-thinking'`，效果相同。
+- `mai-thinking` 内部用 `mai-icon`，导入它会一并带上图标雪碧图（共享 chunk）；`mai-button` / `mai-tag` / `mai-input` / `mai-textarea` 只带各自代码和公共运行时。
+- 需要一次性注册全部组件时仍用 `import '@moreai/ui/register'` 或 IIFE。
+
 本地预览：构建后打开 `packages/components/demo.html`。
 
 ## 之后加组件
@@ -51,3 +68,4 @@ pnpm --filter @moreai/ui test
 2. 在 `src/styles/ui.css` 补样式，选择器挂在组件名下，只写 `var(--…)`
 3. 在 `src/register.ts` import
 4. 加 `src/components/*.test.ts`
+5. 加 `vite.config.esm.ts` 的按需入口，并在 `package.json` 补同名子路径导出

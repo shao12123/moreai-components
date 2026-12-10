@@ -14,12 +14,36 @@
       "types": "./dist/types/register.d.ts",
       "default": "./dist/mai.esm.js"
     },
+    "./mai-button": {
+      "types": "./dist/types/components/mai-button.d.ts",
+      "default": "./dist/mai-button.js"
+    },
+    "./mai-tag": {
+      "types": "./dist/types/components/mai-tag.d.ts",
+      "default": "./dist/mai-tag.js"
+    },
+    "./mai-icon": {
+      "types": "./dist/types/components/mai-icon.d.ts",
+      "default": "./dist/mai-icon.js"
+    },
+    "./mai-input": {
+      "types": "./dist/types/components/mai-input.d.ts",
+      "default": "./dist/mai-input.js"
+    },
+    "./mai-textarea": {
+      "types": "./dist/types/components/mai-textarea.d.ts",
+      "default": "./dist/mai-textarea.js"
+    },
+    "./mai-thinking": {
+      "types": "./dist/types/components/mai-thinking.d.ts",
+      "default": "./dist/mai-thinking.js"
+    },
     "./iife": "./dist/mai.iife.js",
     "./ui.css": "./dist/ui.css",
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && vite build -c vite.config.esm.ts && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

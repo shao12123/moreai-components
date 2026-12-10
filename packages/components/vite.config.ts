@@ -4,7 +4,7 @@ export default defineConfig({
   build: {
     target: 'es2020',
     cssFileName: 'ui',
-    sourcemap: true,
+    sourcemap: false,
     lib: {
       entry: 'src/register.ts',
       formats: ['es', 'iife'],
