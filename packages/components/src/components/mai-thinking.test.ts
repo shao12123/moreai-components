@@ -68,13 +68,27 @@ describe('mai-thinking', () => {
     expect(el.querySelector('.think-done-head')?.getAttribute('aria-expanded')).toBe('false');
   });
 
+  it('属性赋值只接受步骤数组，字符串不当步骤', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.open = true;
+    el.steps = [{ status: 'done', title: '起草回答' }];
+    await el.updateComplete;
+    expect(el.querySelector('.think-step-t')?.textContent).toBe('起草回答');
+
+    (el as unknown as { steps: string }).steps = '[{"status":"done","title":"不该出现"}]';
+    await el.updateComplete;
+    expect(el.steps).toEqual([]);
+    expect(el.textContent).not.toContain('不该出现');
+  });
+
   it('受控时 preventDefault 不改 open，detail 仍是下一态', async () => {
     const el = make();
     el.phase = 'done';
     el.open = false;
     el.steps = [{ status: 'done', title: '起草回答' }];
     let next: boolean | undefined;
-    el.addEventListener('open-change', (event) => {
+    el.addEventListener('OpenChange', (event) => {
       next = event.detail.open;
       event.preventDefault();
     });

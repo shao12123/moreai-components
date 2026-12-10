@@ -1,6 +1,6 @@
 {
   "name": "@moreai-carry/ui",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "MOREAI Web Components（Lit 3，light DOM，ESM + IIFE）。已有组件以 catalog.md 为准。",
   "type": "module",
   "files": [

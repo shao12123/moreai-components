@@ -32,7 +32,7 @@
 ></mai-thinking>
 ```
 
-`phase`：`waiting` | `running` | `done`。生图只是流程中的一步：缩略图放进该步的 `thumbs`（图片 `{src,name?}`、失败 `{status:"fail"}`、生成中 `{status:"run",done,total}`），首行与展开区由组件渲染；缩略图行数 ≥ 2 才出现展开/收起。步骤态 / 展开箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao` / `you`。组件不含 name / 头像行。点头部派发可取消的 `open-change`（`detail.open` 为下一态）。不监听则组件自己翻转 `open`；页面要受控时 `preventDefault()`，再把 `open` 写回去。
+`phase`：`waiting` | `running` | `done`。生图只是流程中的一步：缩略图放进该步的 `thumbs`（图片 `{src,name?}`、失败 `{status:"fail"}`、生成中 `{status:"run",done,total}`），首行与展开区由组件渲染；缩略图行数 ≥ 2 才出现展开/收起。步骤态 / 展开箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao` / `you`。组件不含 name / 头像行。点头部派发可取消的 `OpenChange`（`detail.open` 为下一态）。不监听则组件自己翻转 `open`；页面要受控时用 `onOpenChange` 调用 `preventDefault()`，再把 `open` 写回去。
 
 ## 我要改成
 

@@ -1,3 +1,4 @@
+import type { DetailedHTMLProps, HTMLAttributes } from 'react';
 import { html, nothing, type TemplateResult } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { MaiElement } from '../mai-element';
@@ -106,26 +107,29 @@ function parseThumbs(value: unknown): ThinkThumb[] {
   return thumbs;
 }
 
+function stepsFromList(data: unknown): ThinkStep[] {
+  if (!Array.isArray(data)) return [];
+  const steps: ThinkStep[] = [];
+  for (const item of data) {
+    if (!item || typeof item !== 'object') continue;
+    const row = item as Record<string, unknown>;
+    const status = row.status;
+    const title = row.title;
+    if (status !== 'done' && status !== 'run' && status !== 'fail') continue;
+    if (typeof title !== 'string' || !title) continue;
+    const step: ThinkStep = { status, title };
+    if (typeof row.note === 'string') step.note = row.note;
+    const thumbs = parseThumbs(row.thumbs);
+    if (thumbs.length) step.thumbs = thumbs;
+    steps.push(step);
+  }
+  return steps;
+}
+
 function parseSteps(value: string | null): ThinkStep[] {
   if (!value) return [];
   try {
-    const data = JSON.parse(value) as unknown;
-    if (!Array.isArray(data)) return [];
-    const steps: ThinkStep[] = [];
-    for (const item of data) {
-      if (!item || typeof item !== 'object') continue;
-      const row = item as Record<string, unknown>;
-      const status = row.status;
-      const title = row.title;
-      if (status !== 'done' && status !== 'run' && status !== 'fail') continue;
-      if (typeof title !== 'string' || !title) continue;
-      const step: ThinkStep = { status, title };
-      if (typeof row.note === 'string') step.note = row.note;
-      const thumbs = parseThumbs(row.thumbs);
-      if (thumbs.length) step.thumbs = thumbs;
-      steps.push(step);
-    }
-    return steps;
+    return stepsFromList(JSON.parse(value) as unknown);
   } catch {
     return [];
   }
@@ -168,7 +172,7 @@ function renderProgressThumb(thumb: ThinkThumb, slot: 'collapsed' | 'expanded'):
  * 生成中格 `{status:'run',done,total}`（也接受图片字符串简写）。
  * 收起时首行 3 张 + 进度格，其余进展开区；行数 ≥ 2 才出现展开/收起。
  * 步骤态 / 展开箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao` / `you`。
- * 点头部派发可取消的 `open-change`（`detail.open` 为下一态）。未取消时自己翻转 `open`；
+ * 点头部派发可取消的 `OpenChange`（`detail.open` 为下一态）。未取消时自己翻转 `open`；
  * `preventDefault()` 后不改 `open`，由外部写回。
  * 缩略图展开 / aurora 需页面另挂 `js/thinking.js`。
  */
@@ -190,18 +194,29 @@ export class MaiThinking extends MaiElement {
   @property({ attribute: 'wait-message' })
   waitMessage = '等待大模型响应...';
 
+  /** 属性赋值只接受步骤数组。HTML attribute 仍是 JSON，由 converter 解析后再写入。 */
+  #steps: ThinkStep[] = [];
+
   @property({
     attribute: 'steps',
     converter: {
       fromAttribute: parseSteps,
     },
   })
-  steps: ThinkStep[] = [];
+  get steps(): ThinkStep[] {
+    return this.#steps;
+  }
+
+  set steps(value: ThinkStep[] | null | undefined) {
+    const old = this.#steps;
+    this.#steps = stepsFromList(value);
+    this.requestUpdate('steps', old);
+  }
 
   #toggle = (event: Event) => {
     event.stopPropagation();
     const next = !this.open;
-    const change = new CustomEvent<MaiThinkingOpenChangeDetail>('open-change', {
+    const change = new CustomEvent<MaiThinkingOpenChangeDetail>('OpenChange', {
       bubbles: true,
       composed: true,
       cancelable: true,
@@ -357,6 +372,24 @@ declare global {
   }
 
   interface HTMLElementEventMap {
-    'open-change': CustomEvent<MaiThinkingOpenChangeDetail>;
+    OpenChange: CustomEvent<MaiThinkingOpenChangeDetail>;
+  }
+}
+
+type MaiThinkingAttributes = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
+  phase?: ThinkPhase;
+  open?: boolean;
+  clock?: string;
+  stage?: string;
+  steps?: ThinkStep[];
+  'wait-message'?: string;
+  onOpenChange?: (event: CustomEvent<MaiThinkingOpenChangeDetail>) => void;
+};
+
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements {
+      'mai-thinking': MaiThinkingAttributes;
+    }
   }
 }
