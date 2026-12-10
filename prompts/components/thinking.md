@@ -5,7 +5,7 @@
 - 仓库：https://github.com/shao12123/moreai-components
 - 组件：`mai-thinking`（`@moreai/ui`，样式已含 thinking / ai-face）
 - 脚本（生图展开 / aurora）：`js/thinking.js` → `MoreAIThinking.mount`
-- 脚本（动态头像）：`js/ai-face.js` → `MoreAIFace.mount`
+- 头像 /「MoreAI」标题：另挂 `library/avatar.html`（`.ai-face` + `js/ai-face.js`），不要塞进 `mai-thinking`
 - Showcase：`library/thinking.html`（各态切片）
 - 完整流程预览（真源）：https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html
 - 库预览：https://shao12123.github.io/moreai-components/library/thinking.html
@@ -24,7 +24,7 @@
 ></mai-thinking>
 ```
 
-`phase`：`waiting` | `running` | `done`。复杂生图格可直接塞 `<li class="think-step">…</li>` 子节点（有子节点时忽略 `steps`）。
+`phase`：`waiting` | `running` | `done`。生图只是流程中的一步：子节点模式要挂**整条** `<li class="think-step">`（普通步骤 + 生图步骤），此时忽略属性 `steps`（二选一）。步骤态 / 展开箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao` / `you`。组件不含 name / 头像行。
 
 ## 我要改成
 

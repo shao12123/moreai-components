@@ -108,8 +108,8 @@
 
 - 视觉与交互真源：[`chatdemo/Thinking场景.html`](https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html)（等待 / 进行中 / 完成 / 异常 / 生图流）。**不**把整页场景迁进本仓；库页只做可搬运零件切片。
 - 分层：`library/thinking.html` = 各态标本 + 用法；Thinking 场景 = 完整流程预览；`demos/conversation-detail` = 对话工作台挂载（可仍用静态 `.think` 过渡，新产品优先 `mai-thinking`）。
-- 库：`mai-thinking`（`phase` / `open` / `clock` / `stage` / `steps`；样式随 `@moreai/ui` 打入 `thinking.css`）；生图展开 / aurora 仍用 [`js/thinking.js`](../js/thinking.js)；头像 [`js/ai-face.js`](../js/ai-face.js)
-- 契约：内部仍是 `.think.paper-think`；进行中 = 计时行 + stage 头；完成/异常收口 =「已完成 用时…」；步骤 `done|run|fail` 三层 icon；可选 thumbs 子节点
+- 库：`mai-thinking`（`phase` / `open` / `clock` / `stage` / `steps`；样式随 `@moreai/ui` 打入 `thinking.css`）；**不含**头像 /「MoreAI」标题（身份行另挂 [`library/avatar.html`](../library/avatar.html)）；生图展开 / aurora 仍用 [`js/thinking.js`](../js/thinking.js)
+- 契约：内部仍是 `.think.paper-think`；进行中 = 计时行 + stage 头；完成/异常收口 =「已完成 用时…」；步骤 `done|run|fail` 三层 icon 走 `mai-icon`（`xiaoyan-xiao` / `jiazai` / `guanbi-xiao`，展开 `you`）；可选 thumbs 子节点
 - 禁止：产品演示用 `.exec-list` / `.exec-dot`；自造蓝圈 loading / 红字 Stopped 头；用对话内页冒充 Thinking 完整预览；只在某 demo 页内私写半套
 
 ### 文件卡 File card
@@ -145,14 +145,14 @@
 
 - 现网：`src/pages/Dashboard/Market/`（experts / skills / connectors）；共用卡 `shared/components/market-resource-card.tsx`
 - 成品：[`demos/market/`](../demos/market/)；共用 [`css/market.css`](../css/market.css) + [`js/market.js`](../js/market.js)；标本 [`library/market.html`](../library/market.html)
-- 状态：三 Tab 浏览、搜索、卡片网格、预览弹层（假数据）
+- 状态：三 Tab 浏览、搜索；专家 Tab 含场景区 / 目录白卡片 / identity 卡「召唤」/ 预览弹层（假数据）；无 kit-bar
 - 禁止：改市场卡片的标题字号和 48px 图标尺寸；在卡片里接安装 / 上传 / 导入 / 自定义 MCP 接口
 
 ### 灵感社区 Inspire（成品页）
 
 - 现网：`src/pages/Dashboard/Inspire/index.tsx` + `ppt-templates/*`（预览弹层）
 - 成品：[`demos/inspire/`](../demos/inspire/)；共用 [`css/inspire.css`](../css/inspire.css) + [`js/inspire.js`](../js/inspire.js)
-- 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格、预览弹层（缩略轨 + 收藏 + 使用该模板）
+- 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格、收藏空态插画、预览弹层（缩略轨 + 收藏浅蓝底 + 下载示意 + 使用该模板）
 - 禁止：做成 PPT 编辑器或落地页编辑器；接真实模板下载 / 上架接口
 
 ## 明确不做

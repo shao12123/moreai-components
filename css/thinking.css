@@ -80,17 +80,24 @@
   flex: none;
 }
 
-.think.paper-think .think-chev {
+.think.paper-think .think-chev,
+.think.paper-think .think-chev-box mai-icon {
+  display: block;
   flex: none;
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
   color: var(--text-color-primary);
   transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
-.think.paper-think .think-done-head .think-chev {
+.think.paper-think .think-done-head .think-chev,
+.think.paper-think .think-done-head .think-chev-box mai-icon {
   color: rgba(130, 138, 153, 1);
 }
 
-.think.paper-think.open .think-chev {
+.think.paper-think.open .think-chev,
+.think.paper-think.open .think-chev-box mai-icon {
   transform: rotate(90deg);
 }
 
@@ -161,7 +168,16 @@
 }
 
 .think-step-layer.is-run {
+  color: #999;
   transform: translate(-50%, -50%) scale(0.4);
+}
+
+.think-step-layer.is-done {
+  color: #64bb5c;
+}
+
+.think-step-layer.is-fail {
+  color: #fe3e48;
 }
 
 .think-step[data-s="run"] .think-step-layer.is-run,
@@ -172,11 +188,17 @@
   transform: translate(-50%, -50%) scale(1);
 }
 
-.think-step-ico svg {
+.think-step-ico svg,
+.think-step-ico mai-icon {
   display: block;
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+  color: inherit;
 }
 
-.think-step-spin {
+.think-step-spin,
+.think-step-layer.is-run mai-icon {
   animation: think-spin 0.8s linear infinite;
   transform-origin: center;
 }
@@ -670,7 +692,8 @@
 @media (prefers-reduced-motion: reduce) {
   .think-shine,
   .think-shine-ink,
-  .think-step-spin {
+  .think-step-spin,
+  .think-step-layer.is-run mai-icon {
     animation: none;
   }
 
@@ -682,7 +705,8 @@
   }
 
   .think-step-layer,
-  .think-chev {
+  .think-chev,
+  .think-chev-box mai-icon {
     transition: none;
   }
 
@@ -704,7 +728,9 @@ html.theme-dark .think.paper-think .think-clock-row,
 html.dark .think.paper-think .think-done-head,
 html.theme-dark .think.paper-think .think-done-head,
 html.dark .think.paper-think .think-done-head .think-chev,
-html.theme-dark .think.paper-think .think-done-head .think-chev {
+html.theme-dark .think.paper-think .think-done-head .think-chev,
+html.dark .think.paper-think .think-done-head .think-chev-box mai-icon,
+html.theme-dark .think.paper-think .think-done-head .think-chev-box mai-icon {
   color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
 }
 

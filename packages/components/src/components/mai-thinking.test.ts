@@ -21,6 +21,8 @@ describe('mai-thinking', () => {
     expect(root?.classList.contains('is-waiting')).toBe(true);
     expect(el.querySelector('.think-clock')?.textContent).toBe('思考中 2秒');
     expect(el.querySelector('.think-stage-msg')?.textContent).toContain('等待大模型响应');
+    expect(el.querySelector('.think-row')).toBeNull();
+    expect(el.querySelector('.think-name')).toBeNull();
   });
 
   it('进行中渲染阶段头与步骤', async () => {
@@ -39,6 +41,11 @@ describe('mai-thinking', () => {
     expect(el.querySelector('.think-step[data-s="run"] .think-step-t')?.classList.contains('think-shine-ink')).toBe(
       true,
     );
+    expect(el.querySelector('.think-chev-box mai-icon')?.getAttribute('name')).toBe('you');
+    expect(el.querySelector('.think-step[data-s="done"] .is-done mai-icon')?.getAttribute('name')).toBe(
+      'xiaoyan-xiao',
+    );
+    expect(el.querySelector('.think-step[data-s="run"] .is-run mai-icon')?.getAttribute('name')).toBe('jiazai');
   });
 
   it('完成态点头切换 open', async () => {
@@ -55,17 +62,6 @@ describe('mai-thinking', () => {
     expect(el.open).toBe(false);
     expect(el.querySelector('.think.paper-think')?.classList.contains('open')).toBe(false);
     expect(el.querySelector('.think-done-head')?.getAttribute('aria-expanded')).toBe('false');
-  });
-
-  it('失败步骤时头像态为 error', async () => {
-    const el = make();
-    el.phase = 'done';
-    el.steps = [
-      { status: 'done', title: '解析请求' },
-      { status: 'fail', title: '组装幻灯片' },
-    ];
-    await el.updateComplete;
-    expect(el.querySelector('[data-ai-face-host]')?.getAttribute('data-state')).toBe('error');
   });
 
   it('作者子节点挂到步骤列表', async () => {

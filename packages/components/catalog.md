@@ -11,4 +11,4 @@
 | 图标 | `mai-icon` | iconfont 图标。内部是 svg + use。`name` 用字形类名，尺寸 sm / md / lg，单色图标继承当前文字色。字形更新见 [CHANGELOG.md](src/icons/CHANGELOG.md)。全部图标从展示页进入清单。 | [library/icon.html](../../library/icon.html) |
 | 输入 | `mai-input` | 单行输入。对齐 `.field` 与线上 `Input`：默认 / 聚焦 / 禁用；错误 `invalid` 或 `status="error"`；另有 `status="success\|warning"`。可选 `label`（组件内标签）。不做前缀后缀、密码壳、Select。 | [library/input.html](../../library/input.html) |
 | 文本域 | `mai-textarea` | 多行输入。对齐 `.textarea` 与线上 `Textarea`：默认 / 聚焦 / 禁用；仅 `invalid`（无 success / warning）。可选 `label`。 | [library/input.html](../../library/input.html) |
-| 思考过程 | `mai-thinking` | 对话思考切片。`phase`：waiting / running / done；可选 `open`、`clock`、`stage`、`steps` JSON；也可塞入 `li.think-step` 子节点（生图格）。开合内建；生图 aurora 需 `js/thinking.js`，头像需 `js/ai-face.js`。 | [library/thinking.html](../../library/thinking.html) |
+| 思考过程 | `mai-thinking` | 对话思考切片（不含头像 /「MoreAI」标题）。`phase`：waiting / running / done；可选 `open`、`clock`、`stage`、`steps` JSON；也可塞入 `li.think-step` 子节点（生图格）。开合内建；生图 aurora 需 `js/thinking.js`。身份行见头像页。 | [library/thinking.html](../../library/thinking.html) |

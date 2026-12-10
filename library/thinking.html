@@ -33,7 +33,7 @@
             <p class="lib-kicker">对话 · Thinking</p>
             <h1 class="text-headlineSmall">思考过程</h1>
           </div>
-          <p class="lib-lead"><code>mai-thinking</code>。本页只做<strong>各态切片</strong>（等待 / 进行中 / 完成 / 异常 / 生图格），契约对齐 Thinking 场景。完整多场景流程请打开 <a href="https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html" target="_blank" rel="noopener noreferrer">Thinking 场景</a>。生图展开 / aurora 需另挂 <code>js/thinking.js</code>；动态头像需 <code>js/ai-face.js</code>。</p>
+          <p class="lib-lead"><code>mai-thinking</code>。本页只做<strong>各态切片</strong>（等待 / 进行中 / 完成 / 异常 / 生图格），契约对齐 Thinking 场景。<strong>不含</strong>头像 /「MoreAI」标题——身份行见 <a href="avatar.html">头像</a>。完整多场景流程请打开 <a href="https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html" target="_blank" rel="noopener noreferrer">Thinking 场景</a>。生图展开 / aurora 需另挂 <code>js/thinking.js</code>。</p>
         </header>
 
         <section aria-labelledby="features">
@@ -64,7 +64,7 @@
 
             <article class="lib-feature">
               <h3 class="text-titleMedium">完成（可折叠）</h3>
-              <p>点完成头「已完成 用时…」开合。头像走 <code>.ai-face</code>。</p>
+              <p>点完成头「已完成 用时…」开合。头像 / 标题另挂，见 <a href="avatar.html">头像</a>。</p>
               <div class="lib-stage" style="align-items:flex-start">
                 <mai-thinking
                   phase="done"
@@ -90,11 +90,25 @@
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">步骤内生图缩略图</h3>
-              <p>复杂生图 DOM 可作为子节点挂入（有子节点时忽略 <code>steps</code>）。行数 ≥ 2 才出现展开/收起。完整时序见 <a href="https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html" target="_blank" rel="noopener noreferrer">Thinking 场景</a>。</p>
+              <p>生图只是流程里的<strong>一步</strong>：子节点模式要自己挂<strong>整条</strong> <code>&lt;li class="think-step"&gt;</code>（普通步骤 + 生图步骤都写进去），此时不再用属性 <code>steps</code>。缩略图行数 ≥ 2 才出现展开/收起。完整时序见 <a href="https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html" target="_blank" rel="noopener noreferrer">Thinking 场景</a>。</p>
               <div class="lib-stage" style="align-items:flex-start">
                 <mai-thinking phase="done" open clock="已完成 用时2分12秒" style="max-width:480px">
                   <li class="think-step" data-s="done">
-                    <i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-run"><svg class="think-step-spin" width="14" height="14" viewBox="0 192 14 14" fill="none" aria-hidden="true"><path d="M12.8335 199.001C12.8335 197.547 12.2907 196.146 11.3115 195.071C10.3323 193.997 8.98724 193.327 7.5398 193.192C6.09236 193.058 4.64686 193.469 3.48649 194.344C2.32611 195.22 1.53447 196.497 1.26666 197.926C0.998847 199.355 1.27416 200.832 2.03866 202.068C2.80316 203.305 4.00176 204.211 5.39965 204.61C6.79753 205.009 8.29397 204.871 9.5958 204.225C10.8976 203.578 11.911 202.468 12.4375 201.113" stroke="#999" stroke-width="1.17" stroke-linecap="round"/></svg></span><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none" aria-hidden="true"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="#64BB5C"/></svg></span><span class="think-step-layer is-fail"><svg width="12" height="12" viewBox="1 112 12 12" fill="none" aria-hidden="true"><path d="M10.6465 113.647C10.8417 113.451 11.1583 113.451 11.3535 113.647C11.5487 113.842 11.5488 114.158 11.3535 114.354L7.70703 118L11.3535 121.647C11.5487 121.842 11.5488 122.158 11.3535 122.354C11.1583 122.549 10.8417 122.549 10.6465 122.354L7 118.707L3.35352 122.354C3.15826 122.549 2.84174 122.549 2.64648 122.354C2.45123 122.158 2.45125 121.842 2.64648 121.647L6.29297 118L2.64648 114.354C2.45123 114.158 2.45125 113.842 2.64648 113.647C2.84175 113.451 3.15825 113.451 3.35352 113.647L7 117.293L10.6465 113.647Z" fill="#FE3E48"/></svg></span></i>
+                    <i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><mai-icon name="xiaoyan-xiao" size="sm"></mai-icon></span></i>
+                    <div class="think-step-copy">
+                      <span class="think-step-t">准备 PPT 并分析需求</span>
+                      <p class="think-step-n">整理主题、受众与页面结构。</p>
+                    </div>
+                  </li>
+                  <li class="think-step" data-s="done">
+                    <i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><mai-icon name="xiaoyan-xiao" size="sm"></mai-icon></span></i>
+                    <div class="think-step-copy">
+                      <span class="think-step-t">写入幻灯片清单</span>
+                      <p class="think-step-n">校验清单后开始生图。</p>
+                    </div>
+                  </li>
+                  <li class="think-step" data-s="done">
+                    <i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-run"><mai-icon name="jiazai" size="sm"></mai-icon></span><span class="think-step-layer is-done"><mai-icon name="xiaoyan-xiao" size="sm"></mai-icon></span><span class="think-step-layer is-fail"><mai-icon name="guanbi-xiao" size="sm"></mai-icon></span></i>
                     <div class="think-step-copy">
                       <span class="think-step-t">生成幻灯片图片</span>
                       <p class="think-step-n">共 10 页。</p>
@@ -116,6 +130,13 @@
                         </div></div>
                         <button type="button" class="think-thumbs-toggle" data-thumbs-toggle aria-expanded="true"><span class="think-thumbs-toggle-label">收起</span><span class="think-thumbs-toggle-ico" aria-hidden="true"><svg class="is-collapse" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M5.685 7.1125C5.78092 7.03453 5.90232 6.99485 6.02578 7.00113C6.14923 7.00741 6.26598 7.0592 6.3535 7.1465L8.8535 9.6465C8.94458 9.7408 8.99498 9.8671 8.99384 9.9982C8.9927 10.1293 8.94011 10.2547 8.84741 10.3474C8.75471 10.4401 8.6293 10.4927 8.4982 10.4938C8.3671 10.495 8.2408 10.4446 8.1465 10.3535L6 8.207L3.8535 10.3535C3.7592 10.4446 3.6329 10.495 3.5018 10.4938C3.3707 10.4927 3.24529 10.4401 3.15259 10.3474C3.05989 10.2547 3.0073 10.1293 3.00616 9.9982C3.00502 9.8671 3.05542 9.7408 3.1465 9.6465L5.6465 7.1465L5.6845 7.1125H5.685ZM8.1465 1.6465C8.19262 1.59874 8.2478 1.56065 8.3088 1.53445C8.3698 1.50824 8.43541 1.49445 8.5018 1.49387C8.56819 1.4933 8.63403 1.50595 8.69548 1.53109C8.75692 1.55623 8.81275 1.59336 8.8597 1.6403C8.90664 1.68725 8.94377 1.74307 8.96891 1.80452C8.99405 1.86597 9.0067 1.93181 9.00613 1.9982C9.00555 2.06459 8.99175 2.1302 8.96555 2.1912C8.93935 2.2522 8.90125 2.30738 8.8535 2.3535L6.3535 4.8535C6.25974 4.94724 6.13258 4.99989 6 4.99989C5.86742 4.99989 5.74026 4.94724 5.6465 4.8535L3.1465 2.3535C3.09874 2.30738 3.06065 2.2522 3.03445 2.1912C3.00824 2.1302 2.99445 2.06459 2.99387 1.9982C2.9933 1.93181 3.00595 1.86597 3.03109 1.80452C3.05623 1.74307 3.09336 1.68725 3.1403 1.6403C3.18725 1.59336 3.24307 1.55623 3.30452 1.53109C3.36597 1.50595 3.43181 1.4933 3.4982 1.49387C3.56459 1.49445 3.6302 1.50824 3.6912 1.53445C3.7522 1.56065 3.80738 1.59874 3.8535 1.6465L6 3.793L8.1465 1.6465Z" fill="currentColor"/></svg><svg class="is-expand" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8.1465 7.1465C8.19262 7.09874 8.2478 7.06065 8.3088 7.03445C8.3698 7.00824 8.43541 6.99445 8.5018 6.99387C8.56819 6.9933 8.63403 7.00595 8.69548 7.03109C8.75692 7.05623 8.81275 7.09336 8.8597 7.1403C8.90664 7.18725 8.94377 7.24307 8.96891 7.30452C8.99405 7.36597 9.0067 7.43181 9.00613 7.4982C9.00555 7.56459 8.99176 7.6302 8.96555 7.6912C8.93935 7.7522 8.90125 7.80738 8.8535 7.8535L6.3535 10.3535C6.25974 10.4472 6.13258 10.4999 6 10.4999C5.86742 10.4999 5.74026 10.4472 5.6465 10.3535L3.1465 7.8535C3.05542 7.7592 3.00502 7.6329 3.00616 7.5018C3.0073 7.3707 3.05989 7.2453 3.15259 7.15259C3.24529 7.05989 3.3707 7.0073 3.5018 7.00616C3.6329 7.00502 3.7592 7.05542 3.8535 7.1465L6 9.293L8.1465 7.1465ZM5.6845 1.6125C5.78046 1.53439 5.90197 1.49463 6.02554 1.50091C6.14911 1.50719 6.26596 1.55906 6.3535 1.6465L8.8535 4.1465C8.94458 4.2408 8.99498 4.3671 8.99384 4.4982C8.9927 4.6293 8.94011 4.7547 8.84741 4.84741C8.7547 4.94011 8.6293 4.9927 8.4982 4.99384C8.3671 4.99498 8.2408 4.94458 8.1465 4.8535L6 2.707L3.8535 4.8535C3.7592 4.94458 3.6329 4.99498 3.5018 4.99384C3.3707 4.9927 3.24529 4.94011 3.15259 4.84741C3.05989 4.7547 3.0073 4.6293 3.00616 4.4982C3.00502 4.3671 3.05542 4.2408 3.1465 4.1465L5.6465 1.6465L5.6845 1.6125Z" fill="currentColor"/></svg></span></button>
                       </div>
+                    </div>
+                  </li>
+                  <li class="think-step" data-s="done">
+                    <i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><mai-icon name="xiaoyan-xiao" size="sm"></mai-icon></span></i>
+                    <div class="think-step-copy">
+                      <span class="think-step-t">组装演示文稿</span>
+                      <p class="think-step-n">把各页图片放入 16:9 PPT。</p>
                     </div>
                   </li>
                 </mai-thinking>
@@ -179,15 +200,9 @@
     </main>
   </div>
   <script src="../packages/components/dist/mai.iife.js"></script>
-  <script src="../js/ai-face.js"></script>
   <script src="../js/thinking.js"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
-  <script>
-    if (window.MoreAIFace) {
-      MoreAIFace.orbSrc = new URL("../assets/moreai-orb.png", window.location.href).href;
-    }
-  </script>
 </body>
 </html>

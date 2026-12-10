@@ -22,7 +22,6 @@ export { MaiInput, type InputStatus } from './components/mai-input';
 export { MaiTextarea } from './components/mai-textarea';
 export {
   MaiThinking,
-  type ThinkFace,
   type ThinkPhase,
   type ThinkStep,
   type ThinkStepStatus,

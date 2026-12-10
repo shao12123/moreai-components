@@ -24,64 +24,59 @@
 <symbol id="icon-xia" viewBox="0 0 1024 1024"><path d="M737.834667 353.834667a42.666667 42.666667 0 1 1 60.330666 60.330666l-256 256a42.666667 42.666667 0 0 1-60.330666 0l-256-256a42.666667 42.666667 0 1 1 60.330666-60.330666L512 579.669333l225.834667-225.834666z"></path></symbol>
 </svg>
 
-  <header class="kit-bar">
-    <nav aria-label="站点">
-      <a href="../../index.html">整页</a>
-      <a href="../../catalog/components.html">组件</a>
-      <a href="../../catalog/rules.html">规范</a>
-      <a href="../../catalog/tokens.html">颜色与字阶</a>
-    </nav>
-    <div class="kit-actions">
-      <span>v0.2.2</span>
-      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
-    </div>
-  </header>
-
   <div class="app">
     <div data-partial="toolbar" data-partial-state="expanded"></div>
     <main class="main main-fill">
-      <section class="market-page" data-market aria-label="技能市场">
+      <section class="market-page" data-market data-tab="experts" aria-label="技能市场">
         <header class="market-header">
-          <div class="market-tabs" role="tablist">
-            <button type="button" class="market-tab is-on" role="tab" data-market-tab="experts">专家</button>
-            <button type="button" class="market-tab" role="tab" data-market-tab="skills">技能</button>
-            <button type="button" class="market-tab" role="tab" data-market-tab="connectors">连接器</button>
+          <div class="market-tabs" role="tablist" aria-label="专家·技能·连接器">
+            <button type="button" class="market-tab is-on" role="tab" data-market-tab="experts" aria-selected="true">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4 0-7 2-7 4.5V20h14v-1.5C19 16 16 14 12 14Z" fill="currentColor"/></svg>专家
+            </button>
+            <button type="button" class="market-tab" role="tab" data-market-tab="skills" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm7 1.5V9h4.5L14 4.5ZM8.5 12h7v1.5h-7V12Zm0 3.5h7V17h-7v-1.5Z" fill="currentColor"/></svg>技能
+            </button>
+            <button type="button" class="market-tab" role="tab" data-market-tab="connectors" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 7.5a3 3 0 0 1 4.24 0l1.06 1.06 1.41-1.41-1.06-1.06a5 5 0 0 0-7.07 7.07l1.06 1.06 1.41-1.41-1.06-1.06a3 3 0 0 1 0-4.24Zm7 9a3 3 0 0 1-4.24 0l-1.06-1.06-1.41 1.41 1.06 1.06a5 5 0 0 0 7.07-7.07l-1.06-1.06-1.41 1.41 1.06 1.06a3 3 0 0 1 0 4.24ZM9.88 12.7l1.41-1.41 2.83 2.83-1.41 1.41-2.83-2.83Z" fill="currentColor"/></svg>连接器
+            </button>
           </div>
           <div class="market-tools">
             <label class="market-search">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
-              <input type="search" data-market-search placeholder="搜索" aria-label="搜索市场">
+              <input type="search" data-market-search placeholder="搜索专家职称或描述" aria-label="搜索专家职称或描述">
             </label>
-            <button type="button" class="btn btn-outline btn-sm" tabindex="-1">创建（示意）</button>
+            <button type="button" class="market-library-btn" data-market-library>我的专家</button>
+            <button type="button" class="market-create-btn" data-market-create hidden>+ 添加技能</button>
           </div>
         </header>
         <div class="market-scroll" data-market-scroll>
-          <div class="market-scenes" data-market-scenes>
-            <button type="button" class="market-scene"><strong>写周报</strong><span>整理进展与风险</span></button>
-            <button type="button" class="market-scene"><strong>竞品调研</strong><span>对比功能与定价</span></button>
-            <button type="button" class="market-scene"><strong>会议复盘</strong><span>提炼待办与结论</span></button>
+          <section class="market-scenes" data-market-scenes aria-label="专家场景"></section>
+          <div class="market-catalog" data-expert-catalog-surface>
+            <div class="market-toolbar" data-expert-toolbar></div>
+            <div class="market-categories" data-market-categories></div>
+            <div class="market-grid" data-market-grid data-market-experts></div>
+            <p class="market-empty" data-market-empty hidden>暂无专家</p>
           </div>
-          <div class="market-subtabs" data-market-subtabs>
-            <button type="button" class="market-chip is-on" data-kind="expert">专家</button>
-            <button type="button" class="market-chip" data-kind="team">团队</button>
-          </div>
-          <div class="market-grid" data-market-grid></div>
-          <p class="market-empty" data-market-empty hidden>没有找到相关结果</p>
         </div>
 
         <div class="market-dialog" data-market-dialog hidden>
           <div class="market-dialog-card" role="dialog" aria-modal="true" aria-labelledby="market-preview-title">
+            <button type="button" class="market-dialog-close" data-market-close aria-label="关闭">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+            </button>
             <div class="market-dialog-head">
               <span class="market-card-icon" data-preview-icon></span>
               <div>
                 <h2 id="market-preview-title" data-preview-title></h2>
+                <p class="market-dialog-alias" data-preview-alias hidden></p>
                 <p data-preview-desc></p>
               </div>
-              <button type="button" class="market-dialog-close" data-market-close aria-label="关闭">×</button>
+            </div>
+            <div class="market-dialog-body">
+              <div class="market-dialog-tags" data-preview-tags></div>
             </div>
             <div class="market-dialog-foot">
-              <button type="button" class="btn btn-outline btn-sm" data-market-close>关闭</button>
-              <button type="button" class="btn btn-primary btn-sm" data-market-add-preview>添加</button>
+              <button type="button" class="market-dialog-primary" data-market-add-preview>召唤</button>
             </div>
           </div>
         </div>

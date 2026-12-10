@@ -26,19 +26,6 @@
 <symbol id="icon-xingxing" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.7 6.2 6.7.6-5.1 4.4 1.5 6.5L12 16.9 6.2 20.2l1.5-6.5L2.6 9.3l6.7-.6L12 2.5zm0 3.4l-1.7 3.9-4.2.4 3.2 2.7-.9 4.1L12 14.8l3.6 2.2-.9-4.1 3.2-2.7-4.2-.4L12 5.9z"/></symbol>
 </svg>
 
-  <header class="kit-bar">
-    <nav aria-label="站点">
-      <a href="../../index.html">整页</a>
-      <a href="../../catalog/components.html">组件</a>
-      <a href="../../catalog/rules.html">规范</a>
-      <a href="../../catalog/tokens.html">颜色与字阶</a>
-    </nav>
-    <div class="kit-actions">
-      <span>v0.2.2</span>
-      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
-    </div>
-  </header>
-
   <div class="app">
     <div data-partial="toolbar" data-partial-state="expanded"></div>
     <main class="main main-fill">
@@ -53,16 +40,19 @@
             </button>
           </div>
           <label class="inspire-search">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
+            <svg class="inspire-search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
             <input type="search" data-inspire-search placeholder="搜索模板" aria-label="搜索模板">
+            <button type="button" class="inspire-search-clear" data-inspire-clear aria-label="清空搜索">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
           </label>
         </div>
         <div class="inspire-chips" data-inspire-chips></div>
         <div class="inspire-grid" data-inspire-grid></div>
         <div class="inspire-empty" data-inspire-empty hidden>
-          <strong>暂无收藏</strong>
-          <p>去模板库挑选模板，收藏你喜欢的内容</p>
-          <button type="button" class="btn btn-primary btn-sm" data-inspire-browse>浏览 PPT演示</button>
+          <img class="inspire-empty-art" src="assets/favorites-empty.png" alt="" width="128" height="88">
+          <p class="inspire-empty-title">暂无收藏</p>
+          <button type="button" class="inspire-empty-hint" data-inspire-browse>去模板库挑选模板，收藏你喜欢的内容</button>
         </div>
         <p class="inspire-miss" data-inspire-miss hidden>没有找到相关模板</p>
 
@@ -72,20 +62,26 @@
               <div class="inspire-stage-inner">
                 <div class="inspire-stage-main" data-inspire-main></div>
                 <div class="inspire-thumbs-wrap">
-                  <button type="button" class="inspire-strip-nav prev" data-inspire-prev aria-label="上一页">‹</button>
+                  <button type="button" class="inspire-strip-nav prev" data-inspire-prev aria-label="上一页">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
                   <div class="inspire-thumbs" data-inspire-thumbs></div>
-                  <button type="button" class="inspire-strip-nav next" data-inspire-next aria-label="下一页">›</button>
+                  <button type="button" class="inspire-strip-nav next" data-inspire-next aria-label="下一页">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
                 </div>
               </div>
             </div>
             <div class="inspire-side">
-              <button type="button" class="inspire-side-close" data-inspire-close aria-label="关闭">×</button>
+              <button type="button" class="inspire-side-close" data-inspire-close aria-label="关闭">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+              </button>
               <div>
                 <h2 id="inspire-preview-title" data-inspire-title></h2>
                 <p class="inspire-side-desc" data-inspire-desc></p>
                 <div class="inspire-side-actions">
-                  <button type="button" class="inspire-icon-btn" data-inspire-fav aria-label="收藏">☆</button>
-                  <button type="button" class="inspire-icon-btn" aria-label="分享（示意）">↗</button>
+                  <button type="button" class="inspire-icon-btn" data-inspire-fav aria-label="收藏"></button>
+                  <button type="button" class="inspire-icon-btn" data-inspire-download aria-label="下载"></button>
                 </div>
               </div>
               <button type="button" class="inspire-use" data-inspire-use>使用该模板</button>
