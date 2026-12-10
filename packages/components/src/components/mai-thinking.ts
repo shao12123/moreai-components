@@ -168,6 +168,8 @@ function renderProgressThumb(thumb: ThinkThumb, slot: 'collapsed' | 'expanded'):
  * 生成中格 `{status:'run',done,total}`（也接受图片字符串简写）。
  * 收起时首行 3 张 + 进度格，其余进展开区；行数 ≥ 2 才出现展开/收起。
  * 步骤态 / 展开箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao` / `you`。
+ * 点头部派发可取消的 `open-change`（`detail.open` 为下一态）。未取消时自己翻转 `open`；
+ * `preventDefault()` 后不改 `open`，由外部写回。
  * 缩略图展开 / aurora 需页面另挂 `js/thinking.js`。
  */
 @customElement('mai-thinking')
@@ -198,7 +200,15 @@ export class MaiThinking extends MaiElement {
 
   #toggle = (event: Event) => {
     event.stopPropagation();
-    this.open = !this.open;
+    const next = !this.open;
+    const change = new CustomEvent<MaiThinkingOpenChangeDetail>('open-change', {
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+      detail: { open: next },
+    });
+    this.dispatchEvent(change);
+    if (!change.defaultPrevented) this.open = next;
   };
 
   #rootClasses(): string {
@@ -339,8 +349,14 @@ export class MaiThinking extends MaiElement {
   }
 }
 
+export type MaiThinkingOpenChangeDetail = { open: boolean };
+
 declare global {
   interface HTMLElementTagNameMap {
     'mai-thinking': MaiThinking;
+  }
+
+  interface HTMLElementEventMap {
+    'open-change': CustomEvent<MaiThinkingOpenChangeDetail>;
   }
 }

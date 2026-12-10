@@ -68,6 +68,24 @@ describe('mai-thinking', () => {
     expect(el.querySelector('.think-done-head')?.getAttribute('aria-expanded')).toBe('false');
   });
 
+  it('受控时 preventDefault 不改 open，detail 仍是下一态', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.open = false;
+    el.steps = [{ status: 'done', title: '起草回答' }];
+    let next: boolean | undefined;
+    el.addEventListener('open-change', (event) => {
+      next = event.detail.open;
+      event.preventDefault();
+    });
+    await el.updateComplete;
+    el.querySelector<HTMLButtonElement>('.think-done-head')?.click();
+    await el.updateComplete;
+    expect(next).toBe(true);
+    expect(el.open).toBe(false);
+    expect(el.querySelector('.think.paper-think')?.classList.contains('open')).toBe(false);
+  });
+
   it('步骤 thumbs：首行 3 张 + 进度，其余进展开区', async () => {
     const el = make();
     el.phase = 'done';

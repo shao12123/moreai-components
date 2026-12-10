@@ -108,7 +108,7 @@
 
 - 视觉与交互真源：[`chatdemo/Thinking场景.html`](https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html)（等待 / 进行中 / 完成 / 异常 / 生图流）。**不**把整页场景迁进本仓；库页只做可搬运零件切片。
 - 分层：`library/thinking.html` = 各态标本 + 用法；Thinking 场景 = 完整流程预览；`demos/conversation-detail` = 对话工作台挂载（可仍用静态 `.think` 过渡，新产品优先 `mai-thinking`）。
-- 库：`mai-thinking`（`phase` / `open` / `clock` / `stage` / `steps`；样式随 `@moreai/ui` 打入 `thinking.css`）；**不含**头像 /「MoreAI」标题（身份行另挂 [`library/avatar.html`](../library/avatar.html)）；生图展开 / aurora 仍用 [`js/thinking.js`](../js/thinking.js)
+- 库：`mai-thinking`（`phase` / `open` / `clock` / `stage` / `steps`；样式随 `@moreai/ui` 打入 `thinking.css`）。点头部派发可取消的 `open-change`（`detail.open` 为下一态）：未取消则组件自己翻转 `open`；`preventDefault()` 后由外部写 `open`。**不含**头像 /「MoreAI」标题（身份行另挂 [`library/avatar.html`](../library/avatar.html)）；生图展开 / aurora 仍用 [`js/thinking.js`](../js/thinking.js)
 - 契约：内部仍是 `.think.paper-think`；进行中 = 计时行 + stage 头；完成/异常收口 =「已完成 用时…」；步骤 `done|run|fail` 三层 icon 走 `mai-icon`（`xiaoyan-xiao` / `jiazai` / `guanbi-xiao`，展开 `you`）；步骤 `thumbs` 字段（图片 / 失败 / 生成中进度）由组件渲染首行与展开区
 - 禁止：产品演示用 `.exec-list` / `.exec-dot`；自造蓝圈 loading / 红字 Stopped 头；用对话内页冒充 Thinking 完整预览；只在某 demo 页内私写半套
 

@@ -123,6 +123,7 @@
   clock="已完成 用时1分34秒"
   steps='[{"status":"done","title":"起草回答","note":"归纳机会与风险。"}]'
 &gt;&lt;/mai-thinking&gt;</code></pre>
+          <p>不监听时，点头部会自己翻转 <code>open</code>。页面要自己管开合时，监听 <code>open-change</code>（<code>detail.open</code> 为下一态），调用 <code>preventDefault()</code>，再把 <code>open</code> 写回去。</p>
 
 &lt;mai-thinking
   phase="done"
