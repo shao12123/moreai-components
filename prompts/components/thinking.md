@@ -22,9 +22,17 @@
   stage="生成大纲"
   steps='[{"status":"done","title":"读取角色工具","note":"已完成。"},{"status":"run","title":"生成大纲...","note":"整理结构与要点。"}]'
 ></mai-thinking>
+
+<!-- 步骤内生图缩略图：thumbs 里写图片 / 失败 / 生成中，首行与展开区由组件渲染 -->
+<mai-thinking
+  phase="done"
+  open
+  clock="已完成 用时2分12秒"
+  steps='[{"status":"done","title":"生成幻灯片图片","note":"共 10 页。","thumbs":[{"src":"cover.png","name":"Cover.png"},{"src":"page-2.png"},{"status":"fail"},{"src":"page-5.png"},{"status":"run","done":2,"total":10}]}]'
+></mai-thinking>
 ```
 
-`phase`：`waiting` | `running` | `done`。生图只是流程中的一步：子节点模式要挂**整条** `<li class="think-step">`（普通步骤 + 生图步骤），此时忽略属性 `steps`（二选一）。步骤态 / 展开箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao` / `you`。组件不含 name / 头像行。
+`phase`：`waiting` | `running` | `done`。生图只是流程中的一步：缩略图放进该步的 `thumbs`（图片 `{src,name?}`、失败 `{status:"fail"}`、生成中 `{status:"run",done,total}`），首行与展开区由组件渲染；缩略图行数 ≥ 2 才出现展开/收起。步骤态 / 展开箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao` / `you`。组件不含 name / 头像行。
 
 ## 我要改成
 

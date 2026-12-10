@@ -1,10 +1,14 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { MaiThinking } from './mai-thinking';
+import { MaiThinking, type ThinkThumb } from './mai-thinking';
 
 function make(): MaiThinking {
   const el = document.createElement('mai-thinking');
   document.body.append(el);
   return el as MaiThinking;
+}
+
+function images(count: number): ThinkThumb[] {
+  return Array.from({ length: count }, (_, i) => ({ src: `p${i + 1}.png`, name: `Page ${i + 1}.png` }));
 }
 
 describe('mai-thinking', () => {
@@ -64,18 +68,73 @@ describe('mai-thinking', () => {
     expect(el.querySelector('.think-done-head')?.getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('作者子节点挂到步骤列表', async () => {
-    const el = document.createElement('mai-thinking') as MaiThinking;
+  it('步骤 thumbs：首行 3 张 + 进度，其余进展开区', async () => {
+    const el = make();
     el.phase = 'done';
     el.open = true;
-    el.clock = '已完成 用时2分';
-    const li = document.createElement('li');
-    li.className = 'think-step';
-    li.dataset.s = 'done';
-    li.textContent = '自定义步骤';
-    el.append(li);
-    document.body.append(el);
+    el.steps = [
+      {
+        status: 'done',
+        title: '生成幻灯片图片',
+        note: '共 10 页。',
+        thumbs: [
+          { src: 'a.png', name: 'Cover.png' },
+          { src: 'b.png' },
+          { status: 'fail' },
+          { src: 'c.png' },
+          { src: 'd.png' },
+          { status: 'run', done: 2, total: 10 },
+        ],
+      },
+    ];
     await el.updateComplete;
-    expect(el.querySelector('.mai-thinking__steps .think-step')?.textContent).toContain('自定义步骤');
+
+    expect(el.querySelectorAll('.think-thumbs-wrap').length).toBe(1);
+    expect(el.querySelectorAll('.think-thumbs-head .think-thumb').length).toBe(4);
+    expect(el.querySelectorAll('.think-thumbs-extra .think-thumb').length).toBe(3);
+    expect(el.querySelectorAll('.think-progress-only-collapsed').length).toBe(1);
+    expect(el.querySelectorAll('.think-progress-only-expanded').length).toBe(1);
+    expect(el.querySelector('.think-thumb.is-progress b')?.textContent).toBe('2/10');
+    expect(el.querySelector('.think-thumb.is-failed')?.getAttribute('aria-label')).toBe('图片生成失败');
+    expect(el.querySelector('.think-thumbs-head button.think-thumb')?.getAttribute('aria-label')).toBe('Cover.png');
+    expect(el.querySelector('.think-thumbs-toggle')?.getAttribute('aria-expanded')).toBe('true');
+    expect(el.querySelector('.think-thumbs-toggle-label')?.textContent).toBe('收起');
+  });
+
+  it('steps 属性解析 thumbs 字符串简写与容错', async () => {
+    const el = make();
+    el.setAttribute('phase', 'done');
+    el.setAttribute(
+      'steps',
+      JSON.stringify([
+        {
+          status: 'done',
+          title: '生图',
+          thumbs: ['a.png', { status: 'fail' }, { status: 'run', done: 1, total: 3 }, { nonsense: true }],
+        },
+      ]),
+    );
+    await el.updateComplete;
+
+    expect(el.steps[0].thumbs?.length).toBe(3);
+    expect(el.querySelectorAll('.think-thumbs-head .think-thumb').length).toBe(3);
+    expect(el.querySelector('.think-thumbs-extra')).toBeNull();
+    expect(el.querySelector('.think-thumbs-toggle')).toBeNull();
+  });
+
+  it('步骤更新时保留已收起的缩略图折叠态', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.steps = [{ status: 'done', title: '生图', thumbs: images(6) }];
+    await el.updateComplete;
+    const wrap = el.querySelector<HTMLElement>('.think-thumbs-wrap');
+    expect(wrap).not.toBeNull();
+    wrap?.classList.add('is-collapsed');
+
+    el.steps = [{ status: 'done', title: '生图', thumbs: images(7) }];
+    await el.updateComplete;
+
+    expect(el.querySelector('.think-thumbs-wrap')).toBe(wrap);
+    expect(wrap?.classList.contains('is-collapsed')).toBe(true);
   });
 });

@@ -46,14 +46,14 @@
     var show = rows >= 2;
     btn.hidden = !show;
     btn.setAttribute("aria-hidden", show ? "false" : "true");
-    if (!show) {
-      wrap.classList.remove("is-collapsed");
-      btn.setAttribute("aria-expanded", "true");
-      var label = btn.querySelector(".think-thumbs-toggle-label");
-      if (label) label.textContent = "收起";
-      var more = wrap.querySelector(".think-thumbs-more");
-      if (more) more.setAttribute("aria-hidden", "false");
-    }
+    if (!show) wrap.classList.remove("is-collapsed");
+    /* 重渲染后按现有收起态回填 aria / 文案，不把已收起重置成展开 */
+    var collapsed = wrap.classList.contains("is-collapsed");
+    btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    var label = btn.querySelector(".think-thumbs-toggle-label");
+    if (label) label.textContent = collapsed ? "展开" : "收起";
+    var more = wrap.querySelector(".think-thumbs-more");
+    if (more) more.setAttribute("aria-hidden", collapsed ? "true" : "false");
   }
 
   function thumbsFadeKey(el) {
