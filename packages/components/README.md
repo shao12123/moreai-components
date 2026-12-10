@@ -1,17 +1,25 @@
-# @moreai/ui
+# @moreai-carry/ui
 
 MOREAI Web Components（Lit 3，light DOM）。已有组件以 [catalog.md](catalog.md) 为准。
+
+npm 包名用发布账号 scope `@moreai-carry`（`@moreai` 组织已有其他维护者占用）。
 
 - `mai-button`：对齐本仓库 `css/base.css` 的 `.btn`。五变体、`sm`、禁用、加载。颜色只走 `tokens/tokens.css`。
 - `mai-tag`：对齐本仓库 `css/base.css` 的 `.tag`。中性 / 品牌 / 成功 / 警示 / 错误。颜色只走 `tokens/tokens.css`。
 - `mai-icon`：iconfont 项目 5245901。内部是 svg + use，`name` 用字形类名。更新记录见 [src/icons/CHANGELOG.md](src/icons/CHANGELOG.md)。
 
+## 安装
+
+```bash
+npm install @moreai-carry/ui @moreai-carry/tokens
+```
+
 ## 构建
 
 ```bash
 pnpm install
-pnpm --filter @moreai/ui build
-pnpm --filter @moreai/ui test
+pnpm --filter @moreai-carry/ui build
+pnpm --filter @moreai-carry/ui test
 ```
 
 产物：
@@ -21,14 +29,16 @@ pnpm --filter @moreai/ui test
 - `dist/ui.css`
 - `dist/types`
 
-不发布 npm，也不给 Electron 直接 import。静态画廊仍用 `css/`，不受这个包影响。
+静态画廊仍用 `css/`，不受这个包影响。
 
 ## 用法
 
+CDN / 静态页：
+
 ```html
-<link rel="stylesheet" href="../../tokens/tokens.css">
-<link rel="stylesheet" href="./dist/ui.css">
-<script src="./dist/mai.iife.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@moreai-carry/tokens@0.1.1/dist/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@moreai-carry/ui@0.1.0/dist/ui.css">
+<script src="https://cdn.jsdelivr.net/npm/@moreai-carry/ui@0.1.0/dist/mai.iife.js"></script>
 
 <mai-button>保存</mai-button>
 <mai-button variant="outline" size="sm">取消</mai-button>
@@ -36,10 +46,15 @@ pnpm --filter @moreai/ui test
 <mai-button loading>保存中</mai-button>
 <mai-tag>默认</mai-tag>
 <mai-tag variant="brand">品牌</mai-tag>
-<mai-tag variant="success">已添加</mai-tag>
-<mai-tag variant="warning">待确认</mai-tag>
-<mai-tag variant="error">失败</mai-tag>
 <mai-icon name="sousuo" label="搜索"></mai-icon>
+```
+
+ESM（全量注册）：
+
+```js
+import '@moreai-carry/tokens';
+import '@moreai-carry/ui/ui.css';
+import '@moreai-carry/ui';
 ```
 
 按需加载（ESM）：只注册你导入的组件，其余标签不会注册。
@@ -54,9 +69,9 @@ pnpm --filter @moreai/ui test
 
 - 入口和 `dist/chunks/` 是相对引用，整个 `dist/` 目录一起部署、一起升级。
 - 样式仍只有一份 `ui.css`，按需的是 JS；组件样式没拆。
-- 走打包器时写 `import '@moreai/ui/mai-thinking'`，效果相同。
+- 走打包器时写 `import '@moreai-carry/ui/mai-thinking'`，效果相同。
 - `mai-thinking` 内部用 `mai-icon`，导入它会一并带上图标雪碧图（共享 chunk）；`mai-button` / `mai-tag` / `mai-input` / `mai-textarea` 只带各自代码和公共运行时。
-- 需要一次性注册全部组件时仍用 `import '@moreai/ui/register'` 或 IIFE。
+- 需要一次性注册全部组件时仍用 `import '@moreai-carry/ui/register'` 或 IIFE。
 
 本地预览：构建后打开 `packages/components/demo.html`。
 

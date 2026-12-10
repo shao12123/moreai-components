@@ -1,14 +1,31 @@
 {
-  "name": "@moreai/tokens",
-  "version": "0.1.0",
-  "private": true,
-  "description": "MOREAI 设计令牌。唯一色值来源仍是仓库根目录 tokens/tokens.css，本包只做再导出。",
+  "name": "@moreai-carry/tokens",
+  "version": "0.1.1",
+  "description": "MOREAI 设计令牌。色值来源仍是仓库根目录 tokens/tokens.css，本包发布时打包进 dist。",
   "type": "module",
   "sideEffects": ["*.css"],
-  "files": ["index.css"],
+  "files": ["dist", "README.md"],
   "exports": {
-    ".": "./index.css",
-    "./tokens.css": "./index.css",
+    ".": "./dist/tokens.css",
+    "./tokens.css": "./dist/tokens.css",
     "./package.json": "./package.json"
-  }
+  },
+  "scripts": {
+    "build": "mkdir -p dist && cp ../../tokens/tokens.css dist/tokens.css",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shao12123/moreai-components.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://github.com/shao12123/moreai-components#readme",
+  "bugs": {
+    "url": "https://github.com/shao12123/moreai-components/issues"
+  },
+  "license": "MIT",
+  "keywords": ["moreai", "design-tokens", "css", "tokens"]
 }

@@ -1,6 +1,6 @@
 # MOREAI 组件库
 
-组件库不发布 npm。
+组件库 npm 包：`@moreai-carry/ui`、`@moreai-carry/tokens`（发布账号 scope；`@moreai` 组织已被占用）。
 
 ## 现状
 
@@ -8,8 +8,8 @@
 
 ## 目录
 
-- `packages/components/`：组件库源码，包名 `@moreai/ui`。组件在 `src/components/`，样式在 `src/styles/ui.css`，入口 `src/register.ts`。组件清单是 `catalog.md`。
-- `packages/tokens/`：包名 `@moreai/tokens`。只再导出根目录 `tokens/tokens.css`，不在这里写新色值。
+- `packages/components/`：组件库源码，包名 `@moreai-carry/ui`。组件在 `src/components/`，样式在 `src/styles/ui.css`，入口 `src/register.ts`。组件清单是 `catalog.md`。
+- `packages/tokens/`：包名 `@moreai-carry/tokens`。只再导出根目录 `tokens/tokens.css`，不在这里写新色值。
 - `library/`：组件预览页（一页一组件）。从 `catalog/components.html` 点「打开预览」进入；概览 `library/index.html`。
 - `tokens/tokens.css`：颜色、字阶、间距、圆角的唯一来源。
 - `css/`：静态画廊仍在用的零件样式。组件库样式选择器挂在 `mai-*` 下，不要和 `.btn` 互相覆盖。

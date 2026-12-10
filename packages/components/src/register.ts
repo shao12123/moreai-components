@@ -1,7 +1,7 @@
 /**
  * @moreai/ui 入口。注册清单里已有的组件。
  *
- *   import '@moreai/tokens/tokens.css'; // 或页面已有的 tokens/tokens.css
+ *   import '@moreai-carry/tokens/tokens.css'; // 或页面已有的 tokens/tokens.css
  *   import '@moreai/ui/ui.css';
  *   import '@moreai/ui/register';
  */

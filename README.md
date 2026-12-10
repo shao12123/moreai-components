@@ -26,7 +26,9 @@ python3 -m http.server 8765
 
 ## 组件预览（一页一组件）
 
-「组件」画廊负责找零件 + 复制 Prompt；点「打开预览」进入 `library/<name>.html`（特性演示 / 用法 / 规格）。已迁入的 Web Component（按钮、标签）在预览页用 `mai-*`；其余先用静态 `css/` class。包不发布 npm。
+「组件」画廊负责找零件 + 复制 Prompt；点「打开预览」进入 `library/<name>.html`（特性演示 / 用法 / 规格）。已迁入的 Web Component（按钮、标签）在预览页用 `mai-*`；其余先用静态 `css/` class。
+
+npm：`@moreai-carry/ui`、`@moreai-carry/tokens`。
 
 ```bash
 pnpm install
@@ -35,6 +37,19 @@ pnpm test
 ```
 
 用法见 [packages/components/README.md](packages/components/README.md)。`mai-*` 预览页需先 `pnpm build` 以加载 `packages/components/dist/`。
+
+### 用 GitHub Actions 发 npm
+
+工作流：[`.github/workflows/publish-npm.yml`](.github/workflows/publish-npm.yml)。
+
+1. **Trusted Publisher（推荐）**：在两个包的 Access 页各加一条  
+   - https://www.npmjs.com/package/@moreai-carry/tokens/access  
+   - https://www.npmjs.com/package/@moreai-carry/ui/access  
+   - GitHub user：`shao12123` · Repository：`moreai-components` · Workflow：`publish-npm.yml`  
+2. **或** 仓库 Settings → Secrets → `NPM_TOKEN`（可 publish 的 Granular / Automation token）  
+3. 先改 `packages/*/package.json` 的 `version` 并推送，再：  
+   - Actions → **Publish npm** → Run workflow，或  
+   - 打 tag：`tokens-v0.1.2` / `ui-v0.1.2` / `v0.1.2`（两个都发）
 
 ## 目录
 

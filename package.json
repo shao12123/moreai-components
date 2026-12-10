@@ -9,9 +9,9 @@
     "node": ">=20.19.0"
   },
   "scripts": {
-    "build": "pnpm --filter @moreai/ui build",
-    "test": "pnpm --filter @moreai/ui test",
-    "typecheck": "pnpm --filter @moreai/ui typecheck",
+    "build": "pnpm --filter @moreai-carry/tokens build && pnpm --filter @moreai-carry/ui build",
+    "test": "pnpm --filter @moreai-carry/ui test",
+    "typecheck": "pnpm --filter @moreai-carry/ui typecheck",
     "check": "node scripts/check-colors.mjs"
   }
 }

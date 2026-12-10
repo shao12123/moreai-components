@@ -1,0 +1,144 @@
+# 发布 @moreai-carry/tokens 与 @moreai-carry/ui。
+#
+# 触发：
+#   - 手动：Actions → Publish npm → Run workflow
+#   - 打 tag：
+#       tokens-v0.1.2  → 只发 tokens
+#       ui-v0.1.2     → 只发 ui
+#       v0.1.2        → 两个都发（各用各自 package.json 版本）
+#
+# 鉴权（二选一，优先 Trusted Publishing）：
+#   1) npm 包设置里配 Trusted Publisher（推荐，无需长期 token）
+#        GitHub user/org: shao12123
+#        Repository:      moreai-components
+#        Workflow:        publish-npm.yml
+#      两个包都要各配一次：
+#        https://www.npmjs.com/package/@moreai-carry/tokens/access
+#        https://www.npmjs.com/package/@moreai-carry/ui/access
+#   2) 或在仓库 Secrets 加 NPM_TOKEN（Granular / Automation，可 publish）
+#
+# 发布前先在本地改好 packages/*/package.json 的 version 并推送，再打 tag / 手动跑。
+
+name: Publish npm
+
+on:
+  push:
+    tags:
+      - "tokens-v*"
+      - "ui-v*"
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Which package to publish
+        required: true
+        type: choice
+        default: all
+        options:
+          - tokens
+          - ui
+          - all
+      dry_run:
+        description: Dry run (npm publish --dry-run)
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-npm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.5
+
+      # Node 24 自带 npm ≥ 11.5.1，Trusted Publishing (OIDC) 需要
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Resolve targets
+        id: targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          REF="${GITHUB_REF_NAME:-}"
+          PKG="${{ github.event.inputs.package || '' }}"
+
+          TOKENS=0
+          UI=0
+
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            case "$PKG" in
+              tokens) TOKENS=1 ;;
+              ui) UI=1 ;;
+              all) TOKENS=1; UI=1 ;;
+              *) echo "Unknown package input: $PKG"; exit 1 ;;
+            esac
+          else
+            case "$REF" in
+              tokens-v*) TOKENS=1 ;;
+              ui-v*) UI=1 ;;
+              v*) TOKENS=1; UI=1 ;;
+              *) echo "Unsupported tag: $REF"; exit 1 ;;
+            esac
+          fi
+
+          echo "tokens=$TOKENS" >> "$GITHUB_OUTPUT"
+          echo "ui=$UI" >> "$GITHUB_OUTPUT"
+          echo "dry_run=${{ github.event.inputs.dry_run || 'false' }}" >> "$GITHUB_OUTPUT"
+          echo "Publish tokens=$TOKENS ui=$UI dry_run=${{ github.event.inputs.dry_run || 'false' }}"
+
+      - name: Publish @moreai-carry/tokens
+        if: steps.targets.outputs.tokens == '1'
+        working-directory: packages/tokens
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          VER="$(node -p "require('./package.json').version")"
+          echo "Publishing @moreai-carry/tokens@$VER"
+          if [[ "${{ steps.targets.outputs.dry_run }}" == "true" ]]; then
+            npm publish --access public --dry-run
+          else
+            npm publish --access public
+          fi
+
+      - name: Publish @moreai-carry/ui
+        if: steps.targets.outputs.ui == '1'
+        working-directory: packages/components
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          VER="$(node -p "require('./package.json').version")"
+          echo "Publishing @moreai-carry/ui@$VER"
+          if [[ "${{ steps.targets.outputs.dry_run }}" == "true" ]]; then
+            npm publish --access public --dry-run
+          else
+            npm publish --access public
+          fi
