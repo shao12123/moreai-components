@@ -116,6 +116,27 @@
               </div>
             </article>
 
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">中间插入 / 删除：新图淡入，其余滑位补位</h3>
+              <p>这些格子都带 <code>key</code>（图片身份）：插删时按身份配对，所以<strong>新图淡入、老图平滑滑位</strong>；不传 <code>key</code> 时退回按位置配对，不会错配，但插删时只做淡入，老图不滑位。点「中间插入一页」会在第 4 张之后插一张（落第 5 格），点「删除中间一页」删掉第 5 张、后面的图向前补位；两个操作都可以反复点，「重置」回到初始 10 页。</p>
+              <div class="lib-stage" style="flex-direction:column;align-items:flex-start;gap:var(--space-3)">
+                <div class="row-gap" style="align-items:center;flex-wrap:wrap" role="group" aria-label="缩略图中间插入 / 删除">
+                  <button type="button" class="btn btn-primary btn-sm" data-thumb-insert>中间插入一页</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-thumb-remove>删除中间一页</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-thumb-reset>重置</button>
+                  <span class="lib-note" data-thumb-count aria-live="polite">共 10 页</span>
+                </div>
+                <mai-thinking
+                  phase="done"
+                  open
+                  clock="已完成 用时3分05秒"
+                  style="max-width:480px"
+                  data-thumb-demo
+                  steps='[{"status":"done","title":"准备 PPT 并分析需求","note":"整理主题、受众与页面结构。"},{"status":"done","title":"写入幻灯片清单","note":"校验清单后开始生图。"},{"status":"done","title":"生成幻灯片图片","note":"共 10 页。","thumbs":[{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?page=1","name":"Page 1.png","key":"page-01"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?page=2","name":"Page 2.png","key":"page-02"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?page=3","name":"Page 3.png","key":"page-03"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?page=4","name":"Page 4.png","key":"page-04"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?page=5","name":"Page 5.png","key":"page-05"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?page=6","name":"Page 6.png","key":"page-06"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?page=7","name":"Page 7.png","key":"page-07"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?page=8","name":"Page 8.png","key":"page-08"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?page=9","name":"Page 9.png","key":"page-09"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?page=10","name":"Page 10.png","key":"page-10"}]},{"status":"done","title":"组装演示文稿","note":"把各页图片放入 16:9 PPT。"}]'
+                ></mai-thinking>
+              </div>
+            </article>
+
           </div>
         </section>
 
@@ -186,5 +207,75 @@
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
+  <script>
+    /* 缩略图中间插删演示：只改 steps，配对 / 淡入 / 滑位由组件 + js/thinking.js 完成。 */
+    (function () {
+      var think = document.querySelector("[data-thumb-demo]");
+      if (!think) return;
+      var insertBtn = document.querySelector("[data-thumb-insert]");
+      var removeBtn = document.querySelector("[data-thumb-remove]");
+      var resetBtn = document.querySelector("[data-thumb-reset]");
+      var countEl = document.querySelector("[data-thumb-count]");
+      var STEP = 2; /* 「生成幻灯片图片」那一步 */
+      var NEW_SLOT = 4; /* 第 4 张之后，即第 5 格 */
+      var insertSeq = 0;
+
+      function cloneThumb(thumb) {
+        return { src: thumb.src, name: thumb.name, key: thumb.key };
+      }
+
+      function currentThumbs() {
+        var step = think.steps && think.steps[STEP];
+        return (step && step.thumbs) || [];
+      }
+
+      function render(thumbs) {
+        var steps = (think.steps || []).map(function (step, i) {
+          if (i !== STEP) return step;
+          return {
+            status: step.status,
+            title: step.title,
+            note: "共 " + thumbs.length + " 页。",
+            thumbs: thumbs,
+          };
+        });
+        think.steps = steps;
+        if (countEl) countEl.textContent = "共 " + thumbs.length + " 页";
+      }
+
+      var initial = currentThumbs().map(cloneThumb);
+      if (!initial.length) return;
+      if (countEl) countEl.textContent = "共 " + initial.length + " 页";
+
+      if (insertBtn) {
+        insertBtn.addEventListener("click", function () {
+          insertSeq += 1;
+          var thumbs = currentThumbs().slice();
+          thumbs.splice(NEW_SLOT, 0, {
+            src: "../demos/conversation-detail/assets/thinking/ppt-thumb.png?insert=" + insertSeq,
+            name: "新增 Page 5.png",
+            key: "insert-" + insertSeq,
+          });
+          render(thumbs);
+        });
+      }
+
+      if (removeBtn) {
+        removeBtn.addEventListener("click", function () {
+          var thumbs = currentThumbs().slice();
+          if (thumbs.length <= 4) return;
+          thumbs.splice(NEW_SLOT, 1);
+          render(thumbs);
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          insertSeq = 0;
+          render(initial.map(cloneThumb));
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
