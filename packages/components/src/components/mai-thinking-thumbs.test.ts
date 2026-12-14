@@ -1,0 +1,320 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+// @ts-ignore 组件库配套脚本是纯 JS，没有类型声明
+import '../../../../js/thinking.js';
+import { MaiThinking } from './mai-thinking';
+import type { ThinkThumb } from './mai-thinking';
+
+type ThinkingApi = { syncThumbsToggle: (wrap: HTMLElement | null) => void };
+const thinking = (): ThinkingApi => (window as Window & { MoreAIThinking?: ThinkingApi }).MoreAIThinking as ThinkingApi;
+
+/* 缩略图是 flex-wrap 布局；happy-dom 不做布局，这里按「可见格子的 DOM 顺序」
+   伪造坐标：一行 4 格、间距 4px。展开态 / 收起态的可见集合和真实布局一致
+   （head 里的进度格收起时可见、extra 末尾的进度格展开时可见），
+   所以 ghost 判定和真机等价。 */
+const PITCH = 90;
+const GRID_LEFT = 120;
+const GRID_TOP = 40;
+
+function isThumbShown(el: Element): boolean {
+  if (getComputedStyle(el as HTMLElement).display === 'none') return false;
+  const wrap = el.closest('[data-thumbs-wrap]');
+  const collapsed = !!wrap?.classList.contains('is-collapsed');
+  if (el.classList.contains('think-progress-only-collapsed') && !collapsed) return false;
+  if (el.classList.contains('think-progress-only-expanded') && collapsed) return false;
+  return true;
+}
+
+function shownThumbs(): HTMLElement[] {
+  return Array.from(document.querySelectorAll<HTMLElement>('.think-thumb')).filter(isThumbShown);
+}
+
+function rect(left: number, top: number, width = 86, height = 86): DOMRect {
+  return new DOMRect(left, top, width, height);
+}
+
+function fakeRect(this: Element): DOMRect {
+  if (this.classList.contains('think-thumbs-wrap')) return rect(0, 0, 356, 600);
+  if (this.classList.contains('think-thumb')) {
+    const i = shownThumbs().indexOf(this as HTMLElement);
+    if (i < 0) return rect(0, 0, 0, 0);
+    return rect(GRID_LEFT + (i % 4) * PITCH, GRID_TOP + Math.floor(i / 4) * PITCH);
+  }
+  return rect(0, 0, 0, 0);
+}
+
+const originalRect = HTMLElement.prototype.getBoundingClientRect;
+const originalGetContext = HTMLCanvasElement.prototype.getContext;
+
+/* aurora 会往 canvas 里画噪点；happy-dom 的 2d context 不完整，补一个壳 */
+const fakeCtx = new Proxy(
+  {},
+  {
+    get(_target, key) {
+      if (key === 'createImageData')
+        return (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h });
+      if (key === 'canvas') return { width: 96, height: 96 };
+      if (key === 'globalAlpha' || key === 'filter') return 1;
+      if (key === 'fillStyle' || key === 'globalCompositeOperation' || key === 'imageSmoothingQuality') return '';
+      return () => ({ addColorStop() {} });
+    },
+    set: () => true,
+  },
+);
+
+function make(): MaiThinking {
+  const el = document.createElement('mai-thinking') as MaiThinking;
+  document.body.append(el);
+  return el;
+}
+
+function images(count: number, withKey = false): ThinkThumb[] {
+  return Array.from({ length: count }, (_, i) => ({
+    src: `p${i + 1}.png`,
+    ...(withKey ? { key: `sha-${i + 1}` } : {}),
+  }));
+}
+
+function ghosts(): number {
+  return document.querySelectorAll('.think-thumb-ghost').length;
+}
+
+function ghostSources(): string[] {
+  return Array.from(document.querySelectorAll('.think-thumb-ghost img')).map((img) => {
+    const src = img.getAttribute('src') || '';
+    return src.slice(src.lastIndexOf('/') + 1);
+  });
+}
+
+function toggleOf(el: MaiThinking): HTMLButtonElement {
+  return el.querySelector<HTMLButtonElement>('[data-thumbs-toggle]')!;
+}
+
+function wrapOf(el: MaiThinking): HTMLElement {
+  return el.querySelector<HTMLElement>('[data-thumbs-wrap]')!;
+}
+
+function clickToggle(el: MaiThinking): void {
+  toggleOf(el).dispatchEvent(new MouseEvent('click', { bubbles: true }));
+}
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/* 折叠靠 grid-template-rows 过渡结束；测试里直接派发结束事件，省去真等 500ms */
+function endFold(el: MaiThinking): void {
+  const more = el.querySelector('.think-thumbs-more');
+  if (!more) return;
+  const event = new Event('transitionend', { bubbles: true }) as Event & { propertyName?: string };
+  event.propertyName = 'grid-template-rows';
+  more.dispatchEvent(event);
+}
+
+describe('mai-thinking 缩略图：按图片身份配对', () => {
+  beforeAll(() => {
+    HTMLElement.prototype.getBoundingClientRect = fakeRect;
+    HTMLCanvasElement.prototype.getContext = (() => fakeCtx) as unknown as typeof HTMLCanvasElement.prototype.getContext;
+  });
+
+  afterAll(() => {
+    HTMLElement.prototype.getBoundingClientRect = originalRect;
+    HTMLCanvasElement.prototype.getContext = originalGetContext;
+  });
+
+  beforeEach(() => {
+    document.body.innerHTML = '';
+    document.querySelectorAll('.think-thumb-ghost').forEach((n) => n.remove());
+  });
+
+  for (const [label, thumbs] of [
+    ['12 张无 key', images(12)],
+    ['10 张无 key', images(10)],
+    ['10 张带 key', images(10, true)],
+  ] as Array<[string, ThinkThumb[]]>) {
+    it(`${label}：收起 / 展开各一次都 0 ghost，格子顺序不变`, async () => {
+      const el = make();
+      el.phase = 'done';
+      el.open = true;
+      el.steps = [{ status: 'done', title: '生成幻灯片图片', thumbs }];
+      await el.updateComplete;
+
+      const before = Array.from(el.querySelectorAll<HTMLElement>('.think-thumb'));
+      clickToggle(el);
+      expect(ghosts()).toBe(0);
+      expect(wrapOf(el).classList.contains('is-collapsed')).toBe(true);
+      endFold(el);
+      expect(wrapOf(el).classList.contains('is-animating')).toBe(false);
+
+      clickToggle(el);
+      await wait(80);
+      expect(ghosts()).toBe(0);
+      expect(wrapOf(el).classList.contains('is-collapsed')).toBe(false);
+      /* 展开回来还是同一批节点、同一个视觉顺序 */
+      expect(Array.from(el.querySelectorAll<HTMLElement>('.think-thumb'))).toEqual(before);
+    });
+  }
+
+  it('12 张收起态首行仍是 4 格（head 4 + extra 从第二行起）', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.open = true;
+    el.steps = [{ status: 'done', title: '生成幻灯片图片', thumbs: images(12) }];
+    await el.updateComplete;
+    clickToggle(el);
+    const wrap = wrapOf(el);
+    const head = wrap.querySelectorAll('.think-thumbs-head .think-thumb').length;
+    const extra = wrap.querySelectorAll('.think-thumbs-extra .think-thumb').length;
+    expect(head).toBe(4);
+    expect(extra).toBe(8);
+    expect(shownThumbs().slice(0, 4)).toEqual(Array.from(wrap.querySelectorAll('.think-thumbs-head .think-thumb')));
+  });
+
+  it('3 图 + 生成中格：一行 4 格，不出开合按钮，也没有 ghost', async () => {
+    const el = make();
+    el.phase = 'running';
+    el.open = true;
+    el.steps = [
+      { status: 'run', title: '生成幻灯片图片', thumbs: [...images(3), { status: 'run', done: 1, total: 9 }] },
+    ];
+    await el.updateComplete;
+    expect(el.querySelector('[data-thumbs-toggle]')).toBeNull();
+    expect(el.querySelectorAll('.think-thumbs-head .think-thumb').length).toBe(4);
+    expect(el.querySelector('.think-thumbs-head .think-thumb.is-progress')).not.toBeNull();
+    /* 展开区也要有生成中格，否则展开态只剩 3 格 */
+    expect(el.querySelector('.think-thumbs-extra .think-thumb.is-progress')).not.toBeNull();
+    expect(ghosts()).toBe(0);
+  });
+
+  it('5 图 + 生成中格：两行可开合；只有真正换位的两张图做交叉淡入', async () => {
+    const el = make();
+    el.phase = 'running';
+    el.open = true;
+    el.steps = [
+      { status: 'run', title: '生成幻灯片图片', thumbs: [...images(5), { status: 'run', done: 1, total: 9 }] },
+    ];
+    await el.updateComplete;
+    expect(toggleOf(el)).not.toBeNull();
+
+    clickToggle(el);
+    expect(wrapOf(el).classList.contains('is-collapsed')).toBe(true);
+    endFold(el);
+    /* 生成中格在收起态回到首行第 4 格，只有被顶走的第 4、5 张动 */
+    const head = wrapOf(el).querySelectorAll('.think-thumbs-head .think-thumb');
+    expect(head.length).toBe(4);
+    expect(head[3].classList.contains('is-progress')).toBe(true);
+    expect(ghostSources()).toEqual(['p4.png', 'p5.png']);
+
+    /* 等收起方向的 ghost 清掉，再验展开方向（展开要等两帧 rAF 才开始） */
+    await wait(320);
+    clickToggle(el);
+    await wait(50);
+    endFold(el);
+    expect(ghostSources()).toEqual(['p4.png', 'p5.png']);
+    await wait(320);
+  });
+
+  it('4 张：不出开合按钮，也没有 ghost', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.open = true;
+    el.steps = [{ status: 'done', title: '生成幻灯片图片', thumbs: images(4) }];
+    await el.updateComplete;
+    expect(el.querySelector('[data-thumbs-toggle]')).toBeNull();
+    expect(el.querySelector('.think-thumbs-more')).toBeNull();
+    expect(ghosts()).toBe(0);
+  });
+
+  it('中间插一张：新图淡入、后面的图滑位，不产生 ghost', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.open = true;
+    const base = images(8, true);
+    el.steps = [{ status: 'done', title: '生成幻灯片图片', thumbs: base }];
+    await el.updateComplete;
+
+    const next: ThinkThumb[] = [...base.slice(0, 2), { src: 'new.png', key: 'sha-new' }, ...base.slice(2)];
+    el.steps = [{ status: 'done', title: '生成幻灯片图片', thumbs: next }];
+    await el.updateComplete;
+
+    expect(ghosts()).toBe(0);
+    expect(el.querySelectorAll('.think-thumb').length).toBe(9);
+    const added = el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="sha-new"]')!;
+    expect(added.style.transition).toContain('opacity');
+    /* 被顶下去的第 3 张拿到回位位移 */
+    const moved = el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="sha-3"]')!;
+    expect(moved.style.transition).toContain('transform');
+    /* 位置没变的第 1 张不参与动画 */
+    const still = el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="sha-1"]')!;
+    expect(still.style.transition).toBe('');
+  });
+
+  it('中间删一张：后面的图滑位补空，不产生 ghost', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.open = true;
+    const base = images(9, true);
+    el.steps = [{ status: 'done', title: '生成幻灯片图片', thumbs: base }];
+    await el.updateComplete;
+
+    el.steps = [{ status: 'done', title: '生成幻灯片图片', thumbs: [...base.slice(0, 1), ...base.slice(2)] }];
+    await el.updateComplete;
+
+    expect(ghosts()).toBe(0);
+    expect(el.querySelectorAll('.think-thumb').length).toBe(8);
+    const moved = el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="sha-3"]')!;
+    expect(moved.style.transition).toContain('transform');
+    const still = el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="sha-1"]')!;
+    expect(still.style.transition).toBe('');
+  });
+
+  it('动画期间被重渲染：不打断过渡，结束后再对齐一次', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.open = true;
+    el.steps = [{ status: 'done', title: '生成幻灯片图片', thumbs: images(10) }];
+    await el.updateComplete;
+
+    clickToggle(el);
+    const wrap = wrapOf(el);
+    expect(wrap.classList.contains('is-animating')).toBe(true);
+    expect(wrap.classList.contains('is-collapsed')).toBe(true);
+
+    /* 模拟应用侧重渲染：组件会再走一次 mount → syncThumbsToggle */
+    thinking().syncThumbsToggle(wrap);
+    expect(wrap.classList.contains('is-animating')).toBe(true);
+    expect(wrap.classList.contains('is-collapsed')).toBe(true);
+    expect((wrap as HTMLElement & { __thumbsSyncPending?: boolean }).__thumbsSyncPending).toBe(true);
+  });
+
+  it('组件把 key 落到 data-thumb-key，缺省不加属性', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.open = true;
+    el.steps = [
+      {
+        status: 'done',
+        title: '生成幻灯片图片',
+        thumbs: [
+          { src: 'a.png', key: 'sha-a' },
+          { src: 'b.png' },
+          { src: 'c.png' },
+          { src: 'd.png' },
+          { status: 'fail' },
+          { status: 'run', done: 1, total: 8 },
+        ],
+      },
+    ];
+    await el.updateComplete;
+
+    expect(el.querySelector('.think-thumb[data-thumb-key="sha-a"]')).not.toBeNull();
+    const plain = Array.from(el.querySelectorAll<HTMLElement>('.think-thumb[aria-label="缩略图"]')).find(
+      (node) => !node.hasAttribute('data-thumb-key'),
+    )!;
+    expect(plain.hasAttribute('data-thumb-key')).toBe(false);
+    expect(el.querySelector('.think-thumb.is-failed')?.getAttribute('data-thumb-key')).toBe('fail');
+    expect(el.querySelector('.think-progress-only-collapsed')?.getAttribute('data-thumb-key')).toBe(
+      'progress-collapsed',
+    );
+    expect(el.querySelector('.think-progress-only-expanded')?.getAttribute('data-thumb-key')).toBe(
+      'progress-expanded',
+    );
+  });
+});

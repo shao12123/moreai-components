@@ -149,8 +149,10 @@ describe('mai-thinking', () => {
     await el.updateComplete;
 
     expect(el.steps[0].thumbs?.length).toBe(3);
+    /* 首行：图片 + 失败格 + 生成中格（收起态那份） */
     expect(el.querySelectorAll('.think-thumbs-head .think-thumb').length).toBe(3);
-    expect(el.querySelector('.think-thumbs-extra')).toBeNull();
+    /* 生成中格即使没有多余图片也要进展开区，否则展开态会少掉一格 */
+    expect(el.querySelectorAll('.think-thumbs-extra .think-thumb.is-progress').length).toBe(1);
     expect(el.querySelector('.think-thumbs-toggle')).toBeNull();
   });
 

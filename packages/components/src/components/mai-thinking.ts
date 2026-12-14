@@ -7,7 +7,17 @@ import './mai-icon';
 export type ThinkPhase = 'waiting' | 'running' | 'done';
 export type ThinkStepStatus = 'done' | 'run' | 'fail';
 
-export type ThinkThumbImage = { src: string; name?: string };
+export type ThinkThumbImage = {
+  src: string;
+  name?: string;
+  /**
+   * 图片身份：同一张图在跨渲染时保持同一个值，缩略图开合 / 插删的配对靠它。
+   * 有 `key` 用它配对；缺省退回「wrap 内 DOM 顺序下标」——不传也不会把相邻图错配，
+   * 但中间插删图时新图只能按位置淡入，老图不会跟着原图滑位。
+   * 建议用内容指纹（如 sha256）或稳定的资源路径；同一组 `thumbs` 内需唯一。
+   */
+  key?: string;
+};
 export type ThinkThumbFailed = { status: 'fail' };
 export type ThinkThumbRunning = { status: 'run'; done?: number; total?: number; label?: string };
 
@@ -51,7 +61,11 @@ const FAIL_ICON = html`<svg
   />
 </svg>`;
 
-const FAIL_THUMB = html`<span class="think-thumb is-failed" role="img" aria-label="图片生成失败"
+const FAIL_THUMB = html`<span
+  class="think-thumb is-failed"
+  role="img"
+  aria-label="图片生成失败"
+  data-thumb-key="fail"
   >${FAIL_ICON}</span
 >`;
 
@@ -101,6 +115,7 @@ function parseThumbs(value: unknown): ThinkThumb[] {
     if (typeof row.src === 'string' && row.src) {
       const thumb: ThinkThumbImage = { src: row.src };
       if (typeof row.name === 'string' && row.name) thumb.name = row.name;
+      if (typeof row.key === 'string' && row.key) thumb.key = row.key;
       thumbs.push(thumb);
     }
   }
@@ -137,7 +152,11 @@ function parseSteps(value: string | null): ThinkStep[] {
 
 function renderThumb(thumb: ThinkThumb): TemplateResult | typeof nothing {
   if ('status' in thumb) return thumb.status === 'fail' ? FAIL_THUMB : nothing;
-  return html`<button type="button" class="think-thumb" aria-label=${thumb.name || '缩略图'}
+  return html`<button
+    type="button"
+    class="think-thumb"
+    aria-label=${thumb.name || '缩略图'}
+    data-thumb-key=${thumb.key ?? nothing}
     ><img src=${thumb.src} alt=""
   /></button>`;
 }
@@ -150,6 +169,7 @@ function renderProgressThumb(thumb: ThinkThumb, slot: 'collapsed' | 'expanded'):
   return html`<span
     class="think-thumb is-progress ${slotClass}"
     data-aurora
+    data-thumb-key=${`progress-${slot}`}
     aria-hidden="true"
     ><canvas width="72" height="72"></canvas><i class="think-aurora-gr"></i
     ><span class="think-aurora-copy"
@@ -168,8 +188,9 @@ function renderProgressThumb(thumb: ThinkThumb, slot: 'collapsed' | 'expanded'):
  * <mai-thinking phase="running" open clock="思考中 12秒" stage="生成大纲" steps='[...]'></mai-thinking>
  * <mai-thinking phase="done" open clock="已完成 用时1分34秒" steps='[...]'></mai-thinking>
  *
- * 步骤的 `thumbs` 由组件渲染：图片 `{src,name?}`、失败格 `{status:'fail'}`、
+ * 步骤的 `thumbs` 由组件渲染：图片 `{src,name?,key?}`、失败格 `{status:'fail'}`、
  * 生成中格 `{status:'run',done,total}`（也接受图片字符串简写）。
+ * 图片的 `key` 是跨渲染的图片身份（缺省退回 DOM 顺序下标），开合与插删靠它配对。
  * 收起时首行合计 4 格（含生成中格），其余进展开区；行数 ≥ 2 才出现展开/收起。
  * 步骤态 / 展开箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao` / `you`。
  * 点头部派发可取消的 `OpenChange`（`detail.open` 为下一态）。未取消时自己翻转 `open`；
@@ -245,7 +266,10 @@ export class MaiThinking extends MaiElement {
     const headStills = Math.max(0, THUMB_HEAD_COUNT - runs.length);
     const head = stills.slice(0, headStills);
     const extra = stills.slice(headStills);
+    /* 有没有第二行决定「展开 / 收起」按钮；生成中格即使没有多余图片也要放进展开区，
+       否则展开态会少掉那一格（3 图 + 生成中格时正好是这种情况）。 */
     const hasMore = extra.length > 0;
+    const hasMoreArea = hasMore || runs.length > 0;
 
     return html`
       <div class="think-thumbs-wrap" data-thumbs-wrap>
@@ -255,7 +279,7 @@ export class MaiThinking extends MaiElement {
               ${head.map((thumb) => renderThumb(thumb))}
               ${runs.map((thumb) => renderProgressThumb(thumb, 'collapsed'))}
             </div>
-            ${hasMore
+            ${hasMoreArea
               ? html`<div class="think-thumbs-more" aria-hidden="false">
                   <div class="think-thumbs-clip">
                     <div class="think-thumbs-extra">
