@@ -37,6 +37,12 @@
 
   function syncThumbsToggle(wrap) {
     if (!wrap) return;
+    /* 动画进行中只记一笔，等 transitionend / 兜底结束再对齐；
+       否则这里 remove 掉 is-animating 会打断折叠过渡。 */
+    if (wrap.classList.contains("is-animating")) {
+      wrap.__thumbsSyncPending = true;
+      return;
+    }
     var btn = wrap.querySelector("[data-thumbs-toggle]");
     if (!btn) return;
     var wasCollapsed = wrap.classList.contains("is-collapsed");
@@ -56,10 +62,18 @@
     if (more) more.setAttribute("aria-hidden", collapsed ? "true" : "false");
   }
 
-  function thumbsFadeKey(el) {
-    if (el.classList.contains("is-progress")) return "progress";
-    if (el.classList.contains("is-failed")) return "fail";
-    return "i-" + (el.getAttribute("aria-label") || el.dataset.thumbIndex || "");
+  /* 配对键：优先用组件给的 data-thumb-key（图片身份 / 进度格槽位 / 失败格），
+     缺省退回「wrap 内 DOM 顺序下标」。重名时按出现次序加后缀，
+     绝不互相覆盖——覆盖会把所有格子错配到同一个位置，开合时冒出别张图。 */
+  function collectThumbs(wrap) {
+    var list = [];
+    var seen = {};
+    wrap.querySelectorAll(".think-thumb").forEach(function (el) {
+      var base = el.dataset.thumbKey || "#" + list.length;
+      var n = (seen[base] = (seen[base] || 0) + 1);
+      list.push({ el: el, key: n > 1 ? base + "~" + n : base });
+    });
+    return list;
   }
 
   function flushThumbsFade(wrap) {
@@ -74,11 +88,11 @@
   function captureThumbsRects(wrap) {
     flushThumbsFade(wrap);
     var map = {};
-    wrap.querySelectorAll(".think-thumb").forEach(function (el) {
-      if (!isThumbVisible(el)) return;
-      var r = el.getBoundingClientRect();
+    collectThumbs(wrap).forEach(function (item) {
+      if (!isThumbVisible(item.el)) return;
+      var r = item.el.getBoundingClientRect();
       if (r.width < 1 && r.height < 1) return;
-      map[thumbsFadeKey(el)] = { left: r.left, top: r.top };
+      map[item.key] = { left: r.left, top: r.top };
     });
     return map;
   }
@@ -111,9 +125,10 @@
 
   function playThumbsFade(wrap, firstMap) {
     if (reduced || !firstMap) return;
-    wrap.querySelectorAll(".think-thumb").forEach(function (el) {
+    collectThumbs(wrap).forEach(function (item) {
+      var el = item.el;
       if (!isThumbVisible(el)) return;
-      var first = firstMap[thumbsFadeKey(el)];
+      var first = firstMap[item.key];
       if (!first) return;
       var last = el.getBoundingClientRect();
       if (last.width < 1 && last.height < 1) return;
@@ -133,6 +148,69 @@
         el.classList.remove("is-fading");
       }, THUMBS_FADE_MS + 40);
     });
+  }
+
+  /* —— 插删缩略图：新图淡入、老图按身份滑位。
+     用相对 wrap 的坐标，父级重排把整块一起挪动时不会误触发。 —— */
+  function thumbsRelRects(wrap) {
+    var base = wrap.getBoundingClientRect();
+    var map = {};
+    collectThumbs(wrap).forEach(function (item) {
+      if (!isThumbVisible(item.el)) return;
+      var r = item.el.getBoundingClientRect();
+      if (r.width < 1 && r.height < 1) return;
+      map[item.key] = { left: r.left - base.left, top: r.top - base.top };
+    });
+    return map;
+  }
+
+  function playThumbsLayoutChange(wrap) {
+    if (reduced || wrap.classList.contains("is-animating")) return;
+    var next = thumbsRelRects(wrap);
+    var prev = wrap.__thumbRelRects;
+    wrap.__thumbRelRects = next;
+    if (!prev) return;
+    collectThumbs(wrap).forEach(function (item) {
+      var el = item.el;
+      if (!isThumbVisible(el)) return;
+      var last = next[item.key];
+      if (!last) return;
+      var first = prev[item.key];
+      if (!first) {
+        el.style.transition = "none";
+        el.style.opacity = "0";
+        void el.offsetWidth;
+        el.style.transition = "opacity " + THUMBS_FADE_MS + "ms ease";
+        el.style.opacity = "1";
+        setTimeout(function () {
+          el.style.transition = "";
+          el.style.opacity = "";
+        }, THUMBS_FADE_MS + 40);
+        return;
+      }
+      var dx = first.left - last.left;
+      var dy = first.top - last.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      el.style.transition = "none";
+      el.style.transform = "translate(" + dx + "px," + dy + "px)";
+      void el.offsetWidth;
+      el.style.transition = "transform " + THUMBS_MOTION_MS + "ms cubic-bezier(.22,.68,.32,1)";
+      el.style.transform = "";
+      setTimeout(function () {
+        el.style.transition = "";
+        el.style.transform = "";
+      }, THUMBS_MOTION_MS + 40);
+    });
+  }
+
+  function endThumbsAnim(wrap) {
+    wrap.classList.remove("is-animating");
+    if (wrap.__thumbsSyncPending) {
+      wrap.__thumbsSyncPending = false;
+      syncThumbsToggle(wrap);
+    }
+    /* 稳态记一次位置，供之后的插删滑位比对 */
+    wrap.__thumbRelRects = thumbsRelRects(wrap);
   }
 
   function armHeightEnd(more, onDone) {
@@ -164,11 +242,13 @@
     var label = btn.querySelector(".think-thumbs-toggle-label");
     if (label) label.textContent = willExpand ? "收起" : "展开";
     if (more) more.setAttribute("aria-hidden", willExpand ? "false" : "true");
+    /* 开合期间的位置由 playThumbsFade 负责；清掉插删用的基线，免得结束那一下再滑一次 */
+    wrap.__thumbRelRects = null;
 
     if (reduced) {
       wrap.classList.add("is-animating");
       wrap.classList.toggle("is-collapsed", !willExpand);
-      wrap.classList.remove("is-animating");
+      endThumbsAnim(wrap);
       mountThinkAurora();
       return;
     }
@@ -182,7 +262,7 @@
           playThumbsFade(wrap, beforeHeight);
           armHeightEnd(more, function () {
             var beforeMerge = captureThumbsRects(wrap);
-            wrap.classList.remove("is-animating");
+            endThumbsAnim(wrap);
             playThumbsFade(wrap, beforeMerge);
           });
           mountThinkAurora();
@@ -197,7 +277,7 @@
     wrap.classList.add("is-collapsed");
     playThumbsFade(wrap, beforeCollapse);
     armHeightEnd(more, function () {
-      wrap.classList.remove("is-animating");
+      endThumbsAnim(wrap);
     });
     mountThinkAurora();
   }
@@ -438,7 +518,11 @@
     if (!root) return null;
     bindToggle(root);
     root.querySelectorAll("[data-thumbs-toggle]").forEach(bindThumbs);
-    root.querySelectorAll("[data-thumbs-wrap]").forEach(syncThumbsToggle);
+    root.querySelectorAll("[data-thumbs-wrap]").forEach(function (wrap) {
+      syncThumbsToggle(wrap);
+      /* 组件每次重渲染都会走 mount：这里补插删的淡入 / 滑位 */
+      playThumbsLayoutChange(wrap);
+    });
     mountThinkAurora();
     return root;
   }
@@ -451,7 +535,11 @@
 
   function syncAllThumbs(scope) {
     var root = scope && scope.querySelectorAll ? scope : document;
-    root.querySelectorAll("[data-thumbs-wrap]").forEach(syncThumbsToggle);
+    root.querySelectorAll("[data-thumbs-wrap]").forEach(function (wrap) {
+      syncThumbsToggle(wrap);
+      /* 窗口尺寸变化只重算，不滑位 */
+      wrap.__thumbRelRects = thumbsRelRects(wrap);
+    });
     mountThinkAurora();
   }
 
