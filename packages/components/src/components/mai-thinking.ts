@@ -376,7 +376,12 @@ declare global {
   }
 }
 
-type MaiThinkingAttributes = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
+/**
+ * `mai-thinking` 在 React / JSX 里的属性类型。包的 d.ts 已自带 `declare module 'react'`，
+ * 平铺 node_modules 的消费方不用再声明；pnpm 这类每个包带独立 React 类型的环境，
+ * 页面侧用这一个导出补一次 `IntrinsicElements` 即可，公用的只有这份类型。
+ */
+export type MaiThinkingAttributes = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
   phase?: ThinkPhase;
   open?: boolean;
   clock?: string;
