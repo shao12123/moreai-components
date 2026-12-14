@@ -36,9 +36,9 @@ const PHASES = new Set<ThinkPhase>(['waiting', 'running', 'done']);
 /** 收起时首行露出的格子数量（含行末的生成中格）。 */
 const THUMB_HEAD_COUNT = 4;
 
-/** 展开箭头 / 步骤态：统一走 mai-icon（iconfont） */
-const CHEV = html`<span class="think-chev-box"
-  ><mai-icon class="think-chev" name="you" size="sm"></mai-icon
+/** 开合箭头：收起态（可展开）用 `zhankai1`，展开态用 `shouqi1`。 */
+const CHEV = (open: boolean) => html`<span class="think-chev-box"
+  ><mai-icon class="think-chev" name=${open ? 'shouqi1' : 'zhankai1'} size="sm"></mai-icon
 ></span>`;
 
 const STEP_ICO = html`<i class="think-step-ico" aria-hidden="true"
@@ -192,7 +192,7 @@ function renderProgressThumb(thumb: ThinkThumb, slot: 'collapsed' | 'expanded'):
  * 生成中格 `{status:'run',done,total}`（也接受图片字符串简写）。
  * 图片的 `key` 是跨渲染的图片身份（缺省退回 DOM 顺序下标），开合与插删靠它配对。
  * 收起时首行合计 4 格（含生成中格），其余进展开区；行数 ≥ 2 才出现展开/收起。
- * 步骤态 / 展开箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao` / `you`。
+ * 步骤态 / 开合箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao`；收起态 `zhankai1`，展开态 `shouqi1`。
  * 点头部派发可取消的 `OpenChange`（`detail.open` 为下一态）。未取消时自己翻转 `open`；
  * `preventDefault()` 后不改 `open`，由外部写回。
  * 缩略图展开 / aurora 需页面另挂 `js/thinking.js`。
@@ -347,7 +347,7 @@ export class MaiThinking extends MaiElement {
           aria-expanded=${this.open ? 'true' : 'false'}
           @click=${this.#toggle}
         >
-          <span class="think-stage-title think-shine-ink">${this.stage || '思考中'}</span>${CHEV}
+          <span class="think-stage-title think-shine-ink">${this.stage || '思考中'}</span>${CHEV(this.open)}
         </button>
       `;
     }
@@ -358,7 +358,7 @@ export class MaiThinking extends MaiElement {
         aria-expanded=${this.open ? 'true' : 'false'}
         @click=${this.#toggle}
       >
-        <span class="think-clock">${this.clock || '已完成'}</span>${CHEV}
+        <span class="think-clock">${this.clock || '已完成'}</span>${CHEV(this.open)}
       </button>
     `;
   }
