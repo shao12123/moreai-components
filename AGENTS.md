@@ -41,6 +41,12 @@ pnpm test
 
 展示页依赖 `packages/components/dist/`。没构建过，自定义元素不会注册，样式也不会上来。
 
+## 发布（npm）
+
+- 发布 `@moreai-carry/ui`、`@moreai-carry/tokens` 前必须拿到人的明确授权，**代理不得自行发布**：不 `npm publish`、不改版本号后顺手发布、不推 `ui-v*` 之类的版本标签、不手动触发发布工作流。
+- 授权前只做这些：改代码、`pnpm build`、`pnpm test`，然后在交付里写清准备发布的包名、目标版本、改动摘要和需要人工确认的点。
+- 发布由人执行；`npm publish --dry-run` 这类不产生发布副作用的校验可以先跑。应用侧要用的新能力，先等人发布再切依赖。
+
 ## 展示页
 
 顶栏「组件」进画廊；预览落点是 `library/<name>.html`（也可从概览 `library/index.html` 进）。每个组件一页，至少这四段，顺序固定：
