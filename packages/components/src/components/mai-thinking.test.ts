@@ -45,11 +45,36 @@ describe('mai-thinking', () => {
     expect(el.querySelector('.think-step[data-s="run"] .think-step-t')?.classList.contains('think-shine-ink')).toBe(
       true,
     );
-    expect(el.querySelector('.think-chev-box mai-icon')?.getAttribute('name')).toBe('you');
+    expect(el.querySelector('.think-chev-box mai-icon')?.getAttribute('name')).toBe('shouqi1');
     expect(el.querySelector('.think-step[data-s="done"] .is-done mai-icon')?.getAttribute('name')).toBe(
       'xiaoyan-xiao',
     );
     expect(el.querySelector('.think-step[data-s="run"] .is-run mai-icon')?.getAttribute('name')).toBe('jiazai');
+  });
+
+  it('开合箭头：收起态 zhankai1，展开态 shouqi1', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.steps = [{ status: 'done', title: '起草回答' }];
+    await el.updateComplete;
+    const doneArrow = () =>
+      el.querySelector('.think-done-head .think-chev-box mai-icon')?.getAttribute('name');
+    expect(doneArrow()).toBe('zhankai1');
+    el.querySelector<HTMLButtonElement>('.think-done-head')?.click();
+    await el.updateComplete;
+    expect(el.open).toBe(true);
+    expect(doneArrow()).toBe('shouqi1');
+
+    el.phase = 'running';
+    el.open = false;
+    await el.updateComplete;
+    const stageArrow = () =>
+      el.querySelector('.think-stage-head .think-chev-box mai-icon')?.getAttribute('name');
+    expect(stageArrow()).toBe('zhankai1');
+    el.querySelector<HTMLButtonElement>('.think-stage-head')?.click();
+    await el.updateComplete;
+    expect(el.open).toBe(true);
+    expect(stageArrow()).toBe('shouqi1');
   });
 
   it('完成态点头切换 open', async () => {
