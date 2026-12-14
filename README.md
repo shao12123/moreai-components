@@ -40,13 +40,14 @@ pnpm test
 
 ### 用 GitHub Actions 发 npm
 
-工作流：[`.github/workflows/publish-npm.yml`](.github/workflows/publish-npm.yml)。
+工作流：[`.github/workflows/publish-npm.yml`](.github/workflows/publish-npm.yml)。有仓库 write 的同事打 tag / 手动跑 Actions 即可，不必有 npm 发布权。
 
-1. **Trusted Publisher（推荐）**：在两个包的 Access 页各加一条  
+1. **Trusted Publisher（推荐，必配）**：两个包 Access 页各加 GitHub Actions  
    - https://www.npmjs.com/package/@moreai-carry/tokens/access  
    - https://www.npmjs.com/package/@moreai-carry/ui/access  
-   - GitHub user：`shao12123` · Repository：`moreai-components` · Workflow：`publish-npm.yml`  
-2. **或** 仓库 Settings → Secrets → `NPM_TOKEN`（可 publish 的 Granular / Automation token）  
+   - user：`shao12123` · repo：`moreai-components` · workflow：`publish-npm.yml`  
+   - 新建后 2 天内要成功发一次，否则配置过期  
+2. **可选兜底**：仓库 Secret `NPM_TOKEN`  
 3. 先改 `packages/*/package.json` 的 `version` 并推送，再：  
    - Actions → **Publish npm** → Run workflow，或  
    - 打 tag：`tokens-v0.1.2` / `ui-v0.1.2` / `v0.1.2`（两个都发）

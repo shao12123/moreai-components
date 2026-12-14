@@ -7,15 +7,16 @@
 #       ui-v0.1.2     → 只发 ui
 #       v0.1.2        → 两个都发（各用各自 package.json 版本）
 #
-# 鉴权（二选一，优先 Trusted Publishing）：
-#   1) npm 包设置里配 Trusted Publisher（推荐，无需长期 token）
-#        GitHub user/org: shao12123
-#        Repository:      moreai-components
-#        Workflow:        publish-npm.yml
-#      两个包都要各配一次：
-#        https://www.npmjs.com/package/@moreai-carry/tokens/access
-#        https://www.npmjs.com/package/@moreai-carry/ui/access
-#   2) 或在仓库 Secrets 加 NPM_TOKEN（Granular / Automation，可 publish）
+# 鉴权（优先 Trusted Publishing，同事打 tag 不依赖个人 npm 权限）：
+#   1) 两个包 Access → Trusted Publisher → GitHub Actions，字段必须完全一致：
+#        Organization or user: shao12123
+#        Repository:           moreai-components
+#        Workflow filename:    publish-npm.yml
+#        Allowed actions:      勾选允许 npm publish（若有选项）
+#      https://www.npmjs.com/package/@moreai-carry/tokens/access
+#      https://www.npmjs.com/package/@moreai-carry/ui/access
+#      新建后须在 2 天内完成一次成功 publish，否则配置过期。
+#   2) 可选兜底：仓库 Secret NPM_TOKEN（Granular，可 publish）
 #
 # 发布前先在本地改好 packages/*/package.json 的 version 并推送，再打 tag / 手动跑。
 
@@ -112,6 +113,27 @@ jobs:
           echo "ui=$UI" >> "$GITHUB_OUTPUT"
           echo "dry_run=${{ github.event.inputs.dry_run || 'false' }}" >> "$GITHUB_OUTPUT"
           echo "Publish tokens=$TOKENS ui=$UI dry_run=${{ github.event.inputs.dry_run || 'false' }}"
+
+      - name: Check npm auth
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          # Trusted Publishing (OIDC) 不依赖 NPM_TOKEN；若未配置且 Secret 为空会 ENEEDAUTH。
+          if [[ -z "${NODE_AUTH_TOKEN:-}" ]]; then
+            echo "::warning::NPM_TOKEN secret is empty. Publish will rely on npm Trusted Publisher (OIDC)."
+            echo "If that is not configured either, add repo Secret NPM_TOKEN or Trusted Publisher:"
+            echo "  https://github.com/shao12123/moreai-components/settings/secrets/actions"
+            echo "  https://www.npmjs.com/package/@moreai-carry/ui/access"
+            echo "  https://www.npmjs.com/package/@moreai-carry/tokens/access"
+          else
+            echo "NPM_TOKEN secret is present."
+          fi
+          # 确保子目录 publish 也能读到 registry auth（setup-node 写在仓库根 .npmrc）
+          if [[ -n "${NODE_AUTH_TOKEN:-}" ]]; then
+            printf '%s\n' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > .npmrc
+            printf '%s\n' 'registry=https://registry.npmjs.org/' >> .npmrc
+          fi
 
       - name: Publish @moreai-carry/tokens
         if: steps.targets.outputs.tokens == '1'
