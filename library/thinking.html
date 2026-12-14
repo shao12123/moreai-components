@@ -124,7 +124,6 @@
                   <button type="button" class="btn btn-primary btn-sm" data-thumb-insert>中间插入一页</button>
                   <button type="button" class="btn btn-outline btn-sm" data-thumb-remove>删除中间一页</button>
                   <button type="button" class="btn btn-outline btn-sm" data-thumb-reset>重置</button>
-                  <span class="lib-note" data-thumb-count aria-live="polite">共 10 页</span>
                 </div>
                 <mai-thinking
                   phase="done"
@@ -215,7 +214,6 @@
       var insertBtn = document.querySelector("[data-thumb-insert]");
       var removeBtn = document.querySelector("[data-thumb-remove]");
       var resetBtn = document.querySelector("[data-thumb-reset]");
-      var countEl = document.querySelector("[data-thumb-count]");
       var STEP = 2; /* 「生成幻灯片图片」那一步 */
       var NEW_SLOT = 4; /* 第 4 张之后，即第 5 格 */
       var insertSeq = 0;
@@ -240,12 +238,10 @@
           };
         });
         think.steps = steps;
-        if (countEl) countEl.textContent = "共 " + thumbs.length + " 页";
       }
 
       var initial = currentThumbs().map(cloneThumb);
       if (!initial.length) return;
-      if (countEl) countEl.textContent = "共 " + initial.length + " 页";
 
       if (insertBtn) {
         insertBtn.addEventListener("click", function () {
