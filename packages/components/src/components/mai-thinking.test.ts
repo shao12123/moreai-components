@@ -100,7 +100,7 @@ describe('mai-thinking', () => {
     expect(el.querySelector('.think.paper-think')?.classList.contains('open')).toBe(false);
   });
 
-  it('步骤 thumbs：首行 3 张 + 进度，其余进展开区', async () => {
+  it('步骤 thumbs：首行 4 张 + 进度，其余进展开区', async () => {
     const el = make();
     el.phase = 'done';
     el.open = true;
@@ -122,8 +122,8 @@ describe('mai-thinking', () => {
     await el.updateComplete;
 
     expect(el.querySelectorAll('.think-thumbs-wrap').length).toBe(1);
-    expect(el.querySelectorAll('.think-thumbs-head .think-thumb').length).toBe(4);
-    expect(el.querySelectorAll('.think-thumbs-extra .think-thumb').length).toBe(3);
+    expect(el.querySelectorAll('.think-thumbs-head .think-thumb').length).toBe(5);
+    expect(el.querySelectorAll('.think-thumbs-extra .think-thumb').length).toBe(2);
     expect(el.querySelectorAll('.think-progress-only-collapsed').length).toBe(1);
     expect(el.querySelectorAll('.think-progress-only-expanded').length).toBe(1);
     expect(el.querySelector('.think-thumb.is-progress b')?.textContent).toBe('2/10');

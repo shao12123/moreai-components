@@ -24,7 +24,7 @@ export type ThinkStep = {
 const PHASES = new Set<ThinkPhase>(['waiting', 'running', 'done']);
 
 /** 收起时首行露出的缩略图数量（生成中格另算在行末）。 */
-const THUMB_HEAD_COUNT = 3;
+const THUMB_HEAD_COUNT = 4;
 
 /** 展开箭头 / 步骤态：统一走 mai-icon（iconfont） */
 const CHEV = html`<span class="think-chev-box"
@@ -170,7 +170,7 @@ function renderProgressThumb(thumb: ThinkThumb, slot: 'collapsed' | 'expanded'):
  *
  * 步骤的 `thumbs` 由组件渲染：图片 `{src,name?}`、失败格 `{status:'fail'}`、
  * 生成中格 `{status:'run',done,total}`（也接受图片字符串简写）。
- * 收起时首行 3 张 + 进度格，其余进展开区；行数 ≥ 2 才出现展开/收起。
+ * 收起时首行 4 张 + 进度格，其余进展开区；行数 ≥ 2 才出现展开/收起。
  * 步骤态 / 展开箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao` / `you`。
  * 点头部派发可取消的 `OpenChange`（`detail.open` 为下一态）。未取消时自己翻转 `open`；
  * `preventDefault()` 后不改 `open`，由外部写回。
