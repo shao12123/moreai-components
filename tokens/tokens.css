@@ -590,6 +590,24 @@ html.theme-dark,
   --composer-send-fill: linear-gradient(180deg, var(--composer-send-from) 0%, var(--composer-send-to) 100%);
   --composer-send-rim: linear-gradient(180deg, var(--color-brand-6) 0%, rgb(132 172 251 / 0%) 100%);
   --composer-send-hover-overlay: color-mix(in srgb, var(--color-brand-1) 50%, transparent);
+  /* 助理首页 composer 外壳（Figma ∩ AssistantPptLanding） */
+  --composer-home-shell-border: rgb(16 24 40 / 5%);
+  --composer-home-shell-bg: rgb(10 89 247 / 4%);
+  --composer-home-shell-shadow: 0 10px 10px rgb(40 80 160 / 4%), 0 2px 8px rgb(16 24 40 / 4%);
+  --composer-home-mode-fg: rgb(0 0 0 / 60%);
+  --composer-home-mode-fg-hover: rgb(0 0 0 / 90%);
+  --composer-home-mode-on-bg: #fff;
+  --composer-home-mode-on-shadow: 0 1px 1.5px rgb(0 26 72 / 12%);
+  --composer-home-panel-bg: #fff;
+  --composer-home-field-fg: #111;
+  --composer-home-placeholder: rgb(0 0 0 / 30%);
+  --composer-home-icon-hover: rgb(0 0 0 / 6%);
+  --composer-home-credits-border: #ffe7f2;
+  --composer-home-credits-bg: linear-gradient(to bottom, #fff, #fef4ff);
+  --composer-home-upgrade: linear-gradient(to right, #ff3b34, #fb5bae);
+  --composer-home-suggest-fg: rgb(0 34 83 / 60%);
+  --composer-home-suggest-hover: #073fa8;
+  --composer-home-menu-border: rgb(16 24 40 / 6%);
 }
 
 
@@ -633,6 +651,22 @@ html.theme-dark,
   --chat-send-hover: var(--color-gray-4);
   --chat-send-disabled: var(--color-gray-9);
   --chat-send-foreground: var(--background);
+  --composer-home-shell-border: rgb(255 255 255 / 10%);
+  --composer-home-shell-bg: rgb(255 255 255 / 5%);
+  --composer-home-shell-shadow: none;
+  --composer-home-mode-fg: rgb(255 255 255 / 60%);
+  --composer-home-mode-fg-hover: #fff;
+  --composer-home-mode-on-bg: var(--color-gray-11);
+  --composer-home-mode-on-shadow: 0 1px 1.5px rgb(0 0 0 / 55%);
+  --composer-home-panel-bg: var(--background);
+  --composer-home-field-fg: #fff;
+  --composer-home-placeholder: rgb(255 255 255 / 35%);
+  --composer-home-icon-hover: rgb(255 255 255 / 8%);
+  --composer-home-credits-border: rgb(255 231 242 / 40%);
+  --composer-home-credits-bg: linear-gradient(to bottom, var(--card), color-mix(in srgb, #fb5bae 12%, var(--card)));
+  --composer-home-suggest-fg: rgb(255 255 255 / 55%);
+  --composer-home-suggest-hover: var(--brand-color, var(--color-brand-1));
+  --composer-home-menu-border: rgb(255 255 255 / 10%);
 }
 
 /* 市场复用 Chat 中性底色；文字与背景混成实色，保留暗色对比度。 */
@@ -702,6 +736,44 @@ html.theme-dark,
   /* 个人专家库按用户要求使用白色内容底，保留内侧柔光。 */
   --market-expert-library-surface: var(--background);
   --market-expert-library-inset: inset 0 0 50px rgb(255 255 255 / 30%);
+
+  /* PPT AI Landing Pricing（Figma / landing-tokens --pl-pricing-*） */
+  --pricing-scrim: rgb(8 18 40 / 58%);
+  --pricing-modal-surface: #f8fafe;
+  --pricing-modal-title: #0a1f44;
+  --pricing-ink: #152238;
+  --pricing-muted: #64748b;
+  --pricing-divider: #e3eaf4;
+  --pricing-card-border: #e3eaf4;
+  --pricing-card-surface: var(--color-white-1);
+  --pricing-card-shadow: 0 1px 2px rgb(21 34 56 / 4%);
+  --pricing-credits-bg: rgb(0 0 0 / 3%);
+  --pricing-credits-amount: rgb(0 0 0 / 95%);
+  --pricing-toggle-track: #e6edfd;
+  --pricing-toggle-thumb: var(--color-white-1);
+  --pricing-toggle-thumb-shadow: 0 2px 4px rgb(46 119 255 / 15%);
+  --pricing-toggle-muted: #4e4a4a;
+  --pricing-toggle-active: #0d182b;
+  --pricing-save: #3b6dff;
+  --pricing-accent: #2e77ff;
+  --pricing-accent-border: #3988f5;
+  --pricing-check-bg: #e7f1ff;
+  --pricing-check-stroke: #0a59f7;
+  --pricing-off-badge: rgb(46 119 255 / 10%);
+  --pricing-pro-badge-bg: #0d182b;
+  --pricing-pro-badge-fg: var(--color-white-1);
+  --pricing-cta-primary-from: #4a85ff;
+  --pricing-cta-primary-to: #3370ff;
+  --pricing-cta-primary-border: #84acfb;
+  --pricing-cta-pro-bg: #0d182b;
+  --pricing-cta-muted-bg: #f1f5f9;
+  --pricing-cta-muted-fg: #94a3b8;
+  --pricing-close-bg: #f1f5f9;
+  --pricing-standard-shadow: 0 1px 2px rgb(21 34 56 / 4%), 0 28px 60px -24px rgb(36 99 217 / 32%);
+  --pricing-standard-gradient:
+    linear-gradient(123deg, rgb(93 220 255 / 16%) 2%, rgb(93 220 255 / 0%) 41%),
+    linear-gradient(90deg, var(--pricing-card-surface) 0%, var(--pricing-card-surface) 100%);
+  --pricing-modal-shadow: 0 32px 80px rgb(15 23 42 / 28%);
 }
 
 html.dark,
@@ -754,6 +826,41 @@ html.theme-dark,
   --market-expert-detail-icon-border: var(--border);
   --market-expert-library-surface: var(--background);
   --market-expert-library-inset: none;
+
+  --pricing-scrim: rgb(2 6 18 / 72%);
+  --pricing-modal-surface: var(--color-gray-13);
+  --pricing-modal-title: var(--foreground);
+  --pricing-ink: var(--foreground);
+  --pricing-muted: var(--muted-foreground);
+  --pricing-divider: var(--border);
+  --pricing-card-border: var(--border);
+  --pricing-card-surface: var(--color-gray-12);
+  --pricing-card-shadow: none;
+  --pricing-credits-bg: rgb(255 255 255 / 6%);
+  --pricing-credits-amount: var(--foreground);
+  --pricing-toggle-track: var(--muted);
+  --pricing-toggle-thumb: var(--color-gray-11);
+  --pricing-toggle-thumb-shadow: none;
+  --pricing-toggle-muted: var(--muted-foreground);
+  --pricing-toggle-active: var(--foreground);
+  --pricing-save: var(--color-brand-1);
+  --pricing-accent: var(--color-brand-1);
+  --pricing-accent-border: var(--color-brand-1);
+  --pricing-check-bg: color-mix(in srgb, var(--color-brand-1) 18%, transparent);
+  --pricing-check-stroke: var(--color-brand-1);
+  --pricing-off-badge: color-mix(in srgb, var(--color-brand-1) 16%, transparent);
+  --pricing-pro-badge-bg: var(--foreground);
+  --pricing-pro-badge-fg: var(--background);
+  --pricing-cta-primary-from: var(--color-brand-1);
+  --pricing-cta-primary-to: var(--brand-color);
+  --pricing-cta-primary-border: var(--color-brand-1);
+  --pricing-cta-pro-bg: var(--foreground);
+  --pricing-cta-muted-bg: var(--muted);
+  --pricing-cta-muted-fg: var(--muted-foreground);
+  --pricing-close-bg: var(--muted);
+  --pricing-standard-shadow: none;
+  --pricing-standard-gradient: var(--pricing-card-surface);
+  --pricing-modal-shadow: var(--shadow-3);
 }
 
 /* ========================================

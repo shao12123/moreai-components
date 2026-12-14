@@ -3,9 +3,9 @@
 ## 取码
 
 - 仓库：https://github.com/shao12123/moreai-components
-- 样式：`css/base.css`（`.card`、`.card-pad`）
-- Showcase：`catalog/foundations.html#card`
-- 预览：https://shao12123.github.io/moreai-components/catalog/foundations.html#card
+- Web Component：`mai-card`（默认 `padded`）
+- Showcase：`library/card.html`
+- 预览：https://shao12123.github.io/moreai-components/library/card.html
 
 ## 落点
 
@@ -17,6 +17,7 @@
 
 ## 硬约束
 
-1. 最多两层卡片；禁止卡片套卡片再套卡片。
+1. 用 `mai-card`，最多两层；禁止卡片套卡片再套卡片。
 2. 一张卡上不要放两个主按钮。
 3. 颜色只写 `var(--…)`。
+4. 不要在 `mai-card` 上扩市场/灵感专用变体。

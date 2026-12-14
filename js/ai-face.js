@@ -175,6 +175,13 @@
         });
       }
 
+      /* scheme=2 身体自带眼睛，眨眼层默认隐藏：idle 跟指针改挪整颗 .ai-face-rig */
+      var rig = el.querySelector(".ai-face-rig");
+      if (rig && state === "idle" && !reduced) {
+        rig.style.transform =
+          "translate(" + spring.x.toFixed(3) + "px, " + spring.y.toFixed(3) + "px)";
+      }
+
       var open = openBlink;
       if (state === "thinking") open = Math.min(open, 0.92);
       if (state === "done" || state === "error") open = 1;
@@ -203,10 +210,28 @@
     if (!raf) raf = requestAnimationFrame(tick);
   }
 
-  function setState(el, state) {
+  function restartRigAnimation(el) {
+    var rig = el && el.querySelector(".ai-face-rig");
+    if (!rig) return;
+    rig.style.transform = "";
+    rig.style.animation = "none";
+    void rig.offsetWidth;
+    rig.style.animation = "";
+  }
+
+  /**
+   * @param {Element} el
+   * @param {string} state
+   * @param {{ hold?: boolean }} [opts] hold=true 时 done 不自动回到 idle（受控组件用）
+   */
+  function setState(el, state, opts) {
     if (!el) return;
     var s = STATES.indexOf(state) >= 0 ? state : "idle";
     var prev = el.dataset.state || "idle";
+    var hold = !!(opts && opts.hold);
+    // 作废此前挂上的 done→idle 监听（含 renderInto 先无 hold 再 hold 的情况）
+    el.__maiFaceGen = (el.__maiFaceGen || 0) + 1;
+    var gen = el.__maiFaceGen;
     el.dataset.state = s;
     if (s === "thinking") {
       blink.rest = false;
@@ -214,12 +239,20 @@
     } else if (prev === "thinking" && blink.phase === "wait") {
       blink.next = performance.now() + 1400 + Math.random() * 1800;
     }
-    if (s === "done") {
+    if (s === "thinking" || s === "streaming" || s === "done" || s === "error") {
+      restartRigAnimation(el);
+    } else {
+      var idleRig = el.querySelector(".ai-face-rig");
+      if (idleRig) idleRig.style.animation = "";
+    }
+    if (s === "done" && !hold) {
       var rig = el.querySelector(".ai-face-rig");
       if (rig) {
         rig.addEventListener(
           "animationend",
-          function () {
+          function (ev) {
+            if (ev.target !== rig) return;
+            if (el.__maiFaceGen !== gen) return;
             if (el.dataset.state === "done") setState(el, "idle");
           },
           { once: true }
@@ -244,7 +277,7 @@
     container.innerHTML = html(state || "idle", opts);
     var face = container.querySelector(".ai-face") || container;
     mount(container, opts);
-    setState(face, state || "idle");
+    setState(face, state || "idle", opts && opts.hold ? { hold: true } : undefined);
     return face;
   }
 

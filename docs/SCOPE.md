@@ -36,9 +36,10 @@
 ### 对话框 Dialog
 
 - 现网：`src/components/dialog.tsx`（Content / Header / Footer / Title / Description；`showCloseButton`；宽度靠 className）
-- 库：`<dialog class="dialog">` + `.dialog-card` + `.dialog-desc`；宽度 `.dialog--sm|md|lg`；无 `mai-dialog`
-- 映射：`.dialog-desc`↔`DialogDescription`；省略关闭钮↔`showCloseButton={false}`；页脚 `.btn-danger`↔`destructive`（非红主题壳）
+- 库：`mai-dialog`（内部原生 `<dialog class="dialog">`）；`heading` / `description`；`size` sm|md|lg；`no-close`；`open` + `show()`/`close()`；默认页脚 `cancel-label` / `confirm-label`（`danger`）；自定义页脚 `slot="actions"`。静态 `.dialog` 仍可供旧页过渡，新产品优先 `mai-dialog`
+- 映射：`description`↔`DialogDescription`；`no-close`↔`showCloseButton={false}`；`danger` 确认钮↔`destructive`（非红主题壳）
 - 状态：关闭、打开；带说明、无关闭、危险确认、尺寸档
+- 禁止：主题图标 / 分割线 / 全屏 / 红皮肤壳；用普通 div 浮层假装对话框
 - 禁止：用普通浮层 div 假装对话框；遮罩自己写色值；擅自加 TDesign theme 图标 / 分割线 / 全屏
 
 ### 标签 Tag
@@ -51,17 +52,17 @@
 ### 头像 Avatar
 
 - 现网：`src/components/avatar.tsx`；定稿动效 chatdemo「AI形象优化」scheme=2（库内 `assets/moreai-orb.png` + `.ai-face`）
-- 库：对话 MoreAI 用 `.ai-face[data-scheme="2"]` + `js/ai-face.js`（`idle` / `thinking` / `streaming` / `done` / `error`；眨眼、idle 跟指针）；用户用 `.avatar-fallback`；画廊缩略可用静态 `.avatar`
-- 预览：[`library/avatar.html`](../library/avatar.html)；对话内页 [`demos/conversation-detail`](../demos/conversation-detail/) 已挂同一套（`assistant-home` 无对话形象）
-- 状态：MoreAI 五态 + 用户字标；`prefers-reduced-motion` 关闭跟指针与晃动
-- 禁止：对话里用字标或静态 PNG 冒充 MoreAI；漏掉名称「MoreAI」；搬 scheme 1/3 或浮层 `drag`（未收进库）；整页再抄一份 `.ai-face` 样式/脚本
+- 库：`mai-avatar`（`kind`：face / user / static；face 的 `state`：idle / thinking / streaming / done / error；可选 `label`、`orb-src`）。样式随 `@moreai-carry/ui` 打入 `ai-face.css`；运行时复用 `js/ai-face.js`。静态 `.ai-face` / `.avatar-fallback` 仍可供旧页过渡，新产品优先 `mai-avatar`
+- 预览：[`library/avatar.html`](../library/avatar.html)；对话内页 [`demos/conversation-detail`](../demos/conversation-detail/) 可仍挂静态过渡（`assistant-home` 无对话形象）
+- 状态：MoreAI 五态 + 用户字标 + 静态缩略；`prefers-reduced-motion` 关闭跟指针与晃动
+- 禁止：对话里用字标或静态 PNG 冒充 MoreAI；漏掉名称「MoreAI」（可用 `label="MoreAI"`）；搬 scheme 1/3 或浮层 `drag`；整页再抄一份 `.ai-face` 样式/脚本
 
 ### 卡片 Card
 
 - 现网：语义色 `--card` / `--component-border`；市场卡另见下方
-- 库：`.card`
-- 状态：默认
-- 禁止：卡片套卡片再套卡片。最多两层
+- 库：`mai-card`（默认 `padded`，对齐 `.card` + `.card-pad`）。静态 `.card` 仍可供旧页过渡，新产品优先 `mai-card`
+- 状态：默认；可关 `padded`
+- 禁止：卡片套卡片再套卡片。最多两层；在本标签扩市场/灵感等专用卡变体
 
 ### 工具栏 Toolbar（原导航项 + 左侧工具栏）
 
@@ -97,12 +98,20 @@
 
 ### 对话列 Conversation
 
-- 现网结构：`chatdemo/conversations.html`、`chatdemo/三个路线方案.html` 的 `routeThinkHtml`；Thinking 基线 `chatdemo/Thinking场景.html`；产品输入框 `conversation-input.tsx`；加号菜单 `composer-plus-menu.tsx`；对话内页壳对照 `workbench-pane-card.tsx` + ConversationDetail stage
+- 现网结构：`chatdemo/conversations.html`、`chatdemo/三个路线方案.html` 的 `routeThinkHtml`；Thinking 基线 `chatdemo/Thinking场景.html`；产品输入框 `conversation-input.tsx` / 首页 `assistant-ppt-landing.tsx`；加号菜单 `composer-plus-menu.tsx`；对话内页壳对照 `workbench-pane-card.tsx` + ConversationDetail stage
 - 库标本：[`library/conversation.html`](../library/conversation.html)（可交互一轮）；编排挂载思考 / 文件卡 / `.ai-face` / composer
-- 库：`.conversation`、`.messages-inner`、`.user-msg` / `.user-turn`、`.ai-reply`、`.msg-actions` / `.turn-actions`、`.composer.composer-figma`、`.composer-plus-menu`；脚本 `js/composer-plus.js`。思考与文件卡见下两节
+- 库：`.conversation`、`.messages-inner`、`.user-msg` / `.user-turn`、`.ai-reply`、`.msg-actions` / `.turn-actions`；输入见下节。思考与文件卡见更下节
 - 对话内页成品（`demos/conversation-detail/`）：默认侧栏收起 64；主列 `.chat-pane-card`；`Scroll to latest`；顶栏 Open side panel；右侧 `.chat-stage-panel`；底部 `.chat-bottom-fade`；chat chrome 英文。挂共用 `css/thinking.css` + `css/file-card.css` + 对应 JS
 - 状态：用户消息、思考进行中/完成/异常、回复、操作栏；composer；加号菜单；舞台开合
 - 禁止：自造思考列表；漏掉 AI 上方动态 `.ai-face` +「MoreAI」；产品思考用 `.exec-list` / `.exec-dot`；加号菜单缺图标 / 二级面板；library 与 demo 各维护一份 think/file 样式
+
+### 对话输入 Composer
+
+- 现网：首页 `AssistantPptLanding`；内页 `ConversationInput variant=figma` + `MessageInputBase`；加号 `composer-plus-menu.tsx` / `assistant-plus-menu.tsx`
+- 库：`mai-composer`（`variant` home|chat；展示页 [library/composer.html](../library/composer.html)）。样式 `css/composer.css` + `css/conversation.css`（figma 壳 / 加号）打进 `@moreai-carry/ui`；加号脚本 `js/composer-plus.js`
+- home：模式 Tab、积分条、速度、建议词；chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
+- 状态：空 / 可发送、禁用、加号开合、home 模式与速度切换、建议词填入
+- 禁止：与 `mai-input` 混用；灵感网格 / 提及 / 技能面板 / 流式停止塞进本标签；library 与 demo 各抄半套输入框
 
 ### 思考过程 Thinking
 
@@ -115,19 +124,20 @@
 ### 文件卡 File card
 
 - 现网 / 设计：Figma MoreAI 典型场景 FileArtifact（Normal / Hover 下载轨 / Active 蓝边 / Disable）；类型 md/docx/pdf/png/xlsx/pptx
-- 库：[`library/file-card.html`](../library/file-card.html)；共用 [`css/file-card.css`](../css/file-card.css) + [`js/file-card.js`](../js/file-card.js)（`MoreAIFileCard.mount`）
-- 类型 icon：[`assets/file-type/`](../assets/file-type/)（md / docx / pdf / png / xlsx / pptx，Figma 矢量）
-- 契约：`.file-card` + `.file-card-icon-*` + `.file-card-rail` / `.file-card-dl`；输入区 `.file-card--attach` + `.file-card-remove`
+- 库：`mai-file-card`（`name` / `meta` / `type` / `icon-src`；`variant` artifact\|attach；`selected` / `disabled`；可选 `selectable`）。样式随 `@moreai-carry/ui` 打入 `file-card.css`；下载/关闭用 `mai-icon`（`xiazai` / `guanbi-xiao`）。事件 `activate` / `download` / `remove`
+- 类型 icon：[`assets/file-type/`](../assets/file-type/)（md / docx / pdf / png / xlsx / pptx，Figma 矢量），经 `icon-src` 传入
+- 分层：`library/file-card.html` = 各态标本；`demos/conversation-detail` 可仍用静态 `.file-card` + `js/file-card.js` 过渡，新产品优先 `mai-file-card`
 - 状态：默认、悬停下载、选中、禁用；attach 可移除
-- 禁止：整页再抄一份文件卡样式；用 `.btn` 文案冒充下载/关闭 icon
+- 禁止：整页再抄一份文件卡样式；用 `.btn` 文案冒充下载/关闭 icon；在本标签做进度条 / 多文件组
 
 ### 错误卡 Error card
 
 - 现网 / 完整预览：`chatdemo/生成异常与恢复.html`（`.net-wrap` / `.net-card` / `.act-primary`「重试」）
-- 库：[`library/error.html`](../library/error.html)；共用 [`css/error-card.css`](../css/error-card.css) + [`js/error-card.js`](../js/error-card.js)（`MoreAIErrorCard.mount`；`conversation.css` 已 `@import`）
-- 契约：`.net-wrap` → `.net-card` → `.net-main`（`.msg-tone` + 文案）+ `.net-actions`（`.act-primary` + `.net-x`）；可选 `.net-status`
-- 状态：失败可重试、重连中 + status、已恢复（绿勾约 1s 收起）、× 关闭；旁系 `.msg-notice` +「继续生成」（非错误卡）
-- 禁止：白底描边「重新生成」；红边失败框；用 `.btn` 冒充主按钮；把用户停止 / 达上限写成错误卡。操作栏「重新生成」是另一套
+- 库：`mai-error-card`（`state` failed\|reconnecting\|recovered；`message`；可选 `status`；`retry-label` 默认「重试」；`open` + 可取消 `dismiss`；`retry`）。样式随 `@moreai-carry/ui` 打入 `error-card.css`。主钮必须 `.act-primary`，不用 `mai-button` / 描边「重新生成」
+- **不含** `.msg-notice` +「继续生成」（用户停止 / 达上限，旁系；库页仅对照示意）
+- 分层：`library/error.html` = 各态标本；对话成品可仍用静态 `.net-wrap` + `js/error-card.js` 过渡，新产品优先 `mai-error-card`
+- 状态：失败可重试、重连中 + status、已恢复（绿勾约 1s 收起）、× 关闭
+- 禁止：白底描边「重新生成」；红边失败框；用 `.btn` 冒充主按钮；把用户停止 / 达上限写成错误卡；把 failed / reconnecting / recovered 拆成多个 `mai-*`。操作栏「重新生成」是另一套
 
 ### 提示块 Tip / 补充信息卡 Ask
 
@@ -141,12 +151,12 @@
 - 状态：有数据、空、加载、失败
 - 禁止：把完整设置树（账号、账单、组织等全部栏目）一次做进 demo。一次只做一个区块
 
-### 技能市场 Market
+### 技能市场 Market（成品页）
 
 - 现网：`src/pages/Dashboard/Market/`（experts / skills / connectors）；共用卡 `shared/components/market-resource-card.tsx`
-- 成品：[`demos/market/`](../demos/market/)；共用 [`css/market.css`](../css/market.css) + [`js/market.js`](../js/market.js)；标本 [`library/market.html`](../library/market.html)
-- 状态：三 Tab 浏览、搜索；专家 Tab 含场景区 / 目录白卡片 / identity 卡「召唤」/ 预览弹层（假数据）；无 kit-bar
-- 禁止：改市场卡片的标题字号和 48px 图标尺寸；在卡片里接安装 / 上传 / 导入 / 自定义 MCP 接口
+- 成品：[`demos/market/`](../demos/market/)；共用 [`css/market.css`](../css/market.css) + [`js/market.js`](../js/market.js)。**只挂整页**，不进组件画廊 / `library` 侧栏（同灵感社区、对话内页）
+- 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；假数据示意；无 kit-bar
+- 禁止：改市场卡片的标题字号和 48px 图标尺寸；在卡片里接安装 / 上传 / 导入 / 自定义 MCP / 授权接口；未单独授权时不要做成组件库零件
 
 ### 灵感社区 Inspire（成品页）
 
@@ -155,13 +165,21 @@
 - 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格、收藏空态插画、预览弹层（缩略轨 + 收藏浅蓝底 + 下载示意 + 使用该模板）
 - 禁止：做成 PPT 编辑器或落地页编辑器；接真实模板下载 / 上架接口
 
+### Pricing 套餐弹层（成品页）
+
+- 现网：`src/pages/ppt-ai-landing/components/landing-pricing-modal.tsx` + `pricing-plans.tsx`（本地对照 `moreai-electron`）
+- 成品：[`demos/pricing/`](../demos/pricing/)；共用 [`css/pricing.css`](../css/pricing.css) + [`js/pricing.js`](../js/pricing.js)。**只挂整页**，不进组件画廊 / `library` 侧栏
+- 入口：侧栏个人中心「升级套餐」（`data-pricing-open` / `.user-menu-cta.is-upgrade`）；成品页默认关闭弹层
+- 状态：Choose a plan 弹层、Monthly/Yearly（Save 2 months）、Free/Starter/Standard（Most Popular）/Pro 四卡、关闭与升级示意；无 kit-bar
+- 禁止：接支付 / 登录 / 账单接口；在 demo 里写死支付跳转；未单独授权时不要做成组件库零件
+
 ## 明确不做
 
 - Office / 云文档编辑器、PPT 落地页和模板编辑器（**灵感社区浏览成品页除外**）、Excalidraw、会议房间、日历全月视图、数据库、代码编辑器
 - 登录页（现网 `.login-page` 规则未收进 token 的组件层）
 - 把本库发布成 npm，或让 Electron 直接 import
 - 拖拽搭建器
-- 真实模型、账号、市场安装请求
+- 真实模型、账号、市场安装请求、真实支付结算
 
 ## 对照表怎么用
 

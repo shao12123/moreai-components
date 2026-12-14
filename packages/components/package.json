@@ -42,6 +42,30 @@
       "default": "./dist/mai-thinking.js"
     },
     "./thinking": "./dist/thinking.js",
+    "./mai-dialog": {
+      "types": "./dist/types/components/mai-dialog.d.ts",
+      "default": "./dist/mai-dialog.js"
+    },
+    "./mai-avatar": {
+      "types": "./dist/types/components/mai-avatar.d.ts",
+      "default": "./dist/mai-avatar.js"
+    },
+    "./mai-card": {
+      "types": "./dist/types/components/mai-card.d.ts",
+      "default": "./dist/mai-card.js"
+    },
+    "./mai-file-card": {
+      "types": "./dist/types/components/mai-file-card.d.ts",
+      "default": "./dist/mai-file-card.js"
+    },
+    "./mai-error-card": {
+      "types": "./dist/types/components/mai-error-card.d.ts",
+      "default": "./dist/mai-error-card.js"
+    },
+    "./mai-composer": {
+      "types": "./dist/types/components/mai-composer.d.ts",
+      "default": "./dist/mai-composer.js"
+    },
     "./iife": "./dist/mai.iife.js",
     "./ui.css": "./dist/ui.css",
     "./package.json": "./package.json"

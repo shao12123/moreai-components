@@ -1,0 +1,80 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { MaiComposer } from './mai-composer';
+
+function make(attrs: Record<string, string> = {}): MaiComposer {
+  const el = document.createElement('mai-composer') as MaiComposer;
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  document.body.append(el);
+  return el;
+}
+
+describe('mai-composer', () => {
+  beforeEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('默认 chat：figma 壳 + textarea + 发送禁用', async () => {
+    const el = make();
+    await el.updateComplete;
+    expect(el.querySelector('.composer.composer-figma')).toBeTruthy();
+    expect(el.querySelector('textarea')).toBeTruthy();
+    expect((el.querySelector('.composer-send') as HTMLButtonElement).disabled).toBe(true);
+    expect(el.querySelector('.composer-plus mai-icon')?.getAttribute('name')).toBe('jia');
+    expect(el.querySelector('.composer-send mai-icon')?.getAttribute('name')).toBe('shang-xiao');
+  });
+
+  it('home：模式 Tab、积分、速度、建议词', async () => {
+    const el = make({
+      variant: 'home',
+      suggestions: JSON.stringify(['帮我写一份方案', '总结要点']),
+      'credits-text': '还剩 90 积分',
+    });
+    await el.updateComplete;
+    expect(el.querySelector('.home-composer')).toBeTruthy();
+    expect(el.querySelectorAll('.home-mode').length).toBeGreaterThan(3);
+    expect(el.querySelector('.home-credits')?.textContent).toContain('还剩 90 积分');
+    expect(el.querySelectorAll('.home-suggest button').length).toBe(2);
+    expect(el.querySelector('.home-icon-btn.composer-plus mai-icon')?.getAttribute('name')).toBe('jia');
+    expect(el.querySelector('.home-send mai-icon')?.getAttribute('name')).toBe('shang-xiao');
+    expect(el.querySelector('.home-credits .home-icon-btn mai-icon')?.getAttribute('name')).toBe(
+      'guanbi-xiao',
+    );
+    expect(el.querySelector('.home-suggest mai-icon')?.getAttribute('name')).toBe('jiantouyoushangxiao');
+    expect(el.querySelector('.home-credits mai-icon[name="shandian"]')).toBeTruthy();
+  });
+
+  it('有文案时可发送并派发 submit', async () => {
+    const el = make({ variant: 'chat' });
+    await el.updateComplete;
+    const onSubmit = vi.fn();
+    el.addEventListener('submit', onSubmit);
+    el.value = '你好';
+    await el.updateComplete;
+    const send = el.querySelector('.composer-send') as HTMLButtonElement;
+    expect(send.disabled).toBe(false);
+    send.click();
+    expect(onSubmit).toHaveBeenCalled();
+    expect(onSubmit.mock.calls[0][0].detail.value).toBe('你好');
+  });
+
+  it('home 切换 mode 派发 mode-change', async () => {
+    const el = make({ variant: 'home' });
+    await el.updateComplete;
+    const onMode = vi.fn();
+    el.addEventListener('mode-change', onMode);
+    const btn = [...el.querySelectorAll('.home-mode')].find((node) =>
+      node.textContent?.includes('制作 PPT'),
+    ) as HTMLButtonElement;
+    btn.click();
+    await el.updateComplete;
+    expect(el.mode).toBe('制作 PPT');
+    expect(onMode.mock.calls[0][0].detail.mode).toBe('制作 PPT');
+  });
+
+  it('credits-hidden 隐藏积分条', async () => {
+    const el = make({ variant: 'home', 'credits-hidden': '' });
+    el.creditsHidden = true;
+    await el.updateComplete;
+    expect(el.querySelector('.home-credits')).toBeNull();
+  });
+});

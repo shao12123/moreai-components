@@ -101,6 +101,10 @@
   animation: ai-face-think 1.6s ease-in-out infinite;
 }
 
+.ai-face[data-scheme="2"][data-state="streaming"] .ai-face-rig {
+  animation: ai-face-stream 1.1s ease-in-out infinite;
+}
+
 .ai-face[data-scheme="2"][data-state="done"] .ai-face-rig {
   animation: ai-face-hop 0.62s cubic-bezier(0.45, 0, 0.55, 1);
 }
@@ -129,8 +133,26 @@
 }
 
 @keyframes ai-face-think {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2px); }
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-7px) rotate(-12deg); }
+  50% { transform: translateY(-2px) rotate(0deg); }
+  75% { transform: translateY(-7px) rotate(12deg); }
+}
+
+@keyframes ai-face-stream {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-3px) scale(1.12, 0.92); }
+  70% { transform: translateY(1px) scale(0.96, 1.06); }
+}
+
+/* scheme=2 身体自带眼睛时，streaming 再叠一层可见呼吸光，避免只靠微缩放看不出变化 */
+.ai-face[data-scheme="2"][data-state="streaming"] .ai-face-orb {
+  animation: ai-face-stream-glow 1.1s ease-in-out infinite;
+}
+
+@keyframes ai-face-stream-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
 }
 
 @media (prefers-reduced-motion: reduce) {

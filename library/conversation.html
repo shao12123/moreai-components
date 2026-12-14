@@ -8,10 +8,12 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
   <link rel="stylesheet" href="../css/conversation.css">
+  <link rel="stylesheet" href="../css/composer.css">
   <link rel="stylesheet" href="../css/ai-face.css">
   <link rel="stylesheet" href="../css/thinking.css">
   <link rel="stylesheet" href="../css/file-card.css">
   <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
   <link rel="stylesheet" href="library.css">
   <style>
     .cmp-conv-live {
@@ -93,8 +95,8 @@
                     </button>
                     <div class="think-body">
                       <ul class="think-steps">
-                        <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Prepare PPT and analyze the request</span><p class="think-step-n">Organize theme and page structure.</p></div></li>
-                        <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Assemble presentation</span><p class="think-step-n">Place every page into a 16:9 PPT.</p></div></li>
+                        <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Prepare PPT and analyze the request</span><p class="think-step-n">Organize theme and page structure.</p></div></li>
+                        <li class="think-step" data-s="done"><i class="think-step-ico" aria-hidden="true"><span class="think-step-layer is-done"><svg width="12" height="12" viewBox="1 5 12 12" fill="none"><path d="M11.3976 7.39551C11.5933 7.20085 11.9098 7.20178 12.1046 7.39746C12.2992 7.5932 12.2983 7.90974 12.1026 8.10449L5.57138 14.6045C5.37635 14.7985 5.06134 14.7985 4.8663 14.6045L1.89755 11.6499C1.70186 11.4551 1.70092 11.1386 1.8956 10.9429C2.09034 10.7472 2.40689 10.7463 2.60263 10.9409L5.21884 13.5444L11.3976 7.39551Z" fill="currentColor"/></svg></span></i><div class="think-step-copy"><span class="think-step-t">Assemble presentation</span><p class="think-step-n">Place every page into a 16:9 PPT.</p></div></li>
                       </ul>
                     </div>
                   </div>
@@ -122,19 +124,7 @@
                   </div>
 
                   <div class="composer-wrap">
-                    <form class="composer composer-figma" data-composer aria-label="发消息">
-                      <textarea rows="2" data-composer-input aria-label="消息" placeholder="有什么想问的"></textarea>
-                      <div class="composer-tools">
-                        <div class="composer-plus-wrap" data-composer-plus>
-                          <button type="button" class="composer-plus" aria-label="添加文件或能力" aria-expanded="false" aria-haspopup="menu">
-                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
-                          </button>
-                        </div>
-                        <button class="composer-send" type="submit" aria-label="发送消息" disabled>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-                        </button>
-                      </div>
-                    </form>
+                    <mai-composer id="lib-composer" variant="chat" placeholder="有什么想问的" data-composer></mai-composer>
                   </div>
                 </div>
               </div>
@@ -144,26 +134,16 @@
 
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="css/conversation.css"&gt;
-&lt;link rel="stylesheet" href="css/ai-face.css"&gt;
-&lt;link rel="stylesheet" href="css/thinking.css"&gt;
-&lt;link rel="stylesheet" href="css/file-card.css"&gt;
+          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="tokens/tokens.css"&gt;
+&lt;link rel="stylesheet" href="packages/components/dist/ui.css"&gt;
+&lt;script src="packages/components/dist/mai.iife.js"&gt;&lt;/script&gt;
 &lt;script src="js/ai-face.js"&gt;&lt;/script&gt;
 &lt;script src="js/thinking.js"&gt;&lt;/script&gt;
 &lt;script src="js/file-card.js"&gt;&lt;/script&gt;
-&lt;script src="js/composer-plus.js"&gt;&lt;/script&gt;
 
 &lt;div class="conversation"&gt;
-  &lt;div class="user-turn"&gt;…user-msg…&lt;/div&gt;
-  &lt;div class="think paper-think" data-think&gt;…&lt;/div&gt;
-  &lt;div class="assistant-turn"&gt;
-    &lt;p class="ai-reply"&gt;…&lt;/p&gt;
-    &lt;div class="file-card" data-file-card&gt;…&lt;/div&gt;
-    &lt;div class="turn-actions"&gt;…&lt;/div&gt;
-  &lt;/div&gt;
-  &lt;form class="composer composer-figma" data-composer&gt;
-    … &lt;div data-composer-plus&gt;…&lt;/div&gt; …
-  &lt;/form&gt;
+  …turns…
+  &lt;mai-composer variant="chat" placeholder="有什么想问的"&gt;&lt;/mai-composer&gt;
 &lt;/div&gt;</code></pre>
         </section>
 
@@ -195,8 +175,8 @@
       </div>
     </main>
   </div>
+  <script src="../packages/components/dist/mai.iife.js"></script>
   <script src="../js/kit.js"></script>
-  <script src="../js/composer-plus.js"></script>
   <script src="../js/ai-face.js"></script>
   <script src="../js/thinking.js"></script>
   <script src="../js/file-card.js"></script>
@@ -230,19 +210,11 @@
           });
         }
       });
-      var form = document.querySelector("[data-composer]");
-      if (!form) return;
-      var input = form.querySelector("[data-composer-input]");
-      var send = form.querySelector(".composer-send");
-      function sync() { send.disabled = !(input.value || "").trim(); }
-      input.addEventListener("input", sync);
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (send.disabled) return;
-        input.value = "";
-        sync();
+      var composer = document.getElementById("lib-composer") || document.querySelector("[data-composer]");
+      if (!composer) return;
+      composer.addEventListener("submit", function () {
+        composer.value = "";
       });
-      sync();
     })();
   </script>
 </body>

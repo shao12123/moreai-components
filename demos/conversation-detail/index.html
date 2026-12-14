@@ -8,10 +8,12 @@
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/shell.css">
   <link rel="stylesheet" href="../../css/conversation.css">
+  <link rel="stylesheet" href="../../css/composer.css">
   <link rel="stylesheet" href="../../css/ai-face.css">
   <link rel="stylesheet" href="../../css/thinking.css">
   <link rel="stylesheet" href="../../css/file-card.css">
   <link rel="stylesheet" href="../../css/chat-stage.css">
+  <link rel="stylesheet" href="../../packages/components/dist/ui.css">
   <link rel="stylesheet" href="page.css">
 </head>
 <body>
@@ -160,20 +162,8 @@
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.00308 3.33301C8.37113 3.33318 8.66909 3.63191 8.66909 4V10.3877L11.5285 7.52832C11.7888 7.26802 12.2115 7.26799 12.4718 7.52832C12.7321 7.78866 12.7321 8.21135 12.4718 8.47168L8.47183 12.4717C8.2115 12.732 7.78882 12.732 7.52847 12.4717L3.52847 8.47168C3.26812 8.21133 3.26812 7.78867 3.52847 7.52832C3.78882 7.26802 4.2115 7.26799 4.47183 7.52832L7.33609 10.3926V4C7.33609 3.63181 7.63489 3.33301 8.00308 3.33301Z" fill="currentColor"/></svg>
           </button>
           <div class="composer-wrap">
-          <form class="composer composer-figma" aria-label="Send a message" data-composer>
-            <textarea rows="2" aria-label="Message" placeholder="Ask me anything" data-composer-input></textarea>
-            <div class="composer-tools">
-              <div class="composer-plus-wrap" data-composer-plus>
-                <button type="button" class="composer-plus" aria-label="Add files or capabilities" aria-expanded="false" aria-haspopup="menu">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
-                </button>
-              </div>
-              <button class="composer-send" type="submit" aria-label="Send message" disabled>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-              </button>
-            </div>
-          </form>
-        </div>
+            <mai-composer id="chat-composer" variant="chat" placeholder="Ask me anything" data-composer></mai-composer>
+          </div>
         </div>
       </section>
     </main>
@@ -219,7 +209,7 @@
   <script src="../../js/partial-sources.js"></script>
   <script src="../../js/partials.js"></script>
   <script src="../../js/sidebar.js"></script>
-  <script src="../../js/composer-plus.js"></script>
+  <script src="../../packages/components/dist/mai.iife.js"></script>
   <script src="../../js/ai-face.js"></script>
   <script src="../../js/thinking.js"></script>
   <script src="../../js/file-card.js"></script>
@@ -409,21 +399,11 @@
         }
       });
 
-      var form = document.querySelector("[data-composer]");
-      if (!form) return;
-      var input = form.querySelector("[data-composer-input]");
-      var send = form.querySelector(".composer-send");
-      function sync() {
-        send.disabled = !(input.value || "").trim();
-      }
-      input.addEventListener("input", sync);
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (send.disabled) return;
-        input.value = "";
-        sync();
+      var composer = document.getElementById("chat-composer") || document.querySelector("[data-composer]");
+      if (!composer) return;
+      composer.addEventListener("submit", function () {
+        composer.value = "";
       });
-      sync();
     })();
   </script>
 </body>

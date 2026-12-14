@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/shell.css">
   <link rel="stylesheet" href="../../css/conversation.css">
+  <link rel="stylesheet" href="../../css/composer.css">
+  <link rel="stylesheet" href="../../packages/components/dist/ui.css">
   <link rel="stylesheet" href="page.css">
 </head>
 <body>
@@ -32,42 +34,20 @@
       <a class="home-pro" href="#pro"><img src="assets/icon-spark.svg" width="15" height="15" alt="">升级 Pro 解锁更多</a>
       <div class="home-stage">
         <h1 class="home-title">今天我可以帮你什么？</h1>
-        <section class="home-composer" aria-label="发消息">
-          <div class="home-modes" role="tablist">
-            <button type="button" class="home-mode is-on" role="tab" aria-selected="true">工作助手</button>
-            <button type="button" class="home-mode" role="tab" aria-selected="false">创作文档</button>
-            <button type="button" class="home-mode" role="tab" aria-selected="false">分析数据</button>
-            <button type="button" class="home-mode" role="tab" aria-selected="false">制作 PPT</button>
-            <button type="button" class="home-mode" role="tab" aria-selected="false">深度研究</button>
-            <button type="button" class="home-mode" role="tab" aria-selected="false">定时任务</button>
-          </div>
-          <div class="home-panel">
-            <span class="home-chip" hidden><img src="assets/icon-ppt.svg" width="16" height="16" alt=""><span class="home-chip-name">粗野PPT模板</span><button type="button" aria-label="移除模板"><img src="assets/icon-close.svg" width="14" height="14" alt=""></button></span>
-            <textarea rows="2" aria-label="消息" placeholder="描述你想处理的工作或问题"></textarea>
-            <div class="home-tools">
-              <div class="home-plus" data-composer-plus data-composer-plus-manual>
-                <button type="button" class="home-icon-btn composer-plus" aria-label="添加" aria-expanded="false" aria-haspopup="menu"><img src="assets/icon-plus.svg" width="16" height="16" alt=""></button>
-              </div>
-              <div class="home-meta">
-                <span class="home-credits">
-                  <img src="assets/icon-zap.svg" width="12" height="12" alt="">
-                  <span>还剩 90 积分</span>
-                  <button type="button" class="home-linkish">升级</button>
-                  <button type="button" class="home-icon-btn" aria-label="关闭提示"><img src="assets/icon-close.svg" width="14" height="14" alt=""></button>
-                </span>
-                <div class="home-speed">
-                  <button type="button" class="home-speed-btn" aria-expanded="false">快速</button>
-                  <div class="home-menu home-speed-menu" role="menu" hidden>
-                    <button type="button" role="menuitem" class="is-on" data-speed="快速">快速</button>
-                    <button type="button" role="menuitem" data-speed="深度">深度</button>
-                  </div>
-                </div>
-                <button type="button" class="home-send is-off" aria-label="发送" disabled><img src="assets/icon-up.svg" width="16" height="16" alt=""></button>
-              </div>
-            </div>
-          </div>
-        </section>
-        <ul class="home-suggest"></ul>
+        <div class="home-composer-mount">
+          <span class="home-chip" id="home-chip" hidden>
+            <img src="assets/icon-ppt.svg" width="16" height="16" alt="">
+            <span class="home-chip-name">粗野PPT模板</span>
+            <button type="button" aria-label="移除模板"><img src="assets/icon-close.svg" width="14" height="14" alt=""></button>
+          </span>
+          <mai-composer
+            id="home-composer"
+            variant="home"
+            mode="工作助手"
+            credits-text="还剩 90 积分"
+            suggestions='["帮我写一份方案","总结这件事的要点","做一个清晰的结构提纲","给出下一步建议"]'
+          ></mai-composer>
+        </div>
         <h2 class="home-section">灵感发现</h2>
         <div class="home-grid">
           <button type="button" class="home-card"><img src="assets/inspire-1.png" alt="Nook"></button>
@@ -106,213 +86,116 @@
   <script src="../../js/partial-sources.js"></script>
   <script src="../../js/partials.js"></script>
   <script src="../../js/sidebar.js"></script>
-  <script src="../../js/composer-plus.js"></script>
+  <script src="../../packages/components/dist/mai.iife.js"></script>
   <script>
-    const modes = {
-      "工作助手": {
-        placeholder: "描述你想处理的工作或问题",
-        examples: ["帮我写一份方案", "总结这件事的要点", "做一个清晰的结构提纲", "给出下一步建议"]
-      },
-      "创作文档": {
-        placeholder: "描述你想创作的文档主题",
-        examples: ["写一份产品介绍文档", "起草一份品牌风格的方案说明", "整理一份会议纪要", "写一封客户合作邮件"]
-      },
-      "分析数据": {
-        placeholder: "描述要分析的数据或问题",
-        examples: ["分析最近的销售数据并给出结论", "对比两个季度的关键指标", "找出转化率下降的原因", "用图表总结用户增长趋势"]
-      },
-      "制作 PPT": {
-        placeholder: "描述您的演示主题",
-        examples: ["制作您品牌风格的演示文稿", "新社交媒体平台的宣传材料", "芯片行业投融资ppt", "ai人才招聘趋势报告"]
-      },
-      "深度研究": {
-        placeholder: "描述你想深度研究的课题",
-        examples: ["调研 ai人才招聘趋势并整理结论", "梳理竞品功能与定价差异", "总结行业政策对业务的影响", "研究目标用户的使用场景"]
-      },
-      "定时任务": {
-        placeholder: "描述要创建的定时任务",
-        examples: ["每周一生成一份行业周报", "每天汇总待办并提醒进度", "每月初生成经营数据简报", "定时跟进项目风险清单"]
-      }
-    };
-    const field = document.querySelector(".home-panel textarea");
-    const panel = document.querySelector(".home-panel");
-    const send = document.querySelector(".home-send");
-    const suggest = document.querySelector(".home-suggest");
-    const chip = document.querySelector(".home-chip");
-    const plus = document.querySelector(".home-plus");
-    const speed = document.querySelector(".home-speed");
-    const speedMenu = speed.querySelector(".home-menu");
-    const speedButton = speed.querySelector(".home-speed-btn");
-    let plusApi = null;
-    const modeKeys = {
-      assistant: "工作助手",
-      doc: "创作文档",
-      data: "分析数据",
-      ppt: "制作 PPT",
-      research: "深度研究",
-      schedule: "定时任务"
-    };
-    const modeIds = Object.fromEntries(Object.entries(modeKeys).map(([id, label]) => [label, id]));
-    let templateMode = { mode: "assistant", templateCount: 0, autoSwitchedFrom: null };
-
-    function reduceTemplateMode(state, action) {
-      if (action.type === "manual") {
-        return { ...state, mode: action.mode, autoSwitchedFrom: null };
-      }
-      if (action.count === state.templateCount) return state;
-      if (state.templateCount === 0 && action.count > 0 && state.mode !== "ppt") {
-        return { mode: "ppt", templateCount: action.count, autoSwitchedFrom: state.mode };
-      }
-      if (action.count === 0 && state.autoSwitchedFrom) {
-        return { mode: state.autoSwitchedFrom, templateCount: 0, autoSwitchedFrom: null };
-      }
-      return { ...state, templateCount: action.count };
-    }
-
-    function renderMode() {
-      const name = modeKeys[templateMode.mode];
-      document.querySelectorAll(".home-modes .home-mode").forEach((item) => {
-        const on = item.textContent.trim() === name;
-        item.classList.toggle("is-on", on);
-        item.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      const spec = modes[name];
-      field.placeholder = spec.placeholder;
-      suggest.replaceChildren();
-      spec.examples.forEach((label) => {
-        const item = document.createElement("li");
-        const button = document.createElement("button");
-        button.type = "button";
-        button.append(label);
-        const icon = document.createElement("img");
-        icon.src = "assets/icon-arrow.svg";
-        icon.width = 12;
-        icon.height = 12;
-        icon.alt = "";
-        button.append(icon);
-        button.addEventListener("click", () => {
-          field.value = label;
-          syncSend();
-          field.focus();
-        });
-        item.append(button);
-        suggest.append(item);
-      });
-    }
-
-    function syncSend() {
-      const ready = field.value.trim().length > 0;
-      send.disabled = !ready;
-      send.classList.toggle("is-off", !ready);
-    }
-
-    function closeMenus() {
-      if (plusApi) plusApi.close();
-      speedMenu.hidden = true;
-      speedButton.setAttribute("aria-expanded", "false");
-    }
-
-    function openTemplatePicker() {
-      const picker = document.querySelector("#picker");
-      const grid = picker.querySelector(".home-grid");
-      grid.replaceChildren();
-      document.querySelectorAll(".home-stage .home-card").forEach((card) => {
-        const copy = card.cloneNode(true);
-        copy.addEventListener("click", () => {
-          useTemplate(copy.querySelector("img").alt);
-          closeDialog(picker);
-        });
-        grid.append(copy);
-      });
-      picker.hidden = false;
-    }
-
-    function useTemplate(name) {
-      const adding = chip.hidden;
-      chip.hidden = false;
-      chip.querySelector(".home-chip-name").textContent = name;
-      panel.classList.add("has-chip");
-      templateMode = reduceTemplateMode(templateMode, { type: "templates", count: adding ? 1 : templateMode.templateCount || 1 });
-      renderMode();
-    }
-
-    function closeDialog(dialog) {
-      dialog.hidden = true;
-    }
-
-    document.querySelectorAll(".home-modes .home-mode").forEach((button) => {
-      button.addEventListener("click", () => {
-        templateMode = reduceTemplateMode(templateMode, { type: "manual", mode: modeIds[button.textContent.trim()] });
-        renderMode();
-      });
-    });
-    chip.querySelector("button").addEventListener("click", () => {
-      chip.hidden = true;
-      panel.classList.remove("has-chip");
-      templateMode = reduceTemplateMode(templateMode, { type: "templates", count: 0 });
-      renderMode();
-    });
-    document.querySelector(".home-credits .home-icon-btn").addEventListener("click", () => {
-      document.querySelector(".home-credits").hidden = true;
-    });
-    plusApi = initComposerPlus(plus, {
-      onSelect(key) {
-        if (key === "template") {
-          openTemplatePicker();
+    (function () {
+      const modes = {
+        "工作助手": {
+          placeholder: "描述你想处理的工作或问题",
+          examples: ["帮我写一份方案", "总结这件事的要点", "做一个清晰的结构提纲", "给出下一步建议"]
+        },
+        "创作文档": {
+          placeholder: "描述你想创作的文档主题",
+          examples: ["写一份产品介绍文档", "起草一份品牌风格的方案说明", "整理一份会议纪要", "写一封客户合作邮件"]
+        },
+        "分析数据": {
+          placeholder: "描述要分析的数据或问题",
+          examples: ["分析最近的销售数据并给出结论", "对比两个季度的关键指标", "找出转化率下降的原因", "用图表总结用户增长趋势"]
+        },
+        "制作 PPT": {
+          placeholder: "描述您的演示主题",
+          examples: ["制作您品牌风格的演示文稿", "新社交媒体平台的宣传材料", "芯片行业投融资ppt", "ai人才招聘趋势报告"]
+        },
+        "深度研究": {
+          placeholder: "描述你想深度研究的课题",
+          examples: ["调研 ai人才招聘趋势并整理结论", "梳理竞品功能与定价差异", "总结行业政策对业务的影响", "研究目标用户的使用场景"]
+        },
+        "定时任务": {
+          placeholder: "描述要创建的定时任务",
+          examples: ["每周一生成一份行业周报", "每天汇总待办并提醒进度", "每月初生成经营数据简报", "定时跟进项目风险清单"]
         }
+      };
+      const composer = document.getElementById("home-composer");
+      const chip = document.getElementById("home-chip");
+      const mount = document.querySelector(".home-composer-mount");
+
+      function syncModeUi(label) {
+        const data = modes[label] || modes["工作助手"];
+        composer.placeholder = data.placeholder;
+        composer.suggestions = JSON.stringify(data.examples);
+        composer.mode = label;
       }
-    });
-    plus.querySelector(".composer-plus").addEventListener("click", () => {
-      speedMenu.hidden = true;
-      speedButton.setAttribute("aria-expanded", "false");
-    });
-    speedButton.addEventListener("click", () => {
-      const open = speedMenu.hidden;
-      closeMenus();
-      speedMenu.hidden = !open;
-      speedButton.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    speedMenu.addEventListener("click", (event) => {
-      const item = event.target.closest("[data-speed]");
-      if (!item) return;
-      speedButton.textContent = item.dataset.speed;
-      speedMenu.querySelectorAll("[data-speed]").forEach((entry) => {
-        entry.classList.toggle("is-on", entry === item);
+
+      function openTemplatePicker() {
+        const picker = document.querySelector("#picker");
+        const grid = picker.querySelector(".home-grid");
+        grid.replaceChildren();
+        document.querySelectorAll(".home-stage .home-card").forEach((card) => {
+          const copy = card.cloneNode(true);
+          copy.addEventListener("click", () => {
+            useTemplate(copy.querySelector("img").alt);
+            closeDialog(picker);
+          });
+          grid.append(copy);
+        });
+        picker.hidden = false;
+      }
+
+      function useTemplate(name) {
+        chip.hidden = false;
+        chip.querySelector(".home-chip-name").textContent = name;
+        if (mount) mount.classList.add("has-chip");
+        syncModeUi("制作 PPT");
+      }
+
+      function closeDialog(dialog) {
+        dialog.hidden = true;
+      }
+
+      chip.querySelector("button").addEventListener("click", () => {
+        chip.hidden = true;
+        if (mount) mount.classList.remove("has-chip");
       });
-      closeMenus();
-    });
-    const preview = document.querySelector("#preview");
-    document.querySelectorAll(".home-stage .home-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        const image = card.querySelector("img");
-        preview.querySelector("img").src = image.src;
-        preview.querySelector("img").alt = image.alt;
-        preview.querySelector("h2").textContent = image.alt;
-        preview.dataset.name = image.alt;
-        preview.hidden = false;
+
+      composer.addEventListener("mode-change", (event) => {
+        syncModeUi(event.detail.mode);
       });
-    });
-    preview.querySelector(".home-use").addEventListener("click", () => {
-      useTemplate(preview.dataset.name);
-      closeDialog(preview);
-    });
-    document.querySelectorAll(".home-dialog").forEach((dialog) => {
-      dialog.addEventListener("click", (event) => {
-        if (event.target === dialog || event.target.closest("[data-close]")) closeDialog(dialog);
+      composer.addEventListener("plus-select", (event) => {
+        if (event.detail.key === "template") openTemplatePicker();
       });
-    });
-    const inspireGrid = document.querySelector(".home-stage .home-grid");
-    const inspireCards = [...inspireGrid.children];
-    for (let i = inspireCards.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [inspireCards[i], inspireCards[j]] = [inspireCards[j], inspireCards[i]];
-    }
-    inspireCards.forEach((card) => inspireGrid.append(card));
-    field.addEventListener("input", syncSend);
-    document.addEventListener("click", (event) => {
-      if (!plus.contains(event.target) && !speed.contains(event.target)) closeMenus();
-    });
-    renderMode();
+      composer.addEventListener("upgrade", () => {
+        location.hash = "pro";
+      });
+
+      const preview = document.querySelector("#preview");
+      document.querySelectorAll(".home-stage .home-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const image = card.querySelector("img");
+          preview.querySelector("img").src = image.src;
+          preview.querySelector("img").alt = image.alt;
+          preview.querySelector("h2").textContent = image.alt;
+          preview.dataset.name = image.alt;
+          preview.hidden = false;
+        });
+      });
+      preview.querySelector(".home-use").addEventListener("click", () => {
+        useTemplate(preview.dataset.name);
+        closeDialog(preview);
+      });
+      document.querySelectorAll(".home-dialog").forEach((dialog) => {
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog || event.target.closest("[data-close]")) closeDialog(dialog);
+        });
+      });
+      const inspireGrid = document.querySelector(".home-stage .home-grid");
+      const inspireCards = [...inspireGrid.children];
+      for (let i = inspireCards.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [inspireCards[i], inspireCards[j]] = [inspireCards[j], inspireCards[i]];
+      }
+      inspireCards.forEach((card) => inspireGrid.append(card));
+      syncModeUi(composer.mode || "工作助手");
+    })();
   </script>
 </body>
 </html>
