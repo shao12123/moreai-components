@@ -304,12 +304,16 @@
 }
 
 .think-thumbs-wrap {
+  /* 缩略图一行 4 格（与 mai-thinking.ts 的 THUMB_HEAD_COUNT 一致）。
+     4 × 86px + 3 × 4px 间距 = 356px；容器更窄时按可用宽度自然换行。 */
+  --think-thumb-per-row: 4;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
   margin-top: 8px;
   width: 100%;
+  max-width: calc(var(--think-thumb-per-row) * 86px + (var(--think-thumb-per-row) - 1) * 4px);
 }
 
 .think-thumbs-viewport {
@@ -500,6 +504,7 @@
 
 .think-thumb {
   position: relative;
+  box-sizing: border-box;
   width: 86px;
   height: 86px;
   margin: 0;

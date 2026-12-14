@@ -23,7 +23,7 @@
   steps='[{"status":"done","title":"读取角色工具","note":"已完成。"},{"status":"run","title":"生成大纲...","note":"整理结构与要点。"}]'
 ></mai-thinking>
 
-<!-- 步骤内生图缩略图：thumbs 里写图片 / 失败 / 生成中，首行与展开区由组件渲染 -->
+<!-- 步骤内生图缩略图：thumbs 里写图片 / 失败 / 生成中，首行与展开区由组件渲染，一行 4 格 -->
 <mai-thinking
   phase="done"
   open
@@ -32,7 +32,7 @@
 ></mai-thinking>
 ```
 
-`phase`：`waiting` | `running` | `done`。生图只是流程中的一步：缩略图放进该步的 `thumbs`（图片 `{src,name?}`、失败 `{status:"fail"}`、生成中 `{status:"run",done,total}`），首行与展开区由组件渲染；缩略图行数 ≥ 2 才出现展开/收起。步骤态 / 展开箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao` / `you`。组件不含 name / 头像行。点头部派发可取消的 `OpenChange`（`detail.open` 为下一态）。不监听则组件自己翻转 `open`；页面要受控时用 `onOpenChange` 调用 `preventDefault()`，再把 `open` 写回去。
+`phase`：`waiting` | `running` | `done`。生图只是流程中的一步：缩略图放进该步的 `thumbs`（图片 `{src,name?}`、失败 `{status:"fail"}`、生成中 `{status:"run",done,total}`），首行与展开区由组件渲染，缩略图一行 4 格（含失败 / 生成中格），多余换行；缩略图行数 ≥ 2 才出现展开/收起。步骤态 / 展开箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao` / `you`。组件不含 name / 头像行。点头部派发可取消的 `OpenChange`（`detail.open` 为下一态）。不监听则组件自己翻转 `open`；页面要受控时用 `onOpenChange` 调用 `preventDefault()`，再把 `open` 写回去。
 
 ## 我要改成
 

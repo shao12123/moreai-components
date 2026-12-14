@@ -90,7 +90,7 @@
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">步骤内生图缩略图</h3>
-              <p>生图只是流程里的<strong>一步</strong>：缩略图放进该步的 <code>thumbs</code>，组件负责首行 / 展开、失败格与生成中进度格；缩略图行数 ≥ 2 才出现展开/收起。完整时序见 <a href="https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html" target="_blank" rel="noopener noreferrer">Thinking 场景</a>。</p>
+              <p>生图只是流程里的<strong>一步</strong>：缩略图放进该步的 <code>thumbs</code>，组件负责首行 / 展开、失败格与生成中进度格；缩略图一行固定 <strong>4 格</strong>（含失败格、生成中格），超出换行，行数 ≥ 2 才出现展开/收起。完整时序见 <a href="https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html" target="_blank" rel="noopener noreferrer">Thinking 场景</a>。</p>
               <div class="lib-stage" style="align-items:flex-start">
                 <mai-thinking
                   phase="done"
@@ -136,6 +136,7 @@
         <section class="lib-spec" aria-labelledby="spec">
           <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
           <p>本页演示实际用到的 token。深色和默认解析结果一样时，深色列写「默认」。</p>
+          <p>缩略图：一格 86 × 86px 圆角方形，圆角 12px，间距 4px，一行 4 格；容器窄于 4 格宽（356px）时按可用宽度换行。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
