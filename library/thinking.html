@@ -136,6 +136,24 @@
               </div>
             </article>
 
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">开合事件 OpenChange：组件自管或页面接管</h3>
+              <p>点头部会派发可取消的 <code>OpenChange</code>，<code>detail.open</code> 为下一态。默认组件自己翻转 <code>open</code>，下方实时记录事件；勾选「页面接管」后用 <code>preventDefault()</code> 取消默认行为，再由页面把 <code>open</code> 写回。</p>
+          <div class="lib-stage" style="flex-direction:column;align-items:flex-start;gap:var(--space-3)">
+            <mai-thinking
+              data-api-demo
+              phase="done"
+              open
+              clock="已完成 用时1分34秒"
+              steps='[{"status":"done","title":"扫描市场信号","note":"收集 vibe coding 公开资料与工作流。"},{"status":"done","title":"起草回答","note":"归纳机会与风险。"}]'
+            ></mai-thinking>
+            <label class="lib-note" style="display:inline-flex;align-items:center;gap:var(--space-2)">
+              <input type="checkbox" data-api-takeover>
+              页面接管开合（preventDefault 后写回 open）
+            </label>
+            <p class="lib-note" data-api-log>事件：—</p>
+          </div>
+            </article>
           </div>
         </section>
 
@@ -258,21 +276,6 @@
                 <tr><td><code>OpenChange</code></td><td><code>CustomEvent</code>（冒泡、可取消、跨 Shadow 边界）</td><td><code>{ open: boolean }</code></td><td>点头部开合时派发，<code>detail.open</code> 为下一态。不取消则组件自己翻转 <code>open</code>；调用 <code>preventDefault()</code> 后不改，由页面写回 <code>open</code>。React 19 写 <code>onOpenChange</code>。</td></tr>
               </tbody>
             </table>
-          </div>
-
-          <div class="lib-stage" style="flex-direction:column;align-items:flex-start;gap:var(--space-3)">
-            <mai-thinking
-              data-api-demo
-              phase="done"
-              open
-              clock="已完成 用时1分34秒"
-              steps='[{"status":"done","title":"扫描市场信号","note":"收集 vibe coding 公开资料与工作流。"},{"status":"done","title":"起草回答","note":"归纳机会与风险。"}]'
-            ></mai-thinking>
-            <label class="lib-note" style="display:inline-flex;align-items:center;gap:var(--space-2)">
-              <input type="checkbox" data-api-takeover>
-              页面接管开合（preventDefault 后写回 open）
-            </label>
-            <p class="lib-note" data-api-log>事件：—</p>
           </div>
         </section>
       </div>
