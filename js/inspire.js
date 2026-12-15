@@ -36,8 +36,12 @@
   }
 
   function toast(root, text) {
-    var el = root.querySelector("[data-inspire-toast]");
+    var el = root.querySelector("mai-toast[data-inspire-toast], [data-inspire-toast]");
     if (!el) return;
+    if (typeof el.show === "function") {
+      el.show(text);
+      return;
+    }
     el.textContent = text;
     el.classList.add("is-on");
     clearTimeout(el.__t);
@@ -74,7 +78,6 @@
     var miss = root.querySelector("[data-inspire-miss]");
     var dialog = root.querySelector("[data-inspire-dialog]");
     var search = root.querySelector("[data-inspire-search]");
-    var searchWrap = root.querySelector(".inspire-search");
 
     function byId(id) {
       for (var i = 0; i < templates.length; i++) if (templates[i].id === id) return templates[i];
@@ -146,11 +149,10 @@
     }
 
     function syncSearchUi() {
-      if (searchWrap) searchWrap.classList.toggle("is-filled", Boolean(state.query.trim()));
       if (search && search.value !== state.query) search.value = state.query;
       if (search) {
         search.placeholder = state.favoritesOnly ? "搜索灵感" : "搜索模板";
-        search.setAttribute("aria-label", search.placeholder);
+        if (search.setAttribute) search.setAttribute("aria-label", search.placeholder);
       }
     }
 
@@ -160,13 +162,13 @@
       if (state.favoritesOnly) return;
       chips.innerHTML = CATEGORIES.map(function (c) {
         return (
-          '<button type="button" class="inspire-chip' +
-          (state.category === c.id ? " is-on" : "") +
-          '" data-cat="' +
+          "<mai-chip data-cat=\"" +
           c.id +
-          '">' +
+          "\"" +
+          (state.category === c.id ? " selected" : "") +
+          ">" +
           c.label +
-          "</button>"
+          "</mai-chip>"
         );
       }).join("");
     }
@@ -325,8 +327,10 @@
     function render() {
       root.querySelectorAll("[data-inspire-tab]").forEach(function (btn) {
         var fav = btn.getAttribute("data-inspire-tab") === "favorites";
-        btn.classList.toggle("is-on", state.favoritesOnly === fav);
-        btn.setAttribute("aria-selected", state.favoritesOnly === fav ? "true" : "false");
+        var on = state.favoritesOnly === fav;
+        btn.classList.toggle("is-on", on);
+        if ("selected" in btn) btn.selected = on;
+        else btn.setAttribute("aria-selected", on ? "true" : "false");
       });
       syncSearchUi();
       renderChips();
@@ -353,14 +357,6 @@
         e.preventDefault();
         e.stopPropagation();
         toggleFav(fav.getAttribute("data-fav"));
-        return;
-      }
-      var clear = e.target.closest("[data-inspire-clear]");
-      if (clear && root.contains(clear)) {
-        state.query = "";
-        if (search) search.value = "";
-        render();
-        search && search.focus();
         return;
       }
       var open = e.target.closest("[data-open]");
@@ -419,13 +415,11 @@
     if (search) {
       search.addEventListener("input", function () {
         state.query = search.value || "";
-        syncSearchUi();
-        renderChips();
-        renderGrid();
-        root.querySelectorAll("[data-inspire-tab]").forEach(function (btn) {
-          var fav = btn.getAttribute("data-inspire-tab") === "favorites";
-          btn.classList.toggle("is-on", state.favoritesOnly === fav);
-        });
+        render();
+      });
+      search.addEventListener("clear", function () {
+        state.query = "";
+        render();
       });
     }
 

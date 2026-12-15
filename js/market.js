@@ -23,8 +23,12 @@
     '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#3370FF"/><path d="M24 12c6.6 0 12 5.4 12 12v2.2c0 1.2-.7 2.3-1.8 2.8L30 31.2v2.3c0 1.1-.9 2-2 2h-8c-1.1 0-2-.9-2-2v-2.3l-4.2-2.2c-1.1-.5-1.8-1.6-1.8-2.8V24c0-6.6 5.4-12 12-12Z" fill="#fff" opacity=".92"/><circle cx="19.5" cy="23.5" r="2" fill="#3370FF"/><circle cx="28.5" cy="23.5" r="2" fill="#3370FF"/></svg>';
 
   function toast(root, text) {
-    var el = root.querySelector("[data-market-toast]");
+    var el = root.querySelector("mai-toast[data-market-toast], [data-market-toast]");
     if (!el) return;
+    if (typeof el.show === "function") {
+      el.show(text);
+      return;
+    }
     el.textContent = text;
     el.classList.add("is-on");
     clearTimeout(el.__t);
@@ -311,13 +315,13 @@
       categories.innerHTML = cats
         .map(function (c) {
           return (
-            '<button type="button" class="market-chip' +
-            (current === c.id ? " is-on" : "") +
-            '" data-cat="' +
+            "<mai-chip data-cat=\"" +
             escapeHtml(c.id) +
-            '">' +
+            "\"" +
+            (current === c.id ? " selected" : "") +
+            ">" +
             escapeHtml(c.label) +
-            "</button>"
+            "</mai-chip>"
           );
         })
         .join("");
@@ -327,7 +331,7 @@
       var tags = (item.tags || [])
         .slice(0, 3)
         .map(function (tag) {
-          return '<span class="market-card-tag" title="' + escapeHtml(tag) + '">' + escapeHtml(tag) + "</span>";
+          return '<mai-tag title="' + escapeHtml(tag) + '">' + escapeHtml(tag) + "</mai-tag>";
         })
         .join("");
       var action =
@@ -432,7 +436,7 @@
           '<p class="market-dialog-connect-desc">' +
           escapeHtml(item.description || "") +
           "</p>" +
-          '<button type="button" class="market-dialog-primary" data-market-add-preview>连接</button>' +
+          '<mai-button data-market-add-preview size="sm">连接</mai-button>' +
           examplesHtml(item, "试试这样用", "connector") +
           "</div>";
         return;
@@ -452,7 +456,7 @@
           ? '<div class="market-dialog-tags">' +
             item.tags
               .map(function (tag) {
-                return '<span class="market-card-tag">' + escapeHtml(tag) + "</span>";
+                return "<mai-tag>" + escapeHtml(tag) + "</mai-tag>";
               })
               .join("") +
             "</div>"
@@ -471,9 +475,9 @@
         '<h2 id="market-preview-title">' +
         titleHtml +
         "</h2>" +
-        '<div class="market-dialog-actions"><button type="button" class="market-dialog-primary" data-market-add-preview>' +
+        '<div class="market-dialog-actions"><mai-button data-market-add-preview size="sm">' +
         primaryLabel(kind) +
-        "</button></div>" +
+        "</mai-button></div>" +
         "</div></div>" +
         '<div class="market-dialog-body">' +
         '<p class="market-dialog-desc">' +
@@ -499,11 +503,12 @@
       root.querySelectorAll("[data-market-tab]").forEach(function (btn) {
         var on = btn.getAttribute("data-market-tab") === state.tab;
         btn.classList.toggle("is-on", on);
-        btn.setAttribute("aria-selected", on ? "true" : "false");
+        if ("selected" in btn) btn.selected = on;
+        else btn.setAttribute("aria-selected", on ? "true" : "false");
       });
       if (search) {
         search.placeholder = searchPlaceholder();
-        search.setAttribute("aria-label", search.placeholder);
+        if (search.setAttribute) search.setAttribute("aria-label", search.placeholder);
       }
       if (libraryBtn) {
         libraryBtn.hidden = state.tab === "connectors";

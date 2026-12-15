@@ -158,7 +158,7 @@ mai-composer[hidden] {
 
 .home-send.is-off,
 .home-send:disabled {
-  opacity: 0.3;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 

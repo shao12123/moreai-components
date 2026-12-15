@@ -1162,7 +1162,7 @@ html.theme-dark,
   /* Display */
   --text-display-large-size: 64px;
   --text-display-large-size-cn: 62px;
-  --text-display-large-line: 72px;
+  --text-display-large-line: 76px; /* 对齐现网 text-styles text-displayLarge */
   --text-display-medium-size: 48px;
   --text-display-medium-size-cn: 46px;
   --text-display-medium-line: 56px;
@@ -1306,15 +1306,13 @@ html.theme-dark,
   --tooltip-border: var(--color-gray-3);
   --tooltip-fg: var(--text-color-primary);
 
+  /* 画廊短名别名。勿再覆盖上方 shadcn 语义色（--card / --secondary / --muted / --border
+     已与现网 colors-semantic 对齐；--muted 是浅底不是字色，字色用 --muted-foreground / --faint）。 */
   --page: var(--bg-color-page);
-  --card: var(--bg-color-container);
-  --secondary: var(--bg-color-secondarycontainer);
   --ink: var(--text-color-primary);
   --sub: var(--text-color-secondary);
-  --muted: var(--text-color-placeholder);
   --faint: var(--text-color-placeholder);
   --line: var(--component-stroke);
-  --border: var(--component-border);
   --brand: var(--brand-color);
   --brand-soft: var(--color-brand-12);
   --brand-hover: var(--brand-color-hover);

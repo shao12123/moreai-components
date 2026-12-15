@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/shell.css">
   <link rel="stylesheet" href="../../css/pricing.css">
+  <link rel="stylesheet" href="../../packages/components/dist/ui.css">
   <link rel="stylesheet" href="page.css">
 </head>
 <body data-demo-nav="pricing">
@@ -30,15 +31,15 @@
 <symbol id="icon-renqun" viewBox="0 0 1024 1024"><path d="M452.266667 554.709333c47.061333 0 84.949333-0.085333 115.584 2.432 31.061333 2.56 58.453333 7.893333 83.712 20.778667a213.333333 213.333333 0 0 1 93.184 93.184c12.885333 25.301333 18.261333 52.650667 20.778666 83.712 2.517333 30.634667 2.432 68.522667 2.432 115.626667v25.514666A42.666667 42.666667 0 0 1 725.333333 938.709333H85.333333a42.666667 42.666667 0 0 1-42.624-42.752V870.4c0-47.061333-0.085333-84.949333 2.432-115.584 2.56-31.061333 7.893333-58.453333 20.778667-83.669333a213.333333 213.333333 0 0 1 93.184-93.226667c25.301333-12.885333 52.650667-18.261333 83.712-20.778667 30.634667-2.517333 68.522667-2.432 115.626667-2.432H452.266667z m355.2 41.856a42.666667 42.666667 0 0 1 57.386666-18.602666 213.333333 213.333333 0 0 1 93.184 93.184c12.885333 25.301333 18.261333 52.650667 20.778667 83.712C981.333333 785.493333 981.333333 823.338667 981.333333 870.4V896a42.666667 42.666667 0 0 1-85.376 0v-25.6c0-48.469333 0-82.304-2.133333-108.586667-2.133333-25.813333-6.058667-40.704-11.776-51.925333a128.085333 128.085333 0 0 0-55.893333-55.893333 42.666667 42.666667 0 0 1-18.688-57.429334zM358.4 640c-48.469333 0-82.346667 0.085333-108.629333 2.261333-25.813333 2.133333-40.618667 6.016-51.84 11.733334a128.128 128.128 0 0 0-55.978667 55.978666c-5.717333 11.221333-9.642667 26.026667-11.733333 51.84-1.92 23.082667-2.133333 52.053333-2.176 91.562667h554.581333c0-39.552-0.298667-68.48-2.133333-91.562667-2.133333-25.813333-6.058667-40.618667-11.776-51.84a128.128 128.128 0 0 0-55.978667-55.978666c-11.221333-5.717333-26.026667-9.642667-51.84-11.733334-26.282667-2.133333-60.16-2.261333-108.629333-2.261333H358.4zM405.376 85.376a192 192 0 1 1-0.085333 384.085333A192 192 0 0 1 405.376 85.333333z m253.653333 41.941333c12.16-20.138667 38.4-26.709333 58.581334-14.549333a192.042667 192.042667 0 0 1 0 329.130667 42.752 42.752 0 0 1-43.946667-73.130667 106.581333 106.581333 0 0 0 0-182.869333 42.752 42.752 0 0 1-14.634667-58.581334zM405.376 170.666667A106.752 106.752 0 1 0 512 277.376a106.752 106.752 0 0 0-106.624-106.752z"  ></path></symbol>
 </svg>
 
-  <div class="app">
-    <div data-partial="toolbar" data-partial-state="expanded"></div>
+  <mai-app-shell>
+    <mai-toolbar state="expanded"></mai-toolbar>
     <main class="main main-fill">
       <section class="pricing-page" data-pricing data-pricing-start-closed aria-label="Pricing">
         <div class="pricing-stage">
           <div class="pricing-stage-card">
             <h1>Pricing</h1>
             <p>从侧栏头像菜单点「升级套餐」打开套餐弹层；也可点下方按钮重开。</p>
-            <button type="button" class="btn btn-primary" data-pricing-open>Choose a plan</button>
+            <mai-button data-pricing-open>Choose a plan</mai-button>
           </div>
         </div>
 
@@ -62,14 +63,13 @@
             </div>
           </div>
         </div>
-        <div class="pricing-toast" data-pricing-toast role="status" aria-live="polite"></div>
+        <mai-toast data-pricing-toast></mai-toast>
       </section>
     </main>
-  </div>
+  </mai-app-shell>
 
   <script src="../../js/partial-sources.js"></script>
-  <script src="../../js/partials.js"></script>
-  <script src="../../js/sidebar.js"></script>
+  <script src="../../packages/components/dist/mai.iife.js"></script>
   <script src="../../js/kit.js"></script>
   <script src="../../js/pricing.js"></script>
   <script src="../../js/demo-nav.js"></script>

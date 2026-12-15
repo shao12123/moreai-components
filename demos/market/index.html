@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../../tokens/tokens.css">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/shell.css">
+  <link rel="stylesheet" href="../../packages/components/dist/ui.css">
   <link rel="stylesheet" href="../../css/market.css">
   <link rel="stylesheet" href="page.css">
 </head>
@@ -30,27 +31,24 @@
 <symbol id="icon-renqun" viewBox="0 0 1024 1024"><path d="M452.266667 554.709333c47.061333 0 84.949333-0.085333 115.584 2.432 31.061333 2.56 58.453333 7.893333 83.712 20.778667a213.333333 213.333333 0 0 1 93.184 93.184c12.885333 25.301333 18.261333 52.650667 20.778666 83.712 2.517333 30.634667 2.432 68.522667 2.432 115.626667v25.514666A42.666667 42.666667 0 0 1 725.333333 938.709333H85.333333a42.666667 42.666667 0 0 1-42.624-42.752V870.4c0-47.061333-0.085333-84.949333 2.432-115.584 2.56-31.061333 7.893333-58.453333 20.778667-83.669333a213.333333 213.333333 0 0 1 93.184-93.226667c25.301333-12.885333 52.650667-18.261333 83.712-20.778667 30.634667-2.517333 68.522667-2.432 115.626667-2.432H452.266667z m355.2 41.856a42.666667 42.666667 0 0 1 57.386666-18.602666 213.333333 213.333333 0 0 1 93.184 93.184c12.885333 25.301333 18.261333 52.650667 20.778667 83.712C981.333333 785.493333 981.333333 823.338667 981.333333 870.4V896a42.666667 42.666667 0 0 1-85.376 0v-25.6c0-48.469333 0-82.304-2.133333-108.586667-2.133333-25.813333-6.058667-40.704-11.776-51.925333a128.085333 128.085333 0 0 0-55.893333-55.893333 42.666667 42.666667 0 0 1-18.688-57.429334zM358.4 640c-48.469333 0-82.346667 0.085333-108.629333 2.261333-25.813333 2.133333-40.618667 6.016-51.84 11.733334a128.128 128.128 0 0 0-55.978667 55.978666c-5.717333 11.221333-9.642667 26.026667-11.733333 51.84-1.92 23.082667-2.133333 52.053333-2.176 91.562667h554.581333c0-39.552-0.298667-68.48-2.133333-91.562667-2.133333-25.813333-6.058667-40.618667-11.776-51.84a128.128 128.128 0 0 0-55.978667-55.978666c-11.221333-5.717333-26.026667-9.642667-51.84-11.733334-26.282667-2.133333-60.16-2.261333-108.629333-2.261333H358.4zM405.376 85.376a192 192 0 1 1-0.085333 384.085333A192 192 0 0 1 405.376 85.333333z m253.653333 41.941333c12.16-20.138667 38.4-26.709333 58.581334-14.549333a192.042667 192.042667 0 0 1 0 329.130667 42.752 42.752 0 0 1-43.946667-73.130667 106.581333 106.581333 0 0 0 0-182.869333 42.752 42.752 0 0 1-14.634667-58.581334zM405.376 170.666667A106.752 106.752 0 1 0 512 277.376a106.752 106.752 0 0 0-106.624-106.752z"  ></path></symbol>
 </svg>
 
-  <div class="app">
-    <div data-partial="toolbar" data-partial-state="expanded"></div>
+  <mai-app-shell>
+    <mai-toolbar state="expanded"></mai-toolbar>
     <main class="main main-fill">
       <section class="market-page" data-market data-tab="experts" aria-label="技能市场">
         <header class="market-header">
-          <div class="market-tabs" role="tablist" aria-label="专家·技能·连接器">
-            <button type="button" class="market-tab is-on" role="tab" data-market-tab="experts" aria-selected="true">
-              <svg class="market-tab-ico" aria-hidden="true"><use href="#icon-zhuanjia"></use></svg>专家
-            </button>
-            <button type="button" class="market-tab" role="tab" data-market-tab="skills" aria-selected="false">
-              <svg class="market-tab-ico" aria-hidden="true"><use href="#icon-jineng"></use></svg>技能
-            </button>
-            <button type="button" class="market-tab" role="tab" data-market-tab="connectors" aria-selected="false">
-              <svg class="market-tab-ico" aria-hidden="true"><use href="#icon-lianjie"></use></svg>连接器
-            </button>
-          </div>
+          <mai-tabs dense label="专家·技能·连接器">
+            <mai-tab value="experts" data-market-tab="experts" selected>
+              <svg aria-hidden="true"><use href="#icon-zhuanjia"></use></svg>专家
+            </mai-tab>
+            <mai-tab value="skills" data-market-tab="skills">
+              <svg aria-hidden="true"><use href="#icon-jineng"></use></svg>技能
+            </mai-tab>
+            <mai-tab value="connectors" data-market-tab="connectors">
+              <svg aria-hidden="true"><use href="#icon-lianjie"></use></svg>连接器
+            </mai-tab>
+          </mai-tabs>
           <div class="market-tools">
-            <label class="market-search">
-              <svg class="market-search-ico" aria-hidden="true"><use href="#icon-sousuo"></use></svg>
-              <input type="search" data-market-search placeholder="搜索专家职称或描述" aria-label="搜索专家职称或描述">
-            </label>
+            <mai-search data-market-search placeholder="搜索专家职称或描述"></mai-search>
             <button type="button" class="market-library-btn" data-market-library>
               <svg class="market-btn-ico" aria-hidden="true"><use href="#icon-zhuanjia"></use></svg>
               <span data-market-library-label>我的专家</span>
@@ -71,7 +69,7 @@
           <div class="market-catalog" data-expert-catalog-surface>
             <div class="market-recommend" data-market-recommend hidden></div>
             <div class="market-toolbar" data-expert-toolbar></div>
-            <div class="market-categories" data-market-categories></div>
+            <mai-chips class="market-categories" data-market-categories></mai-chips>
             <div class="market-grid" data-market-grid data-market-experts></div>
             <p class="market-empty" data-market-empty hidden>暂无专家</p>
           </div>
@@ -80,14 +78,13 @@
         <div class="market-dialog" data-market-dialog hidden>
           <div class="market-dialog-card" data-market-dialog-card role="dialog" aria-modal="true" aria-labelledby="market-preview-title"></div>
         </div>
-        <div class="market-toast" data-market-toast role="status" aria-live="polite"></div>
+        <mai-toast data-market-toast></mai-toast>
       </section>
     </main>
-  </div>
+  </mai-app-shell>
 
   <script src="../../js/partial-sources.js"></script>
-  <script src="../../js/partials.js"></script>
-  <script src="../../js/sidebar.js"></script>
+  <script src="../../packages/components/dist/mai.iife.js"></script>
   <script src="../../js/kit.js"></script>
   <script src="../../js/market.js"></script>
   <script src="../../js/demo-nav.js"></script>

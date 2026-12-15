@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../../tokens/tokens.css">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/shell.css">
+  <link rel="stylesheet" href="../../packages/components/dist/ui.css">
   <link rel="stylesheet" href="../../css/inspire.css">
   <link rel="stylesheet" href="page.css">
 </head>
@@ -26,28 +27,22 @@
 <symbol id="icon-xingxing" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.7 6.2 6.7.6-5.1 4.4 1.5 6.5L12 16.9 6.2 20.2l1.5-6.5L2.6 9.3l6.7-.6L12 2.5zm0 3.4l-1.7 3.9-4.2.4 3.2 2.7-.9 4.1L12 14.8l3.6 2.2-.9-4.1 3.2-2.7-4.2-.4L12 5.9z"/></symbol>
 </svg>
 
-  <div class="app">
-    <div data-partial="toolbar" data-partial-state="expanded"></div>
+  <mai-app-shell>
+    <mai-toolbar state="expanded"></mai-toolbar>
     <main class="main main-fill">
       <div class="inspire" data-inspire>
         <div class="inspire-top">
-          <div class="inspire-tabs" role="tablist">
-            <button type="button" class="inspire-tab is-on" role="tab" data-inspire-tab="ppt" aria-selected="true">
+          <mai-tabs label="PPT演示 收藏">
+            <mai-tab value="ppt" data-inspire-tab="ppt" selected>
               <svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#icon-wendang-PPT"></use></svg>PPT演示
-            </button>
-            <button type="button" class="inspire-tab" role="tab" data-inspire-tab="favorites" aria-selected="false">
+            </mai-tab>
+            <mai-tab value="favorites" data-inspire-tab="favorites">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-xingxing"></use></svg>收藏
-            </button>
-          </div>
-          <label class="inspire-search">
-            <svg class="inspire-search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14" stroke-linecap="round"/></svg>
-            <input type="search" data-inspire-search placeholder="搜索模板" aria-label="搜索模板">
-            <button type="button" class="inspire-search-clear" data-inspire-clear aria-label="清空搜索">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </button>
-          </label>
+            </mai-tab>
+          </mai-tabs>
+          <mai-search data-inspire-search placeholder="搜索模板"></mai-search>
         </div>
-        <div class="inspire-chips" data-inspire-chips></div>
+        <mai-chips data-inspire-chips></mai-chips>
         <div class="inspire-grid" data-inspire-grid></div>
         <div class="inspire-empty" data-inspire-empty hidden>
           <img class="inspire-empty-art" src="assets/favorites-empty.png" alt="" width="128" height="88">
@@ -84,18 +79,17 @@
                   <button type="button" class="inspire-icon-btn" data-inspire-download aria-label="下载"></button>
                 </div>
               </div>
-              <button type="button" class="inspire-use" data-inspire-use>使用该模板</button>
+              <mai-button class="inspire-use-mai" data-inspire-use>使用该模板</mai-button>
             </div>
           </div>
         </div>
-        <div class="inspire-toast" data-inspire-toast role="status" aria-live="polite"></div>
+        <mai-toast data-inspire-toast></mai-toast>
       </div>
     </main>
-  </div>
+  </mai-app-shell>
 
   <script src="../../js/partial-sources.js"></script>
-  <script src="../../js/partials.js"></script>
-  <script src="../../js/sidebar.js"></script>
+  <script src="../../packages/components/dist/mai.iife.js"></script>
   <script src="../../js/kit.js"></script>
   <script src="../../js/inspire.js"></script>
   <script src="../../js/demo-nav.js"></script>

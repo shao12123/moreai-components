@@ -49,6 +49,34 @@
 - 状态：中性、品牌、成功、警示、错误
 - 禁止：彩色字叠彩色底以外的新语义色；正文用标签色
 
+### 顶栏 Tab Tabs
+
+- 现网：灵感 / 市场浏览顶栏 Tab（桌面 Dashboard）
+- 库：`mai-tabs`（`label`、`dense`）+ `mai-tab`（`value` / `selected` / `disabled`）；预览 [`library/tabs.html`](../library/tabs.html)
+- 状态：默认、悬停、选中、禁用；紧凑 `dense`
+- 禁止：下划线指示条、数量徽标、竖排；整页再抄一份顶栏 Tab 样式
+
+### 搜索壳 Search
+
+- 现网：灵感 / 市场顶栏搜索（含清除）
+- 库：`mai-search`（`value` / `placeholder` / `clearable` 默认 true / `disabled`；`show` 清除派发 `clear`+`input`）；预览 [`library/search.html`](../library/search.html)。与表单 `mai-input` 分离
+- 状态：空、已填（显示清除）、聚焦、禁用
+- 禁止：前缀后缀插槽、下拉建议；把浏览搜索硬塞成 `mai-input`
+
+### Chip
+
+- 现网：灵感分类 / 市场分类筛选
+- 库：`mai-chips` 横滑宿主 + `mai-chip`（`value` / `selected` / `disabled`）；预览 [`library/chip.html`](../library/chip.html)
+- 状态：默认、悬停、选中、禁用
+- 禁止：可关闭 Chip、多选状态机做成公共 API
+
+### Toast
+
+- 现网：灵感 / 市场 / Pricing 底部轻提示
+- 库：`mai-toast`（`show(text, duration?)` / `hide()`；`open` + `message`）；预览 [`library/toast.html`](../library/toast.html)
+- 状态：隐藏、显示（约 1.6s 自动收）
+- 禁止：队列堆叠、操作按钮、角落定位变体；整页再抄一份 toast 样式
+
 ### 头像 Avatar
 
 - 现网：`src/components/avatar.tsx`；定稿动效 chatdemo「AI形象优化」scheme=2（库内 `assets/moreai-orb.png` + `.ai-face`）
@@ -67,15 +95,17 @@
 ### 工具栏 Toolbar（原导航项 + 左侧工具栏）
 
 - 现网：`sidebar-nav.tsx`、`sidebar.tsx` / `sidebar-toggle.tsx` / `sidebar-user.tsx`（展开 210；收起 64；收起方钮 34×34；子项 `pl-[34px]`）
+- 库：`mai-toolbar`（`state` expanded\|collapsed）。宿主 `display: contents`；DOM 真源仍是 [`partials/toolbar.html`](../partials/toolbar.html)（经 `MoreAIPartialSources` / 可选 `MoreAIPartials.mountOne`）；交互由组件打包 [`js/sidebar.js`](../js/sidebar.js)。页面另链 `css/shell.css` + 建议 [`js/partial-sources.js`](../js/partial-sources.js)（`file://` 与图标）；静态 `data-partial="toolbar"` 仅作过渡。
 - 库预览：[`library/sidebar.html`](../library/sidebar.html)；集成标本：[`demos/conversation-detail/index.html`](../demos/conversation-detail/index.html)、[`demos/assistant-home/index.html`](../demos/assistant-home/index.html)
-- 结构源：[`partials/toolbar.html`](../partials/toolbar.html)（图标缺省时补 [`partials/toolbar-icons.svg`](../partials/toolbar-icons.svg)）；页面写 `<div data-partial="toolbar" data-partial-state="expanded|collapsed">`，由 [`js/partial-sources.js`](../js/partial-sources.js) + [`js/partials.js`](../js/partials.js) 注入（改 partial 后跑 `python3 scripts/sync-partial-sources.py`）。禁止在整页/「整栏」再手写一份侧栏树。
-- 库：整栏 `.sidebar[data-sidebar]`；`.sidebar-nav-primary` + `.sidebar-nav-secondary`（收起态 gap 16）；导航 `.nav-item` / `.is-active` / `.is-disabled`；可展开 `.nav-group` + `data-nav-group-toggle`；历史/项目 `.nav-label` / `.nav-sub`；收起位 `.nav-collapsed-only[data-collapsed-flyout]` + `.sidebar-flyout`；脚本 `js/sidebar.js`
+- 结构源：改 partial 后跑 `python3 scripts/sync-partial-sources.py`。禁止在整页/「整栏」再手写一份侧栏树。
+- 库：整栏 `.sidebar[data-sidebar]`；`.sidebar-nav-primary` + `.sidebar-nav-secondary`（收起态 gap 16）；导航 `.nav-item` / `.is-active` / `.is-disabled`；可展开 `.nav-group` + `data-nav-group-toggle`；历史/项目 `.nav-label` / `.nav-sub`；收起位 `.nav-collapsed-only[data-collapsed-flyout]` + `.sidebar-flyout`
 - 状态：导航默认/悬停/选中/禁用；分组开合；侧栏展开/收起；收起态整栏 hover 时组织钮 36×36 内字标↔展开图标（对齐线上）；普通项 Tooltip、历史/项目 hover 浮层；升级区（展开可见）；底部个人中心
 - 禁止：选中整条黑底或左边框；收起自造二级抽屉；去掉侧栏改顶栏；收起宽写回 50；接真实路由/账单；浮层色写死 hex；library「整栏」与 demos 各维护一份侧栏 HTML
 
 ### 应用壳 App shell
 
 - 现网：`src/layouts/DashboardLayout/index.tsx`；对话主区对照 `workbench-pane-card.tsx`（`WorkbenchShell` + `WorkbenchPaneCard`）
+- 库：`mai-app-shell` 渲染 `.app` 并投影子节点（典型为 `mai-toolbar` + 主区）。宿主 `display: contents`。不含对话分栏 chrome。
 - 结构：`.app` > `.sidebar[data-sidebar]` + 主区（`.main` 或 `.chat-workspace`）。主区只有一块，占满工具栏以外的宽度。工具栏细节见上一节
 - 预览：[`library/shell.html`](../library/shell.html)（两栏示意；主区内嵌工作台分栏见下一节，不算外壳第三栏）
 - 侧栏底色固定：`--sidebar-canvas` + `--sidebar-gradient`（不随页面换色）
@@ -87,9 +117,10 @@
 
 ### 工作台分栏 Chat stage
 
-- 现网 / 成品：对话内页 stage（`workbench-pane-card` + ConversationDetail）；库标本 [`library/chat-stage.html`](../library/chat-stage.html)（可开合 + 拖缝）
-- 结构：挂在应用壳**主区槽位**内 — `.chat-workspace` > `.chat-stage` > `.chat-stage-split[data-open]` + `.chat-main.chat-pane-card` + `.chat-stage-panel` + `.chat-stage-handle`
-- 共用：[`css/chat-stage.css`](../css/chat-stage.css) + [`js/chat-stage.js`](../js/chat-stage.js)（`MoreAIChatStage.mount` / `setOpen`）；不要并进 `css/shell.css`。产物文件卡见 [`library/file-card.html`](../library/file-card.html)；整页场景数据仍在 [`demos/conversation-detail`](../demos/conversation-detail/)
+- 现网 / 成品：对话内页 stage（`workbench-pane-card` + ConversationDetail）；库标本 [`library/chat-stage.html`](../library/chat-stage.html)（`mai-chat-stage`，可开合 + 拖缝）
+- 组件：`mai-chat-stage`（`@moreai-carry/ui`）；样式 `css/chat-stage.css` 打进 `ui.css`，行为仍共用 [`js/chat-stage.js`](../js/chat-stage.js)（`MoreAIChatStage.mount` / `setOpen`）。旧页可继续直链静态 CSS + JS 过渡
+- 结构：挂在应用壳**主区槽位**内 — `.chat-workspace` > `.chat-stage` > `.chat-stage-split[data-open]` + `.chat-main.chat-pane-card` + `.chat-stage-panel` + `.chat-stage-handle`（由组件渲染）
+- 整页：新 demo 优先 `mai-chat-stage`；[`demos/conversation-detail`](../demos/conversation-detail/) 暂保留手写 DOM + `MoreAIChatStage.mount`（与线上一致，后续再迁）。产物文件卡见 [`library/file-card.html`](../library/file-card.html)
 - 打开入口：`.chat-head` 内 `.chat-open-panel[data-open-stage]`（14×14 侧栏形 SVG，对齐线上 Open side panel）；不要用 `.btn` 文案「打开产物列」冒充
 - 产物列 chrome：`.img-preview-bar`（tab 标题 + `.img-preview-close` X + `.img-preview-tool` 收起 icon，均 `data-stage-close`）；不要用文字「关闭」冒充
 - 尺度：默认约 15:32，右栏 ≥340，缝 8px；会话锁宽 340 / 480
@@ -99,11 +130,11 @@
 ### 对话列 Conversation
 
 - 现网结构：`chatdemo/conversations.html`、`chatdemo/三个路线方案.html` 的 `routeThinkHtml`；Thinking 基线 `chatdemo/Thinking场景.html`；产品输入框 `conversation-input.tsx` / 首页 `assistant-ppt-landing.tsx`；加号菜单 `composer-plus-menu.tsx`；对话内页壳对照 `workbench-pane-card.tsx` + ConversationDetail stage
-- 库标本：[`library/conversation.html`](../library/conversation.html)（可交互一轮）；编排挂载思考 / 文件卡 / `.ai-face` / composer
-- 库：`.conversation`、`.messages-inner`、`.user-msg` / `.user-turn`、`.ai-reply`、`.msg-actions` / `.turn-actions`；输入见下节。思考与文件卡见更下节
-- 对话内页成品（`demos/conversation-detail/`）：默认侧栏收起 64；主列 `.chat-pane-card`；`Scroll to latest`；顶栏 Open side panel；右侧 `.chat-stage-panel`；底部 `.chat-bottom-fade`；chat chrome 英文。挂共用 `css/thinking.css` + `css/file-card.css` + 对应 JS
+- **不做**单独的 `mai-conversation`：这是编排页，不是原子零件。库标本 [`library/conversation.html`](../library/conversation.html) 挂已有 `mai-avatar` / `mai-thinking` / `mai-file-card` / `mai-composer`
+- 列壳 class：`.conversation`、`.messages-inner`、`.user-msg` / `.user-turn`、`.ai-reply`、`.msg-actions` / `.turn-actions`
+- 对话内页成品（`demos/conversation-detail/`）：默认侧栏收起 64；主列 `.chat-pane-card`；`Scroll to latest`；顶栏 Open side panel；右侧 `.chat-stage-panel`；底部 `.chat-bottom-fade`；chat chrome 英文
 - 状态：用户消息、思考进行中/完成/异常、回复、操作栏；composer；加号菜单；舞台开合
-- 禁止：自造思考列表；漏掉 AI 上方动态 `.ai-face` +「MoreAI」；产品思考用 `.exec-list` / `.exec-dot`；加号菜单缺图标 / 二级面板；library 与 demo 各维护一份 think/file 样式
+- 禁止：自造思考列表；漏掉 AI 上方动态脸 +「MoreAI」；产品思考用 `.exec-list` / `.exec-dot`；加号菜单缺图标 / 二级面板；把整轮对话塞进一个巨型 `mai-*`
 
 ### 对话输入 Composer
 
@@ -118,7 +149,7 @@
 - 视觉与交互真源：[`chatdemo/Thinking场景.html`](https://shao12123.github.io/chatdemo/Thinking%E5%9C%BA%E6%99%AF.html)（等待 / 进行中 / 完成 / 异常 / 生图流）。**不**把整页场景迁进本仓；库页只做可搬运零件切片。
 - 分层：`library/thinking.html` = 各态标本 + 用法；Thinking 场景 = 完整流程预览；`demos/conversation-detail` = 对话工作台挂载（可仍用静态 `.think` 过渡，新产品优先 `mai-thinking`）。
 - 库：`mai-thinking`（`phase` / `open` / `clock` / `stage` / `steps`；样式随 `@moreai/ui` 打入 `thinking.css`）。点头部派发可取消的 `OpenChange`（`detail.open` 为下一态；React 19 的 `onOpenChange` 直接监听这个名字）：未取消则组件自己翻转 `open`；`preventDefault()` 后由外部写 `open`。**不含**头像 /「MoreAI」标题（身份行另挂 [`library/avatar.html`](../library/avatar.html)）；生图展开 / aurora 仍用 [`js/thinking.js`](../js/thinking.js)
-- 契约：内部仍是 `.think.paper-think`；进行中 = 计时行 + stage 头；完成/异常收口 =「已完成 用时…」；步骤 `done|run|fail` 三层 icon 走 `mai-icon`（`xiaoyan-xiao` / `jiazai` / `guanbi-xiao`；头部开合箭头 `zhankai1`（收起态，可展开）/ `shouqi1`（展开态））；步骤 `thumbs` 字段（图片 `{src,name?,key?}` / 失败 / 生成中进度）由组件渲染首行与展开区，缩略图一行 4 格；开合与插删按图片身份（`key`，缺省退回 DOM 顺序）配对，动画期间被重渲染不闪、不错配；插删时新图淡入、老图按身份平滑滑位补位，不传 `key` 只淡入、不滑位
+- 契约：内部仍是 `.think.paper-think`；进行中 = 计时行 + stage 头；完成/异常收口 =「已完成 用时…」；步骤 `done|run|fail` 三层 icon 走 `mai-icon`（`xiaoyan-xiao` / `jiazai` / `guanbi-xiao`）；头部开合箭头对齐 Thinking 场景单 chevron（朝右，`.open` 时旋转 90°），不用 `zhankai1`/`shouqi1`；步骤 `thumbs` 字段（图片 `{src,name?,key?}` / 失败 / 生成中进度）由组件渲染首行与展开区，缩略图一行 4 格；开合与插删按图片身份（`key`，缺省退回 DOM 顺序）配对，动画期间被重渲染不闪、不错配；插删时新图淡入、老图按身份平滑滑位补位，不传 `key` 只淡入、不滑位
 - 禁止：产品演示用 `.exec-list` / `.exec-dot`；自造蓝圈 loading / 红字 Stopped 头；用对话内页冒充 Thinking 完整预览；只在某 demo 页内私写半套
 
 ### 文件卡 File card
@@ -126,7 +157,7 @@
 - 现网 / 设计：Figma MoreAI 典型场景 FileArtifact（Normal / Hover 下载轨 / Active 蓝边 / Disable）；类型 md/docx/pdf/png/xlsx/pptx
 - 库：`mai-file-card`（`name` / `meta` / `type` / `icon-src`；`variant` artifact\|attach；`selected` / `disabled`；可选 `selectable`）。样式随 `@moreai-carry/ui` 打入 `file-card.css`；下载/关闭用 `mai-icon`（`xiazai` / `guanbi-xiao`）。事件 `activate` / `download` / `remove`
 - 类型 icon：[`assets/file-type/`](../assets/file-type/)（md / docx / pdf / png / xlsx / pptx，Figma 矢量），经 `icon-src` 传入
-- 分层：`library/file-card.html` = 各态标本；`demos/conversation-detail` 可仍用静态 `.file-card` + `js/file-card.js` 过渡，新产品优先 `mai-file-card`
+- 分层：`library/file-card.html` = 各态标本；`demos/conversation-detail` 挂 `mai-file-card`（舞台侧静态 ppt 摘要仍可用 `.file-card-icon`）
 - 状态：默认、悬停下载、选中、禁用；attach 可移除
 - 禁止：整页再抄一份文件卡样式；用 `.btn` 文案冒充下载/关闭 icon；在本标签做进度条 / 多文件组
 
@@ -155,14 +186,14 @@
 
 - 现网：`src/pages/Dashboard/Market/`（experts / skills / connectors）；共用卡 `shared/components/market-resource-card.tsx`
 - 成品：[`demos/market/`](../demos/market/)；共用 [`css/market.css`](../css/market.css) + [`js/market.js`](../js/market.js)。**只挂整页**，不进组件画廊 / `library` 侧栏（同灵感社区、对话内页）
-- 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；假数据示意；无 kit-bar
+- 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；假数据示意；无 kit-bar。顶栏挂 `mai-tabs`/`mai-tab`/`mai-search`/`mai-chips`/`mai-toast`；卡片标签与弹层主 CTA 挂 `mai-tag` / `mai-button`；卡片「召唤/+」与顶栏 specialty 钮仍本地
 - 禁止：改市场卡片的标题字号和 48px 图标尺寸；在卡片里接安装 / 上传 / 导入 / 自定义 MCP / 授权接口；未单独授权时不要做成组件库零件
 
 ### 灵感社区 Inspire（成品页）
 
 - 现网：`src/pages/Dashboard/Inspire/index.tsx` + `ppt-templates/*`（预览弹层）
 - 成品：[`demos/inspire/`](../demos/inspire/)；共用 [`css/inspire.css`](../css/inspire.css) + [`js/inspire.js`](../js/inspire.js)
-- 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格、收藏空态插画、预览弹层（缩略轨 + 收藏浅蓝底 + 下载示意 + 使用该模板）
+- 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格、收藏空态插画、预览弹层（缩略轨 + 收藏浅蓝底 + 下载示意 +「使用该模板」挂 `mai-button`）。顶栏 / chip / toast 挂 `mai-tabs`/`mai-search`/`mai-chips`/`mai-toast`
 - 禁止：做成 PPT 编辑器或落地页编辑器；接真实模板下载 / 上架接口
 
 ### Pricing 套餐弹层（成品页）
@@ -170,7 +201,7 @@
 - 现网：`src/pages/ppt-ai-landing/components/landing-pricing-modal.tsx` + `pricing-plans.tsx`（本地对照 `moreai-electron`）
 - 成品：[`demos/pricing/`](../demos/pricing/)；共用 [`css/pricing.css`](../css/pricing.css) + [`js/pricing.js`](../js/pricing.js)。**只挂整页**，不进组件画廊 / `library` 侧栏
 - 入口：侧栏个人中心「升级套餐」（`data-pricing-open` / `.user-menu-cta.is-upgrade`）；成品页默认关闭弹层
-- 状态：Choose a plan 弹层、Monthly/Yearly（Save 2 months）、Free/Starter/Standard（Most Popular）/Pro 四卡、关闭与升级示意；无 kit-bar
+- 状态：Choose a plan 弹层、Monthly/Yearly（Save 2 months）、Free/Starter/Standard（Most Popular）/Pro 四卡、关闭与升级示意；无 kit-bar。舞台入口挂 `mai-button`；轻提示挂 `mai-toast`；套餐卡 CTA 保留 `.pricing-cta` specialty
 - 禁止：接支付 / 登录 / 账单接口；在 demo 里写死支付跳转；未单独授权时不要做成组件库零件
 
 ## 明确不做

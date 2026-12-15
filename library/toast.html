@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toast · 组件 · MOREAI</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body data-lib-page="toast">
+  <header class="kit-bar">
+    <nav aria-label="站点">
+      <a href="../index.html">整页</a>
+      <a href="../catalog/components.html" aria-current="page">组件</a>
+      <a href="../catalog/rules.html">规范</a>
+      <a href="../catalog/tokens.html">颜色与字阶</a>
+    </nav>
+    <div class="kit-actions">
+      <span>v0.2.2</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <div class="lib-app">
+    <nav class="lib-side" data-lib-side aria-label="组件演示"></nav>
+    <main class="lib-main">
+      <div class="lib-page">
+        <header class="lib-head">
+          <div>
+            <p class="lib-kicker">基础 · Toast</p>
+            <h1 class="text-headlineSmall">Toast</h1>
+          </div>
+          <p class="lib-lead"><code>mai-toast</code>。底部居中轻提示。调用 <code>show(text)</code>。不做队列堆叠、操作钮、角落定位。</p>
+        </header>
+
+        <section aria-labelledby="toast-features">
+          <h2 id="toast-features" class="text-titleLarge lib-section-title">特性演示</h2>
+          <div class="lib-features">
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">弹出</h3>
+              <p>点按钮触发；约 1.6s 后自动收起。</p>
+              <div class="lib-stage">
+                <mai-button id="toast-fav" size="sm">收藏成功</mai-button>
+                <mai-button id="toast-down" variant="outline" size="sm">下载成功</mai-button>
+                <mai-button id="toast-hide" variant="ghost" size="sm">立即关闭</mai-button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="lib-usage" aria-labelledby="toast-usage">
+          <h2 id="toast-usage" class="text-titleLarge lib-section-title">用法</h2>
+          <pre class="lib-code"><code>&lt;mai-toast&gt;&lt;/mai-toast&gt;
+&lt;script&gt;
+  document.querySelector("mai-toast").show("收藏成功");
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section class="lib-spec" aria-labelledby="toast-spec">
+          <h2 id="toast-spec" class="text-titleLarge lib-section-title">规格</h2>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">token</th>
+                  <th scope="col">名称</th>
+                  <th scope="col">默认值</th>
+                  <th scope="col">深色值</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>底色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>字色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <mai-toast id="demo-toast"></mai-toast>
+  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../js/kit.js"></script>
+  <script src="side-nav.js"></script>
+  <script src="spec.js"></script>
+  <script>
+    var toast = document.getElementById("demo-toast");
+    document.getElementById("toast-fav")?.addEventListener("click", function () {
+      toast.show("收藏成功");
+    });
+    document.getElementById("toast-down")?.addEventListener("click", function () {
+      toast.show("下载成功");
+    });
+    document.getElementById("toast-hide")?.addEventListener("click", function () {
+      toast.hide();
+    });
+  </script>
+</body>
+</html>

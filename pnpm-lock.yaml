@@ -21,6 +21,9 @@ importers:
       '@moreai-carry/tokens':
         specifier: workspace:*
         version: link:../tokens
+      '@types/react':
+        specifier: ^19.2.4
+        version: 19.3.3
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4

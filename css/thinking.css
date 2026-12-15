@@ -88,22 +88,13 @@
   height: 14px;
   font-size: 14px;
   color: var(--text-color-primary);
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
-.think.paper-think .think-chev-box .is-expand {
-  display: block;
-}
-
-.think.paper-think .think-chev-box .is-collapse {
-  display: none;
-}
-
-.think.paper-think.open .think-chev-box .is-expand {
-  display: none;
-}
-
-.think.paper-think.open .think-chev-box .is-collapse {
-  display: block;
+/* 头部开合：单 chevron 朝右，展开时旋转 90°（对齐 Thinking 场景） */
+.think.paper-think.open .think-done-head .think-chev,
+.think.paper-think.open .think-stage-head .think-chev {
+  transform: rotate(90deg);
 }
 
 .think.paper-think .think-done-head .think-chev,

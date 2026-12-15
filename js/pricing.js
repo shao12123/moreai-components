@@ -92,8 +92,12 @@
   }
 
   function toast(root, text) {
-    var el = root.querySelector("[data-pricing-toast]");
+    var el = root.querySelector("mai-toast[data-pricing-toast], [data-pricing-toast]");
     if (!el) return;
+    if (typeof el.show === "function") {
+      el.show(text);
+      return;
+    }
     el.textContent = text;
     el.classList.add("is-on");
     clearTimeout(el.__t);

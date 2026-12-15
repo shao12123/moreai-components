@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chip · 组件 · MOREAI</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body data-lib-page="chip">
+  <header class="kit-bar">
+    <nav aria-label="站点">
+      <a href="../index.html">整页</a>
+      <a href="../catalog/components.html" aria-current="page">组件</a>
+      <a href="../catalog/rules.html">规范</a>
+      <a href="../catalog/tokens.html">颜色与字阶</a>
+    </nav>
+    <div class="kit-actions">
+      <span>v0.2.2</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <div class="lib-app">
+    <nav class="lib-side" data-lib-side aria-label="组件演示"></nav>
+    <main class="lib-main">
+      <div class="lib-page">
+        <header class="lib-head">
+          <div>
+            <p class="lib-kicker">基础 · Chip</p>
+            <h1 class="text-headlineSmall">Chip</h1>
+          </div>
+          <p class="lib-lead"><code>mai-chips</code> + <code>mai-chip</code>。分类筛选横滑行。不做可关闭、多选状态机。</p>
+        </header>
+
+        <section aria-labelledby="chip-features">
+          <h2 id="chip-features" class="text-titleLarge lib-section-title">特性演示</h2>
+          <div class="lib-features">
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">单选示意</h3>
+              <p>点一项切换 <code>selected</code>（本页脚本示意）。</p>
+              <div class="lib-stage" style="align-items:stretch;width:100%">
+                <mai-chips id="demo-chips" style="width:100%">
+                  <mai-chip value="" selected>全部</mai-chip>
+                  <mai-chip value="office">办公协作</mai-chip>
+                  <mai-chip value="dev">开发者工具</mai-chip>
+                  <mai-chip value="content">内容创作</mai-chip>
+                  <mai-chip value="biz">商业运营</mai-chip>
+                </mai-chips>
+                <span class="lib-note">当前 <strong id="chip-value">（全部）</strong></span>
+              </div>
+            </article>
+            <article class="lib-feature">
+              <h3 class="text-titleMedium">禁用</h3>
+              <div class="lib-stage">
+                <mai-chips>
+                  <mai-chip selected>可用</mai-chip>
+                  <mai-chip disabled>禁用</mai-chip>
+                </mai-chips>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="lib-usage" aria-labelledby="chip-usage">
+          <h2 id="chip-usage" class="text-titleLarge lib-section-title">用法</h2>
+          <pre class="lib-code"><code>&lt;mai-chips&gt;
+  &lt;mai-chip selected value=""&gt;全部&lt;/mai-chip&gt;
+  &lt;mai-chip value="office"&gt;办公协作&lt;/mai-chip&gt;
+&lt;/mai-chips&gt;</code></pre>
+        </section>
+
+        <section class="lib-spec" aria-labelledby="chip-spec">
+          <h2 id="chip-spec" class="text-titleLarge lib-section-title">规格</h2>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">token</th>
+                  <th scope="col">名称</th>
+                  <th scope="col">默认值</th>
+                  <th scope="col">深色值</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>默认字色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer" data-kind="color"><td><code>--bg-color-secondarycontainer</code></td><td>悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer-active" data-kind="color"><td><code>--bg-color-secondarycontainer-active</code></td><td>选中底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../js/kit.js"></script>
+  <script src="side-nav.js"></script>
+  <script src="spec.js"></script>
+  <script>
+    var row = document.getElementById("demo-chips");
+    var out = document.getElementById("chip-value");
+    if (row && out) {
+      row.addEventListener("click", function (e) {
+        var chip = e.target.closest("mai-chip");
+        if (!chip || chip.disabled) return;
+        row.querySelectorAll("mai-chip").forEach(function (c) {
+          c.selected = c === chip;
+        });
+        out.textContent = chip.value ? chip.value : "（全部）";
+      });
+    }
+  </script>
+</body>
+</html>

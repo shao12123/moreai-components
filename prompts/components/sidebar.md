@@ -4,8 +4,8 @@
 
 - 仓库：https://github.com/shao12123/moreai-components
 - 样式：`css/shell.css` + `tokens/tokens.css`（`--sidebar-width` 210 / `--sidebar-width-collapsed` 64；收起方钮 34；`.nav-sub` 缩进 34）
-- 结构源：`partials/toolbar.html`（页面用 `data-partial="toolbar"` + `js/partial-sources.js` + `js/partials.js`；改完跑 `python3 scripts/sync-partial-sources.py`；勿在整页/「整栏」再抄一份侧栏）
-- 脚本：`js/sidebar.js`（折叠、分组开合、选中、用户菜单、收起态 hover 浮层）
+- 组件：优先 `<mai-toolbar state="expanded|collapsed">`（见 `prompts/components/toolbar.md`）；DOM 真源 `partials/toolbar.html` + `js/partial-sources.js`
+- 过渡：仍可 `data-partial="toolbar"` + `js/partials.js`，新产品优先 `mai-toolbar`
 - Showcase：`library/sidebar.html`
 - 集成标本：`demos/conversation-detail/index.html`、`demos/assistant-home/index.html`
 - 预览：https://shao12123.github.io/moreai-components/library/sidebar.html

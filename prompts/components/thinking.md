@@ -32,7 +32,7 @@
 ></mai-thinking>
 ```
 
-`phase`：`waiting` | `running` | `done`。生图只是流程中的一步：缩略图放进该步的 `thumbs`（图片 `{src,name?,key?}`、失败 `{status:"fail"}`、生成中 `{status:"run",done,total}`），首行与展开区由组件渲染，缩略图一行 4 格（含失败 / 生成中格），多余换行；缩略图行数 ≥ 2 才出现展开/收起。开合 / 插删按图片身份配对：有 `key` 用 `key`（同一组内唯一，建议 sha256 或稳定路径），缺省退回 DOM 顺序下标，两者都不会把相邻图错配；中间插删时新图淡入、老图按身份滑位补位，不传 `key` 只淡入、不滑位。步骤态 / 开合箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao`；头部收起态 `zhankai1`、展开态 `shouqi1`。组件不含 name / 头像行。点头部派发可取消的 `OpenChange`（`detail.open` 为下一态）。不监听则组件自己翻转 `open`；页面要受控时用 `onOpenChange` 调用 `preventDefault()`，再把 `open` 写回去。
+`phase`：`waiting` | `running` | `done`。生图只是流程中的一步：缩略图放进该步的 `thumbs`（图片 `{src,name?,key?}`、失败 `{status:"fail"}`、生成中 `{status:"run",done,total}`），首行与展开区由组件渲染，缩略图一行 4 格（含失败 / 生成中格），多余换行；缩略图行数 ≥ 2 才出现展开/收起。开合 / 插删按图片身份配对：有 `key` 用 `key`（同一组内唯一，建议 sha256 或稳定路径），缺省退回 DOM 顺序下标，两者都不会把相邻图错配；中间插删时新图淡入、老图按身份滑位补位，不传 `key` 只淡入、不滑位。步骤态用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao`。头部开合箭头对齐 Thinking 场景单 chevron（朝右，展开旋转 90°），不用 `zhankai1`/`shouqi1`。组件不含 name / 头像行。点头部派发可取消的 `OpenChange`（`detail.open` 为下一态）。不监听则组件自己翻转 `open`；页面要受控时用 `onOpenChange` 调用 `preventDefault()`，再把 `open` 写回去。
 
 ## 我要改成
 

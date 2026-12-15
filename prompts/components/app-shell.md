@@ -1,0 +1,32 @@
+在我的 MOREAI demo 里使用 **应用壳**（`mai-app-shell`）。
+
+## 取码
+
+- 仓库：https://github.com/shao12123/moreai-components
+- 组件：`<mai-app-shell>` 包裹 `mai-toolbar` + 主区
+- 样式：`css/shell.css` + `tokens/tokens.css` + `packages/components/dist/ui.css`
+- 脚本：`js/partial-sources.js` + `packages/components/dist/mai.iife.js`
+- Showcase：`library/shell.html`
+- 工具栏：`prompts/components/toolbar.md`
+- 对话分栏（主区内）：`prompts/components/chat-stage.md`
+
+## 落点
+
+```
+mai-app-shell
+  mai-toolbar[state]
+  .main              ← 助理首页落地洗光
+  .chat-workspace    ← 对话内页 Workbench 8px 浮层
+```
+
+禁止在外壳上再切对话列与产物列（第三栏）。
+
+## 我要改成
+
+（写清：主区类型、侧栏默认展开/收起）
+
+## 硬约束
+
+1. 禁止去掉侧栏改顶栏。
+2. 首页 `.main` 与对话 `.chat-workspace` 不要混在同一页。
+3. 颜色只写 `var(--…)`。

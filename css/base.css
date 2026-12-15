@@ -309,7 +309,6 @@ html.theme-dark .btn-lg {
 .btn:disabled,
 .btn[aria-busy="true"] {
   cursor: not-allowed;
-  pointer-events: none;
 }
 
 .btn svg {

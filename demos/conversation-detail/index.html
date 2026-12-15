@@ -40,8 +40,8 @@
 <symbol id="icon-cai" viewBox="0 0 16 16"><path d="M11.3294 1C11.9261 1 12.4503 1.39647 12.6126 1.9707L14.4023 8.30404C14.6428 9.15499 14.0034 10 13.1191 10H9.67188L9.75326 10.3516C9.92147 11.0806 9.97558 11.8313 9.91341 12.5768L9.88281 12.9447C9.83681 13.4962 9.59643 14.0136 9.20508 14.4049C8.82403 14.7859 8.30708 15 7.76823 15H7.6888C7.22769 15 6.80269 14.75 6.57878 14.347L5.69271 12.752C5.35673 12.1472 4.85599 11.6504 4.2487 11.319L2.02865 10.1081C1.60034 9.8744 1.33398 9.42531 1.33398 8.9375V2.33333C1.33398 1.59695 1.93094 1 2.66732 1H11.3294ZM2.66732 8.9375L4.88672 10.1484C5.71587 10.6007 6.40004 11.2791 6.85872 12.1048L7.72591 13.6667H7.76823C7.95346 13.6667 8.13137 13.5932 8.26237 13.4622C8.43072 13.2939 8.53422 13.0712 8.55404 12.834L8.58464 12.4661C8.63533 11.8581 8.59099 11.2456 8.45378 10.651L8.28711 9.92969C8.13811 9.2836 8.62915 8.66667 9.29232 8.66667H13.1198L11.3294 2.33333H2.66732V8.9375Z" fill="currentColor"/></symbol>
 </svg>
 
-  <div class="app">
-    <div data-partial="toolbar" data-partial-state="collapsed"></div>
+  <mai-app-shell>
+    <mai-toolbar state="collapsed"></mai-toolbar>
     <div class="chat-workspace">
     <div class="chat-stage" data-chat-stage>
     <div class="chat-stage-split" data-stage-split data-open="false">
@@ -76,7 +76,7 @@
                 <span class="think-name">MoreAI</span>
               </div>
               <button type="button" class="think-done-head" aria-expanded="true" data-think-toggle>
-                <span class="think-clock">已完成 用时2分12秒</span><span class="think-chev-box"><svg class="think-chev is-expand" width="14" height="14" viewBox="0 0 1024 1024" fill="none" aria-hidden="true"><path d="M695.168 609.834667a42.666667 42.666667 0 1 1 60.330667 60.330666l-213.333334 213.333334a42.666667 42.666667 0 0 1-60.330666 0l-213.333334-213.333334a42.666667 42.666667 0 0 1 60.330667-60.330666L512 793.002667l183.168-183.168zM485.077333 137.6a42.666667 42.666667 0 0 1 57.088 2.901333l213.333334 213.333334a42.666667 42.666667 0 0 1-60.330667 60.330666L512 230.997333 328.832 414.165333a42.666667 42.666667 0 0 1-60.330667-60.330666l213.333334-213.333334 3.242666-2.901333z" fill="currentColor"/></svg><svg class="think-chev is-collapse" width="14" height="14" viewBox="0 0 1024 1024" fill="none" aria-hidden="true"><path d="M485.12 606.933333a42.666667 42.666667 0 0 1 57.045333 2.901334l213.333334 213.333333a42.666667 42.666667 0 0 1-60.330667 60.330667L512 700.330667l-183.168 183.168a42.666667 42.666667 0 0 1-60.330667-60.330667l213.333334-213.333333 3.242666-2.901334z m210.048-466.432a42.666667 42.666667 0 1 1 60.330667 60.330667l-213.333334 213.333333a42.666667 42.666667 0 0 1-60.330666 0l-213.333334-213.333333a42.666667 42.666667 0 1 1 60.330667-60.330667L512 323.669333l183.168-183.168z" fill="currentColor"/></svg></span>
+                <span class="think-clock">已完成 用时2分12秒</span><span class="think-chev-box"><svg class="think-chev" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5.25 3.5 8.75 7 5.25 10.5" stroke="currentColor" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
               </button>
               <div class="think-body">
                 <ul class="think-steps">
@@ -115,20 +115,14 @@
             <div class="assistant-turn" data-assistant-turn>
               <p class="ai-reply">Your new full deck “2026 AI &amp; Technology Breakthroughs” has been saved with 10 slides.</p>
 
-              <div class="file-card" data-file-card data-stage-artifact="ppt" role="button" tabindex="0" aria-pressed="false" aria-label="V1-2026 AI &amp; Technology Breakthroughs.pptx">
-                <span class="file-card-icon file-card-icon-pptx" aria-hidden="true">
-                  <img src="../../assets/file-type/pptx.svg" alt="">
-                </span>
-                <span class="file-card-copy">
-                  <strong>V1-2026 AI &amp; Technology Breakthroughs.pptx</strong>
-                  <small>10 pages</small>
-                </span>
-                <span class="file-card-rail">
-                  <button type="button" class="file-card-dl" aria-label="Download file" data-file-download>
-                    <svg viewBox="0 0 1024 1024" width="14" height="14"><use href="#icon-xiazai"></use></svg>
-                  </button>
-                </span>
-              </div>
+              <mai-file-card
+                data-file-card
+                data-stage-artifact="ppt"
+                name="V1-2026 AI &amp; Technology Breakthroughs.pptx"
+                meta="10 pages"
+                type="pptx"
+                icon-src="../../assets/file-type/pptx.svg"
+              ></mai-file-card>
 
               <div class="turn-actions-wrap">
                 <p class="chat-credits">Used 29.09 credits</p>
@@ -205,14 +199,11 @@
     </div>
     </div>
     </div>
-  </div>
+  </mai-app-shell>
   <script src="../../js/partial-sources.js"></script>
-  <script src="../../js/partials.js"></script>
-  <script src="../../js/sidebar.js"></script>
   <script src="../../packages/components/dist/mai.iife.js"></script>
   <script src="../../js/ai-face.js"></script>
   <script src="../../js/thinking.js"></script>
-  <script src="../../js/file-card.js"></script>
   <script src="../../js/chat-stage.js"></script>
   <script>
     (function () {
@@ -247,7 +238,7 @@
       function syncFileCardSelection() {
         document.querySelectorAll("[data-file-card]").forEach(function (card) {
           var on = stageState.open && stageState.mode === "ppt" && card.getAttribute("data-stage-artifact") === "ppt";
-          if (window.MoreAIFileCard) MoreAIFileCard.setSelected(card, on);
+          if ("selected" in card) card.selected = on;
           else {
             card.classList.toggle("is-selected", on);
             card.setAttribute("aria-pressed", on ? "true" : "false");
@@ -303,7 +294,8 @@
 
       function openPptStage() {
         var card = document.querySelector('[data-file-card][data-stage-artifact="ppt"]');
-        var title = card ? ((card.querySelector("strong") || {}).textContent || "").trim() : "";
+        var title = card && card.name ? String(card.name).trim() : "";
+        if (!title && card) title = ((card.querySelector("strong") || {}).textContent || "").trim();
         openStage("ppt", { name: title || "V1-2026 AI & Technology Breakthroughs.pptx" });
       }
 
@@ -336,18 +328,23 @@
       });
       paintStage();
 
-      if (window.MoreAIFileCard) {
+      function bindFileCards() {
         document.querySelectorAll("[data-file-card]").forEach(function (card) {
-          MoreAIFileCard.mount(card, {
-            selectable: false,
-            onActivate: function (c) {
-              if (c.getAttribute("data-stage-artifact") === "ppt") {
-                if (stageState.open && stageState.mode === "ppt") closeStage();
-                else openPptStage();
-              }
-            },
+          card.selectable = false;
+          if (card.__stageBound) return;
+          card.__stageBound = true;
+          card.addEventListener("activate", function () {
+            if (card.getAttribute("data-stage-artifact") === "ppt") {
+              if (stageState.open && stageState.mode === "ppt") closeStage();
+              else openPptStage();
+            }
           });
         });
+      }
+      if (window.customElements && customElements.whenDefined) {
+        customElements.whenDefined("mai-file-card").then(bindFileCards);
+      } else {
+        bindFileCards();
       }
 
       /* Scroll to latest */

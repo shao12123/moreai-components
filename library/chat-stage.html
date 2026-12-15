@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="../tokens/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
-  <link rel="stylesheet" href="../css/chat-stage.css">
   <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
   <link rel="stylesheet" href="library.css">
   <style>
     .cmp-stage-live {
@@ -27,7 +27,7 @@
       border-right: 1px solid var(--component-border);
       background: var(--sidebar-canvas);
     }
-    .cmp-stage-live .chat-workspace {
+    .cmp-stage-live mai-chat-stage {
       flex: 1;
       min-width: 0;
     }
@@ -71,7 +71,7 @@
             <p class="lib-kicker">对话 · Chat stage</p>
             <h1 class="text-headlineSmall">工作台分栏</h1>
           </div>
-          <p class="lib-lead">挂在应用壳<strong>主区槽位</strong>里，不是外壳第三栏。共用 <code>css/chat-stage.css</code> + <code>js/chat-stage.js</code>：顶栏 <code>.chat-open-panel</code> 打开；产物列 <code>.img-preview-bar</code> 内 X / 收起 icon 关闭；拖缝 ≥340。文件卡零件见 <a href="file-card.html">文件卡</a>；整页场景见 <a href="../demos/conversation-detail/index.html">对话内页成品</a>。</p>
+          <p class="lib-lead"><code>mai-chat-stage</code>。挂在应用壳<strong>主区槽位</strong>里，不是外壳第三栏。样式与行为对齐 <code>css/chat-stage.css</code> + <code>js/chat-stage.js</code>（组件内自动 mount）。顶栏 <code>.chat-open-panel</code> 打开；产物列 X / 收起 icon 关闭；拖缝 ≥340。文件卡见 <a href="file-card.html">文件卡</a>；整页见 <a href="../demos/conversation-detail/index.html">对话内页成品</a>。</p>
         </header>
 
         <section aria-labelledby="features">
@@ -79,54 +79,19 @@
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">整台（开合 + 拖缝）</h3>
-              <p>顶栏右侧 <code>.chat-open-panel</code> 打开；面板顶栏 X / 收起 icon 关闭（勿用文字「关闭」）；拖缝改宽；Esc 亦可。左窄条仅示意应用壳侧栏，不算第三栏。</p>
+              <p>顶栏右侧 icon 打开；面板顶栏 X / 收起 icon 关闭；拖缝改宽；Esc 亦可。左窄条仅示意应用壳侧栏，不算第三栏。</p>
               <div class="lib-stage" style="align-items:stretch">
                 <div class="cmp-stage-live" data-chat-stage-root aria-label="工作台分栏标本">
                   <div class="cmp-stage-live__rail" aria-hidden="true"></div>
-                  <div class="chat-workspace">
-                    <div class="chat-stage" data-chat-stage>
-                      <div class="chat-stage-split" data-stage-split data-open="false">
-                        <main class="main chat-main chat-pane-card">
-                          <header class="chat-head">
-                            <h1>对话列</h1>
-                            <button type="button" class="chat-open-panel" data-open-stage aria-label="打开产物列" title="打开产物列">
-                              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11.375 1.167c.805 0 1.458.653 1.458 1.458v8.75c0 .805-.653 1.458-1.458 1.458h-8.75c-.805 0-1.458-.653-1.458-1.458v-8.75c0-.805.653-1.458 1.458-1.458h8.75ZM2.625 2.333a.292.292 0 0 0-.292.292v8.75c0 .161.131.292.292.292h8.75a.292.292 0 0 0 .292-.292v-8.75a.292.292 0 0 0-.292-.292h-8.75ZM9.917 3.5c.322 0 .583.261.583.583v5.834a.583.583 0 1 1-1.167 0V4.083c0-.322.261-.583.583-.583Z" fill="currentColor"/></svg>
-                            </button>
-                          </header>
-                          <div class="cmp-stage-demo-body">
-                            <p style="margin:0;color:var(--text-color-secondary);font-size:13px;line-height:20px">占位消息区。点顶栏图标打开右侧产物列后可拖缝。</p>
-                            <div class="cmp-stage-demo-fill" aria-hidden="true"></div>
-                          </div>
-                        </main>
-                        <aside class="img-preview chat-stage-panel" data-stage-panel aria-label="产物列" hidden>
-                          <div class="img-preview-bar">
-                            <div class="img-preview-tab">
-                              <span class="img-preview-tab-main">
-                                <i class="img-preview-favicon" aria-hidden="true">
-                                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="1.5" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="4" cy="4.5" r="1" fill="currentColor"/><path d="M1.8 9.2 4.2 6.4l1.6 1.6 2-2.4 2.4 3.6H1.8Z" fill="currentColor"/></svg>
-                                </i>
-                                <span class="img-preview-title">Preview</span>
-                              </span>
-                              <button class="img-preview-close" type="button" data-stage-close aria-label="Close panel">
-                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9.504 3.671a.583.583 0 0 1 .825.825L7.825 7l2.504 2.504a.583.583 0 1 1-.825.825L7 7.825 4.496 10.329a.583.583 0 1 1-.825-.825L6.175 7 3.671 4.496a.583.583 0 0 1 .825-.825L7 6.175l2.504-2.504Z" fill="currentColor"/></svg>
-                              </button>
-                            </div>
-                            <div class="img-preview-tools">
-                              <button class="img-preview-tool" type="button" data-stage-close aria-label="Collapse">
-                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11.375 1.167c.805 0 1.458.653 1.458 1.458v8.75c0 .805-.653 1.458-1.458 1.458h-8.75c-.805 0-1.458-.653-1.458-1.458v-8.75c0-.805.653-1.458 1.458-1.458h8.75ZM2.625 2.333a.292.292 0 0 0-.292.292v8.75c0 .161.131.292.292.292h8.75a.292.292 0 0 0 .292-.292v-8.75a.292.292 0 0 0-.292-.292h-8.75ZM4.083 3.5c.322 0 .584.261.584.583v5.834a.583.583 0 1 1-1.167 0V4.083c0-.322.261-.583.583-.583Z" fill="currentColor" fill-opacity=".6"/></svg>
-                              </button>
-                            </div>
-                          </div>
-                          <div class="img-preview-body">
-                            <div class="cmp-stage-demo-fill" aria-hidden="true"></div>
-                          </div>
-                        </aside>
-                        <div class="chat-stage-handle" data-stage-handle hidden role="separator" aria-orientation="vertical" aria-label="调整产物列宽度" aria-valuemin="340">
-                          <span class="chat-stage-handle-line" aria-hidden="true"></span>
-                        </div>
-                      </div>
+                  <mai-chat-stage heading="对话列" panel-title="Preview">
+                    <div class="cmp-stage-demo-body">
+                      <p style="margin:0;color:var(--text-color-secondary);font-size:13px;line-height:20px">占位消息区。点顶栏图标打开右侧产物列后可拖缝。</p>
+                      <div class="cmp-stage-demo-fill" aria-hidden="true"></div>
                     </div>
-                  </div>
+                    <div slot="panel">
+                      <div class="cmp-stage-demo-fill" aria-hidden="true"></div>
+                    </div>
+                  </mai-chat-stage>
                 </div>
               </div>
             </article>
@@ -135,22 +100,26 @@
 
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="…/css/chat-stage.css"&gt;
-&lt;!-- … --&gt;
-.app
-  .sidebar[data-sidebar]
-  .chat-workspace
-    .chat-stage[data-chat-stage]
-      .chat-stage-split[data-stage-split][data-open="false|true"]
-        .main.chat-main.chat-pane-card
-          .chat-head > button.chat-open-panel[data-open-stage]
-        aside.img-preview.chat-stage-panel[data-stage-panel]
-          .img-preview-bar
-            .img-preview-tab > .img-preview-close[data-stage-close]
-            .img-preview-tools > .img-preview-tool[data-stage-close]
-        .chat-stage-handle[data-stage-handle]
-&lt;script src="…/js/chat-stage.js"&gt;&lt;/script&gt;
-&lt;script&gt;MoreAIChatStage.mount(document.querySelector("[data-chat-stage]"));&lt;/script&gt;</code></pre>
+          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="…/tokens/tokens.css"&gt;
+&lt;link rel="stylesheet" href="…/packages/components/dist/ui.css"&gt;
+&lt;script src="…/packages/components/dist/mai.iife.js"&gt;&lt;/script&gt;
+
+&lt;mai-chat-stage heading="对话列" panel-title="Preview"&gt;
+  &lt;!-- 对话列主体 --&gt;
+  …
+  &lt;div slot="panel"&gt;
+    &lt;!-- 产物列 body --&gt;
+  &lt;/div&gt;
+&lt;/mai-chat-stage&gt;
+
+&lt;script&gt;
+  const stage = document.querySelector('mai-chat-stage');
+  stage.addEventListener('open-change', (e) =&gt; {
+    if (e.defaultPrevented) return;
+    // e.detail.open
+  });
+  // stage.show(); stage.close(); stage.open = true;
+&lt;/script&gt;</code></pre>
         </section>
 
         <section class="lib-spec" aria-labelledby="spec">
@@ -189,12 +158,7 @@
   </div>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
-  <script src="../js/chat-stage.js"></script>
+  <script src="../packages/components/dist/mai.iife.js"></script>
   <script src="spec.js"></script>
-  <script>
-    if (window.MoreAIChatStage) {
-      MoreAIChatStage.mount(document.querySelector("[data-chat-stage]"), { open: false });
-    }
-  </script>
 </body>
 </html>

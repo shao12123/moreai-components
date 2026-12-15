@@ -28,8 +28,8 @@
 <symbol id="icon-xia-xiao" viewBox="0 0 1024 1024"><path d="M512.170667 213.333333a42.666667 42.666667 0 0 1 42.666666 42.666667v408.832l183.04-182.997333a42.666667 42.666667 0 1 1 60.288 60.330666l-256 256a42.666667 42.666667 0 0 1-60.330666 0l-256-256a42.666667 42.666667 0 1 1 60.330666-60.330666l183.338667 183.338666V256a42.666667 42.666667 0 0 1 42.666667-42.666667z"  ></path></symbol>
 </svg>
 
-  <div class="app">
-    <div data-partial="toolbar" data-partial-state="expanded"></div>
+  <mai-app-shell>
+    <mai-toolbar state="expanded"></mai-toolbar>
     <main class="main home">
       <a class="home-pro" href="#pro"><img src="assets/icon-spark.svg" width="15" height="15" alt="">升级 Pro 解锁更多</a>
       <div class="home-stage">
@@ -61,7 +61,7 @@
         </div>
       </div>
     </main>
-  </div>
+  </mai-app-shell>
   <div class="home-dialog" id="preview" hidden>
     <div class="home-dialog-card" role="dialog" aria-labelledby="preview-title">
       <header>
@@ -84,8 +84,6 @@
     </div>
   </div>
   <script src="../../js/partial-sources.js"></script>
-  <script src="../../js/partials.js"></script>
-  <script src="../../js/sidebar.js"></script>
   <script src="../../packages/components/dist/mai.iife.js"></script>
   <script>
     (function () {

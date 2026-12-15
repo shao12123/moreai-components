@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../tokens/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
   <link rel="stylesheet" href="../css/preview.css">
   <link rel="stylesheet" href="library.css">
 </head>
@@ -32,7 +33,7 @@
             <p class="lib-kicker">壳 · App shell</p>
             <h1 class="text-headlineSmall">应用壳</h1>
           </div>
-          <p class="lib-lead"><code>.app</code> &gt; <code>.sidebar</code> + <strong>一块主区</strong>（两栏）。展开 210 / 收起 64。主区画布按页面类型：助理首页落地洗光，或对话内页 Workbench 浮层。对话内页主区里再分「对话列 + 产物列」见 <a href="chat-stage.html">工作台分栏</a>，不算外壳第三栏。禁止自造顶栏替掉侧栏。</p>
+          <p class="lib-lead"><code>mai-app-shell</code> 渲染 <code>.app</code> 并投影子节点（典型 <code>mai-toolbar</code> + 主区）。两栏：展开 210 / 收起 64。主区画布按页面类型换 <code>.main</code> 或 <code>.chat-workspace</code>；对话列与产物列见 <a href="chat-stage.html">工作台分栏</a>，不算外壳第三栏。禁止自造顶栏。</p>
         </header>
 
         <section aria-labelledby="features">
@@ -40,17 +41,14 @@
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">结构（两栏）</h3>
-              <p>侧栏 + 主区槽位。完整可切换画布见 catalog/shell-app.html。禁止在外壳上再切对话列 / 产物列。</p>
-              <div class="lib-stage">
-                <div class="cmp-mini-app" style="width:100%;max-width:420px;height:160px;display:flex;border:1px solid var(--component-border);border-radius:12px;overflow:hidden" aria-label="应用壳两栏示意">
-                  <div style="width:64px;flex:none;background:var(--sidebar-canvas);border-right:1px solid var(--component-border);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px">
-                    <span class="lib-note" style="writing-mode:vertical-rl;letter-spacing:0.08em">侧栏</span>
-                  </div>
-                  <div style="flex:1;min-width:0;background:var(--bg-color-page);padding:8px;display:flex;flex-direction:column;gap:6px">
-                    <span class="lib-note">主区槽位</span>
-                    <div style="flex:1;border-radius:16px;background:var(--bg-color-container);border:1px solid var(--component-border)"></div>
-                  </div>
-                </div>
+              <p>实挂 <code>mai-app-shell</code> + <code>mai-toolbar</code>。完整画布切换见 catalog/shell-app.html。</p>
+              <div class="lib-stage" style="height:200px;border:1px solid var(--component-border);border-radius:12px;overflow:hidden">
+                <mai-app-shell>
+                  <mai-toolbar state="collapsed"></mai-toolbar>
+                  <main class="main main-fill" style="display:flex;align-items:center;justify-content:center;background:var(--bg-color-page)">
+                    <span class="lib-note">主区槽位（.main）</span>
+                  </main>
+                </mai-app-shell>
               </div>
             </article>
             <article class="lib-feature lib-feature--wide">
@@ -65,9 +63,15 @@
 
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>.app
-  .sidebar[data-sidebar]
-  .main | .chat-workspace</code></pre>
+          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="css/shell.css"&gt;
+&lt;link rel="stylesheet" href="packages/components/dist/ui.css"&gt;
+&lt;script src="js/partial-sources.js"&gt;&lt;/script&gt;
+&lt;script src="packages/components/dist/mai.iife.js"&gt;&lt;/script&gt;
+
+&lt;mai-app-shell&gt;
+  &lt;mai-toolbar state="expanded"&gt;&lt;/mai-toolbar&gt;
+  &lt;main class="main"&gt;…&lt;/main&gt;
+&lt;/mai-app-shell&gt;</code></pre>
         </section>
 
         <section class="lib-spec" aria-labelledby="spec">
@@ -97,6 +101,8 @@
   </div>
     <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
+  <script src="../js/partial-sources.js"></script>
+  <script src="../packages/components/dist/mai.iife.js"></script>
   <script src="spec.js"></script>
 </body>
 </html>

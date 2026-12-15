@@ -97,11 +97,22 @@
 .think-row {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 8px;
+  min-height: 50px;
+  margin-left: -8px;
 }
 
 .think-name {
+  color: var(--text-color-primary);
+  font-size: 16px;
+  line-height: 24px;
   font-weight: var(--font-weight-semibold);
+}
+
+/* mai-avatar 自带身份行边距时，外层 think-row 不再叠一层左偏移 */
+.think-row:has(> mai-avatar) {
+  margin-left: 0;
+  min-height: 0;
 }
 
 .think-status {
@@ -750,7 +761,7 @@ html.theme-dark .composer.composer-figma .composer-plus[aria-expanded="true"] {
 }
 
 .composer.composer-figma .composer-send:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 

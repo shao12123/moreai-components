@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>搜索壳 · 组件 · MOREAI</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body data-lib-page="search">
+  <header class="kit-bar">
+    <nav aria-label="站点">
+      <a href="../index.html">整页</a>
+      <a href="../catalog/components.html" aria-current="page">组件</a>
+      <a href="../catalog/rules.html">规范</a>
+      <a href="../catalog/tokens.html">颜色与字阶</a>
+    </nav>
+    <div class="kit-actions">
+      <span>v0.2.2</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <div class="lib-app">
+    <nav class="lib-side" data-lib-side aria-label="组件演示"></nav>
+    <main class="lib-main">
+      <div class="lib-page">
+        <header class="lib-head">
+          <div>
+            <p class="lib-kicker">基础 · Search</p>
+            <h1 class="text-headlineSmall">搜索壳</h1>
+          </div>
+          <p class="lib-lead"><code>mai-search</code>。左侧搜索图标 + 可选清除。对齐灵感 / 市场顶栏，不是表单 <code>mai-input</code>。不做前后缀插槽、下拉建议。</p>
+        </header>
+
+        <section aria-labelledby="search-features">
+          <h2 id="search-features" class="text-titleLarge lib-section-title">特性演示</h2>
+          <div class="lib-features">
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">清除</h3>
+              <p>输入后右侧出现清除；点清除会派发 <code>clear</code> 与 <code>input</code>。</p>
+              <div class="lib-stage">
+                <mai-search id="live-search" placeholder="搜索模板"></mai-search>
+                <span class="lib-note">值 <strong id="search-value">（空）</strong></span>
+              </div>
+            </article>
+            <article class="lib-feature">
+              <h3 class="text-titleMedium">无清除</h3>
+              <div class="lib-stage">
+                <mai-search id="no-clear" placeholder="搜索技能"></mai-search>
+              </div>
+            </article>
+            <article class="lib-feature">
+              <h3 class="text-titleMedium">禁用</h3>
+              <div class="lib-stage">
+                <mai-search placeholder="不可用" value="示例" disabled></mai-search>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="lib-usage" aria-labelledby="search-usage">
+          <h2 id="search-usage" class="text-titleLarge lib-section-title">用法</h2>
+          <pre class="lib-code"><code>&lt;mai-search placeholder="搜索模板"&gt;&lt;/mai-search&gt;
+&lt;mai-search placeholder="搜索技能" clearable&gt;&lt;/mai-search&gt;</code></pre>
+        </section>
+
+        <section class="lib-spec" aria-labelledby="search-spec">
+          <h2 id="search-spec" class="text-titleLarge lib-section-title">规格</h2>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">token</th>
+                  <th scope="col">名称</th>
+                  <th scope="col">默认值</th>
+                  <th scope="col">深色值</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>聚焦描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-placeholder" data-kind="color"><td><code>--text-color-placeholder</code></td><td>占位 / 图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../js/kit.js"></script>
+  <script src="side-nav.js"></script>
+  <script src="spec.js"></script>
+  <script>
+    var s = document.getElementById("live-search");
+    var out = document.getElementById("search-value");
+    var noClear = document.getElementById("no-clear");
+    if (noClear) noClear.clearable = false;
+    function sync() {
+      if (!s || !out) return;
+      out.textContent = s.value.trim() ? s.value : "（空）";
+    }
+    if (s) {
+      s.addEventListener("input", sync);
+      s.addEventListener("clear", sync);
+    }
+  </script>
+</body>
+</html>

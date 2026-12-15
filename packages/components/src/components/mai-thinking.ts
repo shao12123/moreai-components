@@ -36,9 +36,24 @@ const PHASES = new Set<ThinkPhase>(['waiting', 'running', 'done']);
 /** 收起时首行露出的格子数量（含行末的生成中格）。 */
 const THUMB_HEAD_COUNT = 4;
 
-/** 开合箭头：收起态（可展开）用 `zhankai1`，展开态用 `shouqi1`。 */
-const CHEV = (open: boolean) => html`<span class="think-chev-box"
-  ><mai-icon class="think-chev" name=${open ? 'shouqi1' : 'zhankai1'} size="sm"></mai-icon
+/** 开合箭头：对齐 Thinking 场景单 chevron（朝右）；`.open` 时 CSS 旋转 90° 朝下。 */
+const CHEV = html`<span class="think-chev-box"
+  ><svg
+    class="think-chev"
+    width="14"
+    height="14"
+    viewBox="0 0 14 14"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M5.25 3.5 8.75 7 5.25 10.5"
+      stroke="currentColor"
+      stroke-width="1.17"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg
 ></span>`;
 
 const STEP_ICO = html`<i class="think-step-ico" aria-hidden="true"
@@ -192,7 +207,7 @@ function renderProgressThumb(thumb: ThinkThumb, slot: 'collapsed' | 'expanded'):
  * 生成中格 `{status:'run',done,total}`（也接受图片字符串简写）。
  * 图片的 `key` 是跨渲染的图片身份（缺省退回 DOM 顺序下标），开合与插删靠它配对。
  * 收起时首行合计 4 格（含生成中格），其余进展开区；行数 ≥ 2 才出现展开/收起。
- * 步骤态 / 开合箭头用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao`；收起态 `zhankai1`，展开态 `shouqi1`。
+ * 步骤态用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao`。头部开合箭头对齐 Thinking 场景单 chevron（朝右，展开时旋转 90°），不用 `zhankai1`/`shouqi1`。
  * 点头部派发可取消的 `OpenChange`（`detail.open` 为下一态）。未取消时自己翻转 `open`；
  * `preventDefault()` 后不改 `open`，由外部写回。
  * 缩略图展开 / aurora 需页面另挂 `js/thinking.js`。
@@ -347,7 +362,7 @@ export class MaiThinking extends MaiElement {
           aria-expanded=${this.open ? 'true' : 'false'}
           @click=${this.#toggle}
         >
-          <span class="think-stage-title think-shine-ink">${this.stage || '思考中'}</span>${CHEV(this.open)}
+          <span class="think-stage-title think-shine-ink">${this.stage || '思考中'}</span>${CHEV}
         </button>
       `;
     }
@@ -358,7 +373,7 @@ export class MaiThinking extends MaiElement {
         aria-expanded=${this.open ? 'true' : 'false'}
         @click=${this.#toggle}
       >
-        <span class="think-clock">${this.clock || '已完成'}</span>${CHEV(this.open)}
+        <span class="think-clock">${this.clock || '已完成'}</span>${CHEV}
       </button>
     `;
   }

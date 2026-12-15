@@ -66,6 +66,42 @@
       "types": "./dist/types/components/mai-composer.d.ts",
       "default": "./dist/mai-composer.js"
     },
+    "./mai-chat-stage": {
+      "types": "./dist/types/components/mai-chat-stage.d.ts",
+      "default": "./dist/mai-chat-stage.js"
+    },
+    "./mai-toolbar": {
+      "types": "./dist/types/components/mai-toolbar.d.ts",
+      "default": "./dist/mai-toolbar.js"
+    },
+    "./mai-app-shell": {
+      "types": "./dist/types/components/mai-app-shell.d.ts",
+      "default": "./dist/mai-app-shell.js"
+    },
+    "./mai-tabs": {
+      "types": "./dist/types/components/mai-tabs.d.ts",
+      "default": "./dist/mai-tabs.js"
+    },
+    "./mai-tab": {
+      "types": "./dist/types/components/mai-tab.d.ts",
+      "default": "./dist/mai-tab.js"
+    },
+    "./mai-search": {
+      "types": "./dist/types/components/mai-search.d.ts",
+      "default": "./dist/mai-search.js"
+    },
+    "./mai-chip": {
+      "types": "./dist/types/components/mai-chip.d.ts",
+      "default": "./dist/mai-chip.js"
+    },
+    "./mai-chips": {
+      "types": "./dist/types/components/mai-chips.d.ts",
+      "default": "./dist/mai-chips.js"
+    },
+    "./mai-toast": {
+      "types": "./dist/types/components/mai-toast.d.ts",
+      "default": "./dist/mai-toast.js"
+    },
     "./iife": "./dist/mai.iife.js",
     "./ui.css": "./dist/ui.css",
     "./package.json": "./package.json"
@@ -81,6 +117,7 @@
   },
   "devDependencies": {
     "@moreai-carry/tokens": "workspace:*",
+    "@types/react": "^19.2.4",
     "happy-dom": "^21.0.4",
     "typescript": "~5.9.3",
     "vite": "^7.3.8",

@@ -41,9 +41,8 @@
 
 .file-card.is-disabled,
 .file-card[aria-disabled="true"] {
-  opacity: 0.3;
+  opacity: 0.45;
   cursor: not-allowed;
-  pointer-events: none;
 }
 
 .file-card-icon {
