@@ -33,7 +33,7 @@
             <p class="lib-kicker">基础 · Button</p>
             <h1 class="text-headlineSmall">按钮</h1>
           </div>
-          <p class="lib-lead"><code>mai-button</code>。对齐 <code>.btn</code> 与线上 <code>button-variants</code> 的交集能力（Figma 有且线上已有）。库名 <code>primary</code>/<code>danger</code> 对应线上 <code>default</code>/<code>destructive</code>。一张操作区只放一个主按钮；危险操作用 danger。胶囊 pill / 正圆 icon 线无对应项，本期不做。</p>
+          <p class="lib-lead"><code>mai-button</code>。对齐 <code>.btn</code> 与线上 <code>button-variants</code> 的交集能力（Figma 有且线上已有）。库名 <code>primary</code>/<code>danger</code> 对应线上 <code>default</code>/<code>destructive</code>。一张操作区只放一个主按钮；危险操作用 danger。<code>size="icon"</code> + <code>round</code> 为正圆描边 icon（36 / 12.6）。不做胶囊 pill 文案钮。</p>
         </header>
 
         <section aria-labelledby="btn-features">
@@ -64,12 +64,14 @@
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">尺寸</h3>
-              <p>sm 24 / md 32 / lg 40；icon 为正方形图标钮。不要把主按钮缩成 sm。</p>
+              <p>sm 24 / md 32 / lg 40；icon 为正方形图标钮；<code>round</code> 为正圆描边（灵感预览侧栏）。不要把主按钮缩成 sm。</p>
               <div class="lib-stage">
                 <mai-button size="sm">小</mai-button>
                 <mai-button>中</mai-button>
                 <mai-button size="lg">大</mai-button>
                 <mai-button size="icon" aria-label="编辑"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11.5 2.5l2 2L5 13H3v-2l8.5-8.5z" stroke="currentColor" stroke-width="1.25"/></svg></mai-button>
+                <mai-button variant="outline" size="icon" round aria-label="收藏"><mai-icon name="xingxing"></mai-icon></mai-button>
+                <mai-button variant="outline" size="icon" round aria-label="下载"><mai-icon name="xiazai"></mai-icon></mai-button>
               </div>
             </article>
 
@@ -130,6 +132,9 @@
 &lt;mai-button variant="danger-outline"&gt;危险描边&lt;/mai-button&gt;
 &lt;mai-button size="lg"&gt;大号&lt;/mai-button&gt;
 &lt;mai-button size="icon" aria-label="编辑"&gt;…&lt;/mai-button&gt;
+&lt;mai-button variant="outline" size="icon" round aria-label="收藏"&gt;
+  &lt;mai-icon name="xingxing"&gt;&lt;/mai-icon&gt;
+&lt;/mai-button&gt;
 &lt;mai-button loading&gt;加载&lt;/mai-button&gt;</code></pre>
         </section>
 

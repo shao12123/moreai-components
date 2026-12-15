@@ -275,30 +275,32 @@
         else counts.expert += 1;
       });
       toolbar.innerHTML =
-        '<div class="market-kind-tabs" role="tablist" aria-label="专家类型">' +
-        '<button type="button" class="market-kind' +
-        (state.kind === "expert" ? " is-on" : "") +
-        '" data-kind="expert">专家（' +
+        '<mai-tabs class="market-kind-tabs" appearance="line" label="专家类型">' +
+        '<mai-tab value="expert" data-kind="expert"' +
+        (state.kind === "expert" ? " selected" : "") +
+        ">专家（" +
         counts.expert +
-        "）</button>" +
-        '<button type="button" class="market-kind' +
-        (state.kind === "team" ? " is-on" : "") +
-        '" data-kind="team">专家团（' +
+        "）</mai-tab>" +
+        '<mai-tab value="team" data-kind="team"' +
+        (state.kind === "team" ? " selected" : "") +
+        ">专家团（" +
         counts.team +
-        "）</button></div>" +
-        '<div class="market-sort" role="tablist" aria-label="专家排序">' +
+        "）</mai-tab></mai-tabs>" +
+        '<mai-tabs class="market-sort" appearance="segmented" label="专家排序">' +
         SORTS.map(function (s) {
           return (
-            '<button type="button"' +
-            (state.sort === s.id ? ' class="is-on"' : "") +
-            ' data-sort="' +
+            '<mai-tab value="' +
             s.id +
-            '">' +
+            '" data-sort="' +
+            s.id +
+            '"' +
+            (state.sort === s.id ? " selected" : "") +
+            ">" +
             s.label +
-            "</button>"
+            "</mai-tab>"
           );
         }).join("") +
-        "</div>";
+        "</mai-tabs>";
     }
 
     function renderCategories() {

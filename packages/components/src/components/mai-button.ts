@@ -39,12 +39,14 @@ const SIZES = new Set<ButtonSize>(['md', 'sm', 'lg', 'icon']);
  * <mai-button variant="brand-outline">主色描边</mai-button>
  * <mai-button variant="danger" disabled>删除</mai-button>
  * <mai-button loading>加载</mai-button>
+ * <mai-button variant="outline" size="icon" round aria-label="收藏"><mai-icon name="xingxing"></mai-icon></mai-button>
  *
  * 线上映射：primary→default，danger→destructive，danger-outline→destructive-outline，
  * danger-ghost→destructive-ghost，md→default size。
  *
  * 一张操作区只放一个 variant="primary"。危险操作用 danger，不要用品牌色代替。
  * loading 时左侧 spinner + 保留文案（对齐 Figma / 线上 loadingIndicator）。
+ * `size="icon"` + `round`：正圆描边 icon 钮（36 / 槽内 12.6），对齐灵感预览侧栏。
  */
 @customElement('mai-button')
 export class MaiButton extends MaiElement {
@@ -53,6 +55,10 @@ export class MaiButton extends MaiElement {
 
   @property({ reflect: true })
   size: ButtonSize = 'md';
+
+  /** 正圆外形；与 `size="icon"` 合用（灵感预览收藏/下载） */
+  @property({ type: Boolean, reflect: true })
+  round = false;
 
   @property({ type: Boolean, reflect: true })
   disabled = false;
@@ -74,6 +80,7 @@ export class MaiButton extends MaiElement {
     if (size === 'sm') classes.push('mai-btn-sm');
     if (size === 'lg') classes.push('mai-btn-lg');
     if (size === 'icon') classes.push('mai-btn-icon');
+    if (this.round) classes.push('mai-btn-round');
     const busy = this.disabled || this.loading;
     return html`
       <button

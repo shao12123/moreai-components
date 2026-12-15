@@ -21,10 +21,10 @@
 ### 按钮 Button
 
 - 现网：`src/components/button.tsx`、`src/components/button-variants.ts`
-- 库：`.btn` / `mai-button`：primary / secondary / outline / ghost / danger / brand-outline / danger-outline / link / danger-ghost；尺寸 sm / md / lg / icon（`.btn-sm` / `.btn-lg` / `.btn-icon`）
+- 库：`.btn` / `mai-button`：primary / secondary / outline / ghost / danger / brand-outline / danger-outline / link / danger-ghost；尺寸 sm / md / lg / icon（`.btn-sm` / `.btn-lg` / `.btn-icon`）；`round` + `size="icon"` 为正圆描边 icon（36 / 槽内 12.6，灵感预览侧栏）
 - 映射：库 `primary`↔线上 `default`，`danger`↔`destructive`，`danger-outline`↔`destructive-outline`，`danger-ghost`↔`destructive-ghost`
-- 状态：默认、悬停、按下、禁用、加载（左侧 spinner + 文案，`aria-busy`）
-- 禁止：一张卡上放两个主按钮；自造圆角或高度；危险操作用品牌色；擅自加线上没有的 pill / 正圆 icon
+- 状态：默认、悬停、按下、禁用、加载（左侧 spinner + 文案，`aria-busy`）；正圆 icon 另有选中色由页面补
+- 禁止：一张卡上放两个主按钮；自造圆角或高度；危险操作用品牌色；擅自加胶囊 pill 文案钮
 
 ### 输入 Input / 文本域 Textarea
 
@@ -39,8 +39,8 @@
 - 库：`mai-dialog`（内部原生 `<dialog class="dialog">`）；`heading` / `description`；`size` sm|md|lg；`no-close`；`open` + `show()`/`close()`；默认页脚 `cancel-label` / `confirm-label`（`danger`）；自定义页脚 `slot="actions"`。静态 `.dialog` 仍可供旧页过渡，新产品优先 `mai-dialog`
 - 映射：`description`↔`DialogDescription`；`no-close`↔`showCloseButton={false}`；`danger` 确认钮↔`destructive`（非红主题壳）
 - 状态：关闭、打开；带说明、无关闭、危险确认、尺寸档
-- 禁止：主题图标 / 分割线 / 全屏 / 红皮肤壳；用普通 div 浮层假装对话框
-- 禁止：用普通浮层 div 假装对话框；遮罩自己写色值；擅自加 TDesign theme 图标 / 分割线 / 全屏
+- 禁止：主题图标 / 分割线 / 全屏 / 红皮肤壳；用普通 div 浮层假装对话框；遮罩自己写色值；擅自加 TDesign theme 图标 / 分割线 / 全屏
+- 成品页评估：灵感预览 / 市场预览 / Pricing 弹层为域内专用布局（舞台、资源详情、套餐网格），**不**强行改挂 `mai-dialog` 壳，以免吞 specialty 内容；确认/取消类对话框仍用 `mai-dialog`
 
 ### 标签 Tag
 
@@ -51,10 +51,10 @@
 
 ### 顶栏 Tab Tabs
 
-- 现网：灵感 / 市场浏览顶栏 Tab（桌面 Dashboard）
-- 库：`mai-tabs`（`label`、`dense`）+ `mai-tab`（`value` / `selected` / `disabled`）；预览 [`library/tabs.html`](../library/tabs.html)
-- 状态：默认、悬停、选中、禁用；紧凑 `dense`
-- 禁止：下划线指示条、数量徽标、竖排；整页再抄一份顶栏 Tab 样式
+- 现网：灵感 / 市场浏览顶栏；专家类型 line；专家排序 / Pricing 月年 segmented（均同源 Tabs）
+- 库：`mai-tabs`（`label`、`dense`、`appearance`：default / line / segmented）+ `mai-tab`（`value` / `selected` / `disabled`）；预览 [`library/tabs.html`](../library/tabs.html)
+- 状态：默认、悬停、选中、禁用；紧凑 `dense`；line 文案行；segmented 灰底白滑块
+- 禁止：下划线指示条、数量徽标、竖排；另开独立「segmented」标签；整页再抄一份 Tab 样式
 
 ### 搜索壳 Search
 
@@ -186,14 +186,14 @@
 
 - 现网：`src/pages/Dashboard/Market/`（experts / skills / connectors）；共用卡 `shared/components/market-resource-card.tsx`
 - 成品：[`demos/market/`](../demos/market/)；共用 [`css/market.css`](../css/market.css) + [`js/market.js`](../js/market.js)。**只挂整页**，不进组件画廊 / `library` 侧栏（同灵感社区、对话内页）
-- 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；假数据示意；无 kit-bar。顶栏挂 `mai-tabs`/`mai-tab`/`mai-search`/`mai-chips`/`mai-toast`；卡片标签与弹层主 CTA 挂 `mai-tag` / `mai-button`；卡片「召唤/+」与顶栏 specialty 钮仍本地
+- 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；假数据示意；无 kit-bar。顶栏挂 `mai-tabs`/`mai-tab`/`mai-search`/`mai-chips`/`mai-toast`（Tab 用 `mai-icon`）；专家类型 `appearance="line"`、排序 `appearance="segmented"`；卡片标签与弹层主 CTA 挂 `mai-tag` / `mai-button`；卡片「召唤/+」与顶栏 specialty 钮仍本地；不做统一 feeds 组件
 - 禁止：改市场卡片的标题字号和 48px 图标尺寸；在卡片里接安装 / 上传 / 导入 / 自定义 MCP / 授权接口；未单独授权时不要做成组件库零件
 
 ### 灵感社区 Inspire（成品页）
 
 - 现网：`src/pages/Dashboard/Inspire/index.tsx` + `ppt-templates/*`（预览弹层）
 - 成品：[`demos/inspire/`](../demos/inspire/)；共用 [`css/inspire.css`](../css/inspire.css) + [`js/inspire.js`](../js/inspire.js)
-- 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格、收藏空态插画、预览弹层（缩略轨 + 收藏浅蓝底 + 下载示意 +「使用该模板」挂 `mai-button`）。顶栏 / chip / toast 挂 `mai-tabs`/`mai-search`/`mai-chips`/`mai-toast`
+- 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格、收藏空态插画、预览弹层（缩略轨 + 侧栏圆形 fav/download 挂 `mai-button` `round` +「使用该模板」挂 `mai-button`）。顶栏 / chip / toast 挂 `mai-tabs`（`mai-icon`）/`mai-search`/`mai-chips`/`mai-toast`；模板卡不做 feeds
 - 禁止：做成 PPT 编辑器或落地页编辑器；接真实模板下载 / 上架接口
 
 ### Pricing 套餐弹层（成品页）
@@ -201,7 +201,7 @@
 - 现网：`src/pages/ppt-ai-landing/components/landing-pricing-modal.tsx` + `pricing-plans.tsx`（本地对照 `moreai-electron`）
 - 成品：[`demos/pricing/`](../demos/pricing/)；共用 [`css/pricing.css`](../css/pricing.css) + [`js/pricing.js`](../js/pricing.js)。**只挂整页**，不进组件画廊 / `library` 侧栏
 - 入口：侧栏个人中心「升级套餐」（`data-pricing-open` / `.user-menu-cta.is-upgrade`）；成品页默认关闭弹层
-- 状态：Choose a plan 弹层、Monthly/Yearly（Save 2 months）、Free/Starter/Standard（Most Popular）/Pro 四卡、关闭与升级示意；无 kit-bar。舞台入口挂 `mai-button`；轻提示挂 `mai-toast`；套餐卡 CTA 保留 `.pricing-cta` specialty
+- 状态：Choose a plan 弹层、Monthly/Yearly（Save 2 months，挂 `mai-tabs` `appearance="segmented"`）、Free/Starter/Standard（Most Popular）/Pro 四卡、关闭与升级示意；无 kit-bar。舞台入口挂 `mai-button`；轻提示挂 `mai-toast`；套餐卡 CTA 保留 `.pricing-cta` specialty
 - 禁止：接支付 / 登录 / 账单接口；在 demo 里写死支付跳转；未单独授权时不要做成组件库零件
 
 ## 明确不做

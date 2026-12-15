@@ -283,9 +283,11 @@ html.theme-dark .inspire-card-cover {
   opacity: 1;
 }
 
-.inspire-card-fav svg {
+.inspire-card-fav svg,
+.inspire-card-fav mai-icon {
   width: 14px;
   height: 14px;
+  font-size: 14px;
   display: block;
 }
 
@@ -653,61 +655,42 @@ html.theme-dark .inspire-strip-nav:hover {
   margin-top: 11px;
 }
 
-.inspire-icon-btn {
-  width: 36px;
-  height: 36px;
+/* 圆形钮基座由 mai-button[round]；此处只补预览侧栏选中 / 忙态色 */
+mai-button.inspire-icon-btn {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 1px solid #d5dde9;
-  border-radius: 999px;
-  background: #fff;
-  color: #0a1f44;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.inspire-icon-btn:hover {
-  background: #f4f5f7;
-}
-
-.inspire-icon-btn:active {
-  transform: scale(0.95);
-}
-
-.inspire-icon-btn svg {
-  width: 12.6px;
-  height: 12.6px;
-  display: block;
-}
-
-.inspire-icon-btn.is-on {
+mai-button.inspire-icon-btn.is-on > .mai-btn,
+mai-button.inspire-icon-btn[aria-pressed="true"] > .mai-btn {
   background: #e8f0fe;
   border-color: #d5dde9;
   color: #0a59f7;
 }
 
-.inspire-icon-btn.is-on:hover {
+mai-button.inspire-icon-btn.is-on > .mai-btn:hover:not(:disabled),
+mai-button.inspire-icon-btn[aria-pressed="true"] > .mai-btn:hover:not(:disabled) {
   background: #d9e7fd;
 }
 
-html.dark .inspire-icon-btn.is-on,
-html.theme-dark .inspire-icon-btn.is-on {
+html.dark mai-button.inspire-icon-btn.is-on > .mai-btn,
+html.theme-dark mai-button.inspire-icon-btn.is-on > .mai-btn,
+html.dark mai-button.inspire-icon-btn[aria-pressed="true"] > .mai-btn,
+html.theme-dark mai-button.inspire-icon-btn[aria-pressed="true"] > .mai-btn {
   background: rgba(10, 89, 247, 0.2);
   color: #4a9bff;
 }
 
-html.dark .inspire-icon-btn.is-on:hover,
-html.theme-dark .inspire-icon-btn.is-on:hover {
+html.dark mai-button.inspire-icon-btn.is-on > .mai-btn:hover:not(:disabled),
+html.theme-dark mai-button.inspire-icon-btn.is-on > .mai-btn:hover:not(:disabled) {
   background: rgba(10, 89, 247, 0.28);
 }
 
-.inspire-icon-btn.is-busy svg {
+mai-button.inspire-icon-btn.is-busy .mai-btn__content > mai-icon,
+mai-button.inspire-icon-btn.is-busy .mai-btn__content > svg {
   animation: inspire-spin 0.8s linear infinite;
 }
 
-.inspire-icon-btn.is-success {
+mai-button.inspire-icon-btn.is-success > .mai-btn {
   color: #2ba471;
 }
 
@@ -715,23 +698,6 @@ html.theme-dark .inspire-icon-btn.is-on:hover {
   to {
     transform: rotate(360deg);
   }
-}
-
-html.dark .inspire-icon-btn,
-html.theme-dark .inspire-icon-btn {
-  border-color: color-mix(in srgb, #fff 15%, transparent);
-  background: #1b1d22;
-  color: #cbd5e1;
-}
-
-html.dark .inspire-icon-btn:hover,
-html.theme-dark .inspire-icon-btn:hover {
-  background: color-mix(in srgb, #fff 6%, transparent);
-}
-
-html.dark .inspire-icon-btn.is-on,
-html.theme-dark .inspire-icon-btn.is-on {
-  color: #4a9bff;
 }
 
 mai-button.inspire-use-mai {

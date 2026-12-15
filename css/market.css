@@ -366,57 +366,31 @@ html.theme-dark .market-scenes {
   display: none !important;
 }
 
-.market-kind-tabs {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  height: 28px;
+mai-tabs.market-kind-tabs {
+  flex: none;
 }
 
-.market-kind {
-  height: 28px;
-  padding: 0;
-  border: 0;
-  background: transparent;
+mai-tabs.market-kind-tabs mai-tab > .mai-tab-btn {
   color: var(--market-connector-muted);
-  font: inherit;
-  font-size: 16px;
-  line-height: 28px;
-  cursor: pointer;
 }
 
-.market-kind.is-on {
+mai-tabs.market-kind-tabs mai-tab[selected] > .mai-tab-btn,
+mai-tabs.market-kind-tabs mai-tab.is-on > .mai-tab-btn {
   color: var(--market-connector-foreground);
-  font-weight: var(--font-weight-semibold);
 }
 
-.market-sort {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  height: 34px;
-  padding: 2px;
-  border-radius: 8px;
+mai-tabs.market-sort {
+  flex: none;
+}
+
+mai-tabs.market-sort > .mai-tabs__list {
   background: var(--market-picker-selected);
 }
 
-.market-sort button {
-  height: 30px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
+mai-tabs.market-sort mai-tab > .mai-tab-btn {
   color: var(--market-text-tertiary);
-  font: inherit;
   font-size: 12px;
   line-height: 22px;
-  cursor: pointer;
-}
-
-.market-sort button.is-on {
-  background: var(--bg-color-container);
-  color: var(--text-color-primary);
-  font-weight: var(--font-weight-semibold);
 }
 
 .market-categories {

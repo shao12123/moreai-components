@@ -53,6 +53,56 @@ mai-button > .mai-btn-icon {
   padding: var(--space-2);
 }
 
+/* 正圆描边 icon：灵感预览侧栏 36 / 槽内 12.6 */
+mai-button[round] > .mai-btn-icon,
+mai-button > .mai-btn-icon.mai-btn-round {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+}
+
+mai-button[round] > .mai-btn-outline,
+mai-button > .mai-btn-outline.mai-btn-round {
+  border-color: color-mix(in srgb, var(--component-border) 85%, var(--brand-color) 15%);
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+}
+
+mai-button[round] > .mai-btn-outline:hover:not(:disabled),
+mai-button > .mai-btn-outline.mai-btn-round:hover:not(:disabled) {
+  background: var(--bg-color-secondarycontainer);
+}
+
+mai-button[round] > .mai-btn:active:not(:disabled),
+mai-button > .mai-btn-round:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+mai-button[round] .mai-btn__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+mai-button[round] .mai-btn__content > svg,
+mai-button[round] .mai-btn__content > mai-icon {
+  display: block;
+  flex: none;
+  width: 12.6px;
+  height: 12.6px;
+  font-size: 12.6px;
+  line-height: 1;
+}
+
+mai-button[round] .mai-btn__content > mai-icon > .mai-icon,
+mai-button[round] .mai-btn__content > svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
 mai-button > .mai-btn-primary {
   background: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
@@ -676,6 +726,61 @@ mai-tabs[dense] > .mai-tabs__list {
   gap: 4px;
 }
 
+/* line：专家 / 专家团等纯文案行 */
+mai-tabs[appearance='line'] > .mai-tabs__list {
+  gap: 24px;
+  height: 28px;
+}
+
+mai-tabs[appearance='line'] mai-tab > .mai-tab-btn {
+  padding: 0;
+  font-size: var(--text-body-large-size, 16px);
+  line-height: 28px;
+  font-weight: var(--font-weight-regular);
+  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+}
+
+mai-tabs[appearance='line'] mai-tab[selected] > .mai-tab-btn,
+mai-tabs[appearance='line'] mai-tab.is-on > .mai-tab-btn {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-color-primary);
+}
+
+/* segmented：推荐排序 / 月年切换 */
+mai-tabs[appearance='segmented'] {
+  flex: none;
+}
+
+mai-tabs[appearance='segmented'] > .mai-tabs__list {
+  gap: 2px;
+  height: 34px;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--bg-color-secondarycontainer);
+}
+
+mai-tabs[appearance='segmented'] mai-tab > .mai-tab-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: var(--text-body-small-size);
+  line-height: var(--text-body-small-line);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-color-secondary);
+}
+
+mai-tabs[appearance='segmented'] mai-tab[selected] > .mai-tab-btn,
+mai-tabs[appearance='segmented'] mai-tab.is-on > .mai-tab-btn {
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-1);
+}
+
+mai-tabs[appearance='segmented'] mai-tab .mai-tab__content {
+  gap: 6px;
+}
+
 mai-tab {
   display: inline-flex;
   vertical-align: middle;
@@ -706,7 +811,7 @@ mai-tabs[dense] mai-tab > .mai-tab-btn {
 mai-tab .mai-tab__content {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   line-height: 1;
 }
 
@@ -734,23 +839,33 @@ mai-tab > .mai-tab-btn:disabled {
   cursor: not-allowed;
 }
 
-/* 与 16px 字阶同高（1em），避免 iconfont 撑满 viewBox 时显得过大 */
+/* 对齐灵感社区顶栏 Iconfont size-5（20px）；市场 dense 为 22px */
 mai-tab .mai-tab__content > svg,
 mai-tab .mai-tab__content > mai-icon {
   display: block;
   flex: none;
-  width: 1em;
-  height: 1em;
-  font-size: 1em;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
   line-height: 1;
   color: inherit;
 }
 
-mai-tab .mai-tab__content > mai-icon > .mai-icon,
+mai-tabs[dense] mai-tab .mai-tab__content > svg,
+mai-tabs[dense] mai-tab .mai-tab__content > mai-icon {
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
+}
+
 mai-tab .mai-tab__content > svg {
+  fill: currentColor;
+}
+
+mai-tab .mai-tab__content > mai-icon > .mai-icon {
   display: block;
-  width: 1em;
-  height: 1em;
+  width: 100%;
+  height: 100%;
   fill: currentColor;
 }
 

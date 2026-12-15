@@ -54,10 +54,10 @@
                   <h2 id="pricing-title">Choose a plan</h2>
                   <p>Unlock full PPT generation, template downloads, and multi-step AI agent workflows</p>
                 </div>
-                <div class="pricing-toggle" data-pricing-toggle role="tablist" aria-label="Billing period">
-                  <button type="button" role="tab" data-period="month" class="is-on" aria-selected="true">Monthly</button>
-                  <button type="button" role="tab" data-period="year" aria-selected="false">Yearly<span class="pricing-toggle-save">Save 2 months</span></button>
-                </div>
+                <mai-tabs class="pricing-toggle" appearance="segmented" data-pricing-toggle label="Billing period">
+                  <mai-tab value="month" data-period="month" selected>Monthly</mai-tab>
+                  <mai-tab value="year" data-period="year">Yearly<span class="pricing-toggle-save">Save 2 months</span></mai-tab>
+                </mai-tabs>
               </header>
               <div class="pricing-grid" data-pricing-grid></div>
             </div>

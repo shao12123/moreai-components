@@ -330,6 +330,14 @@
   --error-color-active: var(--color-red-3);
   --error-color-disabled: color-mix(in srgb, var(--color-red-1) 30%, transparent);
 
+  /* 生成错误卡片（对齐现网 colors-semantic / 「生成异常与恢复」5.2 实色） */
+  --err-card: #eef0f3;
+  --err-icon: #e84026;
+  --err-ok: #64bb5c;
+  --err-text: #000;
+  --err-text-2: #666666;
+  --err-x-hover: rgba(0, 0, 0, 0.06);
+
   /* ----------------------------------------
      警示色（Warning Colors）
      使用场景：警告提示、需要注意的操作等
@@ -462,6 +470,13 @@ html.theme-dark,
   --error-color-hover: var(--color-red-dark-4);
   --error-color-active: var(--color-red-dark-2);
   --error-color-disabled: color-mix(in srgb, var(--color-red-dark-1) 30%, transparent);
+
+  --err-card: #191a1d;
+  --err-icon: #e84026;
+  --err-ok: #5ba854;
+  --err-text: #fff;
+  --err-text-2: #999999;
+  --err-x-hover: rgba(255, 255, 255, 0.08);
 
   /* ----------------------------------------
      警示色（Warning Colors）- Dark 模式
@@ -1266,6 +1281,11 @@ html.theme-dark,
   --shadow-dialog: var(--shadow-3); /* 上层：弹窗 / 全局提示 */
   --shadow-composer: var(--chat-composer-shadow); /* 对话输入区沿用现网 chat token */
 
+  /* 对话目录 OutlineNav（对齐现网 colors-base） */
+  --shadow-outline-card: 0 8px 28px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-outline-popover: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --outline-flash-color: var(--color-brand-1);
+
   --btn-primary-bg: var(--color-brand-1);
   --btn-primary-fg: var(--color-white-1);
   --btn-primary-hover: var(--color-brand-3);
@@ -1324,12 +1344,7 @@ html.theme-dark,
   --stage: var(--bg-color-page);
   --shadow: var(--shadow-composer);
 
-  --err-card: var(--bg-color-secondarycontainer);
-  --err-text: var(--text-color-primary);
-  --err-text-2: var(--text-color-secondary);
-  --err-icon: var(--error-color);
-  --err-ok: var(--success-color);
-  --err-x-hover: color-mix(in srgb, var(--text-color-primary) 6%, transparent);
+  /* --err-* 真源在上方语义色（生成错误卡片实色），勿再别名到 error/success */
 
   --rt-plan-1: var(--brand-color);
   --rt-plan-2: var(--color-purple-1);
@@ -1364,5 +1379,7 @@ html.theme-dark,
   --hover: var(--color-brand-dark-8);
   --avatar-fallback: var(--color-brand-dark-8);
   --shadow-composer: none;
-  --err-x-hover: rgba(255, 255, 255, 0.08);
+  --shadow-outline-card: 0 8px 28px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-outline-popover: 0 2px 10px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.18);
+  --outline-flash-color: var(--color-brand-dark-1);
 }

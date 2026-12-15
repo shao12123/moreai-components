@@ -6,9 +6,9 @@
 
 | 名称 | 标签 | 描述 | 展示页 |
 | --- | --- | --- | --- |
-| 按钮 | `mai-button` | 操作按钮。变体 primary / secondary / outline / ghost / danger / brand-outline / danger-outline / link / danger-ghost；尺寸 md / sm / lg / icon；支持 disabled、loading（左侧 spinner+文案）、type、slot 内 16px 图标。对齐 `.btn` 与线上 `button-variants` 交集；库名 primary/danger ↔ 线上 default/destructive。不做 pill/正圆 icon。 | [library/button.html](../../library/button.html) |
+| 按钮 | `mai-button` | 操作按钮。变体 primary / secondary / outline / ghost / danger / brand-outline / danger-outline / link / danger-ghost；尺寸 md / sm / lg / icon；`round` 与 `size="icon"` 合用为正圆描边 icon 钮（36 / 槽内 12.6，灵感预览侧栏）；支持 disabled、loading（左侧 spinner+文案）、type、slot 内图标。对齐 `.btn` 与线上 `button-variants` 交集；库名 primary/danger ↔ 线上 default/destructive。不做胶囊 pill 文案钮。 | [library/button.html](../../library/button.html) |
 | 标签 | `mai-tag` | 短状态标签。变体 neutral / brand / success / warning / error。视觉对齐 `css/base.css` 的 `.tag`，颜色只走 token。不要把标签色用到正文上。 | [library/tag.html](../../library/tag.html) |
-| 顶栏 Tab | `mai-tabs` / `mai-tab` | 浏览顶栏 Tab。`mai-tabs` 为 tablist（可选 `label`、`dense`）；项为 `mai-tab`（`value` / `selected` / `disabled`；子节点投影文案，**可选** `mai-icon` / SVG）。点击同步 `selected` 并冒泡 `change`（`detail.value`）。不做下划线指示条、数量徽标、竖排。 | [library/tabs.html](../../library/tabs.html) |
+| 顶栏 Tab | `mai-tabs` / `mai-tab` | 浏览顶栏 Tab。`mai-tabs` 为 tablist（可选 `label`、`dense`、`appearance`：default / line / segmented）；项为 `mai-tab`（`value` / `selected` / `disabled`；子节点投影文案，**可选** `mai-icon` / SVG）。点击同步 `selected` 并冒泡 `change`（`detail.value`）。line＝专家类型文案行；segmented＝排序 / 月年灰底白滑块。不做下划线指示条、数量徽标、竖排。 | [library/tabs.html](../../library/tabs.html) |
 | 搜索壳 | `mai-search` | 带左侧搜索图标与可选清除钮的搜索框。`value` / `placeholder` / `clearable`（默认 true）/ `disabled`；`show` 清除去除文案并派发 `clear` + `input`。对齐灵感/市场顶栏，与表单 `mai-input` 分离。不做前缀后缀插槽、下拉建议。 | [library/search.html](../../library/search.html) |
 | Chip | `mai-chips` / `mai-chip` | 筛选 Chip 横滑行。`mai-chips` 只做布局宿主（脚本可 `innerHTML`）；`mai-chip` 为项（`value` / `selected` / `disabled`）。不做可关闭、多选状态机。 | [library/chip.html](../../library/chip.html) |
 | Toast | `mai-toast` | 底部居中轻提示。`show(text, duration?)` / `hide()`；`open` + `message`。对齐灵感/市场/Pricing 示意 Toast。不做队列堆叠、操作钮、角落定位。 | [library/toast.html](../../library/toast.html) |

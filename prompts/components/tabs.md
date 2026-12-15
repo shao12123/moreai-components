@@ -8,14 +8,14 @@
 
 ## 落点
 
-灵感社区 / 技能市场等**浏览顶栏**文字 Tab。不要做设置页分段控件或下划线大 Tab。
+灵感 / 市场**浏览顶栏**、专家类型 `appearance="line"`、排序 / Pricing 月年 `appearance="segmented"`。不要另开 segmented 标签或下划线大 Tab。
 
 ## 我要改成
 
-（写清：各 Tab 的 value / 文案 / 是否 dense / 默认选中）
+（写清：各 Tab 的 value / 文案 / dense / appearance / 默认选中）
 
 ## 硬约束
 
-1. 用 `mai-tabs` / `mai-tab`，不要再手写一套顶栏 Tab CSS。
+1. 用 `mai-tabs` / `mai-tab`，不要再手写一套 Tab CSS。
 2. 颜色只写 `var(--…)`。
-3. 不要加下划线指示条、数量徽标、竖排。
+3. 不要加下划线指示条、数量徽标、竖排；图标用 `mai-icon`。

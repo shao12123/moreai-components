@@ -32,4 +32,17 @@ export abstract class MaiElement extends LitElement {
       if (node.parentNode !== target) target.append(node);
     }
   }
+
+  /**
+   * 替换投影槽内容，并刷新暂存的作者节点。
+   * 供演示脚本动态换 icon（如灵感预览收藏/下载），避免直接改 host.innerHTML 拆掉内部按钮。
+   */
+  replaceProjectedHtml(html: string) {
+    const selector = this.contentSelector();
+    if (!selector) return;
+    const target = this.querySelector(selector);
+    if (!target) return;
+    target.innerHTML = html;
+    this.#authored = Array.from(target.childNodes);
+  }
 }

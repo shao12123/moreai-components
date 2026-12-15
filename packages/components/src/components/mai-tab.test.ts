@@ -40,4 +40,15 @@ describe('mai-tabs / mai-tab', () => {
     expect(b.selected).toBe(false);
     expect(value).toBe('a');
   });
+
+  it('appearance 反射 line / segmented', async () => {
+    const tabs = document.createElement('mai-tabs') as MaiTabs;
+    tabs.appearance = 'segmented';
+    document.body.append(tabs);
+    await tabs.updateComplete;
+    expect(tabs.getAttribute('appearance')).toBe('segmented');
+    tabs.appearance = 'line';
+    await tabs.updateComplete;
+    expect(tabs.getAttribute('appearance')).toBe('line');
+  });
 });

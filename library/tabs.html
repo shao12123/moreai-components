@@ -33,7 +33,7 @@
             <p class="lib-kicker">基础 · Tabs</p>
             <h1 class="text-headlineSmall">顶栏 Tab</h1>
           </div>
-          <p class="lib-lead"><code>mai-tabs</code> + <code>mai-tab</code>。灵感 / 市场浏览顶栏 Tab；图标可选，写在 <code>mai-tab</code> 子节点。不含下划线指示条、数量徽标、竖排。</p>
+          <p class="lib-lead"><code>mai-tabs</code> + <code>mai-tab</code>。浏览顶栏（default / dense）、专家类型 <code>appearance="line"</code>、排序 / 月年 <code>appearance="segmented"</code>。图标写在 <code>mai-tab</code> 子节点。不含下划线指示条、数量徽标、竖排。</p>
         </header>
 
         <section aria-labelledby="tabs-features">
@@ -71,6 +71,27 @@
                 </mai-tabs>
               </div>
             </article>
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">line 文案行</h3>
+              <p>对齐市场专家 / 专家团切换。</p>
+              <div class="lib-stage">
+                <mai-tabs appearance="line" label="专家类型">
+                  <mai-tab value="expert" selected>专家</mai-tab>
+                  <mai-tab value="team">专家团</mai-tab>
+                </mai-tabs>
+              </div>
+            </article>
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">segmented</h3>
+              <p>对齐专家排序与 Pricing 月/年切换。</p>
+              <div class="lib-stage">
+                <mai-tabs appearance="segmented" label="排序">
+                  <mai-tab value="comprehensive" selected>推荐</mai-tab>
+                  <mai-tab value="hot">热门</mai-tab>
+                  <mai-tab value="latest">最新</mai-tab>
+                </mai-tabs>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -83,6 +104,17 @@
   &lt;mai-tab value="favorites"&gt;
     &lt;mai-icon name="xingxing"&gt;&lt;/mai-icon&gt;收藏
   &lt;/mai-tab&gt;
+&lt;/mai-tabs&gt;
+
+&lt;mai-tabs appearance="line" label="专家类型"&gt;
+  &lt;mai-tab value="expert" selected&gt;专家&lt;/mai-tab&gt;
+  &lt;mai-tab value="team"&gt;专家团&lt;/mai-tab&gt;
+&lt;/mai-tabs&gt;
+
+&lt;mai-tabs appearance="segmented" label="排序"&gt;
+  &lt;mai-tab value="comprehensive" selected&gt;推荐&lt;/mai-tab&gt;
+  &lt;mai-tab value="hot"&gt;热门&lt;/mai-tab&gt;
+  &lt;mai-tab value="latest"&gt;最新&lt;/mai-tab&gt;
 &lt;/mai-tabs&gt;</code></pre>
         </section>
 

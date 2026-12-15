@@ -82,4 +82,32 @@ describe('mai-button', () => {
     expect(button?.classList.contains('mai-btn-danger-ghost')).toBe(true);
     expect(button?.classList.contains('mai-btn-icon')).toBe(true);
   });
+
+  it('round + icon 写出正圆 class', async () => {
+    const el = make('');
+    el.variant = 'outline';
+    el.size = 'icon';
+    el.round = true;
+    el.setAttribute('aria-label', '收藏');
+    el.innerHTML = '<span class="probe">★</span>';
+    await el.updateComplete;
+    const button = el.querySelector('button');
+    expect(el.hasAttribute('round')).toBe(true);
+    expect(button?.classList.contains('mai-btn-icon')).toBe(true);
+    expect(button?.classList.contains('mai-btn-round')).toBe(true);
+  });
+
+  it('replaceProjectedHtml 刷新投影槽且不拆内部按钮', async () => {
+    const el = make('<span class="probe">A</span>');
+    el.variant = 'outline';
+    el.size = 'icon';
+    el.round = true;
+    await el.updateComplete;
+    el.replaceProjectedHtml('<span class="probe">B</span>');
+    expect(el.querySelector('.mai-btn__content .probe')?.textContent).toBe('B');
+    expect(el.querySelector('button.mai-btn')).toBeTruthy();
+    el.round = false;
+    await el.updateComplete;
+    expect(el.querySelector('.mai-btn__content .probe')?.textContent).toBe('B');
+  });
 });

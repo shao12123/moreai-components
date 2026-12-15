@@ -11,16 +11,19 @@
     { id: "go-to-market", label: "发布与推广" },
   ];
 
-  var ICON_STAR =
-    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5l2.7 6.2 6.7.6-5.1 4.4 1.5 6.5L12 16.9 6.2 20.2l1.5-6.5L2.6 9.3l6.7-.6L12 2.5zm0 3.4l-1.7 3.9-4.2.4 3.2 2.7-.9 4.1L12 14.8l3.6 2.2-.9-4.1 3.2-2.7-4.2-.4L12 5.9z" fill="currentColor"/></svg>';
-  var ICON_STAR_FILL =
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.82 6.48 7.03.63-5.3 4.58 1.6 6.86L12 17.4l-6.15 3.65 1.6-6.86-5.3-4.58 7.03-.63L12 2.5z"/></svg>';
-  var ICON_DOWNLOAD =
-    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* 预览侧栏圆形钮：mai-icon / 线稿，槽内尺寸由 mai-button[round] 锁 12.6 */
+  var ICON_STAR = '<mai-icon name="xingxing"></mai-icon>';
+  var ICON_STAR_FILL = '<mai-icon name="xingxingtianchong"></mai-icon>';
+  var ICON_DOWNLOAD = '<mai-icon name="xiazai"></mai-icon>';
   var ICON_CHECK =
     '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var ICON_SPIN =
-    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>';
+  var ICON_SPIN = '<mai-icon name="jiazai"></mai-icon>';
+
+  function setProjected(el, html) {
+    if (!el) return;
+    if (typeof el.replaceProjectedHtml === "function") el.replaceProjectedHtml(html);
+    else el.innerHTML = html;
+  }
 
   function loadFavIds() {
     try {
@@ -277,15 +280,15 @@
         favBtn.classList.toggle("is-on", fav);
         favBtn.setAttribute("aria-pressed", fav ? "true" : "false");
         favBtn.setAttribute("aria-label", fav ? "已收藏" : "收藏");
-        favBtn.innerHTML = fav ? ICON_STAR_FILL : ICON_STAR;
+        setProjected(favBtn, fav ? ICON_STAR_FILL : ICON_STAR);
       }
       if (dlBtn) {
         dlBtn.classList.toggle("is-busy", state.downloadStatus === "busy");
         dlBtn.classList.toggle("is-success", state.downloadStatus === "success");
         dlBtn.disabled = state.downloadStatus === "busy";
-        if (state.downloadStatus === "busy") dlBtn.innerHTML = ICON_SPIN;
-        else if (state.downloadStatus === "success") dlBtn.innerHTML = ICON_CHECK;
-        else dlBtn.innerHTML = ICON_DOWNLOAD;
+        if (state.downloadStatus === "busy") setProjected(dlBtn, ICON_SPIN);
+        else if (state.downloadStatus === "success") setProjected(dlBtn, ICON_CHECK);
+        else setProjected(dlBtn, ICON_DOWNLOAD);
       }
       if (prev) prev.hidden = state.page <= 0;
       if (next) next.hidden = state.page >= slides.length - 1;

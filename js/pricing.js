@@ -195,9 +195,10 @@
 
     function renderToggle() {
       if (!toggle) return;
-      toggle.querySelectorAll("[data-period]").forEach(function (btn) {
-        btn.classList.toggle("is-on", btn.getAttribute("data-period") === state.period);
-        btn.setAttribute("aria-selected", btn.getAttribute("data-period") === state.period ? "true" : "false");
+      toggle.querySelectorAll("mai-tab[data-period]").forEach(function (tab) {
+        var on = tab.getAttribute("data-period") === state.period;
+        tab.selected = on;
+        tab.classList.toggle("is-on", on);
       });
     }
 
