@@ -85,7 +85,8 @@ body:has(.lib-app) {
   justify-self: start;
 }
 
-.lib-usage {
+.lib-usage,
+.lib-api {
   display: grid;
   gap: var(--space-3);
   margin-top: var(--space-8);
@@ -96,6 +97,15 @@ body:has(.lib-app) {
 .lib-head h2,
 .lib-section-title {
   margin-bottom: var(--space-4);
+}
+
+.lib-api h3 {
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+.lib-api > p {
+  margin: 0;
+  color: var(--text-color-secondary);
 }
 
 .lib-code {

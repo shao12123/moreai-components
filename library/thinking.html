@@ -139,6 +139,83 @@
           </div>
         </section>
 
+        <section class="lib-api" aria-labelledby="api">
+          <h2 id="api" class="text-titleLarge lib-section-title">参数与事件</h2>
+          <p>属性既可写在 HTML 标签上，也可通过 JS 属性赋值；<code>steps</code> 在 HTML 里写 JSON 字符串，JS 属性只收数组。</p>
+
+          <h3 class="text-titleMedium">属性</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">属性</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">默认值</th>
+                  <th scope="col">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>phase</code></td><td><code>&quot;waiting&quot; | &quot;running&quot; | &quot;done&quot;</code></td><td><code>waiting</code></td><td>阶段：等待 / 进行中 / 完成。</td></tr>
+                <tr><td><code>open</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否展开正文（多步或缩略图 ≥ 2 行时头部可开合）。</td></tr>
+                <tr><td><code>clock</code></td><td><code>string</code></td><td>—</td><td>计时行文案，如「思考中 12秒」「已完成 用时1分34秒」。</td></tr>
+                <tr><td><code>stage</code></td><td><code>string</code></td><td>—</td><td>进行中阶段的标题（扫光）。</td></tr>
+                <tr><td><code>wait-message</code></td><td><code>string</code></td><td><code>等待大模型响应...</code></td><td>等待阶段提示语；JS 属性名为 <code>waitMessage</code>。</td></tr>
+                <tr><td><code>steps</code></td><td><code>ThinkStep[]</code>（HTML 写 JSON 字符串）</td><td><code>[]</code></td><td>步骤列表：<code>{ status, title, note?, thumbs? }</code>，<code>status</code> 为 <code>done</code> / <code>run</code> / <code>fail</code>。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-titleMedium">缩略图（步骤的 <code>thumbs</code>）</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">写法</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>{ &quot;src&quot;, &quot;name&quot;?, &quot;key&quot;? }</code></td><td>图片</td><td><code>key</code> 是图片身份（同一组内唯一），插删 / 开合按它配对；缺省退回顺序，不传也能开合。</td></tr>
+                <tr><td><code>{ &quot;status&quot;: &quot;fail&quot; }</code></td><td>失败格</td><td>红色失败占位，不参与点开大图。</td></tr>
+                <tr><td><code>{ &quot;status&quot;: &quot;run&quot;, &quot;done&quot;?, &quot;total&quot;?, &quot;label&quot;? }</code></td><td>生成中格</td><td>进度格，显示 <code>done/total</code>；收起首行合计 4 格（含本格），其余进展开区。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-titleMedium">事件</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">事件</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">detail</th>
+                  <th scope="col">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>OpenChange</code></td><td><code>CustomEvent</code>（冒泡、可取消、跨 Shadow 边界）</td><td><code>{ open: boolean }</code></td><td>点头部开合时派发，<code>detail.open</code> 为下一态。不取消则组件自己翻转 <code>open</code>；调用 <code>preventDefault()</code> 后不改，由页面写回 <code>open</code>。React 19 写 <code>onOpenChange</code>。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lib-stage" style="flex-direction:column;align-items:flex-start;gap:var(--space-3)">
+            <mai-thinking
+              data-api-demo
+              phase="done"
+              open
+              clock="已完成 用时1分34秒"
+              steps='[{"status":"done","title":"扫描市场信号","note":"收集 vibe coding 公开资料与工作流。"},{"status":"done","title":"起草回答","note":"归纳机会与风险。"}]'
+            ></mai-thinking>
+            <label class="lib-note" style="display:inline-flex;align-items:center;gap:var(--space-2)">
+              <input type="checkbox" data-api-takeover>
+              页面接管开合（preventDefault 后写回 open）
+            </label>
+            <p class="lib-note" data-api-log>事件：—</p>
+          </div>
+        </section>
+
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
           <pre class="lib-code"><code>&lt;mai-thinking phase="waiting" clock="思考中 2秒"&gt;&lt;/mai-thinking&gt;
@@ -206,6 +283,25 @@
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
+  <script>
+    /* OpenChange 事件演示：接管时 preventDefault 后自己写回 open。 */
+    (function () {
+      var think = document.querySelector("[data-api-demo]");
+      var log = document.querySelector("[data-api-log]");
+      var takeover = document.querySelector("[data-api-takeover]");
+      if (!think) return;
+      think.addEventListener("OpenChange", function (event) {
+        var mode = takeover && takeover.checked ? "页面接管" : "组件自己翻转";
+        if (takeover && takeover.checked) {
+          event.preventDefault();
+          think.open = event.detail.open;
+        }
+        if (log) {
+          log.textContent = "事件：OpenChange detail.open=" + event.detail.open + "（" + mode + "）";
+        }
+      });
+    })();
+  </script>
   <script>
     /* 缩略图中间插删演示：只改 steps，配对 / 淡入 / 滑位由组件 + js/thinking.js 完成。 */
     (function () {
