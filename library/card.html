@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卡片 · 组件 · MOREAI</title>
-    <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
   <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
   <link rel="stylesheet" href="library.css">
 </head>
 <body data-lib-page="card">
@@ -32,24 +33,37 @@
             <p class="lib-kicker">基础 · Card</p>
             <h1 class="text-headlineSmall">卡片</h1>
           </div>
-          <p class="lib-lead"><code>.card</code> 只做交互容器。装饰性框能去掉就去掉；最多两层，不要卡片套卡片再套卡片。</p>
+          <p class="lib-lead"><code>mai-card</code> 只做交互容器。装饰性框能去掉就去掉；最多两层，不要卡片套卡片再套卡片。静态 <code>.card</code> 仍可供旧页过渡。市场等专用卡见对应成品页。</p>
         </header>
 
         <section aria-labelledby="features">
           <h2 id="features" class="text-titleLarge lib-section-title">特性演示</h2>
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">默认</h3>
-              <p>标题 + 说明 + 操作。</p>
+              <h3 class="text-titleMedium">默认（padded）</h3>
+              <p>标题 + 说明 + 操作。默认带内边距。</p>
               <div class="lib-stage">
-                <article class="card card-pad" style="max-width:360px">
+                <mai-card style="max-width:360px">
                   <h3 class="text-titleMedium">卡片标题</h3>
                   <p class="muted">卡片自己一层。里面可以放文字和按钮，不要再套一张卡片。</p>
                   <div class="row-gap" style="margin-top:12px">
-                    <button type="button" class="btn btn-primary btn-sm">主操作</button>
-                    <button type="button" class="btn btn-ghost btn-sm">更多</button>
+                    <mai-button size="sm">主操作</mai-button>
+                    <mai-button variant="ghost" size="sm">更多</mai-button>
                   </div>
-                </article>
+                </mai-card>
+              </div>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">无内边距</h3>
+              <p><code>padded</code> 设为 false（对齐去掉 <code>.card-pad</code>）。</p>
+              <div class="lib-stage">
+                <mai-card id="card-bare" style="max-width:360px">
+                  <div style="padding:var(--space-4)">
+                    <h3 class="text-titleMedium">自管内边距</h3>
+                    <p class="muted">内容区自己控间距时用。</p>
+                  </div>
+                </mai-card>
               </div>
             </article>
           </div>
@@ -57,7 +71,11 @@
 
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;article class="card card-pad"&gt;…&lt;/article&gt;</code></pre>
+          <pre class="lib-code"><code>&lt;mai-card&gt;
+  &lt;h3 class="text-titleMedium"&gt;卡片标题&lt;/h3&gt;
+  &lt;p&gt;说明&lt;/p&gt;
+  &lt;mai-button size="sm"&gt;主操作&lt;/mai-button&gt;
+&lt;/mai-card&gt;</code></pre>
         </section>
 
         <section class="lib-spec" aria-labelledby="spec">
@@ -75,10 +93,11 @@
               </thead>
               <tbody>
                 <tr class="lib-group"><th colspan="4" scope="colgroup">表面</th></tr>
-                <tr data-token="--card" data-kind="color"><td><code>--card</code></td><td>背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-lg" data-kind="text"><td><code>--radius-lg</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--shadow-1" data-kind="text"><td><code>--shadow-1</code></td><td>投影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-xl" data-kind="text"><td><code>--radius-xl</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--shadow-card" data-kind="text"><td><code>--shadow-card</code></td><td>投影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-4" data-kind="text"><td><code>--space-4</code></td><td>内边距（padded）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
               </tbody>
             </table>
           </div>
@@ -86,8 +105,13 @@
       </div>
     </main>
   </div>
-    <script src="../js/kit.js"></script>
+  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
+  <script>
+    var bare = document.getElementById("card-bare");
+    if (bare) bare.padded = false;
+  </script>
 </body>
 </html>

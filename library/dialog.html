@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
   <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
   <link rel="stylesheet" href="library.css">
 </head>
 <body data-lib-page="dialog">
@@ -24,74 +25,49 @@
     </div>
   </header>
 
-  <dialog class="dialog" id="sample-dialog">
-    <form class="dialog-card" method="dialog">
-      <header class="dialog-head">
-        <h2 class="text-titleMedium">添加一项</h2>
-        <button type="button" class="icon-btn" data-close-dialog aria-label="关闭">×</button>
-      </header>
-      <label class="field-label">名称<input class="field" type="text" placeholder="例如：周报"></label>
-      <footer class="dialog-actions">
-        <button type="button" class="btn btn-outline" data-close-dialog>取消</button>
-        <button type="submit" class="btn btn-primary">保存</button>
-      </footer>
-    </form>
-  </dialog>
+  <mai-dialog
+    id="sample-dialog"
+    heading="添加一项"
+    cancel-label="取消"
+    confirm-label="保存"
+  >
+    <mai-input label="名称" placeholder="例如：周报"></mai-input>
+  </mai-dialog>
 
-  <dialog class="dialog" id="desc-dialog">
-    <form class="dialog-card" method="dialog">
-      <header class="dialog-head">
-        <h2 class="text-titleMedium">确认提交</h2>
-        <button type="button" class="icon-btn" data-close-dialog aria-label="关闭">×</button>
-      </header>
-      <p class="dialog-desc">提交后将同步到工作区。对齐线上 DialogDescription；主题图标 / 分割线 / 全屏本期不做。</p>
-      <footer class="dialog-actions">
-        <button type="button" class="btn btn-outline" data-close-dialog>取消</button>
-        <button type="submit" class="btn btn-primary">确认</button>
-      </footer>
-    </form>
-  </dialog>
+  <mai-dialog
+    id="desc-dialog"
+    heading="确认提交"
+    description="提交后将同步到工作区。对齐线上 DialogDescription；主题图标 / 分割线 / 全屏本期不做。"
+    cancel-label="取消"
+    confirm-label="确认"
+  ></mai-dialog>
 
-  <dialog class="dialog" id="no-close-dialog">
-    <form class="dialog-card" method="dialog">
-      <header class="dialog-head">
-        <h2 class="text-titleMedium">需要确认</h2>
-      </header>
-      <p class="dialog-desc">无关闭钮，对齐线上 showCloseButton=false。只能用页脚操作关掉。</p>
-      <footer class="dialog-actions">
-        <button type="button" class="btn btn-outline" data-close-dialog>取消</button>
-        <button type="submit" class="btn btn-primary">知道了</button>
-      </footer>
-    </form>
-  </dialog>
+  <mai-dialog
+    id="no-close-dialog"
+    heading="需要确认"
+    description="无关闭钮，对齐线上 showCloseButton=false。只能用页脚操作关掉。"
+    no-close
+    cancel-label="取消"
+    confirm-label="知道了"
+  ></mai-dialog>
 
-  <dialog class="dialog" id="danger-dialog">
-    <form class="dialog-card" method="dialog">
-      <header class="dialog-head">
-        <h2 class="text-titleMedium">删除工作区</h2>
-        <button type="button" class="icon-btn" data-close-dialog aria-label="关闭">×</button>
-      </header>
-      <p class="dialog-desc">删除后不可恢复。危险操作用页脚 .btn-danger，不做红色主题壳。</p>
-      <footer class="dialog-actions">
-        <button type="button" class="btn btn-outline" data-close-dialog>取消</button>
-        <button type="submit" class="btn btn-danger">删除</button>
-      </footer>
-    </form>
-  </dialog>
+  <mai-dialog
+    id="danger-dialog"
+    heading="删除工作区"
+    description="删除后不可恢复。危险操作用页脚 danger，不做红色主题壳。"
+    danger
+    cancel-label="取消"
+    confirm-label="删除"
+  ></mai-dialog>
 
-  <dialog class="dialog dialog--lg" id="lg-dialog">
-    <form class="dialog-card" method="dialog">
-      <header class="dialog-head">
-        <h2 class="text-titleMedium">较大宽度</h2>
-        <button type="button" class="icon-btn" data-close-dialog aria-label="关闭">×</button>
-      </header>
-      <p class="dialog-desc">.dialog--lg ≈ 512px，对齐线上 sm:max-w-lg。另有 --sm（默认 ≈420）与 --md（≈448）。</p>
-      <footer class="dialog-actions">
-        <button type="button" class="btn btn-outline" data-close-dialog>取消</button>
-        <button type="submit" class="btn btn-primary">确认</button>
-      </footer>
-    </form>
-  </dialog>
+  <mai-dialog
+    id="lg-dialog"
+    heading="较大宽度"
+    description="size=&quot;lg&quot; ≈ 512px，对齐线上 sm:max-w-lg。另有 sm（默认 ≈420）与 md（≈448）。"
+    size="lg"
+    cancel-label="取消"
+    confirm-label="确认"
+  ></mai-dialog>
 
   <div class="lib-app">
     <nav class="lib-side" data-lib-side aria-label="组件演示"></nav>
@@ -102,7 +78,7 @@
             <p class="lib-kicker">基础 · Dialog</p>
             <h1 class="text-headlineSmall">对话框</h1>
           </div>
-          <p class="lib-lead">原生 <code>&lt;dialog class=&quot;dialog&quot;&gt;</code> + <code>.dialog-card</code>。对齐线上 Content / Description / showCloseButton / 宽度覆盖；圆角与内边距走 <code>--radius-md</code>、<code>--space-4</code>。TDesign 主题图标、分割线、全屏不做。</p>
+          <p class="lib-lead"><code>mai-dialog</code>。内部原生 <code>&lt;dialog class=&quot;dialog&quot;&gt;</code>。对齐线上 Content / Description / showCloseButton / 宽度；圆角与内边距走 <code>--radius-md</code>、<code>--space-4</code>。TDesign 主题图标、分割线、全屏不做。静态 <code>.dialog</code> 仍可供旧页过渡。</p>
         </header>
 
         <section aria-labelledby="features">
@@ -112,40 +88,40 @@
               <h3 class="text-titleMedium">基础（表单）</h3>
               <p>标题、关闭、字段、页脚双钮。一张对话框只有一个主按钮。</p>
               <div class="lib-stage">
-                <button type="button" class="btn btn-primary" data-open-dialog="sample-dialog">打开基础</button>
+                <mai-button data-open="sample-dialog">打开基础</mai-button>
               </div>
             </article>
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">带说明</h3>
-              <p>用 <code>.dialog-desc</code>，对齐线上 DialogDescription。</p>
+              <p>用 <code>description</code>，对齐线上 DialogDescription。</p>
               <div class="lib-stage">
-                <button type="button" class="btn btn-outline" data-open-dialog="desc-dialog">打开带说明</button>
+                <mai-button variant="outline" data-open="desc-dialog">打开带说明</mai-button>
               </div>
             </article>
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">无关闭</h3>
-              <p>省略关闭钮，对齐 <code>showCloseButton=false</code>。</p>
+              <p><code>no-close</code>，对齐 <code>showCloseButton=false</code>。</p>
               <div class="lib-stage">
-                <button type="button" class="btn btn-outline" data-open-dialog="no-close-dialog">打开无关闭</button>
+                <mai-button variant="outline" data-open="no-close-dialog">打开无关闭</mai-button>
               </div>
             </article>
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">危险确认</h3>
-              <p>页脚用 <code>.btn-danger</code>，不是红皮肤对话框。</p>
+              <p><code>danger</code> 时确认钮为危险变体，不是红皮肤对话框。</p>
               <div class="lib-stage">
-                <button type="button" class="btn btn-danger" data-open-dialog="danger-dialog">打开危险确认</button>
+                <mai-button variant="danger" data-open="danger-dialog">打开危险确认</mai-button>
               </div>
             </article>
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">尺寸</h3>
-              <p><code>.dialog--sm</code>（默认）/ <code>--md</code> / <code>--lg</code>。不硬抄 TDesign 480–960。</p>
+              <p><code>size="sm"</code>（默认）/ <code>md</code> / <code>lg</code>。不硬抄 TDesign 480–960。</p>
               <div class="lib-stage">
-                <button type="button" class="btn btn-outline" data-open-dialog="sample-dialog">默认 sm</button>
-                <button type="button" class="btn btn-outline" data-open-dialog="lg-dialog">打开 lg</button>
+                <mai-button variant="outline" data-open="sample-dialog">默认 sm</mai-button>
+                <mai-button variant="outline" data-open="lg-dialog">打开 lg</mai-button>
               </div>
             </article>
           </div>
@@ -153,20 +129,19 @@
 
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;button type="button" class="btn btn-primary" data-open-dialog="id"&gt;打开&lt;/button&gt;
-&lt;dialog class="dialog dialog--lg" id="id"&gt;
-  &lt;form class="dialog-card" method="dialog"&gt;
-    &lt;header class="dialog-head"&gt;
-      &lt;h2 class="text-titleMedium"&gt;标题&lt;/h2&gt;
-      &lt;button type="button" class="icon-btn" data-close-dialog aria-label="关闭"&gt;×&lt;/button&gt;
-    &lt;/header&gt;
-    &lt;p class="dialog-desc"&gt;说明文案&lt;/p&gt;
-    &lt;footer class="dialog-actions"&gt;
-      &lt;button type="button" class="btn btn-outline" data-close-dialog&gt;取消&lt;/button&gt;
-      &lt;button type="submit" class="btn btn-primary"&gt;确认&lt;/button&gt;
-    &lt;/footer&gt;
-  &lt;/form&gt;
-&lt;/dialog&gt;</code></pre>
+          <pre class="lib-code"><code>&lt;mai-dialog
+  heading="确认提交"
+  description="提交后将同步到工作区。"
+  cancel-label="取消"
+  confirm-label="确认"
+&gt;&lt;/mai-dialog&gt;
+&lt;mai-dialog heading="删除" danger cancel-label="取消" confirm-label="删除"&gt;&lt;/mai-dialog&gt;
+&lt;mai-dialog heading="需要确认" no-close confirm-label="知道了"&gt;&lt;/mai-dialog&gt;
+&lt;mai-dialog heading="较大宽度" size="lg" cancel-label="取消" confirm-label="确认"&gt;&lt;/mai-dialog&gt;
+&lt;mai-dialog heading="自定义页脚"&gt;
+  &lt;p&gt;正文&lt;/p&gt;
+  &lt;div slot="actions"&gt;…&lt;/div&gt;
+&lt;/mai-dialog&gt;</code></pre>
         </section>
 
         <section class="lib-spec" aria-labelledby="spec">
@@ -191,6 +166,7 @@
                 <tr data-token="--space-4" data-kind="text"><td><code>--space-4</code></td><td>内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>说明</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-black" data-kind="color"><td><code>--color-black</code></td><td>遮罩基色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
               </tbody>
             </table>
           </div>
@@ -198,8 +174,17 @@
       </div>
     </main>
   </div>
+  <script src="../packages/components/dist/mai.iife.js"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
+  <script>
+    document.addEventListener("click", (event) => {
+      const opener = event.target.closest("[data-open]");
+      if (!opener) return;
+      const dlg = document.getElementById(opener.getAttribute("data-open"));
+      if (dlg && typeof dlg.show === "function") dlg.show();
+    });
+  </script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 /** iconfont 项目 5245901，2026-12-08，t=1796726239446。由 glyphs.json 同步，不要手改。 */
+/** 2026-12-14 增补 shandian：Figma chat zap 1（node 274:29833），非 iconfont 包内字形。 */
 export const ICON_PROJECT_ID = '5245901';
-export const ICON_COUNT = 123;
+export const ICON_COUNT = 124;
 export const ICON_GLYPHS: Record<string, string> = {
   'xiangmulishi': '\ue742',
   'baitianmoshi': '\ue73c',
@@ -125,4 +126,5 @@ export const ICON_GLYPHS: Record<string, string> = {
   'suoding': '\ue673',
   'jiesuo': '\ue674',
   'zhengli': '\ue675',
+  'shandian': '\ue743',
 };

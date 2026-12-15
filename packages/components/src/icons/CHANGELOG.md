@@ -2,6 +2,10 @@
 
 记录 iconfont 项目 5245901 进入组件库之后的字形变化。只记新增、删除和字体文件更换，不记组件接口。
 
+## 2026-12-14
+
+- 新增 `shandian`（闪电）。来源：Figma 层 `zap 1`（node `274:29833`，12×12），仓库已有副本 `demos/assistant-home/assets/icon-zap.svg`；路径放大到 1024 雪碧图。非 iconfont 下载包内字形。
+
 ## 2026-12-08
 
 - 首次纳入组件库。来源：iconfont 项目 5245901（MoreAI），本地下载包 `font_5245901_rexov1n5nme`，字体时间戳 `t=1796726239446`。

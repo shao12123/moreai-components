@@ -336,6 +336,68 @@ mai-thinking {
   max-width: min(600px, 100%);
 }
 
+/* —— 文件卡（结构 class 仍用 .file-card；样式见 bundled file-card.css） —— */
+
+mai-file-card {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+}
+
+mai-file-card .file-card-dl mai-icon,
+mai-file-card .file-card-remove mai-icon {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* —— 错误卡（结构 class 仍用 .net-*；样式见 bundled error-card.css） —— */
+
+mai-error-card {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+mai-error-card .net-x mai-icon {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* —— 对话输入：mai-icon 尺寸锁死（与线上 Iconfont size-* 对齐） —— */
+
+mai-composer .home-icon-btn mai-icon,
+mai-composer .composer-plus mai-icon {
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+mai-composer .home-send mai-icon,
+mai-composer .composer-send mai-icon {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
+}
+
+mai-composer .home-credits > mai-icon[name="shandian"],
+mai-composer .home-credits .home-icon-btn mai-icon,
+mai-composer .home-suggest mai-icon {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1;
+}
+
+mai-composer .home-suggest mai-icon {
+  opacity: 0.72;
+}
+
 /* —— 输入 / 文本域（对齐 .field / .textarea 与线上 Input / Textarea） —— */
 
 mai-input,
@@ -418,5 +480,159 @@ mai-input .mai-field[data-status='success'] {
 
 mai-input .mai-field[data-status='warning'] {
   border-color: var(--warning-color);
+}
+
+/* —— 卡片（对齐 .card / .card-pad） —— */
+
+mai-card {
+  display: block;
+}
+
+mai-card > .mai-card {
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+mai-card > .mai-card--pad {
+  padding: var(--space-4);
+}
+
+/* —— 头像（动态脸样式见 bundled ai-face.css；字标/静态缩略对齐 .avatar） —— */
+
+mai-avatar {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+mai-avatar .mai-avatar__row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+mai-avatar .mai-avatar__label {
+  color: var(--text-color-primary);
+  font-size: var(--text-title-small-size);
+  line-height: var(--text-title-small-line);
+  font-weight: var(--font-weight-semibold);
+}
+
+mai-avatar .mai-avatar__face-host {
+  display: inline-flex;
+  flex: none;
+}
+
+mai-avatar .avatar {
+  width: var(--space-8);
+  height: var(--space-8);
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: transparent url('../../../../assets/moreai-face.png') center / contain no-repeat;
+}
+
+mai-avatar .avatar-lg {
+  width: 40px;
+  height: 40px;
+}
+
+mai-avatar .avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-image: none;
+  background-color: var(--avatar-fallback);
+  color: var(--avatar-fallback-ink);
+  font-size: var(--text-mark-small-size);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* —— 对话框（对齐 .dialog / 线上 DialogContent；宿主不占盒） —— */
+
+mai-dialog {
+  display: contents;
+}
+
+mai-dialog > .dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-color-primary);
+}
+
+mai-dialog > .dialog.dialog--sm {
+  width: min(420px, calc(100vw - 32px));
+}
+
+mai-dialog > .dialog.dialog--md {
+  width: min(448px, calc(100vw - 32px));
+}
+
+mai-dialog > .dialog.dialog--lg {
+  width: min(512px, calc(100vw - 32px));
+}
+
+mai-dialog > .dialog::backdrop {
+  background: color-mix(in srgb, var(--color-black) 45%, transparent);
+}
+
+mai-dialog .dialog-card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-md);
+  background: var(--bg-color-container);
+  box-shadow: var(--shadow-dialog);
+}
+
+mai-dialog .dialog-head,
+mai-dialog .dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+mai-dialog .dialog-head h2 {
+  margin: 0;
+}
+
+mai-dialog .dialog-desc {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: var(--text-body-medium-size);
+  line-height: var(--text-body-medium-line);
+}
+
+mai-dialog .dialog-actions {
+  justify-content: flex-end;
+}
+
+mai-dialog .mai-dialog__body:empty {
+  display: none;
+}
+
+mai-dialog .mai-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--field-height);
+  height: var(--field-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-color-secondary);
+  cursor: pointer;
+}
+
+mai-dialog .mai-dialog__close:hover {
+  background: var(--btn-ghost-hover);
+  color: var(--text-color-primary);
 }
 

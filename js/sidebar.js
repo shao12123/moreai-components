@@ -214,15 +214,7 @@
       });
     }
 
-    sidebar.querySelectorAll("[data-nav-group]").forEach(function (group) {
-      var toggle = group.querySelector("[data-nav-group-toggle]");
-      if (!toggle) return;
-      toggle.addEventListener("click", function () {
-        group.classList.toggle("is-closed");
-        var chevron = toggle.querySelector(".nav-chevron");
-        if (chevron) chevron.classList.toggle("is-open", !group.classList.contains("is-closed"));
-      });
-    });
+    bindNavGroups(sidebar);
 
     sidebar.querySelectorAll("nav .nav-item:not(.nav-collapsed-only)").forEach(function (item) {
       item.addEventListener("click", function () {
@@ -288,7 +280,24 @@
     });
   }
 
+  /** 绑定 `.nav-group` 开合；整栏外的原子标本也要能点。 */
+  function bindNavGroups(root) {
+    (root || document).querySelectorAll("[data-nav-group]").forEach(function (group) {
+      if (group.dataset.navGroupReady === "1") return;
+      var toggle = group.querySelector("[data-nav-group-toggle]");
+      if (!toggle) return;
+      group.dataset.navGroupReady = "1";
+      toggle.addEventListener("click", function () {
+        group.classList.toggle("is-closed");
+        var chevron = toggle.querySelector(".nav-chevron");
+        if (chevron) chevron.classList.toggle("is-open", !group.classList.contains("is-closed"));
+      });
+    });
+  }
+
   function boot() {
+    // 原子分组演示不依赖整栏；先绑上
+    bindNavGroups(document);
     // 页面上还有未展开的 data-partial 时，交给 js/partials.js 插入后再 init
     if (document.querySelector("[data-partial]")) return;
     document.querySelectorAll("[data-sidebar]").forEach(initSidebar);
@@ -319,6 +328,7 @@
   window.MoreAISidebar = {
     init: initSidebar,
     setCollapsed: setCollapsed,
+    bindNavGroups: bindNavGroups,
     closeUserMenus: closeUserMenus,
     closeAllFlyouts: closeAllFlyouts,
   };

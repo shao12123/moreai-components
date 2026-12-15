@@ -7,13 +7,11 @@
   <link rel="stylesheet" href="../tokens/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
-  <link rel="stylesheet" href="../css/file-card.css">
   <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
   <link rel="stylesheet" href="library.css">
 </head>
 <body data-lib-page="file-card">
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
-  <symbol id="icon-xiazai" viewBox="0 0 1024 1024"><path d="M512.170667 213.333333a42.666667 42.666667 0 0 1 42.666666 42.666667v408.832l183.04-182.997333a42.666667 42.666667 0 1 1 60.288 60.330666l-256 256a42.666667 42.666667 0 0 1-60.330666 0l-256-256a42.666667 42.666667 0 1 1 60.330666-60.330666l183.338667 183.338666V256a42.666667 42.666667 0 0 1 42.666667-42.666667zM170.666667 810.666667a42.666667 42.666667 0 0 1 42.666666-42.666667h597.333334a42.666667 42.666667 0 1 1 0 85.333333H213.333333a42.666667 42.666667 0 0 1-42.666666-42.666666z"></path></symbol></svg>
   <header class="kit-bar">
     <nav aria-label="站点">
       <a href="../index.html">整页</a>
@@ -35,7 +33,7 @@
             <p class="lib-kicker">对话 · File card</p>
             <h1 class="text-headlineSmall">文件卡</h1>
           </div>
-          <p class="lib-lead">对话产物卡（约 300 宽、副文案、悬停下载、选中蓝边）与输入区 compact attach（标题 + 关闭）。类型用 <code>.file-card-icon-*</code>。共用 <code>css/file-card.css</code> + <code>js/file-card.js</code>。</p>
+          <p class="lib-lead"><code>mai-file-card</code>：对话产物卡（约 300 宽、副文案、悬停下载、选中蓝边）与输入区 <code>variant=&quot;attach&quot;</code>（标题 + 关闭）。类型用 <code>type</code> + <code>icon-src</code>（<code>assets/file-type/*.svg</code>）。下载/关闭走 <code>mai-icon</code>。静态 <code>.file-card</code> 仍可供旧页过渡。</p>
         </header>
 
         <section aria-labelledby="features">
@@ -45,21 +43,26 @@
               <h3 class="text-titleMedium">状态</h3>
               <p>Default / 悬停见下载轨 / Active 选中 / Disable。点卡切换选中（Disable 不可点）。</p>
               <div class="lib-stage" style="flex-wrap:wrap;align-items:flex-start;gap:16px">
-                <div class="file-card" data-file-card role="button" tabindex="0" aria-pressed="false" aria-label="设计文档.md">
-                  <span class="file-card-icon file-card-icon-md" aria-hidden="true"><img src="../assets/file-type/md.svg" alt=""></span>
-                  <span class="file-card-copy"><strong>设计文档设计文档设计文档….md</strong><small>2.85MB</small></span>
-                  <span class="file-card-rail"><button type="button" class="file-card-dl" aria-label="Download file" data-file-download><svg viewBox="0 0 1024 1024"><use href="#icon-xiazai"></use></svg></button></span>
-                </div>
-                <div class="file-card is-selected" data-file-card role="button" tabindex="0" aria-pressed="true" aria-label="V2-红楼梦介绍.pptx">
-                  <span class="file-card-icon file-card-icon-pptx" aria-hidden="true"><img src="../assets/file-type/pptx.svg" alt=""></span>
-                  <span class="file-card-copy"><strong>V2-红楼梦介绍.pptx</strong><small>10页</small></span>
-                  <span class="file-card-rail"><button type="button" class="file-card-dl" aria-label="Download file" data-file-download><svg viewBox="0 0 1024 1024"><use href="#icon-xiazai"></use></svg></button></span>
-                </div>
-                <div class="file-card is-disabled" data-file-card role="button" tabindex="-1" aria-disabled="true" aria-label="设计文档.md disabled">
-                  <span class="file-card-icon file-card-icon-md" aria-hidden="true"><img src="../assets/file-type/md.svg" alt=""></span>
-                  <span class="file-card-copy"><strong>设计文档设计文档设计文档….md</strong><small>2.85MB</small></span>
-                  <span class="file-card-rail"><button type="button" class="file-card-dl" aria-label="Download file" data-file-download tabindex="-1"><svg viewBox="0 0 1024 1024"><use href="#icon-xiazai"></use></svg></button></span>
-                </div>
+                <mai-file-card
+                  name="设计文档设计文档设计文档….md"
+                  meta="2.85MB"
+                  type="md"
+                  icon-src="../assets/file-type/md.svg"
+                ></mai-file-card>
+                <mai-file-card
+                  name="V2-红楼梦介绍.pptx"
+                  meta="10页"
+                  type="pptx"
+                  icon-src="../assets/file-type/pptx.svg"
+                  selected
+                ></mai-file-card>
+                <mai-file-card
+                  name="设计文档设计文档设计文档….md"
+                  meta="2.85MB"
+                  type="md"
+                  icon-src="../assets/file-type/md.svg"
+                  disabled
+                ></mai-file-card>
               </div>
             </article>
 
@@ -67,29 +70,32 @@
               <h3 class="text-titleMedium">类型 icon</h3>
               <p>md / docx / pdf / png / xlsx / pptx。</p>
               <div class="lib-stage" style="flex-wrap:wrap;align-items:flex-start;gap:12px">
-                <div class="file-card" data-file-card role="button" tabindex="0" aria-pressed="false"><span class="file-card-icon file-card-icon-md" aria-hidden="true"><img src="../assets/file-type/md.svg" alt=""></span><span class="file-card-copy"><strong>设计文档.md</strong><small>2.85MB</small></span><span class="file-card-rail"><button type="button" class="file-card-dl" aria-label="Download" data-file-download><svg viewBox="0 0 1024 1024"><use href="#icon-xiazai"></use></svg></button></span></div>
-                <div class="file-card" data-file-card role="button" tabindex="0" aria-pressed="false"><span class="file-card-icon file-card-icon-docx" aria-hidden="true"><img src="../assets/file-type/docx.svg" alt=""></span><span class="file-card-copy"><strong>需求说明.docx</strong><small>2.85MB</small></span><span class="file-card-rail"><button type="button" class="file-card-dl" aria-label="Download" data-file-download><svg viewBox="0 0 1024 1024"><use href="#icon-xiazai"></use></svg></button></span></div>
-                <div class="file-card" data-file-card role="button" tabindex="0" aria-pressed="false"><span class="file-card-icon file-card-icon-pdf" aria-hidden="true"><img src="../assets/file-type/pdf.svg" alt=""></span><span class="file-card-copy"><strong>报告摘要.pdf</strong><small>2.85MB</small></span><span class="file-card-rail"><button type="button" class="file-card-dl" aria-label="Download" data-file-download><svg viewBox="0 0 1024 1024"><use href="#icon-xiazai"></use></svg></button></span></div>
-                <div class="file-card" data-file-card role="button" tabindex="0" aria-pressed="false"><span class="file-card-icon file-card-icon-png" aria-hidden="true"><img src="../assets/file-type/png.svg" alt=""></span><span class="file-card-copy"><strong>封面.png</strong><small>2.85MB</small></span><span class="file-card-rail"><button type="button" class="file-card-dl" aria-label="Download" data-file-download><svg viewBox="0 0 1024 1024"><use href="#icon-xiazai"></use></svg></button></span></div>
-                <div class="file-card" data-file-card role="button" tabindex="0" aria-pressed="false"><span class="file-card-icon file-card-icon-xlsx" aria-hidden="true"><img src="../assets/file-type/xlsx.svg" alt=""></span><span class="file-card-copy"><strong>数据表.xlsx</strong><small>2.85MB</small></span><span class="file-card-rail"><button type="button" class="file-card-dl" aria-label="Download" data-file-download><svg viewBox="0 0 1024 1024"><use href="#icon-xiazai"></use></svg></button></span></div>
-                <div class="file-card" data-file-card role="button" tabindex="0" aria-pressed="false"><span class="file-card-icon file-card-icon-pptx" aria-hidden="true"><img src="../assets/file-type/pptx.svg" alt=""></span><span class="file-card-copy"><strong>V1—2026 AI &amp; Technology Break….pptx</strong><small>10 pages</small></span><span class="file-card-rail"><button type="button" class="file-card-dl" aria-label="Download" data-file-download><svg viewBox="0 0 1024 1024"><use href="#icon-xiazai"></use></svg></button></span></div>
+                <mai-file-card name="设计文档.md" meta="2.85MB" type="md" icon-src="../assets/file-type/md.svg"></mai-file-card>
+                <mai-file-card name="需求说明.docx" meta="2.85MB" type="docx" icon-src="../assets/file-type/docx.svg"></mai-file-card>
+                <mai-file-card name="报告摘要.pdf" meta="2.85MB" type="pdf" icon-src="../assets/file-type/pdf.svg"></mai-file-card>
+                <mai-file-card name="封面.png" meta="2.85MB" type="png" icon-src="../assets/file-type/png.svg"></mai-file-card>
+                <mai-file-card name="数据表.xlsx" meta="2.85MB" type="xlsx" icon-src="../assets/file-type/xlsx.svg"></mai-file-card>
+                <mai-file-card name="V1—2026 AI &amp; Technology Break….pptx" meta="10 pages" type="pptx" icon-src="../assets/file-type/pptx.svg"></mai-file-card>
               </div>
             </article>
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">Attach 变体</h3>
-              <p><code>.file-card--attach</code>：输入区附件条，关闭钮悬停圆形底。点 X 移除（演示）。</p>
+              <p><code>variant=&quot;attach&quot;</code>：输入区附件条，关闭钮悬停圆形底。点 X 移除（演示）。</p>
               <div class="lib-stage" style="flex-wrap:wrap;gap:12px" data-attach-demo>
-                <div class="file-card file-card--attach" data-file-card role="group" aria-label="生成式 AI 与代码评审">
-                  <span class="file-card-icon file-card-icon-docx" aria-hidden="true"><img src="../assets/file-type/docx.svg" alt=""></span>
-                  <span class="file-card-copy"><strong>生成式 AI 与代码评审</strong></span>
-                  <span class="file-card-rail"><button type="button" class="file-card-remove" aria-label="Remove attachment" data-file-remove><svg viewBox="0 0 16 16"><use href="#icon-close-sm"></use></svg></button></span>
-                </div>
-                <div class="file-card file-card--attach is-disabled" data-file-card role="group" aria-disabled="true" aria-label="disabled attach">
-                  <span class="file-card-icon file-card-icon-pdf" aria-hidden="true"><img src="../assets/file-type/pdf.svg" alt=""></span>
-                  <span class="file-card-copy"><strong>只读附件.pdf</strong></span>
-                  <span class="file-card-rail"><button type="button" class="file-card-remove" aria-label="Remove" data-file-remove tabindex="-1"><svg viewBox="0 0 16 16"><use href="#icon-close-sm"></use></svg></button></span>
-                </div>
+                <mai-file-card
+                  name="生成式 AI 与代码评审"
+                  type="docx"
+                  icon-src="../assets/file-type/docx.svg"
+                  variant="attach"
+                ></mai-file-card>
+                <mai-file-card
+                  name="只读附件.pdf"
+                  type="pdf"
+                  icon-src="../assets/file-type/pdf.svg"
+                  variant="attach"
+                  disabled
+                ></mai-file-card>
               </div>
             </article>
           </div>
@@ -97,19 +103,19 @@
 
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="css/file-card.css"&gt;
-&lt;script src="js/file-card.js"&gt;&lt;/script&gt;
+          <pre class="lib-code"><code>&lt;mai-file-card
+  name="deck.pptx"
+  meta="10 pages"
+  type="pptx"
+  icon-src="assets/file-type/pptx.svg"
+&gt;&lt;/mai-file-card&gt;
 
-&lt;div class="file-card" data-file-card role="button" tabindex="0" aria-pressed="false"&gt;
-  &lt;span class="file-card-icon file-card-icon-pptx" aria-hidden="true"&gt;&lt;img src="assets/file-type/pptx.svg" alt=""&gt;&lt;/span&gt;
-  &lt;span class="file-card-copy"&gt;&lt;strong&gt;deck.pptx&lt;/strong&gt;&lt;small&gt;10 pages&lt;/small&gt;&lt;/span&gt;
-  &lt;span class="file-card-rail"&gt;
-    &lt;button type="button" class="file-card-dl" data-file-download aria-label="Download"&gt;…&lt;/button&gt;
-  &lt;/span&gt;
-&lt;/div&gt;
-
-&lt;!-- 输入区 --&gt;
-&lt;div class="file-card file-card--attach" data-file-card&gt;… data-file-remove …&lt;/div&gt;</code></pre>
+&lt;mai-file-card
+  name="附件.docx"
+  type="docx"
+  icon-src="assets/file-type/docx.svg"
+  variant="attach"
+&gt;&lt;/mai-file-card&gt;</code></pre>
         </section>
 
         <section class="lib-spec" aria-labelledby="spec">
@@ -139,13 +145,14 @@
       </div>
     </main>
   </div>
+  <script src="../packages/components/dist/mai.iife.js"></script>
   <script src="../js/kit.js"></script>
-  <script src="../js/file-card.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
   <script>
-    document.querySelector("[data-attach-demo]")?.addEventListener("file-card:remove", function (e) {
-      var card = e.detail && e.detail.card;
+    document.querySelector("[data-attach-demo]")?.addEventListener("remove", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest("mai-file-card") : null;
+      if (!card && e.detail && e.detail.card) card = e.detail.card;
       if (card) card.remove();
     });
   </script>

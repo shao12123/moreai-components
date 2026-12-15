@@ -135,7 +135,7 @@
 
         <section class="lib-spec" aria-labelledby="btn-spec">
           <h2 id="btn-spec" class="text-titleLarge lib-section-title">规格</h2>
-          <p>按钮实际用到的 token。深色和默认解析结果一样时，深色列写「默认」。</p>
+          <p>本页演示用到的壳层代表 token。悬停 / 按下 / 禁用等细态见 <code>tokens/tokens.css</code> 里成套的 <code>--btn-{variant}-*</code>。深色和默认解析结果一样时，深色列写「默认」。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
@@ -148,57 +148,21 @@
               </thead>
               <tbody>
                 <tr class="lib-group"><th colspan="4" scope="colgroup">尺寸</th></tr>
-                <tr data-token="--field-height" data-kind="text"><td><code>--field-height</code></td><td>高度</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--space-4" data-kind="text"><td><code>--space-4</code></td><td>水平内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>内容间距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--field-height" data-kind="text"><td><code>--field-height</code></td><td>默认高度</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-sm" data-kind="text"><td><code>--radius-sm</code></td><td>小尺寸圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-4" data-kind="text"><td><code>--space-4</code></td><td>水平内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-body-medium-line" data-kind="text"><td><code>--text-body-medium-line</code></td><td>行高</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-body-small-size" data-kind="text"><td><code>--text-body-small-size</code></td><td>小尺寸字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-body-small-line" data-kind="text"><td><code>--text-body-small-line</code></td><td>小尺寸行高</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 
-                <tr class="lib-group"><th colspan="4" scope="colgroup">主按钮</th></tr>
-                <tr data-token="--btn-primary-bg" data-kind="color"><td><code>--btn-primary-bg</code></td><td>背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-primary-fg" data-kind="color"><td><code>--btn-primary-fg</code></td><td>文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-primary-hover" data-kind="color"><td><code>--btn-primary-hover</code></td><td>悬停</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-primary-active" data-kind="color"><td><code>--btn-primary-active</code></td><td>按下</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-primary-disabled-bg" data-kind="color"><td><code>--btn-primary-disabled-bg</code></td><td>禁用背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-primary-disabled-fg" data-kind="color"><td><code>--btn-primary-disabled-fg</code></td><td>禁用文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr class="lib-group"><th colspan="4" scope="colgroup">变体主色</th></tr>
+                <tr data-token="--btn-primary-bg" data-kind="color"><td><code>--btn-primary-bg</code></td><td>主按钮底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--btn-secondary-bg" data-kind="color"><td><code>--btn-secondary-bg</code></td><td>次按钮底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--btn-outline-border" data-kind="color"><td><code>--btn-outline-border</code></td><td>线框描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--btn-ghost-hover" data-kind="color"><td><code>--btn-ghost-hover</code></td><td>幽灵悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--btn-danger-bg" data-kind="color"><td><code>--btn-danger-bg</code></td><td>危险按钮底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>主色描边 / 链接</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--error-color" data-kind="color"><td><code>--error-color</code></td><td>危险描边 / 文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 
-                <tr class="lib-group"><th colspan="4" scope="colgroup">次按钮</th></tr>
-                <tr data-token="--btn-secondary-bg" data-kind="color"><td><code>--btn-secondary-bg</code></td><td>背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-secondary-fg" data-kind="color"><td><code>--btn-secondary-fg</code></td><td>文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-secondary-hover" data-kind="color"><td><code>--btn-secondary-hover</code></td><td>悬停</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-secondary-disabled-bg" data-kind="color"><td><code>--btn-secondary-disabled-bg</code></td><td>禁用背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-secondary-disabled-fg" data-kind="color"><td><code>--btn-secondary-disabled-fg</code></td><td>禁用文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-
-                <tr class="lib-group"><th colspan="4" scope="colgroup">线框</th></tr>
-                <tr data-token="--btn-outline-border" data-kind="color"><td><code>--btn-outline-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-outline-fg" data-kind="color"><td><code>--btn-outline-fg</code></td><td>文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-outline-hover-bg" data-kind="color"><td><code>--btn-outline-hover-bg</code></td><td>悬停背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-outline-hover-border" data-kind="color"><td><code>--btn-outline-hover-border</code></td><td>悬停描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>悬停文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-outline-disabled-border" data-kind="color"><td><code>--btn-outline-disabled-border</code></td><td>禁用描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-
-                <tr class="lib-group"><th colspan="4" scope="colgroup">幽灵</th></tr>
-                <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-ghost-hover" data-kind="color"><td><code>--btn-ghost-hover</code></td><td>悬停</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-
-                <tr class="lib-group"><th colspan="4" scope="colgroup">危险</th></tr>
-                <tr data-token="--btn-danger-bg" data-kind="color"><td><code>--btn-danger-bg</code></td><td>背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-danger-fg" data-kind="color"><td><code>--btn-danger-fg</code></td><td>文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-danger-hover" data-kind="color"><td><code>--btn-danger-hover</code></td><td>悬停</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-danger-disabled-bg" data-kind="color"><td><code>--btn-danger-disabled-bg</code></td><td>禁用背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--error-color" data-kind="color"><td><code>--error-color</code></td><td>危险描边/文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-
-                <tr class="lib-group"><th colspan="4" scope="colgroup">主题扩展</th></tr>
-                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>主色描边/链接</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color-hover" data-kind="color"><td><code>--brand-color-hover</code></td><td>链接悬停</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color-disabled" data-kind="color"><td><code>--brand-color-disabled</code></td><td>主色描边禁用</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-body-large-size" data-kind="text"><td><code>--text-body-large-size</code></td><td>大号字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--space-6" data-kind="text"><td><code>--space-6</code></td><td>大号水平内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-
-                <tr class="lib-group"><th colspan="4" scope="colgroup">状态</th></tr>
+                <tr class="lib-group"><th colspan="4" scope="colgroup">共用状态</th></tr>
                 <tr data-token="--text-color-placeholder" data-kind="color"><td><code>--text-color-placeholder</code></td><td>禁用文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--ring" data-kind="color"><td><code>--ring</code></td><td>焦点环</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
               </tbody>

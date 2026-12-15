@@ -23,6 +23,7 @@
       label: "对话",
       items: [
         { href: "conversation.html", id: "conversation", name: "对话列" },
+        { href: "composer.html", id: "composer", name: "对话输入" },
         { href: "thinking.html", id: "thinking", name: "思考过程" },
         { href: "file-card.html", id: "file-card", name: "文件卡" },
         { href: "chat-stage.html", id: "chat-stage", name: "工作台分栏" },
@@ -30,10 +31,9 @@
       ],
     },
     {
-      label: "设置与市场",
+      label: "设置",
       items: [
         { href: "settings.html", id: "settings", name: "设置区块" },
-        { href: "market.html", id: "market", name: "技能市场" },
       ],
     },
   ];

@@ -5,7 +5,7 @@
   "cssPrefix": "icon-",
   "downloaded": "2026-12-08",
   "timestamp": "1796726239446",
-  "count": 123,
+  "count": 124,
   "glyphs": [
     {
       "name": "项目历史",
@@ -621,6 +621,11 @@
       "name": "整理",
       "fontClass": "zhengli",
       "unicode": "e675"
+    },
+    {
+      "name": "闪电",
+      "fontClass": "shandian",
+      "unicode": "e743"
     }
   ]
 }

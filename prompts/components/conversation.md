@@ -22,7 +22,7 @@
     .ai-reply
     .file-card[data-file-card]            ← 见 file-card.md
     .turn-actions
-  .composer.composer-figma
+  mai-composer[variant=chat]（或过渡期 .composer.composer-figma）
     .composer-plus-wrap[data-composer-plus]
     .composer-send
 ```

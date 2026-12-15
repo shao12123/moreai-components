@@ -25,7 +25,7 @@ pnpm --filter @moreai-carry/ui test
 产物：
 
 - `dist/mai.esm.js` / `dist/mai.iife.js`（IIFE 会自动注册清单里的组件）
-- `dist/mai-button.js` 等 6 个按需入口，以及它们共用的 `dist/chunks/*.js`（部署时要连 chunks 一起带上）
+- `dist/mai-button.js` 等按需入口，以及它们共用的 `dist/chunks/*.js`（部署时要连 chunks 一起带上）
 - `dist/ui.css`
 - `dist/types`
 
@@ -70,7 +70,7 @@ import '@moreai-carry/ui';
 - 入口和 `dist/chunks/` 是相对引用，整个 `dist/` 目录一起部署、一起升级。
 - 样式仍只有一份 `ui.css`，按需的是 JS；组件样式没拆。
 - 走打包器时写 `import '@moreai-carry/ui/mai-thinking'`，效果相同。
-- `mai-thinking` 内部用 `mai-icon`，导入它会一并带上图标雪碧图（共享 chunk）；`mai-button` / `mai-tag` / `mai-input` / `mai-textarea` 只带各自代码和公共运行时。
+- `mai-thinking` / `mai-dialog` 内部用 `mai-icon`（dialog 页脚还用 `mai-button`）；`mai-avatar` 打入动态脸运行时。导入会一并带上依赖 chunk；`mai-button` / `mai-tag` / `mai-input` / `mai-textarea` 只带各自代码和公共运行时。
 - 需要一次性注册全部组件时仍用 `import '@moreai-carry/ui/register'` 或 IIFE。
 
 本地预览：构建后打开 `packages/components/demo.html`。

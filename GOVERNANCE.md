@@ -2,6 +2,8 @@
 
 新组件要同时满足两件事：桌面端现网已经有，并且至少两个 demo 会用到。只为一个稿子服务的零件，留在那个 demo 里，不进库。
 
+公共 `mai-*` 必须先得到人为明确授权（例如「开发 MAI[名字]」）；授权前不要新建标签、改 `register.ts`、或补展示页「先做出来」。把已有静态零件收成 Web Component 时，展柜样板是 [library/button.html](library/button.html)，流程与防错检查单见 [docs/MAI-MIGRATION.md](docs/MAI-MIGRATION.md)。
+
 步骤：
 
 1. 对照现网页面和 `tokens/tokens.css`。能用现有语义色就不要新加色值。
