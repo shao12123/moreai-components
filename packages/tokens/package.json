@@ -1,10 +1,15 @@
 {
   "name": "@moreai-carry/tokens",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MOREAI 设计令牌。色值来源仍是仓库根目录 tokens/tokens.css，本包发布时打包进 dist。",
   "type": "module",
-  "sideEffects": ["*.css"],
-  "files": ["dist", "README.md"],
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "exports": {
     ".": "./dist/tokens.css",
     "./tokens.css": "./dist/tokens.css",
@@ -27,5 +32,10 @@
     "url": "https://github.com/shao12123/moreai-components/issues"
   },
   "license": "MIT",
-  "keywords": ["moreai", "design-tokens", "css", "tokens"]
+  "keywords": [
+    "moreai",
+    "design-tokens",
+    "css",
+    "tokens"
+  ]
 }
