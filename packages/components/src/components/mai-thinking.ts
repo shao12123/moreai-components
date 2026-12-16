@@ -167,13 +167,13 @@ function parseSteps(value: string | null): ThinkStep[] {
 
 function renderThumb(thumb: ThinkThumb): TemplateResult | typeof nothing {
   if ('status' in thumb) return thumb.status === 'fail' ? FAIL_THUMB : nothing;
-  return html`<button
-    type="button"
+  return html`<span
     class="think-thumb"
+    role="img"
     aria-label=${thumb.name || '缩略图'}
     data-thumb-key=${thumb.key ?? nothing}
     ><img src=${thumb.src} alt=""
-  /></button>`;
+  /></span>`;
 }
 
 function renderProgressThumb(thumb: ThinkThumb, slot: 'collapsed' | 'expanded'): TemplateResult | typeof nothing {

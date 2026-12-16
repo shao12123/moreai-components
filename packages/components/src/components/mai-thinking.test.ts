@@ -153,7 +153,7 @@ describe('mai-thinking', () => {
     expect(el.querySelectorAll('.think-progress-only-expanded').length).toBe(1);
     expect(el.querySelector('.think-thumb.is-progress b')?.textContent).toBe('2/10');
     expect(el.querySelector('.think-thumb.is-failed')?.getAttribute('aria-label')).toBe('图片生成失败');
-    expect(el.querySelector('.think-thumbs-head button.think-thumb')?.getAttribute('aria-label')).toBe('Cover.png');
+    expect(el.querySelector('.think-thumbs-head .think-thumb:not(.is-progress):not(.is-failed)')?.getAttribute('aria-label')).toBe('Cover.png');
     expect(el.querySelector('.think-thumbs-toggle')?.getAttribute('aria-expanded')).toBe('true');
     expect(el.querySelector('.think-thumbs-toggle-label')?.textContent).toBe('收起');
   });

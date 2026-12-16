@@ -517,7 +517,7 @@
   background: var(--color-brand-12, #f3f7ff);
   font: inherit;
   color: inherit;
-  cursor: pointer;
+  cursor: default;
 }
 
 .think-thumb img {
