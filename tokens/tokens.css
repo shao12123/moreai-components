@@ -18,7 +18,7 @@
  *
  * 深色同时作用于 html.dark / .dark（产品）和 html.theme-dark / .scope-dark（demo）。
  * 页面、组件、demo 只写 var(--…)。色值只允许出现在本文件。
- * 未收录：登录页规则（第一期范围外）、.composer-send-button 外观（见 css/conversation.css）。
+ * 登录页 token 已收录（见组件色「登录页」）。未收录：.composer-send-button 外观（见 css/conversation.css）。
  */
 
 /* ===== 基础色板 ===== */
@@ -1160,6 +1160,82 @@ html.theme-dark,
   --scrollbar-thumb: var(--color-gray-10);
   --scrollbar-thumb-hover: var(--color-gray-9);
   --scrollbar-thumb-active: var(--color-gray-8);
+}
+
+/* ========================================
+   登录页 - Light
+   对齐现网 .login-page（Figma 助理chat 474:2455 / 474:2623 / 474:2559 / 474:2514）
+   ======================================== */
+
+:root {
+  --login-canvas: #ebf3fe;
+  --login-canvas-glow:
+    radial-gradient(90% 55% at 50% -8%, #1d6dff 0%, rgba(29, 109, 255, 0) 58%),
+    linear-gradient(
+      180deg,
+      #00122f 0%,
+      #002a78 14%,
+      #0052d4 28%,
+      #2b7fff 42%,
+      #8ec2ff 56%,
+      #d4e9fe 70%,
+      #ebf3fe 86%,
+      #f4f8ff 100%
+    );
+  --login-card: #ffffff;
+  --login-card-border: rgb(255 255 255 / 80%);
+  --login-card-shadow: 0 31px 80px rgb(20 30 60 / 14%), 0 9px 27px rgb(20 30 60 / 6%);
+  --login-title: #002253;
+  --login-blue: #3b82f6;
+  --login-blue-soft: rgb(59 130 246 / 18%);
+  --login-field: #f4f5f7;
+  --login-field-focus: #eef2ff;
+  --login-label: rgb(0 0 0 / 60%);
+  --login-ink: #111111;
+  --login-close: #333333;
+  --login-muted: #6b7280;
+  --login-faint: #9ca3af;
+  --login-placeholder: #9ca3af;
+  --login-tab: #f4f5f7;
+  --login-tab-on: #e8f0fe;
+  --login-tab-on-border: #d9e7fd;
+  --login-google-bg: #f2f6ff;
+  --login-google-ink: #0a59f7;
+  --login-btn-from: #4a85ff;
+  --login-btn-to: #3370ff;
+  --login-btn-border: #84acfb;
+  --login-qr-border: #e5e7eb;
+  --login-qr-shadow: 0 9px 13px rgb(20 40 80 / 8%);
+  --login-hover: rgb(0 0 0 / 4%);
+}
+
+html.dark,
+html.theme-dark,
+.dark,
+.scope-dark {
+  --login-canvas: #050b18;
+  --login-canvas-glow:
+    radial-gradient(90% 50% at 50% -6%, rgb(29 109 255 / 55%) 0%, transparent 58%),
+    linear-gradient(180deg, #01040c 0%, #02153a 20%, #0a2f78 42%, #102048 72%, #050b18 100%);
+  --login-card: #121a2b;
+  --login-card-border: rgb(255 255 255 / 8%);
+  --login-card-shadow: 0 31px 80px rgb(0 0 0 / 45%);
+  --login-title: #e8eef8;
+  --login-field: #1d283d;
+  --login-field-focus: #172034;
+  --login-label: rgb(255 255 255 / 60%);
+  --login-ink: #f1f5f9;
+  --login-close: #cbd5e1;
+  --login-muted: #94a3b8;
+  --login-faint: #64748b;
+  --login-placeholder: #64748b;
+  --login-tab: #1d283d;
+  --login-tab-on: rgb(59 130 246 / 16%);
+  --login-tab-on-border: rgb(59 130 246 / 35%);
+  --login-google-bg: rgb(10 89 247 / 14%);
+  --login-google-ink: #84acfb;
+  --login-qr-border: #364761;
+  --login-hover: rgb(255 255 255 / 6%);
 }
 
 
