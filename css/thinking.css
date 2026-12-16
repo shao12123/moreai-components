@@ -528,19 +528,6 @@
   pointer-events: none;
 }
 
-.think-thumb.is-on {
-  border-color: var(--brand-color);
-}
-
-.think-thumb.is-on::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 11px;
-  background: color-mix(in srgb, var(--brand-color) 20%, transparent);
-  pointer-events: none;
-}
-
 .think-thumb.is-failed {
   display: flex;
   align-items: center;
