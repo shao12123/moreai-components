@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 // @ts-ignore 组件库配套脚本是纯 JS，没有类型声明
 import '../../../../js/thinking.js';
 import { MaiThinking } from './mai-thinking';
@@ -316,5 +316,186 @@ describe('mai-thinking 缩略图：按图片身份配对', () => {
     expect(el.querySelector('.think-progress-only-expanded')?.getAttribute('data-thumb-key')).toBe(
       'progress-expanded',
     );
+  });
+});
+
+type MotionApi = { thumbsMotionMs?: number; thumbsMotionPadMs?: number };
+
+function holdMs(): number {
+  const api = (window as Window & { MoreAIThinking?: MotionApi }).MoreAIThinking;
+  return (api?.thumbsMotionMs ?? 500) + (api?.thumbsMotionPadMs ?? 40);
+}
+
+function step(note: string, count: number, done = count): MaiThinking['steps'][number] {
+  return {
+    status: 'run',
+    title: '生成页面图片',
+    note,
+    thumbs: [...images(count, true), { status: 'run', done, total: 10 }],
+  };
+}
+
+function shownSrcs(el: MaiThinking): string[] {
+  return Array.from(el.querySelectorAll<HTMLImageElement>('.think-thumb img')).map((img) => img.getAttribute('src') || '');
+}
+
+describe('mai-thinking 缩略图：新图排队，不打断滑位', () => {
+  beforeAll(() => {
+    HTMLElement.prototype.getBoundingClientRect = fakeRect;
+    HTMLCanvasElement.prototype.getContext = (() => fakeCtx) as unknown as typeof HTMLCanvasElement.prototype.getContext;
+  });
+
+  afterAll(() => {
+    HTMLElement.prototype.getBoundingClientRect = originalRect;
+    HTMLCanvasElement.prototype.getContext = originalGetContext;
+  });
+
+  beforeEach(() => {
+    document.body.innerHTML = '';
+    document.querySelectorAll('.think-thumb-ghost').forEach((n) => n.remove());
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  async function paint(el: MaiThinking): Promise<void> {
+    await el.updateComplete;
+  }
+
+  it('只改 clock / stage / 文案时不滑位', async () => {
+    const el = make();
+    el.phase = 'running';
+    el.open = true;
+    el.clock = '思考中 1秒';
+    el.stage = '生成页面图片';
+    el.steps = [step('1/10', 1)];
+    await paint(el);
+
+    const still = el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="sha-1"]')!;
+    el.clock = '思考中 2秒';
+    el.stage = '仍在生成';
+    el.steps = [{ ...step('1/10', 1), note: '仍是 1 张' }];
+    await paint(el);
+
+    expect(el.querySelector('.think-clock')?.textContent).toBe('思考中 2秒');
+    expect(el.querySelector('.think-stage-title')?.textContent).toBe('仍在生成');
+    expect(el.querySelector('.think-step-n')?.textContent).toBe('仍是 1 张');
+    expect(shownSrcs(el)).toEqual(['p1.png']);
+    expect(still.style.transition).toBe('');
+    expect(still.style.transform).toBe('');
+  });
+
+  it('新图在滑位期间排队，进度文案停在已显示的那一批', async () => {
+    const el = make();
+    el.phase = 'running';
+    el.open = true;
+    el.clock = '思考中 1秒';
+    el.stage = '生成页面图片';
+    el.steps = [step('1/10', 1)];
+    await paint(el);
+
+    el.steps = [step('2/10', 2)];
+    await paint(el);
+    const fading = el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="sha-2"]')!;
+    expect(fading.style.transition).toContain('opacity');
+    const slideTransition = fading.style.transition;
+
+    el.clock = '思考中 2秒';
+    el.stage = '继续生成';
+    el.steps = [step('3/10', 3)];
+    el.steps = [step('4/10', 4)];
+    await paint(el);
+
+    expect(shownSrcs(el)).toEqual(['p1.png', 'p2.png']);
+    expect(el.querySelector('.think-step-n')?.textContent).toBe('2/10');
+    expect(el.querySelector('.think-thumb.is-progress b')?.textContent).toBe('2/10');
+    expect(el.querySelector('.think-clock')?.textContent).toBe('思考中 2秒');
+    expect(el.querySelector('.think-stage-title')?.textContent).toBe('继续生成');
+    expect(el.steps[0].note).toBe('4/10');
+    expect(fading.style.transition).toBe(slideTransition);
+    expect(el.querySelector('[data-thumb-key="sha-3"]')).toBeNull();
+  });
+
+  it('滑位结束后按间隔渲染下一批，旧清理定时器不清新动画', async () => {
+    const el = make();
+    el.phase = 'running';
+    el.open = true;
+    el.steps = [step('1/10', 1)];
+    await paint(el);
+    el.steps = [step('2/10', 2)];
+    await paint(el);
+    el.steps = [step('4/10', 4)];
+    await paint(el);
+
+    vi.advanceTimersByTime(holdMs());
+    await paint(el);
+
+    expect(shownSrcs(el)).toEqual(['p1.png', 'p2.png', 'p3.png', 'p4.png']);
+    expect(el.querySelector('.think-step-n')?.textContent).toBe('4/10');
+    expect(el.querySelector('.think-thumb.is-progress b')?.textContent).toBe('4/10');
+    const arrived = el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="sha-3"]')!;
+    expect(arrived.style.transition).toContain('opacity');
+    const kept = arrived.style.transition;
+    (arrived as HTMLElement & { __thumbStyleGen?: number }).__thumbStyleGen =
+      ((arrived as HTMLElement & { __thumbStyleGen?: number }).__thumbStyleGen || 0) + 1;
+
+    vi.advanceTimersByTime(holdMs());
+    expect(arrived.style.transition).toBe(kept);
+  });
+
+  it('下一批自己的清理时间到了才清样式', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.open = true;
+    el.steps = [{ status: 'done', title: '生成幻灯片图片', thumbs: images(2, true) }];
+    await paint(el);
+    el.steps = [{ status: 'done', title: '生成幻灯片图片', thumbs: images(3, true) }];
+    await paint(el);
+    const added = el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="sha-3"]')!;
+    expect(added.style.transition).toContain('opacity');
+
+    vi.advanceTimersByTime(holdMs());
+    expect(added.style.transition).toBe('');
+    expect(added.style.opacity).toBe('');
+  });
+
+  it('滑位期间点开合不掐断动画，结束后再开合', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.open = true;
+    el.steps = [{ status: 'done', title: '生成幻灯片图片', thumbs: images(8, true) }];
+    await paint(el);
+    const next = [...images(8, true)];
+    next.splice(2, 0, { src: 'new.png', key: 'sha-new' });
+    el.steps = [{ status: 'done', title: '生成幻灯片图片', thumbs: next }];
+    await paint(el);
+
+    const moved = el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="sha-3"]')!;
+    expect(moved.style.transition).toContain('transform');
+    clickToggle(el);
+    expect(wrapOf(el).classList.contains('is-collapsed')).toBe(false);
+    expect(wrapOf(el).classList.contains('is-animating')).toBe(false);
+    expect(moved.style.transition).toContain('transform');
+
+    vi.advanceTimersByTime(holdMs());
+    expect(wrapOf(el).classList.contains('is-collapsed')).toBe(true);
+    expect(wrapOf(el).classList.contains('is-animating')).toBe(true);
+  });
+
+  it('卸下组件后排队定时器不再写入', async () => {
+    const el = make();
+    el.phase = 'running';
+    el.open = true;
+    el.steps = [step('1/10', 1)];
+    await paint(el);
+    el.steps = [step('2/10', 2)];
+    await paint(el);
+    el.steps = [step('3/10', 3)];
+    el.remove();
+
+    vi.advanceTimersByTime(holdMs() * 2);
+    expect(shownSrcs(el)).toEqual(['p1.png', 'p2.png']);
   });
 });

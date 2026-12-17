@@ -36,6 +36,38 @@ const PHASES = new Set<ThinkPhase>(['waiting', 'running', 'done']);
 /** 收起时首行露出的格子数量（含行末的生成中格）。 */
 const THUMB_HEAD_COUNT = 4;
 
+type ThinkingMotionApi = {
+  mount?: unknown;
+  thumbsMotionMs?: number;
+  thumbsMotionPadMs?: number;
+};
+
+/**
+ * 新图排队间隔 = 滑位时长 + 清理余量，和 `js/thinking.js` 用同一组数。
+ * 没挂 helper、或用户偏好减少动效时没有滑位可保护，不必排队。
+ */
+function thumbHoldMs(): number {
+  if (typeof window === 'undefined') return 0;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return 0;
+  const api = (window as Window & { MoreAIThinking?: ThinkingMotionApi }).MoreAIThinking;
+  if (!api?.mount) return 0;
+  return (api.thumbsMotionMs ?? 500) + (api.thumbsMotionPadMs ?? 40);
+}
+
+/** 只认格子增删。生成中格的 done / total / 文案不进签名，避免秒表刷新被当成插图。 */
+function thumbToken(thumb: ThinkThumb, index: number): string {
+  if ('status' in thumb) return thumb.status === 'fail' ? 'fail' : 'run';
+  if (thumb.key) return `k:${thumb.key}`;
+  return `p:${index}:${thumb.src}`;
+}
+
+function thumbSignature(steps: ThinkStep[]): string {
+  return steps
+    .map((step) => (step.thumbs ?? []).map((thumb, index) => thumbToken(thumb, index)).join(','))
+    .filter((part) => part.length > 0)
+    .join('|');
+}
+
 /** 开合箭头：对齐 Thinking 场景单 chevron（朝右）；`.open` 时 CSS 旋转 90° 朝下。 */
 const CHEV = html`<span class="think-chev-box"
   ><svg
@@ -207,6 +239,9 @@ function renderProgressThumb(thumb: ThinkThumb, slot: 'collapsed' | 'expanded'):
  * 生成中格 `{status:'run',done,total}`（也接受图片字符串简写）。
  * 图片的 `key` 是跨渲染的图片身份（缺省退回 DOM 顺序下标），开合与插删靠它配对。
  * 收起时首行合计 4 格（含生成中格），其余进展开区；行数 ≥ 2 才出现展开/收起。
+ * 新缩略图按滑位时长排队：上一轮滑位或开合还没结束时不插入，等它自然播完再渲染下一批，
+ * 不中途掐断动画。排队期间步骤文案停在已显示的那一批（进度数字和缩略图一致），
+ * `clock` / `stage` 仍实时更新。只有缩略图增删或展开/收起才播放滑位。
  * 步骤态用 `mai-icon`：`jiazai` / `xiaoyan-xiao` / `guanbi-xiao`。头部开合箭头对齐 Thinking 场景单 chevron（朝右，展开时旋转 90°），不用 `zhankai1`/`shouqi1`。
  * 点头部派发可取消的 `OpenChange`（`detail.open` 为下一态）。未取消时自己翻转 `open`；
  * `preventDefault()` 后不改 `open`，由外部写回。
@@ -230,9 +265,21 @@ export class MaiThinking extends MaiElement {
   @property({ attribute: 'wait-message' })
   waitMessage = '等待大模型响应...';
 
-  /** 属性赋值只接受步骤数组。HTML attribute 仍是 JSON，由 converter 解析后再写入。 */
-  #steps: ThinkStep[] = [];
+  /** 调用方最近一次写入。getter 立刻反映它；画面可能仍停在上一批。 */
+  #assignedSteps: ThinkStep[] = [];
 
+  /** 已经画出来的步骤。排队期间进度文案和缩略图都用这份，避免数字跑在图前面。 */
+  #shownSteps: ThinkStep[] = [];
+
+  #queuedSteps: ThinkStep[] | null = null;
+
+  #paintedThumbSig = '';
+
+  #thumbHoldTimer = 0;
+
+  #animWatch: MutationObserver | null = null;
+
+  /** 属性赋值只接受步骤数组。HTML attribute 仍是 JSON，由 converter 解析后再写入。 */
   @property({
     attribute: 'steps',
     converter: {
@@ -240,13 +287,69 @@ export class MaiThinking extends MaiElement {
     },
   })
   get steps(): ThinkStep[] {
-    return this.#steps;
+    return this.#assignedSteps;
   }
 
   set steps(value: ThinkStep[] | null | undefined) {
-    const old = this.#steps;
-    this.#steps = stepsFromList(value);
+    const old = this.#assignedSteps;
+    this.#assignedSteps = stepsFromList(value);
+    this.#ingestSteps(this.#assignedSteps);
     this.requestUpdate('steps', old);
+  }
+
+  #ingestSteps(next: ThinkStep[]) {
+    if (thumbSignature(next) === thumbSignature(this.#shownSteps)) {
+      this.#queuedSteps = null;
+      this.#shownSteps = next;
+      return;
+    }
+    if (this.#thumbsBusy()) {
+      this.#queuedSteps = next;
+      this.#ensureAnimWatch();
+      return;
+    }
+    this.#queuedSteps = null;
+    this.#shownSteps = next;
+  }
+
+  #thumbsBusy(): boolean {
+    return this.#thumbHoldTimer !== 0 || !!this.querySelector('[data-thumbs-wrap].is-animating');
+  }
+
+  #startThumbHold() {
+    const ms = thumbHoldMs();
+    if (ms <= 0) return;
+    this.#clearThumbHold();
+    this.#thumbHoldTimer = window.setTimeout(() => {
+      this.#thumbHoldTimer = 0;
+      this.#flushQueuedSteps();
+    }, ms);
+  }
+
+  #clearThumbHold() {
+    if (!this.#thumbHoldTimer) return;
+    window.clearTimeout(this.#thumbHoldTimer);
+    this.#thumbHoldTimer = 0;
+  }
+
+  /** 只在滑位和开合都结束后放入下一批，不掐断正在跑的动画。 */
+  #flushQueuedSteps() {
+    if (!this.isConnected || !this.#queuedSteps || this.#thumbsBusy()) return;
+    const next = this.#queuedSteps;
+    this.#queuedSteps = null;
+    this.#shownSteps = next;
+    this.requestUpdate();
+  }
+
+  #onAnimSignal = () => {
+    this.#flushQueuedSteps();
+  };
+
+  #ensureAnimWatch() {
+    if (this.#animWatch || typeof MutationObserver === 'undefined') return;
+    this.#animWatch = new MutationObserver(() => this.#flushQueuedSteps());
+    this.#animWatch.observe(this, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    this.addEventListener('transitionend', this.#onAnimSignal);
   }
 
   #toggle = (event: Event) => {
@@ -342,7 +445,7 @@ export class MaiThinking extends MaiElement {
     return html`
       <div class="think-body">
         <ul class="think-steps mai-thinking__steps">
-          ${this.steps.map((step) => this.#renderStep(step))}
+          ${this.#shownSteps.map((step) => this.#renderStep(step))}
         </ul>
       </div>
     `;
@@ -386,9 +489,28 @@ export class MaiThinking extends MaiElement {
     thinkApi?.mount?.(root);
   }
 
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.#ensureAnimWatch();
+  }
+
+  override disconnectedCallback(): void {
+    this.#clearThumbHold();
+    this.#animWatch?.disconnect();
+    this.#animWatch = null;
+    this.removeEventListener('transitionend', this.#onAnimSignal);
+    super.disconnectedCallback();
+  }
+
   protected override updated(): void {
     super.updated();
+    const sig = thumbSignature(this.#shownSteps);
+    const painted = this.#paintedThumbSig;
+    this.#paintedThumbSig = sig;
     this.#mountHelpers();
+    /* 上一批已经画过、这一批集合变了，滑位才会开始。从这一刻起排队，不打断它。 */
+    if (painted !== '' && sig !== painted) this.#startThumbHold();
+    this.#ensureAnimWatch();
   }
 
   protected override render() {

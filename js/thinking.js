@@ -3,6 +3,7 @@
 (function (global) {
   var THUMB_PX = 86;
   var THUMBS_MOTION_MS = 500;
+  var THUMBS_MOTION_PAD_MS = 40;
   var THUMBS_FADE_MS = 120;
   var reduced =
     typeof window !== "undefined" &&
@@ -76,6 +77,36 @@
     return list;
   }
 
+  function thumbKeyList(wrap) {
+    return collectThumbs(wrap)
+      .map(function (item) {
+        return item.key;
+      })
+      .join("\0");
+  }
+
+  function bumpStyleGen(el) {
+    var gen = (el.__thumbStyleGen || 0) + 1;
+    el.__thumbStyleGen = gen;
+    return gen;
+  }
+
+  /* 只清自己这一代的样式。新动画会把代数加一，旧定时器到点对不上就退出，
+     不能把后一轮的 transform / transition 清掉。 */
+  function clearStylesLater(el, gen, ms) {
+    setTimeout(function () {
+      if (el.__thumbStyleGen !== gen) return;
+      el.style.transition = "";
+      el.style.transform = "";
+      el.style.opacity = "";
+      el.classList.remove("is-fading");
+    }, ms);
+  }
+
+  function layoutMotionActive(wrap) {
+    return !!wrap.__thumbLayoutTimer || wrap.classList.contains("is-animating");
+  }
+
   function flushThumbsFade(wrap) {
     wrap.querySelectorAll(".think-thumb.is-fading").forEach(function (el) {
       el.style.transition = "none";
@@ -136,17 +167,14 @@
       var dy = first.top - last.top;
       if (Math.abs(dy) < 20 && Math.hypot(dx, dy) < THUMB_PX * 0.45) return;
       spawnThumbGhost(el, first);
+      var fadeGen = bumpStyleGen(el);
       el.classList.add("is-fading");
       el.style.transition = "none";
       el.style.opacity = "0";
       void el.offsetWidth;
       el.style.transition = "opacity " + THUMBS_FADE_MS + "ms ease";
       el.style.opacity = "1";
-      setTimeout(function () {
-        el.style.transition = "";
-        el.style.opacity = "";
-        el.classList.remove("is-fading");
-      }, THUMBS_FADE_MS + 40);
+      clearStylesLater(el, fadeGen, THUMBS_FADE_MS + THUMBS_MOTION_PAD_MS);
     });
   }
 
@@ -165,11 +193,25 @@
   }
 
   function playThumbsLayoutChange(wrap) {
-    if (reduced || wrap.classList.contains("is-animating")) return;
+    if (reduced) {
+      wrap.__thumbRelRects = thumbsRelRects(wrap);
+      wrap.__thumbKeyList = thumbKeyList(wrap);
+      return;
+    }
+    /* 开合或上一轮滑位还没结束：不要采样动画中的位置当新基准，也不要重启动画。 */
+    if (layoutMotionActive(wrap)) return;
+    var nextKeys = thumbKeyList(wrap);
     var next = thumbsRelRects(wrap);
     var prev = wrap.__thumbRelRects;
+    var prevKeys = wrap.__thumbKeyList;
     wrap.__thumbRelRects = next;
-    if (!prev) return;
+    wrap.__thumbKeyList = nextKeys;
+    /* 集合没变（秒表 / 文案重渲染）只刷新基准，不滑位。 */
+    if (!prev || prevKeys === nextKeys) return;
+
+    var layoutGen = (wrap.__thumbLayoutGen || 0) + 1;
+    wrap.__thumbLayoutGen = layoutGen;
+    var moved = false;
     collectThumbs(wrap).forEach(function (item) {
       var el = item.el;
       if (!isThumbVisible(el)) return;
@@ -177,30 +219,46 @@
       if (!last) return;
       var first = prev[item.key];
       if (!first) {
+        var fadeGen = bumpStyleGen(el);
         el.style.transition = "none";
         el.style.opacity = "0";
         void el.offsetWidth;
         el.style.transition = "opacity " + THUMBS_FADE_MS + "ms ease";
         el.style.opacity = "1";
-        setTimeout(function () {
-          el.style.transition = "";
-          el.style.opacity = "";
-        }, THUMBS_FADE_MS + 40);
+        clearStylesLater(el, fadeGen, THUMBS_FADE_MS + THUMBS_MOTION_PAD_MS);
+        moved = true;
         return;
       }
       var dx = first.left - last.left;
       var dy = first.top - last.top;
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      var slideGen = bumpStyleGen(el);
       el.style.transition = "none";
       el.style.transform = "translate(" + dx + "px," + dy + "px)";
       void el.offsetWidth;
       el.style.transition = "transform " + THUMBS_MOTION_MS + "ms cubic-bezier(.22,.68,.32,1)";
       el.style.transform = "";
-      setTimeout(function () {
-        el.style.transition = "";
-        el.style.transform = "";
-      }, THUMBS_MOTION_MS + 40);
+      clearStylesLater(el, slideGen, THUMBS_MOTION_MS + THUMBS_MOTION_PAD_MS);
+      moved = true;
     });
+    if (!moved) return;
+    var timer = setTimeout(function () {
+      if (wrap.__thumbLayoutGen !== layoutGen) return;
+      wrap.__thumbLayoutTimer = 0;
+      if (!wrap.isConnected) return;
+      var pending = wrap.__thumbTogglePending;
+      wrap.__thumbTogglePending = null;
+      /* 滑位自然结束后再开合，避免中途改 transform 把这一轮掐掉。 */
+      if (pending && pending.isConnected && !wrap.classList.contains("is-animating")) {
+        toggleThumbsExpand(pending);
+        return;
+      }
+      if (!wrap.classList.contains("is-animating")) {
+        wrap.__thumbRelRects = thumbsRelRects(wrap);
+        wrap.__thumbKeyList = thumbKeyList(wrap);
+      }
+    }, THUMBS_MOTION_MS + THUMBS_MOTION_PAD_MS);
+    wrap.__thumbLayoutTimer = timer;
   }
 
   function endThumbsAnim(wrap) {
@@ -211,6 +269,7 @@
     }
     /* 稳态记一次位置，供之后的插删滑位比对 */
     wrap.__thumbRelRects = thumbsRelRects(wrap);
+    wrap.__thumbKeyList = thumbKeyList(wrap);
   }
 
   function armHeightEnd(more, onDone) {
@@ -227,7 +286,7 @@
     }
     if (more && !reduced) {
       more.addEventListener("transitionend", onEnd);
-      setTimeout(finish, THUMBS_MOTION_MS + 40);
+      setTimeout(finish, THUMBS_MOTION_MS + THUMBS_MOTION_PAD_MS);
     } else {
       finish();
     }
@@ -236,6 +295,11 @@
   function toggleThumbsExpand(btn) {
     var wrap = btn.closest("[data-thumbs-wrap]");
     if (!wrap || wrap.classList.contains("is-animating")) return;
+    /* 插删滑位还在播：先记住这次点击，等它自然结束再开合。 */
+    if (wrap.__thumbLayoutTimer) {
+      wrap.__thumbTogglePending = btn;
+      return;
+    }
     var willExpand = wrap.classList.contains("is-collapsed");
     var more = wrap.querySelector(".think-thumbs-more");
     btn.setAttribute("aria-expanded", willExpand ? "true" : "false");
@@ -520,7 +584,7 @@
     root.querySelectorAll("[data-thumbs-toggle]").forEach(bindThumbs);
     root.querySelectorAll("[data-thumbs-wrap]").forEach(function (wrap) {
       syncThumbsToggle(wrap);
-      /* 组件每次重渲染都会走 mount：这里补插删的淡入 / 滑位 */
+      /* 组件每次重渲染都会走 mount。集合没变、或上一轮还在播时，这里直接返回。 */
       playThumbsLayoutChange(wrap);
     });
     mountThinkAurora();
@@ -557,6 +621,9 @@
     syncThumbsToggle: syncThumbsToggle,
     syncAllThumbs: syncAllThumbs,
     mountThinkAurora: mountThinkAurora,
+    /* 供 mai-thinking 把新图排队间隔对齐滑位时长，避免两处各写一个魔法数。 */
+    thumbsMotionMs: THUMBS_MOTION_MS,
+    thumbsMotionPadMs: THUMBS_MOTION_PAD_MS,
   };
 
   if (document.readyState === "loading") {
