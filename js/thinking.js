@@ -36,6 +36,17 @@
     return tops.length;
   }
 
+  function thumbToggleLabel(collapsed, el) {
+    var api = globalThis.__MAI_I18N__;
+    var key = collapsed ? "thinking.expand" : "thinking.collapse";
+    var fallback = collapsed ? "展开" : "收起";
+    if (!api || typeof api.t !== "function") return fallback;
+    var host = el && el.closest ? el.closest("[locale]") : null;
+    var override = host && host.getAttribute("locale");
+    var text = override ? api.t(key, null, override) : api.t(key);
+    return text && text !== key ? text : fallback;
+  }
+
   function syncThumbsToggle(wrap) {
     if (!wrap) return;
     /* 动画进行中只记一笔，等 transitionend / 兜底结束再对齐；
@@ -58,7 +69,7 @@
     var collapsed = wrap.classList.contains("is-collapsed");
     btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
     var label = btn.querySelector(".think-thumbs-toggle-label");
-    if (label) label.textContent = collapsed ? "展开" : "收起";
+    if (label) label.textContent = collapsed ? thumbToggleLabel(true, wrap) : thumbToggleLabel(false, wrap);
     var more = wrap.querySelector(".think-thumbs-more");
     if (more) more.setAttribute("aria-hidden", collapsed ? "true" : "false");
   }
@@ -304,7 +315,7 @@
     var more = wrap.querySelector(".think-thumbs-more");
     btn.setAttribute("aria-expanded", willExpand ? "true" : "false");
     var label = btn.querySelector(".think-thumbs-toggle-label");
-    if (label) label.textContent = willExpand ? "收起" : "展开";
+    if (label) label.textContent = willExpand ? thumbToggleLabel(false, wrap) : thumbToggleLabel(true, wrap);
     if (more) more.setAttribute("aria-hidden", willExpand ? "false" : "true");
     /* 开合期间的位置由 playThumbsFade 负责；清掉插删用的基线，免得结束那一下再滑一次 */
     wrap.__thumbRelRects = null;
@@ -614,6 +625,10 @@
       syncAllThumbs(document);
     }, 120);
   }
+
+  document.addEventListener("mai-locale", function () {
+    document.querySelectorAll("[data-thumbs-wrap]").forEach(syncThumbsToggle);
+  });
 
   global.MoreAIThinking = {
     mount: mount,

@@ -108,13 +108,11 @@ const FAIL_ICON = html`<svg
   />
 </svg>`;
 
-const FAIL_THUMB = html`<span
-  class="think-thumb is-failed"
-  role="img"
-  aria-label="图片生成失败"
-  data-thumb-key="fail"
-  >${FAIL_ICON}</span
->`;
+function failThumb(label: string) {
+  return html`<span class="think-thumb is-failed" role="img" aria-label=${label} data-thumb-key="fail"
+    >${FAIL_ICON}</span
+  >`;
+}
 
 const THUMBS_TOGGLE_ICON = html`<span class="think-thumbs-toggle-ico" aria-hidden="true"
   ><svg class="is-collapse" width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -197,18 +195,22 @@ function parseSteps(value: string | null): ThinkStep[] {
   }
 }
 
-function renderThumb(thumb: ThinkThumb): TemplateResult | typeof nothing {
-  if ('status' in thumb) return thumb.status === 'fail' ? FAIL_THUMB : nothing;
+function renderThumb(thumb: ThinkThumb, failLabel: string, thumbLabel: string): TemplateResult | typeof nothing {
+  if ('status' in thumb) return thumb.status === 'fail' ? failThumb(failLabel) : nothing;
   return html`<span
     class="think-thumb"
     role="img"
-    aria-label=${thumb.name || '缩略图'}
+    aria-label=${thumb.name || thumbLabel}
     data-thumb-key=${thumb.key ?? nothing}
     ><img src=${thumb.src} alt=""
   /></span>`;
 }
 
-function renderProgressThumb(thumb: ThinkThumb, slot: 'collapsed' | 'expanded'): TemplateResult | typeof nothing {
+function renderProgressThumb(
+  thumb: ThinkThumb,
+  slot: 'collapsed' | 'expanded',
+  generating: string,
+): TemplateResult | typeof nothing {
   if (!isRunThumb(thumb)) return nothing;
   const total = thumb.total ?? 0;
   const count = total ? `${Math.min(thumb.done ?? 0, total)}/${total}` : '';
@@ -221,7 +223,7 @@ function renderProgressThumb(thumb: ThinkThumb, slot: 'collapsed' | 'expanded'):
     ><canvas width="72" height="72"></canvas><i class="think-aurora-gr"></i
     ><span class="think-aurora-copy"
       >${count ? html`<b>${count}</b>` : nothing}<span class="think-progress-label"
-        >${thumb.label || '生成中'}<span class="think-dots"><i>.</i><i>.</i><i>.</i></span></span
+        >${thumb.label || generating}<span class="think-dots"><i>.</i><i>.</i><i>.</i></span></span
       ></span
     ></span
   >`;
@@ -394,15 +396,15 @@ export class MaiThinking extends MaiElement {
         <div class="think-thumbs-viewport">
           <div class="think-thumbs-shell">
             <div class="think-thumbs-head">
-              ${head.map((thumb) => renderThumb(thumb))}
-              ${runs.map((thumb) => renderProgressThumb(thumb, 'collapsed'))}
+              ${head.map((thumb) => renderThumb(thumb, this.maiText('thinking.fail'), this.maiText('thinking.thumb')))}
+              ${runs.map((thumb) => renderProgressThumb(thumb, 'collapsed', this.maiText('thinking.generating')))}
             </div>
             ${hasMoreArea
               ? html`<div class="think-thumbs-more" aria-hidden="false">
                   <div class="think-thumbs-clip">
                     <div class="think-thumbs-extra">
-                      ${extra.map((thumb) => renderThumb(thumb))}
-                      ${runs.map((thumb) => renderProgressThumb(thumb, 'expanded'))}
+                      ${extra.map((thumb) => renderThumb(thumb, this.maiText('thinking.fail'), this.maiText('thinking.thumb')))}
+                      ${runs.map((thumb) => renderProgressThumb(thumb, 'expanded', this.maiText('thinking.generating')))}
                     </div>
                     <i class="think-thumbs-fade" aria-hidden="true"></i>
                   </div>
@@ -417,7 +419,7 @@ export class MaiThinking extends MaiElement {
               data-thumbs-toggle
               aria-expanded="true"
             >
-              <span class="think-thumbs-toggle-label">收起</span>${THUMBS_TOGGLE_ICON}
+              <span class="think-thumbs-toggle-label"></span>${THUMBS_TOGGLE_ICON}
             </button>`
           : nothing}
       </div>
@@ -454,18 +456,18 @@ export class MaiThinking extends MaiElement {
   #renderHead(): TemplateResult | typeof nothing {
     const phase = PHASES.has(this.phase) ? this.phase : 'waiting';
     if (phase === 'waiting') {
-      return html`<p class="think-stage-msg think-shine">${this.waitMessage}</p>`;
+      return html`<p class="think-stage-msg think-shine">${this.maiCopy('thinking.wait', this.waitMessage, '等待大模型响应...', 'wait-message')}</p>`;
     }
     if (phase === 'running') {
       return html`
-        <div class="think-clock-row"><span class="think-clock">${this.clock || '思考中'}</span></div>
+        <div class="think-clock-row"><span class="think-clock">${this.clock || this.maiText('thinking.clock.running')}</span></div>
         <button
           type="button"
           class="think-stage-head"
           aria-expanded=${this.open ? 'true' : 'false'}
           @click=${this.#toggle}
         >
-          <span class="think-stage-title think-shine-ink">${this.stage || '思考中'}</span>${CHEV}
+          <span class="think-stage-title think-shine-ink">${this.stage || this.maiText('thinking.clock.running')}</span>${CHEV}
         </button>
       `;
     }
@@ -476,9 +478,18 @@ export class MaiThinking extends MaiElement {
         aria-expanded=${this.open ? 'true' : 'false'}
         @click=${this.#toggle}
       >
-        <span class="think-clock">${this.clock || '已完成'}</span>${CHEV}
+        <span class="think-clock">${this.clock || this.maiText('thinking.clock.done')}</span>${CHEV}
       </button>
     `;
+  }
+
+  /** 文案由脚本按收起态改写。模板里不放绑定，避免 textContent 拆掉 Lit 标记。 */
+  #paintThumbToggle(): void {
+    const label = this.querySelector('.think-thumbs-toggle-label');
+    if (!label) return;
+    const collapsed = Boolean(this.querySelector('[data-thumbs-wrap]')?.classList.contains('is-collapsed'));
+    const text = this.maiText(collapsed ? 'thinking.expand' : 'thinking.collapse');
+    if (label.textContent !== text) label.textContent = text;
   }
 
   #mountHelpers() {
@@ -508,6 +519,7 @@ export class MaiThinking extends MaiElement {
     const painted = this.#paintedThumbSig;
     this.#paintedThumbSig = sig;
     this.#mountHelpers();
+    this.#paintThumbToggle();
     /* 上一批已经画过、这一批集合变了，滑位才会开始。从这一刻起排队，不打断它。 */
     if (painted !== '' && sig !== painted) this.#startThumbHold();
     this.#ensureAnimWatch();
@@ -518,7 +530,7 @@ export class MaiThinking extends MaiElement {
     return html`
       <div class=${this.#rootClasses()} data-think>
         ${phase === 'waiting'
-          ? html`<div class="think-clock-row"><span class="think-clock">${this.clock || '思考中'}</span></div>`
+          ? html`<div class="think-clock-row"><span class="think-clock">${this.clock || this.maiText('thinking.clock.running')}</span></div>`
           : nothing}
         ${this.#renderHead()} ${this.#renderBody()}
       </div>

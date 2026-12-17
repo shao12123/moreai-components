@@ -80,7 +80,7 @@ export class MaiSearch extends MaiElement {
             <button
               type="button"
               class="mai-search__clear"
-              aria-label="清空搜索"
+              aria-label=${this.maiText('search.clear')}
               ?hidden=${!showClear}
               @click=${this.#onClear}
             >

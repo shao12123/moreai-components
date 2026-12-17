@@ -3,6 +3,48 @@
     return el && el.closest ? el.closest("[data-sidebar]") : null;
   }
 
+  function maiText(key, fallback, el) {
+    var api = globalThis.__MAI_I18N__;
+    if (!api || typeof api.t !== "function") return fallback;
+    var host = el && el.closest ? el.closest("[locale]") : null;
+    var override = host && host.getAttribute("locale");
+    var text = override ? api.t(key, null, override) : api.t(key);
+    return text && text !== key ? text : fallback;
+  }
+
+  function applySidebarLabels(sidebar) {
+    if (!sidebar) return;
+    var collapsed = sidebar.classList.contains("is-collapsed");
+    var org = sidebar.querySelector("[data-sidebar-org]");
+    if (org) {
+      org.setAttribute(
+        "aria-label",
+        collapsed ? maiText("sidebar.expand", "展开侧栏", sidebar) : maiText("sidebar.org", "组织", sidebar),
+      );
+    }
+    var collapse = sidebar.querySelector("[data-sidebar-collapse]");
+    if (collapse) collapse.setAttribute("aria-label", maiText("sidebar.collapse", "收起侧栏", sidebar));
+    var nav = sidebar.querySelector("nav");
+    if (nav) nav.setAttribute("aria-label", maiText("sidebar.nav", "主导航", sidebar));
+    var history = sidebar.querySelector('[data-collapsed-flyout="history"]');
+    if (history) {
+      var historyLabel = maiText("sidebar.history", "对话历史", sidebar);
+      history.setAttribute("aria-label", historyLabel);
+      if (history.hasAttribute("title")) history.setAttribute("title", historyLabel);
+    }
+    var projects = sidebar.querySelector('[data-collapsed-flyout="projects"]');
+    if (projects) projects.setAttribute("aria-label", maiText("sidebar.projects", "项目列表", sidebar));
+    var account = sidebar.querySelector(".user-menu");
+    if (account) account.setAttribute("aria-label", maiText("sidebar.account", "个人中心", sidebar));
+  }
+
+  function refreshSidebarCopy() {
+    document.querySelectorAll("[data-sidebar]").forEach(applySidebarLabels);
+    document.querySelectorAll("[data-sidebar-empty]").forEach(function (el) {
+      el.textContent = maiText("sidebar.empty", "暂无内容", el);
+    });
+  }
+
   function setCollapsed(sidebar, collapsed) {
     if (!sidebar) return;
     sidebar.classList.toggle("is-collapsed", collapsed);
@@ -12,10 +54,7 @@
     var collapse = sidebar.querySelector("[data-sidebar-collapse]");
     if (expand) expand.hidden = !collapsed;
     if (collapse) collapse.hidden = collapsed;
-    var org = sidebar.querySelector("[data-sidebar-org]");
-    if (org) {
-      org.setAttribute("aria-label", collapsed ? "展开侧栏" : "组织");
-    }
+    applySidebarLabels(sidebar);
     closeUserMenus(sidebar);
     closeAllFlyouts();
   }
@@ -140,7 +179,8 @@
       var empty = document.createElement("div");
       empty.className = "sidebar-flyout-item";
       empty.style.cursor = "default";
-      empty.textContent = "暂无内容";
+      empty.setAttribute("data-sidebar-empty", "");
+      empty.textContent = maiText("sidebar.empty", "暂无内容", sidebar);
       panel.appendChild(empty);
     } else {
       panel.appendChild(list);
@@ -324,6 +364,8 @@
   } else {
     boot();
   }
+
+  document.addEventListener("mai-locale", refreshSidebarCopy);
 
   window.MoreAISidebar = {
     init: initSidebar,

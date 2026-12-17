@@ -183,8 +183,8 @@ export class MaiChatStage extends MaiElement {
   }
 
   protected override render() {
-    const title = this.heading.trim() || '对话列';
-    const panelTab = this.panelTitle.trim() || 'Preview';
+    const title = this.maiCopy('chatStage.heading', this.heading, '对话列', 'heading');
+    const panelTab = this.maiCopy('chatStage.panelTitle', this.panelTitle, 'Preview', 'panel-title');
     const openAttr = this.open ? 'true' : 'false';
 
     return html`
@@ -198,8 +198,8 @@ export class MaiChatStage extends MaiElement {
                   type="button"
                   class="chat-open-panel"
                   data-open-stage
-                  aria-label="打开产物列"
-                  title="打开产物列"
+                  aria-label=${this.maiText('chatStage.openPanel')}
+                  title=${this.maiText('chatStage.openPanel')}
                   ?hidden=${this.open}
                 >
                   ${OPEN_PANEL_SVG}
@@ -210,7 +210,7 @@ export class MaiChatStage extends MaiElement {
             <aside
               class="img-preview chat-stage-panel"
               data-stage-panel
-              aria-label="产物列"
+              aria-label=${this.maiText('chatStage.panel')}
               ?hidden=${!this.open}
             >
               <div class="img-preview-bar">
@@ -219,12 +219,12 @@ export class MaiChatStage extends MaiElement {
                     <i class="img-preview-favicon" aria-hidden="true">${PANEL_FAVICON_SVG}</i>
                     <span class="img-preview-title">${panelTab}</span>
                   </span>
-                  <button class="img-preview-close" type="button" data-stage-close aria-label="Close panel">
+                  <button class="img-preview-close" type="button" data-stage-close aria-label=${this.maiText('chatStage.closePanel')}>
                     ${PANEL_CLOSE_SVG}
                   </button>
                 </div>
                 <div class="img-preview-tools">
-                  <button class="img-preview-tool" type="button" data-stage-close aria-label="Collapse">
+                  <button class="img-preview-tool" type="button" data-stage-close aria-label=${this.maiText('chatStage.collapse')}>
                     ${PANEL_COLLAPSE_SVG}
                   </button>
                 </div>
@@ -237,7 +237,7 @@ export class MaiChatStage extends MaiElement {
               ?hidden=${!this.open}
               role="separator"
               aria-orientation="vertical"
-              aria-label="调整产物列宽度"
+              aria-label=${this.maiText('chatStage.resize')}
               aria-valuemin="340"
             >
               <span class="chat-stage-handle-line" aria-hidden="true"></span>

@@ -94,7 +94,7 @@ export class MaiAvatar extends MaiElement {
     const thumb = html`<span
       class="avatar mai-avatar__static ${size === 'lg' ? 'avatar-lg' : ''}"
       role="img"
-      aria-label="MoreAI"
+      aria-label=${this.maiText('avatar.label')}
     ></span>`;
 
     const mark = kind === 'user' ? user : kind === 'static' ? thumb : face;

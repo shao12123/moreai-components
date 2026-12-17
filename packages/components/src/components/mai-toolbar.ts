@@ -50,6 +50,15 @@ function ensureToolbarIcons(): void {
   if (node) document.body.insertBefore(node, document.body.firstChild);
 }
 
+function chromeText(key: string, fallback: string, el: Element): string {
+  const api = (globalThis as { __MAI_I18N__?: { t?: (key: string, params?: unknown, locale?: string) => string } })
+    .__MAI_I18N__;
+  const host = el.closest('[locale]');
+  const override = host?.getAttribute('locale')?.trim() || '';
+  const text = override ? api?.t?.(key, undefined, override) : api?.t?.(key);
+  return text && text !== key ? text : fallback;
+}
+
 function applyToolbarState(sidebar: HTMLElement, state: ToolbarState): void {
   const collapsed = state === 'collapsed';
   sidebar.classList.toggle('is-collapsed', collapsed);
@@ -60,7 +69,9 @@ function applyToolbarState(sidebar: HTMLElement, state: ToolbarState): void {
   const org = sidebar.querySelector<HTMLElement>('[data-sidebar-org]');
   if (expand) expand.hidden = !collapsed;
   if (collapse) collapse.hidden = collapsed;
-  if (org) org.setAttribute('aria-label', collapsed ? '展开侧栏' : '组织');
+  if (org) {
+    org.setAttribute('aria-label', collapsed ? chromeText('sidebar.expand', '展开侧栏', sidebar) : chromeText('sidebar.org', '组织', sidebar));
+  }
 }
 
 function sidebarApi(): SidebarGlobal | undefined {
@@ -88,6 +99,16 @@ export class MaiToolbar extends LitElement {
   @property({ reflect: true })
   state: ToolbarState = 'expanded';
 
+  /** 单实例语言。空字符串继承全局。工具栏不重渲染，标签由侧栏脚本刷新。 */
+  @property({
+    reflect: true,
+    converter: {
+      fromAttribute: (value: string | null) => value ?? '',
+      toAttribute: (value: string) => (value ? value : null),
+    },
+  })
+  locale = '';
+
   #mounted = false;
   #mounting: Promise<void> | null = null;
 
@@ -101,7 +122,11 @@ export class MaiToolbar extends LitElement {
 
   /** 仅首帧 render；避免 Lit 清空已注入的 partial 树 */
   protected override shouldUpdate(changed: PropertyValues<this>): boolean {
-    if (changed.has('state') && this.hasUpdated) {
+    if (this.hasUpdated && (changed.has('state') || changed.has('locale'))) {
+      if (changed.has('locale')) {
+        if (this.locale) this.setAttribute('locale', this.locale);
+        else this.removeAttribute('locale');
+      }
       void this.#whenMounted().then(() => this.#syncState());
     }
     return !this.hasUpdated;

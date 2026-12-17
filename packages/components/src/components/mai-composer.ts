@@ -8,16 +8,19 @@ export type ComposerVariant = 'home' | 'chat';
 
 const VARIANTS = new Set<ComposerVariant>(['home', 'chat']);
 
-const DEFAULT_MODES = [
-  '工作助手',
-  '创作文档',
-  '分析数据',
-  '制作 PPT',
-  '深度研究',
-  '定时任务',
+const MODE_KEYS: Array<[string, string]> = [
+  ['工作助手', 'composer.mode.assistant'],
+  ['创作文档', 'composer.mode.doc'],
+  ['分析数据', 'composer.mode.data'],
+  ['制作 PPT', 'composer.mode.ppt'],
+  ['深度研究', 'composer.mode.research'],
+  ['定时任务', 'composer.mode.schedule'],
 ];
 
-const DEFAULT_SPEEDS = ['快速', '深度'];
+const SPEED_KEYS: Array<[string, string]> = [
+  ['快速', 'composer.speed.fast'],
+  ['深度', 'composer.speed.deep'],
+];
 
 type PlusApi = {
   close: () => void;
@@ -118,12 +121,36 @@ export class MaiComposer extends MaiElement {
   }
 
 
+  #builtinModes(): string[] {
+    return MODE_KEYS.map(([, key]) => this.maiText(key));
+  }
+
+  #builtinSpeeds(): string[] {
+    return SPEED_KEYS.map(([, key]) => this.maiText(key));
+  }
+
   #modeList(): string[] {
-    return parseJsonList(this.modes, DEFAULT_MODES);
+    if (this.modes.trim()) return parseJsonList(this.modes, this.#builtinModes());
+    return this.#builtinModes();
   }
 
   #speedList(): string[] {
-    return parseJsonList(this.speeds, DEFAULT_SPEEDS);
+    if (this.speeds.trim()) return parseJsonList(this.speeds, this.#builtinSpeeds());
+    return this.#builtinSpeeds();
+  }
+
+  /** 默认模式不在当前语言列表里时，只用于高亮，不写回属性。 */
+  #shownMode(): string {
+    if (this.modes.trim()) return this.mode;
+    const hit = MODE_KEYS.find(([raw]) => raw === this.mode);
+    return hit ? this.maiText(hit[1]) : this.mode;
+  }
+
+  /** 默认速度不在当前语言列表里时，只用于高亮和按钮文案，不写回属性。 */
+  #shownSpeed(): string {
+    if (this.speeds.trim()) return this.speed;
+    const hit = SPEED_KEYS.find(([raw]) => raw === this.speed);
+    return hit ? this.maiText(hit[1]) : this.speed;
   }
 
   #suggestList(): string[] {
@@ -135,8 +162,10 @@ export class MaiComposer extends MaiElement {
   }
 
   #placeholder(): string {
-    if (this.placeholder.trim()) return this.placeholder;
-    return this.variant === 'home' ? '描述你想处理的工作或问题' : '有什么想问的';
+    if (this.hasAttribute('placeholder') || this.placeholder.trim()) return this.placeholder;
+    return this.variant === 'home'
+      ? this.maiText('composer.placeholder.home')
+      : this.maiText('composer.placeholder.chat');
   }
 
   #emit(name: string, detail: Record<string, unknown>): void {
@@ -217,11 +246,15 @@ export class MaiComposer extends MaiElement {
     const speeds = this.#speedList();
     const suggestions = this.#suggestList();
     const ready = this.#canSubmit();
-    const activeMode = modes.includes(this.mode) ? this.mode : modes[0] || this.mode;
+    const shownMode = this.#shownMode();
+    const activeMode = modes.includes(this.mode) ? this.mode : modes.includes(shownMode) ? shownMode : modes[0] || shownMode;
+    const shownSpeed = this.#shownSpeed();
+    const activeSpeed = speeds.includes(this.speed) ? this.speed : speeds.includes(shownSpeed) ? shownSpeed : speeds[0] || shownSpeed;
+    const credits = this.maiCopy('composer.credits', this.creditsText, '还剩 90 积分', 'credits-text');
 
     return html`
-      <section class="home-composer" aria-label="发消息">
-        <div class="home-modes" role="tablist" aria-label="模式">
+      <section class="home-composer" aria-label=${this.maiText('composer.aria.root')}>
+        <div class="home-modes" role="tablist" aria-label=${this.maiText('composer.aria.mode')}>
           ${modes.map(
             (item) => html`
               <button
@@ -242,7 +275,7 @@ export class MaiComposer extends MaiElement {
             <slot name="top"></slot>
             <textarea
               rows="2"
-              aria-label="消息"
+              aria-label=${this.maiText('composer.aria.message')}
               placeholder=${this.#placeholder()}
               .value=${this.value}
               ?disabled=${this.disabled}
@@ -256,7 +289,7 @@ export class MaiComposer extends MaiElement {
               <button
                 type="button"
                 class="home-icon-btn composer-plus"
-                aria-label="添加"
+                aria-label=${this.maiText('composer.aria.add')}
                 aria-expanded="false"
                 aria-haspopup="menu"
                 ?disabled=${this.disabled}
@@ -273,18 +306,18 @@ export class MaiComposer extends MaiElement {
                 : html`
                     <span class="home-credits">
                       ${ZAP_ICON}
-                      <span>${this.creditsText}</span>
+                      <span>${credits}</span>
                       <button
                         type="button"
                         class="home-linkish"
                         @click=${() => this.#emit('upgrade', {})}
                       >
-                        升级
+                        ${this.maiText('composer.upgrade')}
                       </button>
                       <button
                         type="button"
                         class="home-icon-btn"
-                        aria-label="关闭提示"
+                        aria-label=${this.maiText('composer.aria.dismiss')}
                         @click=${() => {
                           this.creditsHidden = true;
                           this.#emit('credits-dismiss', {});
@@ -306,7 +339,7 @@ export class MaiComposer extends MaiElement {
                     this._speedOpen = !this._speedOpen;
                   }}
                 >
-                  ${this.speed}
+                  ${activeSpeed}
                 </button>
                 <div class="home-menu home-speed-menu" role="menu" ?hidden=${!this._speedOpen}>
                   ${speeds.map(
@@ -314,7 +347,7 @@ export class MaiComposer extends MaiElement {
                       <button
                         type="button"
                         role="menuitem"
-                        class=${item === this.speed ? 'is-on' : ''}
+                        class=${item === activeSpeed ? 'is-on' : ''}
                         data-speed=${item}
                         @click=${() => this.#setSpeed(item)}
                       >
@@ -327,7 +360,7 @@ export class MaiComposer extends MaiElement {
               <button
                 type="button"
                 class="home-send ${ready ? '' : 'is-off'}"
-                aria-label="发送"
+                aria-label=${this.maiText('composer.aria.send')}
                 ?disabled=${!ready}
                 @click=${() => this.#submit()}
               >
@@ -369,7 +402,7 @@ export class MaiComposer extends MaiElement {
       <form
         class="composer composer-figma"
         data-composer
-        aria-label="发消息"
+        aria-label=${this.maiText('composer.aria.root')}
         @submit=${(event: Event) => {
           event.preventDefault();
           this.#submit();
@@ -379,7 +412,7 @@ export class MaiComposer extends MaiElement {
         <textarea
           rows="2"
           data-composer-input
-          aria-label="消息"
+          aria-label=${this.maiText('composer.aria.message')}
           placeholder=${this.#placeholder()}
           .value=${this.value}
           ?disabled=${this.disabled}
@@ -392,7 +425,7 @@ export class MaiComposer extends MaiElement {
             <button
               type="button"
               class="composer-plus"
-              aria-label="添加文件或能力"
+              aria-label=${this.maiText('composer.aria.addFiles')}
               aria-expanded="false"
               aria-haspopup="menu"
               ?disabled=${this.disabled}
@@ -404,7 +437,7 @@ export class MaiComposer extends MaiElement {
           <button
             class="composer-send"
             type="submit"
-            aria-label="发送消息"
+            aria-label=${this.maiText('composer.aria.sendMessage')}
             ?disabled=${!ready}
           >
             ${SEND_ICON}

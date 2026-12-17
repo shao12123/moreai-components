@@ -1,16 +1,62 @@
 import { LitElement, type PropertyValues } from 'lit';
+import { property } from 'lit/decorators.js';
+import { subscribeLocale, t, type MaiMessageParams } from './i18n';
 
 /**
  * light DOM 基类。样式来自 @moreai/ui/ui.css，页面 CSS 可直接覆盖。
  *
  * 作者写在标签里的子节点会在首次渲染前暂存，并在每次渲染后挂回
  * contentSelector()。这样属性变化触发的重渲染不会把文案清掉。
+ *
+ * `locale` 为空时跟随 `setLocale`；有值时只覆盖这一实例。语言切换会让已连接的实例重渲染。
  */
 export abstract class MaiElement extends LitElement {
+  /** 单实例语言。空字符串继承全局。支持 zh-CN / zh / en-US / en，非法值按 zh-CN。 */
+  @property({
+    reflect: true,
+    converter: {
+      fromAttribute: (value: string | null) => value ?? '',
+      toAttribute: (value: string) => (value ? value : null),
+    },
+  })
+  locale = '';
+
   #authored: Node[] = [];
+  #localeUnsub: (() => void) | null = null;
 
   protected override createRenderRoot(): HTMLElement | DocumentFragment {
     return this;
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    if (!this.#localeUnsub) {
+      this.#localeUnsub = subscribeLocale(() => {
+        if (this.locale.trim()) return;
+        this.requestUpdate();
+      });
+    }
+  }
+
+  override disconnectedCallback(): void {
+    this.#localeUnsub?.();
+    this.#localeUnsub = null;
+    super.disconnectedCallback();
+  }
+
+  /** 当前实例语言下的内置文案。 */
+  protected maiText(key: string, params?: MaiMessageParams): string {
+    const override = this.locale.trim();
+    return t(key, params, override || undefined);
+  }
+
+  /**
+   * 无 attribute 且值仍是内置默认时走词条；调用方写了 attribute，或改过属性值，则原样使用。
+   */
+  protected maiCopy(key: string, value: string, builtin: string, attr: string): string {
+    if (this.hasAttribute(attr)) return value;
+    if (value !== builtin) return value;
+    return this.maiText(key);
   }
 
   /** 子节点挂载点。返回 null 表示组件不接收作者子节点。 */

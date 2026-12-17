@@ -22,13 +22,22 @@
     return base || ORB_SRC;
   }
 
+  function faceLabel() {
+    var api = globalThis.__MAI_I18N__;
+    if (!api || typeof api.t !== "function") return "MoreAI";
+    var text = api.t("avatar.label");
+    return text && text !== "avatar.label" ? text : "MoreAI";
+  }
+
   function html(state, opts) {
     var s = STATES.indexOf(state) >= 0 ? state : "idle";
     var orb = resolveOrbSrc(opts && opts.orbSrc);
     return (
       '<span class="ai-face" data-scheme="2" data-state="' +
       s +
-      '" role="img" aria-label="MoreAI">' +
+      '" role="img" aria-label="' +
+      faceLabel() +
+      '">' +
       '<span class="ai-face-rig"><span class="ai-face-art">' +
       '<img class="ai-face-orb" src="' +
       orb +

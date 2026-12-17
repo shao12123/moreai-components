@@ -70,3 +70,12 @@ export { MaiChips } from './components/mai-chips';
 export { MaiToast } from './components/mai-toast';
 export { ICON_CATALOG, type IconCatalogItem } from './icons/catalog';
 export { ICON_COUNT, ICON_GLYPHS, ICON_PROJECT_ID } from './icons/glyphs';
+export {
+  getLocale,
+  normalizeLocale,
+  setLocale,
+  subscribeLocale,
+  t,
+  type MaiLocale,
+  type MaiMessageParams,
+} from './i18n';

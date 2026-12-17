@@ -162,7 +162,7 @@ export class MaiDialog extends MaiElement {
     const hasDefaultActions = !hasCustomActions && (cancel || confirm);
     const showFooter = hasCustomActions || hasDefaultActions;
     const desc = this.description.trim();
-    const title = this.heading.trim() || '对话框';
+    const title = this.heading.trim() || this.maiText('dialog.title');
 
     return html`
       <dialog class="dialog ${sizeClass}" @close=${this.#onDialogClose} @click=${this.#onHostClick}>
@@ -175,7 +175,7 @@ export class MaiDialog extends MaiElement {
                   <button
                     type="button"
                     class="mai-dialog__close"
-                    aria-label="关闭"
+                    aria-label=${this.maiText('dialog.close')}
                     @click=${this.#onCloseClick}
                   >
                     <mai-icon name="guanbi-xiao" size="sm"></mai-icon>

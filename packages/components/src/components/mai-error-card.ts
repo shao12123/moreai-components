@@ -99,10 +99,11 @@ export class MaiErrorCard extends MaiElement {
           <div class="net-actions">
             ${showRetry
               ? html`<button type="button" class="act-primary" @click=${this.#onRetry}>
-                  ${this.retryLabel || '重试'}
+                  ${this.maiCopy('errorCard.retry', this.retryLabel, '重试', 'retry-label') ||
+                this.maiText('errorCard.retry')}
                 </button>`
               : nothing}
-            <button type="button" class="net-x" aria-label="关闭" @click=${this.#onClose}>
+            <button type="button" class="net-x" aria-label=${this.maiText('errorCard.close')} @click=${this.#onClose}>
               <mai-icon name="guanbi-xiao" size="sm"></mai-icon>
             </button>
           </div>

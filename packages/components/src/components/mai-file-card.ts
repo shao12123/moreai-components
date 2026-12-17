@@ -60,7 +60,7 @@ export class MaiFileCard extends MaiElement {
     if (this.selected && !attach) classes.push('is-selected');
     if (this.disabled) classes.push('is-disabled');
 
-    const label = this.name || 'file';
+    const label = this.name || this.maiText('fileCard.name');
     const role = attach ? 'group' : 'button';
     const tabIndex = this.disabled ? -1 : 0;
 
@@ -89,7 +89,7 @@ export class MaiFileCard extends MaiElement {
             ? html`<button
                 type="button"
                 class="file-card-remove"
-                aria-label="Remove attachment"
+                aria-label=${this.maiText('fileCard.remove')}
                 tabindex=${this.disabled ? -1 : 0}
                 @click=${this.#onRemove}
               >
@@ -98,7 +98,7 @@ export class MaiFileCard extends MaiElement {
             : html`<button
                 type="button"
                 class="file-card-dl"
-                aria-label="Download file"
+                aria-label=${this.maiText('fileCard.download')}
                 tabindex=${this.disabled ? -1 : 0}
                 @click=${this.#onDownload}
               >

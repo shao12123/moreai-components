@@ -225,7 +225,8 @@ thinking.addEventListener("OpenChange", (event) =&gt; {
                 <tr><td><code>open</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否展开正文（多步或缩略图 ≥ 2 行时头部可开合）。</td></tr>
                 <tr><td><code>clock</code></td><td><code>string</code></td><td>—</td><td>计时行文案，如「思考中 12秒」「已完成 用时1分34秒」。</td></tr>
                 <tr><td><code>stage</code></td><td><code>string</code></td><td>—</td><td>进行中阶段的标题（扫光）。</td></tr>
-                <tr><td><code>wait-message</code></td><td><code>string</code></td><td><code>等待大模型响应...</code></td><td>等待阶段提示语；JS 属性名为 <code>waitMessage</code>。</td></tr>
+                <tr><td><code>wait-message</code></td><td><code>string</code></td><td><code>等待大模型响应...</code></td><td>等待阶段提示语；JS 属性名为 <code>waitMessage</code>。不写时随语言切换，写了就保持传入值。</td></tr>
+                <tr><td><code>locale</code></td><td><code>&quot;zh-CN&quot; | &quot;en-US&quot;</code></td><td>跟随全局</td><td>只覆盖这一实例。全局用 <code>MoreAI.setLocale</code> / <code>setLocale</code>。</td></tr>
                 <tr><td><code>steps</code></td><td><code>ThinkStep[]</code>（HTML 写 JSON 字符串）</td><td><code>[]</code></td><td>步骤列表：<code>{ status, title, note?, thumbs? }</code>，<code>status</code> 为 <code>done</code> / <code>run</code> / <code>fail</code>。读取立刻得到最新写入；滑位或开合还在播时，新缩略图和对应进度文案会等这一轮结束后再画上，<code>clock</code> / <code>stage</code> 不等。</td></tr>
               </tbody>
             </table>

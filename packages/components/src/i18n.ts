@@ -1,0 +1,271 @@
+/**
+ * 组件库内置文案。默认 zh-CN，保持现有界面字符串；en-US 为英文。
+ * 缺词条先回退 zh-CN，再回退 key，不会显示空字符串。
+ */
+
+export type MaiLocale = 'zh-CN' | 'en-US';
+
+export type MaiMessageParams = Record<string, string | number>;
+
+type LocaleTable = Record<string, string>;
+
+const ZH: LocaleTable = {
+  'thinking.fail': '图片生成失败',
+  'thinking.thumb': '缩略图',
+  'thinking.generating': '生成中',
+  'thinking.collapse': '收起',
+  'thinking.expand': '展开',
+  'thinking.wait': '等待大模型响应...',
+  'thinking.clock.running': '思考中',
+  'thinking.clock.done': '已完成',
+
+  'dialog.title': '对话框',
+  'dialog.close': '关闭',
+
+  'errorCard.retry': '重试',
+  'errorCard.close': '关闭',
+
+  'search.clear': '清空搜索',
+
+  'fileCard.name': 'file',
+  'fileCard.remove': 'Remove attachment',
+  'fileCard.download': 'Download file',
+
+  'chatStage.heading': '对话列',
+  'chatStage.panelTitle': 'Preview',
+  'chatStage.openPanel': '打开产物列',
+  'chatStage.panel': '产物列',
+  'chatStage.closePanel': 'Close panel',
+  'chatStage.collapse': 'Collapse',
+  'chatStage.resize': '调整产物列宽度',
+
+  'avatar.label': 'MoreAI',
+
+  'composer.aria.root': '发消息',
+  'composer.aria.mode': '模式',
+  'composer.aria.message': '消息',
+  'composer.aria.add': '添加',
+  'composer.aria.dismiss': '关闭提示',
+  'composer.aria.send': '发送',
+  'composer.aria.addFiles': '添加文件或能力',
+  'composer.aria.sendMessage': '发送消息',
+  'composer.placeholder.home': '描述你想处理的工作或问题',
+  'composer.placeholder.chat': '有什么想问的',
+  'composer.upgrade': '升级',
+  'composer.credits': '还剩 90 积分',
+  'composer.mode.assistant': '工作助手',
+  'composer.mode.doc': '创作文档',
+  'composer.mode.data': '分析数据',
+  'composer.mode.ppt': '制作 PPT',
+  'composer.mode.research': '深度研究',
+  'composer.mode.schedule': '定时任务',
+  'composer.speed.fast': '快速',
+  'composer.speed.deep': '深度',
+
+  'sidebar.expand': '展开侧栏',
+  'sidebar.org': '组织',
+  'sidebar.collapse': '收起侧栏',
+  'sidebar.nav': '主导航',
+  'sidebar.history': '对话历史',
+  'sidebar.projects': '项目列表',
+  'sidebar.account': '个人中心',
+  'sidebar.empty': '暂无内容',
+
+  'composerPlus.upload': 'Upload files',
+  'composerPlus.kb': 'Knowledge base',
+  'composerPlus.template': 'Inspiration',
+  'composerPlus.tools': 'Tools',
+  'composerPlus.expert': 'Experts',
+  'composerPlus.skill': 'Skills',
+  'composerPlus.connector': 'Connectors',
+  'composerPlus.manageTools': 'Manage tools',
+  'composerPlus.expert.web': 'Web development expert',
+  'composerPlus.expert.novel': 'Web novel expert team',
+  'composerPlus.expert.paper': 'Paper workflow expert team',
+  'composerPlus.expert.ui': 'UI / UX / frontend engineer',
+  'composerPlus.expert.trading': 'Trading analysis team',
+  'composerPlus.expert.more': 'Browse more experts',
+  'composerPlus.skill.slides': 'Full-page text-to-image slides',
+  'composerPlus.skill.capture': 'Webpage capture & annotate',
+  'composerPlus.skill.sheet': 'Spreadsheet cleanup assistant',
+  'composerPlus.skill.upload': 'Upload local skill',
+  'composerPlus.skill.manage': 'Manage skills',
+  'composerPlus.connector.feishu': 'Feishu Docs',
+  'composerPlus.connector.github': 'GitHub',
+  'composerPlus.connector.notion': 'Notion',
+  'composerPlus.connector.manage': 'Manage connectors',
+  'composerPlus.search.expert': 'Search experts…',
+  'composerPlus.search.skill': 'Search skills…',
+  'composerPlus.search.connector': 'Search connectors…',
+};
+
+const EN: LocaleTable = {
+  'thinking.fail': 'Image failed',
+  'thinking.thumb': 'Thumbnail',
+  'thinking.generating': 'Generating',
+  'thinking.collapse': 'Collapse',
+  'thinking.expand': 'Expand',
+  'thinking.wait': 'Waiting for the model...',
+  'thinking.clock.running': 'Thinking',
+  'thinking.clock.done': 'Done',
+
+  'dialog.title': 'Dialog',
+  'dialog.close': 'Close',
+
+  'errorCard.retry': 'Retry',
+  'errorCard.close': 'Close',
+
+  'search.clear': 'Clear search',
+
+  'fileCard.name': 'file',
+  'fileCard.remove': 'Remove attachment',
+  'fileCard.download': 'Download file',
+
+  'chatStage.heading': 'Conversation',
+  'chatStage.panelTitle': 'Preview',
+  'chatStage.openPanel': 'Open artifacts',
+  'chatStage.panel': 'Artifacts',
+  'chatStage.closePanel': 'Close panel',
+  'chatStage.collapse': 'Collapse',
+  'chatStage.resize': 'Resize artifacts column',
+
+  'avatar.label': 'MoreAI',
+
+  'composer.aria.root': 'Send a message',
+  'composer.aria.mode': 'Mode',
+  'composer.aria.message': 'Message',
+  'composer.aria.add': 'Add',
+  'composer.aria.dismiss': 'Dismiss notice',
+  'composer.aria.send': 'Send',
+  'composer.aria.addFiles': 'Add files or tools',
+  'composer.aria.sendMessage': 'Send message',
+  'composer.placeholder.home': 'Describe the work or question',
+  'composer.placeholder.chat': 'What do you want to ask?',
+  'composer.upgrade': 'Upgrade',
+  'composer.credits': '90 credits left',
+  'composer.mode.assistant': 'Work assistant',
+  'composer.mode.doc': 'Write a document',
+  'composer.mode.data': 'Analyze data',
+  'composer.mode.ppt': 'Make a PPT',
+  'composer.mode.research': 'Deep research',
+  'composer.mode.schedule': 'Scheduled task',
+  'composer.speed.fast': 'Fast',
+  'composer.speed.deep': 'Deep',
+
+  'sidebar.expand': 'Expand sidebar',
+  'sidebar.org': 'Organization',
+  'sidebar.collapse': 'Collapse sidebar',
+  'sidebar.nav': 'Main navigation',
+  'sidebar.history': 'Chat history',
+  'sidebar.projects': 'Projects',
+  'sidebar.account': 'Account',
+  'sidebar.empty': 'Nothing here',
+
+  'composerPlus.upload': 'Upload files',
+  'composerPlus.kb': 'Knowledge base',
+  'composerPlus.template': 'Inspiration',
+  'composerPlus.tools': 'Tools',
+  'composerPlus.expert': 'Experts',
+  'composerPlus.skill': 'Skills',
+  'composerPlus.connector': 'Connectors',
+  'composerPlus.manageTools': 'Manage tools',
+  'composerPlus.expert.web': 'Web development expert',
+  'composerPlus.expert.novel': 'Web novel expert team',
+  'composerPlus.expert.paper': 'Paper workflow expert team',
+  'composerPlus.expert.ui': 'UI / UX / frontend engineer',
+  'composerPlus.expert.trading': 'Trading analysis team',
+  'composerPlus.expert.more': 'Browse more experts',
+  'composerPlus.skill.slides': 'Full-page text-to-image slides',
+  'composerPlus.skill.capture': 'Webpage capture & annotate',
+  'composerPlus.skill.sheet': 'Spreadsheet cleanup assistant',
+  'composerPlus.skill.upload': 'Upload local skill',
+  'composerPlus.skill.manage': 'Manage skills',
+  'composerPlus.connector.feishu': 'Feishu Docs',
+  'composerPlus.connector.github': 'GitHub',
+  'composerPlus.connector.notion': 'Notion',
+  'composerPlus.connector.manage': 'Manage connectors',
+  'composerPlus.search.expert': 'Search experts…',
+  'composerPlus.search.skill': 'Search skills…',
+  'composerPlus.search.connector': 'Search connectors…',
+};
+
+type LocaleListener = () => void;
+
+let current: MaiLocale = 'zh-CN';
+const listeners = new Set<LocaleListener>();
+
+export function normalizeLocale(input: string | null | undefined): MaiLocale {
+  const raw = String(input ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/_/g, '-');
+  if (raw === 'en' || raw === 'en-us' || raw.startsWith('en-')) return 'en-US';
+  if (raw === 'zh' || raw === 'zh-cn' || raw.startsWith('zh-')) return 'zh-CN';
+  return 'zh-CN';
+}
+
+export function getLocale(): MaiLocale {
+  return current;
+}
+
+export function setLocale(next: string): MaiLocale {
+  const normalized = normalizeLocale(next);
+  if (normalized === current) return current;
+  current = normalized;
+  for (const listener of listeners) listener();
+  if (typeof document !== 'undefined') {
+    document.dispatchEvent(new CustomEvent('mai-locale', { detail: { locale: current } }));
+  }
+  return current;
+}
+
+export function subscribeLocale(listener: LocaleListener): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function lookup(table: LocaleTable, key: string): string | undefined {
+  const value = table[key];
+  if (value == null || value === '') return undefined;
+  return value;
+}
+
+function fill(text: string, params?: MaiMessageParams): string {
+  if (!params) return text;
+  return text.replace(/\{(\w+)\}/g, (token, name: string) => {
+    const value = params[name];
+    return value == null ? token : String(value);
+  });
+}
+
+/**
+ * 取词条。`localeOverride` 为空则用全局语言；传入非法值时归一成 zh-CN，不继承全局。
+ */
+export function t(key: string, params?: MaiMessageParams, localeOverride?: string | null): string {
+  const loc =
+    localeOverride == null || String(localeOverride).trim() === ''
+      ? current
+      : normalizeLocale(localeOverride);
+  const text = lookup(loc === 'en-US' ? EN : ZH, key) ?? lookup(ZH, key) ?? key;
+  return fill(text, params);
+}
+
+export type MaiI18nBridge = {
+  setLocale: typeof setLocale;
+  getLocale: typeof getLocale;
+  t: typeof t;
+  subscribe: typeof subscribeLocale;
+  normalizeLocale: typeof normalizeLocale;
+};
+
+const bridge: MaiI18nBridge = {
+  setLocale,
+  getLocale,
+  t,
+  subscribe: subscribeLocale,
+  normalizeLocale,
+};
+
+(globalThis as { __MAI_I18N__?: MaiI18nBridge }).__MAI_I18N__ = bridge;

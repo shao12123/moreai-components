@@ -46,7 +46,14 @@
       var org = root.querySelector("[data-sidebar-org]");
       if (expand) expand.hidden = !collapsed;
       if (collapse) collapse.hidden = collapsed;
-      if (org) org.setAttribute("aria-label", collapsed ? "展开侧栏" : "组织");
+      if (org) {
+        var api = globalThis.__MAI_I18N__;
+        var expandLabel = api && api.t ? api.t("sidebar.expand") : "展开侧栏";
+        var orgLabel = api && api.t ? api.t("sidebar.org") : "组织";
+        if (!expandLabel || expandLabel === "sidebar.expand") expandLabel = "展开侧栏";
+        if (!orgLabel || orgLabel === "sidebar.org") orgLabel = "组织";
+        org.setAttribute("aria-label", collapsed ? expandLabel : orgLabel);
+      }
     }
 
     var extraClass = host.getAttribute("data-partial-class");

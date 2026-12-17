@@ -73,6 +73,22 @@ import '@moreai-carry/ui';
 - `mai-thinking` / `mai-dialog` 内部用 `mai-icon`（dialog 页脚还用 `mai-button`）；`mai-avatar` 打入动态脸运行时。导入会一并带上依赖 chunk；`mai-button` / `mai-tag` / `mai-input` / `mai-textarea` 只带各自代码和公共运行时。
 - 需要一次性注册全部组件时仍用 `import '@moreai-carry/ui/register'` 或 IIFE。
 
+## 语言
+
+内置 `zh-CN`（默认）和 `en-US`。组件自己的按钮、占位、无障碍标签会跟着变；调用方传入的标题、步骤、插槽和显式属性不会被翻译。
+
+```js
+import { getLocale, setLocale, t } from '@moreai-carry/ui';
+
+setLocale('en'); // zh / zh-CN / en / en-US；其它值回到 zh-CN
+getLocale(); // 'en-US'
+t('dialog.close'); // 'Close'
+```
+
+静态页用全局对象：`MoreAI.setLocale('en-US')`、`MoreAI.getLocale()`、`MoreAI.t(key)`。
+
+单个组件可写 `locale="en-US"`，只覆盖这一实例；不写则跟随全局。已有的文案属性（如 `wait-message`、`placeholder`、`heading`）优先于内置词条。
+
 本地预览：构建后打开 `packages/components/demo.html`。
 
 ## 之后加组件
