@@ -118,7 +118,7 @@
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">中间插入 / 删除：新图淡入，其余滑位补位</h3>
-              <p>这些格子都带 <code>key</code>（图片身份）：插删时按身份配对，所以<strong>新图淡入、老图平滑滑位</strong>；不传 <code>key</code> 时退回按位置配对，不会错配，但插删时只做淡入，老图不滑位。点「中间插入一页」会在第 4 张之后插一张（落第 5 格），点「删除中间一页」删掉第 5 张、后面的图向前补位；两个操作都可以反复点，「重置」回到初始 10 页。</p>
+              <p>这些格子都带 <code>key</code>（图片身份）：插删时按身份配对，所以<strong>新图淡入、老图平滑滑位</strong>；不传 <code>key</code> 时退回按位置配对，不会错配，但插删时只做淡入，老图不滑位。点「中间插入一页」会在第 4 张之后插一张（落第 5 格），点「删除中间一页」删掉第 5 张、后面的图向前补位；两个操作都可以反复点，「重置」回到初始 10 页。滑位还没播完时再点，新的插删会等这一轮自然结束后一起出现，不会把正在动的格子掐断。</p>
               <div class="lib-stage" style="flex-direction:column;align-items:flex-start;gap:var(--space-3)">
                 <div class="row-gap" style="align-items:center;flex-wrap:wrap" role="group" aria-label="缩略图中间插入 / 删除">
                   <button type="button" class="btn btn-primary btn-sm" data-thumb-insert>中间插入一页</button>
@@ -226,7 +226,7 @@ thinking.addEventListener("OpenChange", (event) =&gt; {
                 <tr><td><code>clock</code></td><td><code>string</code></td><td>—</td><td>计时行文案，如「思考中 12秒」「已完成 用时1分34秒」。</td></tr>
                 <tr><td><code>stage</code></td><td><code>string</code></td><td>—</td><td>进行中阶段的标题（扫光）。</td></tr>
                 <tr><td><code>wait-message</code></td><td><code>string</code></td><td><code>等待大模型响应...</code></td><td>等待阶段提示语；JS 属性名为 <code>waitMessage</code>。</td></tr>
-                <tr><td><code>steps</code></td><td><code>ThinkStep[]</code>（HTML 写 JSON 字符串）</td><td><code>[]</code></td><td>步骤列表：<code>{ status, title, note?, thumbs? }</code>，<code>status</code> 为 <code>done</code> / <code>run</code> / <code>fail</code>。</td></tr>
+                <tr><td><code>steps</code></td><td><code>ThinkStep[]</code>（HTML 写 JSON 字符串）</td><td><code>[]</code></td><td>步骤列表：<code>{ status, title, note?, thumbs? }</code>，<code>status</code> 为 <code>done</code> / <code>run</code> / <code>fail</code>。读取立刻得到最新写入；滑位或开合还在播时，新缩略图和对应进度文案会等这一轮结束后再画上，<code>clock</code> / <code>stage</code> 不等。</td></tr>
               </tbody>
             </table>
           </div>
