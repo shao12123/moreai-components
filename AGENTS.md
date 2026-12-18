@@ -59,6 +59,13 @@ pnpm test
 
 规格表用 `library/spec.js` 从 `tokens/tokens.css` 读默认和深色，不要把色值写进 HTML 或 CSS。章节之间用已有的 `library.css` 分隔，不要让标题贴住上一节的结尾。
 
+## 多语言规范
+
+展示页（`library/` 各组件页）必须支持中英切换：
+1. 组件库展示页统一通过 `data-locale="zh-CN"` / `data-locale="en-US"` + `MoreAI.setLocale` 切换语言。
+2. 特性演示 demo 文案（`data-i18n="" data-i18n-en="..."`）归属展示页/页面。
+3. 组件内写死的多语言配置（组件内部词条、locale 默认值、JS 硬编码）放到组件库。
+
 ### 完整度与整页绑定（默认）
 
 建/改组件时默认满足（详见 `.cursor/rules/moreai-component-complete.mdc`），用户不必每次再强调：
