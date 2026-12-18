@@ -1,6 +1,7 @@
 (function () {
   const root = document.documentElement;
   const key = "moreai-theme";
+  const localeKey = "moreai-locale";
 
   function paintSwatches() {
     document.querySelectorAll("[data-swatch]").forEach((el) => {
@@ -22,11 +23,97 @@
     paintSwatches();
   }
 
+  function getCurrentLocale() {
+    try {
+      const stored = localStorage.getItem(localeKey);
+      if (stored === "en-US" || stored === "zh-CN") return stored;
+    } catch (error) {
+      /* 文件协议下本地存储可能不可用。 */
+    }
+    if (window.MoreAI && typeof window.MoreAI.getLocale === "function") {
+      return window.MoreAI.getLocale();
+    }
+    return "zh-CN";
+  }
+
+  function applyLocale(locale) {
+    const normalized = locale === "en-US" ? "en-US" : "zh-CN";
+    try {
+      localStorage.setItem(localeKey, normalized);
+    } catch (error) {
+      /* 文件协议下本地存储可能不可用，语言仍切到当前页。 */
+    }
+    if (window.MoreAI && typeof window.MoreAI.setLocale === "function") {
+      window.MoreAI.setLocale(normalized);
+    }
+    updateLocaleButtons(normalized);
+  }
+
+  function updateLocaleButtons(locale) {
+    const label = locale === "en-US" ? "En" : "中";
+    const ariaLabel = locale === "en-US" ? "Switch to Chinese" : "切换到英文";
+    document.querySelectorAll("[data-locale-toggle]").forEach((btn) => {
+      btn.textContent = label;
+      btn.setAttribute("aria-label", ariaLabel);
+      btn.setAttribute("data-current-locale", locale);
+    });
+    document.querySelectorAll("[data-locale]").forEach((btn) => {
+      const btnLocale = btn.getAttribute("data-locale");
+      btn.classList.toggle("is-active", btnLocale === locale);
+    });
+  }
+
+  function isLibraryPage() {
+    const path = window.location.pathname;
+    return path.includes("/library/") || path.endsWith("/library");
+  }
+
+  function injectLocaleButtons() {
+    if (!isLibraryPage()) return;
+    document.querySelectorAll(".kit-actions").forEach((actions) => {
+      if (actions.querySelector("[data-locale-toggle]")) return;
+      const themeBtn = actions.querySelector("[data-theme-toggle]");
+      if (!themeBtn) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-outline btn-sm";
+      btn.setAttribute("data-locale-toggle", "");
+      const locale = getCurrentLocale();
+      btn.textContent = locale === "en-US" ? "En" : "中";
+      btn.setAttribute("aria-label", locale === "en-US" ? "Switch to Chinese" : "切换到英文");
+      btn.setAttribute("data-current-locale", locale);
+      themeBtn.insertAdjacentElement("afterend", btn);
+    });
+  }
+
   try {
     if (localStorage.getItem(key) === "dark") applyTheme(true);
   } catch (error) {
     /* 同上。 */
   }
+
+  function initLocale() {
+    const locale = getCurrentLocale();
+    if (window.MoreAI && typeof window.MoreAI.setLocale === "function") {
+      const current = window.MoreAI.getLocale ? window.MoreAI.getLocale() : "zh-CN";
+      if (current !== locale) {
+        window.MoreAI.setLocale(locale);
+      }
+    }
+    injectLocaleButtons();
+    updateLocaleButtons(locale);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initLocale);
+  } else {
+    initLocale();
+  }
+
+  document.addEventListener("mai-locale", (event) => {
+    const locale = event.detail && event.detail.locale;
+    if (locale) updateLocaleButtons(locale);
+  });
 
   async function copyPrompt(btn) {
     const path = btn.getAttribute("data-copy-prompt");
@@ -53,6 +140,21 @@
     const theme = event.target.closest("[data-theme-toggle]");
     if (theme) {
       applyTheme(!root.classList.contains("theme-dark"));
+      return;
+    }
+
+    const localeToggle = event.target.closest("[data-locale-toggle]");
+    if (localeToggle) {
+      const current = localeToggle.getAttribute("data-current-locale") || getCurrentLocale();
+      const next = current === "en-US" ? "zh-CN" : "en-US";
+      applyLocale(next);
+      return;
+    }
+
+    const localeBtn = event.target.closest("[data-locale]");
+    if (localeBtn) {
+      const locale = localeBtn.getAttribute("data-locale");
+      if (locale) applyLocale(locale);
       return;
     }
 
