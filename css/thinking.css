@@ -373,9 +373,11 @@
   overflow: hidden;
 }
 
-/* 收起：进度在首行末；展开：进度在全部图末尾（双份 DOM） */
-.think-thumbs-wrap:not(.is-collapsed) .think-progress-only-collapsed,
-.think-thumbs-wrap.is-collapsed .think-progress-only-expanded {
+/* 收起：进度在首行末。展开动画中仍留这一份，避免第一行末格先空。
+   动画结束去掉 is-expanding 后，进度才换到全部图末尾。 */
+.think-thumbs-wrap:not(.is-collapsed):not(.is-expanding) .think-progress-only-collapsed,
+.think-thumbs-wrap.is-collapsed .think-progress-only-expanded,
+.think-thumbs-wrap.is-expanding .think-progress-only-expanded {
   display: none !important;
 }
 

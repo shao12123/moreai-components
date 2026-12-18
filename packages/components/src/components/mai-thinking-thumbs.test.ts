@@ -19,8 +19,9 @@ function isThumbShown(el: Element): boolean {
   if (getComputedStyle(el as HTMLElement).display === 'none') return false;
   const wrap = el.closest('[data-thumbs-wrap]');
   const collapsed = !!wrap?.classList.contains('is-collapsed');
-  if (el.classList.contains('think-progress-only-collapsed') && !collapsed) return false;
-  if (el.classList.contains('think-progress-only-expanded') && collapsed) return false;
+  const expanding = !!wrap?.classList.contains('is-expanding');
+  if (el.classList.contains('think-progress-only-collapsed') && !collapsed && !expanding) return false;
+  if (el.classList.contains('think-progress-only-expanded') && (collapsed || expanding)) return false;
   return true;
 }
 
@@ -183,7 +184,7 @@ describe('mai-thinking 缩略图：按图片身份配对', () => {
     expect(ghosts()).toBe(0);
   });
 
-  it('5 图 + 生成中格：两行可开合；只有真正换位的两张图做交叉淡入', async () => {
+  it('5 图 + 生成中格：收起时换位的图交叉淡入，展开收口时滑过去', async () => {
     const el = make();
     el.phase = 'running';
     el.open = true;
@@ -207,7 +208,11 @@ describe('mai-thinking 缩略图：按图片身份配对', () => {
     clickToggle(el);
     await wait(50);
     endFold(el);
-    expect(ghostSources()).toEqual(['p4.png', 'p5.png']);
+    expect(ghostSources()).toEqual([]);
+    for (const name of ['p4.png', 'p5.png']) {
+      const thumb = el.querySelector(`img[src="${name}"]`)?.closest('.think-thumb') as HTMLElement;
+      expect(thumb.style.transition).toContain('transform');
+    }
     await wait(320);
   });
 

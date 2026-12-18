@@ -165,6 +165,30 @@
     }, THUMBS_FADE_MS + 40);
   }
 
+  /* 展开收口：进度从首行末格挪到全部图末尾，其余格子滑过去，不要先空一格再跳。 */
+  function playThumbsSlide(wrap, firstMap) {
+    if (reduced || !firstMap) return;
+    collectThumbs(wrap).forEach(function (item) {
+      var el = item.el;
+      if (!isThumbVisible(el)) return;
+      var first = firstMap[item.key];
+      if (!first && item.key === "progress-expanded") first = firstMap["progress-collapsed"];
+      if (!first) return;
+      var last = el.getBoundingClientRect();
+      if (last.width < 1 || last.height < 1) return;
+      var dx = first.left - last.left;
+      var dy = first.top - last.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      var slideGen = bumpStyleGen(el);
+      el.style.transition = "none";
+      el.style.transform = "translate(" + dx + "px," + dy + "px)";
+      void el.offsetWidth;
+      el.style.transition = "transform " + THUMBS_MOTION_MS + "ms cubic-bezier(.22,.68,.32,1)";
+      el.style.transform = "";
+      clearStylesLater(el, slideGen, THUMBS_MOTION_MS + THUMBS_MOTION_PAD_MS);
+    });
+  }
+
   function playThumbsFade(wrap, firstMap) {
     if (reduced || !firstMap) return;
     collectThumbs(wrap).forEach(function (item) {
@@ -273,7 +297,7 @@
   }
 
   function endThumbsAnim(wrap) {
-    wrap.classList.remove("is-animating");
+    wrap.classList.remove("is-animating", "is-expanding");
     if (wrap.__thumbsSyncPending) {
       wrap.__thumbsSyncPending = false;
       syncThumbsToggle(wrap);
@@ -322,6 +346,7 @@
 
     if (reduced) {
       wrap.classList.add("is-animating");
+      if (willExpand) wrap.classList.add("is-expanding");
       wrap.classList.toggle("is-collapsed", !willExpand);
       endThumbsAnim(wrap);
       mountThinkAurora();
@@ -329,7 +354,7 @@
     }
 
     if (willExpand) {
-      wrap.classList.add("is-animating");
+      wrap.classList.add("is-animating", "is-expanding");
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           var beforeHeight = captureThumbsRects(wrap);
@@ -338,7 +363,7 @@
           armHeightEnd(more, function () {
             var beforeMerge = captureThumbsRects(wrap);
             endThumbsAnim(wrap);
-            playThumbsFade(wrap, beforeMerge);
+            playThumbsSlide(wrap, beforeMerge);
           });
           mountThinkAurora();
         });
