@@ -43,9 +43,9 @@
               <h3 class="text-titleMedium">尺寸</h3>
               <p>默认 16px。小号 14px，大号 20px，都走字号 token。</p>
               <div class="lib-stage">
-                <mai-icon name="sousuo" size="sm" label="小号"></mai-icon>
-                <mai-icon name="sousuo" label="默认"></mai-icon>
-                <mai-icon name="sousuo" size="lg" label="大号"></mai-icon>
+                <mai-icon name="sousuo" size="sm" label="小号" data-i18n="" data-i18n-label-en="Small"></mai-icon>
+                <mai-icon name="sousuo" label="默认" data-i18n="" data-i18n-label-en="Default"></mai-icon>
+                <mai-icon name="sousuo" size="lg" label="大号" data-i18n="" data-i18n-label-en="Large"></mai-icon>
               </div>
             </article>
 
@@ -53,9 +53,9 @@
               <h3 class="text-titleMedium">颜色</h3>
               <p>不设自己的颜色。放在什么文字色里，就跟着变。</p>
               <div class="lib-stage">
-                <span style="color: var(--text-color-primary)"><mai-icon name="shezhi" label="主要文字色"></mai-icon></span>
-                <span style="color: var(--text-color-secondary)"><mai-icon name="shezhi" label="次要文字色"></mai-icon></span>
-                <span style="color: var(--brand-color)"><mai-icon name="shezhi" label="品牌色"></mai-icon></span>
+                <span style="color: var(--text-color-primary)"><mai-icon name="shezhi" label="主要文字色" data-i18n="" data-i18n-label-en="Primary text color"></mai-icon></span>
+                <span style="color: var(--text-color-secondary)"><mai-icon name="shezhi" label="次要文字色" data-i18n="" data-i18n-label-en="Secondary text color"></mai-icon></span>
+                <span style="color: var(--brand-color)"><mai-icon name="shezhi" label="品牌色" data-i18n="" data-i18n-label-en="Brand color"></mai-icon></span>
               </div>
             </article>
 
@@ -63,9 +63,9 @@
               <h3 class="text-titleMedium">名称</h3>
               <p>有读屏名称时才暴露给辅助技术。不认识的名字不画字形。</p>
               <div class="lib-stage">
-                <mai-icon name="guanbi" label="关闭"></mai-icon>
+                <mai-icon name="guanbi" label="关闭" data-i18n="" data-i18n-label-en="Close"></mai-icon>
                 <mai-icon name="guanbi"></mai-icon>
-                <mai-icon name="not-a-glyph" label="不存在"></mai-icon>
+                <mai-icon name="not-a-glyph" label="不存在" data-i18n="" data-i18n-label-en="Missing"></mai-icon>
               </div>
             </article>
 
@@ -73,11 +73,11 @@
               <h3 class="text-titleMedium">切换</h3>
               <p>改 <code>name</code> 会换字形。点下面的按钮试一次。</p>
               <div class="lib-stage" id="name-switch">
-                <mai-icon id="live-icon" name="sousuo" label="搜索"></mai-icon>
-                <mai-button type="button" variant="outline" size="sm" data-name="sousuo">搜索</mai-button>
-                <mai-button type="button" variant="outline" size="sm" data-name="guanbi">关闭</mai-button>
-                <mai-button type="button" variant="outline" size="sm" data-name="fuzhi">复制</mai-button>
-                <span class="lib-note">当前 <strong id="live-name">sousuo</strong></span>
+                <mai-icon id="live-icon" name="sousuo" label="搜索" data-i18n="" data-i18n-label-en="Search"></mai-icon>
+                <mai-button type="button" variant="outline" size="sm" data-name="sousuo" data-i18n="" data-i18n-en="Search">搜索</mai-button>
+                <mai-button type="button" variant="outline" size="sm" data-name="guanbi" data-i18n="" data-i18n-en="Close">关闭</mai-button>
+                <mai-button type="button" variant="outline" size="sm" data-name="fuzhi" data-i18n="" data-i18n-en="Copy">复制</mai-button>
+                <span class="lib-note"><span data-i18n data-i18n-en="Current">当前</span> <strong id="live-name">sousuo</strong></span>
               </div>
             </article>
           </div>
@@ -120,15 +120,23 @@
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
   <script>
-    document.getElementById("name-switch").addEventListener("click", (event) => {
-      const host = event.target.closest("mai-button");
-      if (!host) return;
+    let source = null;
+    function applyIcon(host) {
       const next = host.getAttribute("data-name");
       if (!next) return;
       const icon = document.getElementById("live-icon");
       icon.name = next;
-      icon.label = host.textContent.trim();
+      icon.label = window.MoreAIKit ? MoreAIKit.configuredText(host, host.textContent.trim()) : host.textContent.trim();
       document.getElementById("live-name").textContent = next;
+      source = host;
+    }
+    document.getElementById("name-switch").addEventListener("click", (event) => {
+      const host = event.target.closest("mai-button");
+      if (!host) return;
+      applyIcon(host);
+    });
+    document.addEventListener("mai-locale", () => {
+      if (source) applyIcon(source);
     });
 
   </script>

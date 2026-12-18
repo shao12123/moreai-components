@@ -43,8 +43,8 @@
               <h3 class="text-titleMedium">内页 chat</h3>
               <p>空文案时发送禁用；输入后可点发送或 Enter。点加号开菜单。</p>
               <div class="lib-stage" style="flex-direction:column;align-items:stretch;max-width:640px">
-                <mai-composer id="chat-demo" variant="chat" placeholder="有什么想问的"></mai-composer>
-                <p class="muted" id="chat-log" style="margin:8px 0 0;font-size:12px">事件：—</p>
+                <mai-composer id="chat-demo" variant="chat" placeholder="有什么想问的" data-i18n="" data-i18n-placeholder-en="What would you like to ask?"></mai-composer>
+                <p class="muted" id="chat-log" style="margin:8px 0 0;font-size:12px" data-i18n="" data-i18n-en="Event: —" data-i18n-prefix-en="Event: ">事件：—</p>
               </div>
             </article>
 
@@ -58,9 +58,8 @@
                   mode="制作 PPT"
                   placeholder="描述您的演示主题"
                   credits-text="还剩 90 积分"
-                  suggestions='["帮我写一份方案","总结这件事的要点","做一个清晰的结构提纲","给出下一步建议"]'
-                ></mai-composer>
-                <p class="muted" id="home-log" style="margin:8px 0 0;font-size:12px">事件：—</p>
+                  suggestions='["帮我写一份方案","总结这件事的要点","做一个清晰的结构提纲","给出下一步建议"]' data-i18n="" data-i18n-mode-en="Make a PPT" data-i18n-placeholder-en="Describe your presentation topic" data-i18n-credits-text-en="90 credits left" data-i18n-suggestions-en='["Write me a proposal","Summarize the key points","Make a clear outline","Suggest the next step"]'></mai-composer>
+                <p class="muted" id="home-log" style="margin:8px 0 0;font-size:12px" data-i18n="" data-i18n-en="Event: —" data-i18n-prefix-en="Event: ">事件：—</p>
               </div>
             </article>
 
@@ -68,7 +67,7 @@
               <h3 class="text-titleMedium">禁用</h3>
               <p><code>disabled</code> 时不能输入、发送与切模式。</p>
               <div class="lib-stage" style="flex-direction:column;align-items:stretch;max-width:640px">
-                <mai-composer variant="chat" value="已锁定" disabled></mai-composer>
+                <mai-composer variant="chat" value="已锁定" disabled data-i18n="" data-i18n-value-en="Locked"></mai-composer>
               </div>
             </article>
           </div>
@@ -132,7 +131,8 @@
         if (!el || !log) return;
         ["submit", "mode-change", "speed-change", "plus-select", "suggest", "upgrade", "credits-dismiss"].forEach(function (name) {
           el.addEventListener(name, function (ev) {
-            log.textContent = "事件：" + name + " " + JSON.stringify(ev.detail);
+            var prefix = window.MoreAIKit ? MoreAIKit.configuredAttr(log, "prefix", "事件：") : "事件：";
+            log.textContent = prefix + name + " " + JSON.stringify(ev.detail);
           });
         });
       }

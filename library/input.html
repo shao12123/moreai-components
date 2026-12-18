@@ -43,8 +43,8 @@
               <h3 class="text-titleMedium">默认与占位</h3>
               <p>有标签 / 仅控件。颜色只写 var(--…)。</p>
               <div class="lib-stage">
-                <mai-input style="min-width:280px" label="名称" value="周报技能"></mai-input>
-                <mai-input style="min-width:280px" placeholder="输入供应商名称"></mai-input>
+                <mai-input style="min-width:280px" label="名称" value="周报技能" data-i18n="" data-i18n-label-en="Name" data-i18n-value-en="Weekly report skill"></mai-input>
+                <mai-input style="min-width:280px" placeholder="输入供应商名称" data-i18n="" data-i18n-placeholder-en="Enter the vendor name"></mai-input>
               </div>
             </article>
 
@@ -52,7 +52,7 @@
               <h3 class="text-titleMedium">禁用</h3>
               <p>不可编辑时用 <code>disabled</code>。</p>
               <div class="lib-stage">
-                <mai-input style="min-width:280px" label="禁用" value="不可编辑" disabled></mai-input>
+                <mai-input style="min-width:280px" label="禁用" value="不可编辑" disabled data-i18n="" data-i18n-label-en="Disabled" data-i18n-value-en="Not editable"></mai-input>
               </div>
             </article>
 
@@ -60,9 +60,9 @@
               <h3 class="text-titleMedium">校验状态（单行）</h3>
               <p>错误可用 <code>invalid</code> 或 <code>status=&quot;error&quot;</code>（同色）。成功 / 警示只走 <code>status</code>，对齐线上 Input；不要另做描边色。</p>
               <div class="lib-stage">
-                <mai-input style="min-width:280px" label="错误" placeholder="名称不能为空" invalid></mai-input>
-                <mai-input style="min-width:280px" label="成功" value="校验通过" status="success"></mai-input>
-                <mai-input style="min-width:280px" label="警示" value="建议修改" status="warning"></mai-input>
+                <mai-input style="min-width:280px" label="错误" placeholder="名称不能为空" invalid data-i18n="" data-i18n-label-en="Error" data-i18n-placeholder-en="Name cannot be empty"></mai-input>
+                <mai-input style="min-width:280px" label="成功" value="校验通过" status="success" data-i18n="" data-i18n-label-en="Success" data-i18n-value-en="Validation passed"></mai-input>
+                <mai-input style="min-width:280px" label="警示" value="建议修改" status="warning" data-i18n="" data-i18n-label-en="Warning" data-i18n-value-en="Suggested edit"></mai-input>
               </div>
             </article>
 
@@ -70,8 +70,8 @@
               <h3 class="text-titleMedium">文本域</h3>
               <p>多行用 <code>mai-textarea</code>。线上 Textarea 仅支持 <code>invalid</code>，不加 success / warning。</p>
               <div class="lib-stage">
-                <mai-textarea style="min-width:280px" label="说明" placeholder="这段说明会出现在卡片上"></mai-textarea>
-                <mai-textarea style="min-width:280px" label="错误" placeholder="不能为空" invalid></mai-textarea>
+                <mai-textarea style="min-width:280px" label="说明" placeholder="这段说明会出现在卡片上" data-i18n="" data-i18n-label-en="Note" data-i18n-placeholder-en="This note will appear on the card"></mai-textarea>
+                <mai-textarea style="min-width:280px" label="错误" placeholder="不能为空" invalid data-i18n="" data-i18n-label-en="Error" data-i18n-placeholder-en="Cannot be empty"></mai-textarea>
               </div>
             </article>
           </div>

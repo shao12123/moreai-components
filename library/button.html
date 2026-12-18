@@ -43,11 +43,11 @@
               <h3 class="text-titleMedium">基础变体</h3>
               <p>主 / 次 / 中性描边 / 幽灵 / 危险。悬停、按下走 token，不要另写色。</p>
               <div class="lib-stage">
-                <mai-button>主按钮</mai-button>
-                <mai-button variant="secondary">次按钮</mai-button>
-                <mai-button variant="outline">线框</mai-button>
-                <mai-button variant="ghost">幽灵</mai-button>
-                <mai-button variant="danger">危险</mai-button>
+                <mai-button data-i18n="" data-i18n-en="Primary">主按钮</mai-button>
+                <mai-button variant="secondary" data-i18n="" data-i18n-en="Secondary">次按钮</mai-button>
+                <mai-button variant="outline" data-i18n="" data-i18n-en="Outline">线框</mai-button>
+                <mai-button variant="ghost" data-i18n="" data-i18n-en="Ghost">幽灵</mai-button>
+                <mai-button variant="danger" data-i18n="" data-i18n-en="Danger">危险</mai-button>
               </div>
             </article>
 
@@ -55,10 +55,10 @@
               <h3 class="text-titleMedium">主题扩展</h3>
               <p>对齐 Figma「按钮主题」与线上 <code>brand-outline</code> / <code>destructive-outline</code> / <code>link</code> / <code>destructive-ghost</code>。</p>
               <div class="lib-stage">
-                <mai-button variant="brand-outline">主色描边</mai-button>
-                <mai-button variant="link">主色文字</mai-button>
-                <mai-button variant="danger-outline">危险描边</mai-button>
-                <mai-button variant="danger-ghost">危险文字</mai-button>
+                <mai-button variant="brand-outline" data-i18n="" data-i18n-en="Brand outline">主色描边</mai-button>
+                <mai-button variant="link" data-i18n="" data-i18n-en="Brand text">主色文字</mai-button>
+                <mai-button variant="danger-outline" data-i18n="" data-i18n-en="Danger outline">危险描边</mai-button>
+                <mai-button variant="danger-ghost" data-i18n="" data-i18n-en="Danger text">危险文字</mai-button>
               </div>
             </article>
 
@@ -66,12 +66,12 @@
               <h3 class="text-titleMedium">尺寸</h3>
               <p>sm 24 / md 32 / lg 40；icon 为正方形图标钮；<code>round</code> 为正圆描边（灵感预览侧栏）。不要把主按钮缩成 sm。</p>
               <div class="lib-stage">
-                <mai-button size="sm">小</mai-button>
-                <mai-button>中</mai-button>
-                <mai-button size="lg">大</mai-button>
-                <mai-button size="icon" aria-label="编辑"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11.5 2.5l2 2L5 13H3v-2l8.5-8.5z" stroke="currentColor" stroke-width="1.25"/></svg></mai-button>
-                <mai-button variant="outline" size="icon" round aria-label="收藏"><mai-icon name="xingxing"></mai-icon></mai-button>
-                <mai-button variant="outline" size="icon" round aria-label="下载"><mai-icon name="xiazai"></mai-icon></mai-button>
+                <mai-button size="sm" data-i18n="" data-i18n-en="S">小</mai-button>
+                <mai-button data-i18n="" data-i18n-en="M">中</mai-button>
+                <mai-button size="lg" data-i18n="" data-i18n-en="L">大</mai-button>
+                <mai-button size="icon" aria-label="编辑" data-i18n="" data-i18n-aria-label-en="Edit"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11.5 2.5l2 2L5 13H3v-2l8.5-8.5z" stroke="currentColor" stroke-width="1.25"/></svg></mai-button>
+                <mai-button variant="outline" size="icon" round aria-label="收藏" data-i18n="" data-i18n-aria-label-en="Favorite"><mai-icon name="xingxing"></mai-icon></mai-button>
+                <mai-button variant="outline" size="icon" round aria-label="下载" data-i18n="" data-i18n-aria-label-en="Download"><mai-icon name="xiazai"></mai-icon></mai-button>
               </div>
             </article>
 
@@ -79,8 +79,8 @@
               <h3 class="text-titleMedium">图标 + 文案</h3>
               <p>在默认 slot 放 16px SVG，与线上 <code>gap</code> / <code>[&amp;_svg]</code> 约定一致。</p>
               <div class="lib-stage">
-                <mai-button><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>新建</mai-button>
-                <mai-button variant="outline"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 11V5a1 1 0 0 1 1-1h5l4 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.25"/><path d="M9 4v3h3" stroke="currentColor" stroke-width="1.25"/></svg>上传</mai-button>
+                <mai-button data-i18n="" data-i18n-en="New"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>新建</mai-button>
+                <mai-button variant="outline" data-i18n="" data-i18n-en="Upload"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 11V5a1 1 0 0 1 1-1h5l4 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.25"/><path d="M9 4v3h3" stroke="currentColor" stroke-width="1.25"/></svg>上传</mai-button>
               </div>
             </article>
 
@@ -88,10 +88,10 @@
               <h3 class="text-titleMedium">禁用</h3>
               <p>禁用后不能点。各变体禁用色来自 token。</p>
               <div class="lib-stage">
-                <mai-button disabled>禁用</mai-button>
-                <mai-button variant="outline" disabled>线框禁用</mai-button>
-                <mai-button variant="danger" disabled>危险禁用</mai-button>
-                <mai-button variant="brand-outline" disabled>描边禁用</mai-button>
+                <mai-button disabled data-i18n="" data-i18n-en="Disabled">禁用</mai-button>
+                <mai-button variant="outline" disabled data-i18n="" data-i18n-en="Outline, disabled">线框禁用</mai-button>
+                <mai-button variant="danger" disabled data-i18n="" data-i18n-en="Danger, disabled">危险禁用</mai-button>
+                <mai-button variant="brand-outline" disabled data-i18n="" data-i18n-en="Outline, disabled">描边禁用</mai-button>
               </div>
             </article>
 
@@ -99,8 +99,8 @@
               <h3 class="text-titleMedium">加载</h3>
               <p>左侧 spinner + 保留文案。主色 loading 为浅底正文色；点「切换加载」看动态效果。</p>
               <div class="lib-stage">
-                <mai-button id="loading-demo">保存</mai-button>
-                <mai-button id="toggle-loading" variant="outline" size="sm">切换加载</mai-button>
+                <mai-button id="loading-demo" data-i18n="" data-i18n-en="Save">保存</mai-button>
+                <mai-button id="toggle-loading" variant="outline" size="sm" data-i18n="" data-i18n-en="Toggle loading">切换加载</mai-button>
               </div>
             </article>
 
@@ -108,8 +108,8 @@
               <h3 class="text-titleMedium">提交</h3>
               <p><code>type="submit"</code> 透传到内部按钮。这里拦住了跳转。</p>
               <form id="demo-form" class="lib-stage">
-                <mai-button type="submit">提交</mai-button>
-                <span id="form-result" class="lib-note" hidden>已提交，没有发请求。</span>
+                <mai-button type="submit" data-i18n="" data-i18n-en="Submit">提交</mai-button>
+                <span id="form-result" class="lib-note" hidden data-i18n="" data-i18n-en="Submitted. No request was sent.">已提交，没有发请求。</span>
               </form>
             </article>
 
@@ -117,8 +117,8 @@
               <h3 class="text-titleMedium">点击冒泡</h3>
               <p>内部按钮的 click 会冒出 <code>mai-button</code>。点一次，计数加一。</p>
               <div class="lib-stage">
-                <mai-button id="click-demo" variant="secondary">点我</mai-button>
-                <span class="lib-note">已点击 <strong id="click-count">0</strong> 次</span>
+                <mai-button id="click-demo" variant="secondary" data-i18n="" data-i18n-en="Click me">点我</mai-button>
+                <span class="lib-note"><span data-i18n data-i18n-en="Clicked">已点击</span> <strong id="click-count">0</strong> <span data-i18n data-i18n-en="times">次</span></span>
               </div>
             </article>
           </div>

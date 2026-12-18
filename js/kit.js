@@ -43,10 +43,9 @@
     } catch (error) {
       /* 文件协议下本地存储可能不可用，语言仍切到当前页。 */
     }
-    if (window.MoreAI && typeof window.MoreAI.setLocale === "function") {
-      window.MoreAI.setLocale(normalized);
-    }
+    syncComponentLocale(normalized);
     updateLocaleButtons(normalized);
+    applyPageI18n(normalized);
   }
 
   function updateLocaleButtons(locale) {
@@ -67,6 +66,167 @@
     const path = window.location.pathname;
     return path.includes("/library/") || path.endsWith("/library");
   }
+
+  const i18nState = new WeakMap();
+
+  function i18nAttrTargets(el) {
+    const targets = [];
+    for (const attr of el.attributes) {
+      const match = /^data-i18n-(.+)-en$/.exec(attr.name);
+      if (match) targets.push(match[1]);
+    }
+    return targets;
+  }
+
+  function rememberI18n(el) {
+    let state = i18nState.get(el);
+    if (state) return state;
+    state = { text: null, attrs: {}, stepsSig: null };
+    if (el.hasAttribute("data-i18n-en")) state.text = el.textContent;
+    i18nAttrTargets(el).forEach((target) => {
+      state.attrs[target] = el.getAttribute(target);
+    });
+    i18nState.set(el, state);
+    return state;
+  }
+
+  function preserveEdges(sample, core) {
+    const match = /^(\s*)([\s\S]*?)(\s*)$/.exec(sample == null ? "" : sample);
+    if (!match) return core;
+    return match[1] + core + match[3];
+  }
+
+  function sameText(current, zh, en) {
+    if (current == null) return false;
+    const raw = String(current);
+    if (raw === zh || raw === en) return true;
+    const trim = raw.trim();
+    return trim.length > 0 && (trim === String(zh || "").trim() || trim === String(en || "").trim());
+  }
+
+  function jsonSame(current, zh, en) {
+    const norm = (value) => {
+      if (typeof value !== "string" || !value) return null;
+      try {
+        return JSON.stringify(JSON.parse(value));
+      } catch (error) {
+        return null;
+      }
+    };
+    const cur = norm(typeof current === "string" ? current : String(current || ""));
+    if (!cur) return false;
+    return cur === norm(zh) || cur === norm(en);
+  }
+
+  function propName(attr) {
+    if (attr === "aria-label" || attr === "aria-labelledby" || attr === "aria-describedby" || attr === "prefix") {
+      return null;
+    }
+    if (attr.indexOf("-") === -1) return attr;
+    return attr.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+  }
+
+  function writeText(el, zh, en, next) {
+    const core = String(next || "").trim();
+    if (!el.tagName.includes("-") && el.children.length === 0) {
+      if (!sameText(el.textContent, zh, en)) return;
+      const value = preserveEdges(el.textContent, core);
+      if (el.textContent !== value) el.textContent = value;
+      return;
+    }
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode();
+    while (node) {
+      const parent = node.parentElement;
+      if (parent && parent !== el && parent.closest("[data-i18n-en]") !== el) {
+        node = walker.nextNode();
+        continue;
+      }
+      if (sameText(node.data, zh, en)) {
+        const value = preserveEdges(node.data, core);
+        if (node.data !== value) node.data = value;
+      }
+      node = walker.nextNode();
+    }
+  }
+
+  function writeAttr(el, target, zh, en, next, state) {
+    if (target === "prefix" || next == null) return;
+    const prop = propName(target);
+    if (target === "steps") {
+      const liveSig = Array.isArray(el.steps) ? JSON.stringify(el.steps) : null;
+      if (state.stepsSig && liveSig && liveSig !== state.stepsSig) return;
+      if (el.getAttribute(target) === next && state.stepsSig && state.stepsSig === liveSig) return;
+      el.setAttribute(target, next);
+      try {
+        el.steps = JSON.parse(next);
+        state.stepsSig = Array.isArray(el.steps) ? JSON.stringify(el.steps) : null;
+      } catch (error) {
+        /* 配置不是合法 JSON 时只保留属性，不打断页面。 */
+      }
+      return;
+    }
+    let current = el.getAttribute(target);
+    if (prop && prop in el && typeof el[prop] === "string") current = el[prop];
+    if (target === "value") {
+      const live = "value" in el ? el.value : current;
+      if (!sameText(live, zh, en) && !jsonSame(live, zh, en)) return;
+    } else if (!sameText(current, zh, en) && !jsonSame(current, zh, en)) {
+      return;
+    }
+    if (el.getAttribute(target) !== next) el.setAttribute(target, next);
+    if (prop && prop in el && (typeof el[prop] === "string" || el[prop] == null)) {
+      if (el[prop] !== next) el[prop] = next;
+    }
+  }
+
+  function applyI18nElement(el, locale) {
+    if (!el || !el.hasAttribute || !el.hasAttribute("data-i18n")) return;
+    const state = rememberI18n(el);
+    const english = locale === "en-US";
+    if (el.hasAttribute("data-i18n-en")) {
+      const en = el.getAttribute("data-i18n-en") || "";
+      const zh = state.text == null ? "" : state.text;
+      writeText(el, zh, en, english ? en : zh);
+    }
+    i18nAttrTargets(el).forEach((target) => {
+      const en = el.getAttribute("data-i18n-" + target + "-en");
+      const zh = state.attrs[target];
+      writeAttr(el, target, zh, en, english ? en : zh, state);
+    });
+  }
+
+  function applyPageI18n(locale) {
+    if (!isLibraryPage()) return;
+    document.querySelectorAll("[data-i18n]").forEach((el) => applyI18nElement(el, locale));
+  }
+
+  function syncComponentLocale(locale) {
+    if (!window.MoreAI || typeof window.MoreAI.setLocale !== "function") return false;
+    const current = typeof window.MoreAI.getLocale === "function" ? window.MoreAI.getLocale() : "zh-CN";
+    if (current !== locale) window.MoreAI.setLocale(locale);
+    return true;
+  }
+
+  window.MoreAIKit = {
+    locale: getCurrentLocale,
+    configuredText(el, fallback) {
+      if (!el) return fallback;
+      if (getCurrentLocale() === "en-US" && el.getAttribute("data-i18n-en")) {
+        return el.getAttribute("data-i18n-en");
+      }
+      const state = i18nState.get(el);
+      if (state && state.text != null) return String(state.text).trim();
+      return fallback;
+    },
+    configuredAttr(el, name, fallback) {
+      if (getCurrentLocale() === "en-US" && el) {
+        const en = el.getAttribute("data-i18n-" + name + "-en");
+        if (en) return en;
+      }
+      return fallback;
+    },
+  };
 
   function injectLocaleButtons() {
     if (!isLibraryPage()) return;
@@ -94,14 +254,16 @@
 
   function initLocale() {
     const locale = getCurrentLocale();
-    if (window.MoreAI && typeof window.MoreAI.setLocale === "function") {
-      const current = window.MoreAI.getLocale ? window.MoreAI.getLocale() : "zh-CN";
-      if (current !== locale) {
-        window.MoreAI.setLocale(locale);
-      }
-    }
     injectLocaleButtons();
     updateLocaleButtons(locale);
+    applyPageI18n(locale);
+    if (!syncComponentLocale(locale)) {
+      let tries = 0;
+      const timer = window.setInterval(() => {
+        tries += 1;
+        if (syncComponentLocale(getCurrentLocale()) || tries > 40) window.clearInterval(timer);
+      }, 50);
+    }
   }
 
   if (document.readyState === "loading") {
@@ -112,7 +274,14 @@
 
   document.addEventListener("mai-locale", (event) => {
     const locale = event.detail && event.detail.locale;
-    if (locale) updateLocaleButtons(locale);
+    if (locale !== "en-US" && locale !== "zh-CN") return;
+    try {
+      localStorage.setItem(localeKey, locale);
+    } catch (error) {
+      /* 文件协议下本地存储可能不可用。 */
+    }
+    updateLocaleButtons(locale);
+    applyPageI18n(locale);
   });
 
   async function copyPrompt(btn) {

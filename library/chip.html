@@ -44,21 +44,21 @@
               <p>点一项切换 <code>selected</code>（本页脚本示意）。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-chips id="demo-chips" style="width:100%">
-                  <mai-chip value="" selected>全部</mai-chip>
-                  <mai-chip value="office">办公协作</mai-chip>
-                  <mai-chip value="dev">开发者工具</mai-chip>
-                  <mai-chip value="content">内容创作</mai-chip>
-                  <mai-chip value="biz">商业运营</mai-chip>
+                  <mai-chip value="" selected data-i18n="" data-i18n-en="All">全部</mai-chip>
+                  <mai-chip value="office" data-i18n="" data-i18n-en="Office collaboration">办公协作</mai-chip>
+                  <mai-chip value="dev" data-i18n="" data-i18n-en="Developer tools">开发者工具</mai-chip>
+                  <mai-chip value="content" data-i18n="" data-i18n-en="Content creation">内容创作</mai-chip>
+                  <mai-chip value="biz" data-i18n="" data-i18n-en="Business operations">商业运营</mai-chip>
                 </mai-chips>
-                <span class="lib-note">当前 <strong id="chip-value">（全部）</strong></span>
+                <span class="lib-note"><span data-i18n data-i18n-en="Current">当前</span> <strong id="chip-value" data-i18n="" data-i18n-en="(All)">（全部）</strong></span>
               </div>
             </article>
             <article class="lib-feature">
               <h3 class="text-titleMedium">禁用</h3>
               <div class="lib-stage">
                 <mai-chips>
-                  <mai-chip selected>可用</mai-chip>
-                  <mai-chip disabled>禁用</mai-chip>
+                  <mai-chip selected data-i18n="" data-i18n-en="Available">可用</mai-chip>
+                  <mai-chip disabled data-i18n="" data-i18n-en="Disabled">禁用</mai-chip>
                 </mai-chips>
               </div>
             </article>
@@ -111,7 +111,8 @@
         row.querySelectorAll("mai-chip").forEach(function (c) {
           c.selected = c === chip;
         });
-        out.textContent = chip.value ? chip.value : "（全部）";
+        var all = window.MoreAIKit ? MoreAIKit.configuredText(out, "（全部）") : "（全部）";
+        out.textContent = chip.value ? chip.value : all;
       });
     }
   </script>

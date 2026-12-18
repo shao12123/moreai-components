@@ -46,8 +46,7 @@
                 <mai-error-card
                   style="max-width:480px"
                   state="failed"
-                  message="网络中断，生成失败。请检查网络后重试。"
-                ></mai-error-card>
+                  message="网络中断，生成失败。请检查网络后重试。" data-i18n="" data-i18n-message-en="The network dropped and generation failed. Check the connection and try again."></mai-error-card>
               </div>
             </article>
 
@@ -59,8 +58,7 @@
                   style="max-width:360px"
                   state="reconnecting"
                   message="网络不稳定，正在尝试恢复连接…"
-                  status="第 2 / 5 次重连"
-                ></mai-error-card>
+                  status="第 2 / 5 次重连" data-i18n="" data-i18n-message-en="The network is unstable. Trying to reconnect…" data-i18n-status-en="Reconnect 2 / 5"></mai-error-card>
               </div>
             </article>
 
@@ -72,9 +70,8 @@
                   id="recovered-demo"
                   style="max-width:360px"
                   state="recovered"
-                  message="网络已恢复，从第 3 节接着写。"
-                ></mai-error-card>
-                <button type="button" class="btn btn-outline btn-sm" data-reset-recovered style="margin-top:8px;align-self:flex-start">重新演示已恢复</button>
+                  message="网络已恢复，从第 3 节接着写。" data-i18n="" data-i18n-message-en="The network is back. Continue from section 3."></mai-error-card>
+                <button type="button" class="btn btn-outline btn-sm" data-reset-recovered style="margin-top:8px;align-self:flex-start" data-i18n="" data-i18n-en="Replay the recovered state">重新演示已恢复</button>
               </div>
             </article>
 
@@ -83,9 +80,9 @@
               <p><strong>不是</strong>错误卡，也不在 <code>mai-error-card</code> 内。用户停止 / 达上限用静态 <code>.msg-notice</code> + <code>.act-primary</code>「继续生成」。</p>
               <div class="lib-stage" style="align-items:stretch">
                 <div class="msg-notice" style="max-width:480px">
-                  <p><span>已停止生成。写好的部分仍保留，可以继续。</span></p>
+                  <p><span data-i18n="" data-i18n-en="Generation stopped. What was already written is kept, and you can continue.">已停止生成。写好的部分仍保留，可以继续。</span></p>
                   <div class="msg-notice-actions">
-                    <button type="button" class="act-primary">继续生成</button>
+                    <button type="button" class="act-primary" data-i18n="" data-i18n-en="Continue generating">继续生成</button>
                   </div>
                 </div>
               </div>
@@ -152,7 +149,9 @@
       btn.addEventListener("click", function () {
         host.open = true;
         host.state = "recovered";
-        host.message = "网络已恢复，从第 3 节接着写。";
+        host.message = window.MoreAIKit
+          ? MoreAIKit.configuredAttr(host, "message", "网络已恢复，从第 3 节接着写。")
+          : "网络已恢复，从第 3 节接着写。";
       });
     })();
   </script>

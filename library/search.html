@@ -43,20 +43,20 @@
               <h3 class="text-titleMedium">清除</h3>
               <p>输入后右侧出现清除；点清除会派发 <code>clear</code> 与 <code>input</code>。</p>
               <div class="lib-stage">
-                <mai-search id="live-search" placeholder="搜索模板"></mai-search>
-                <span class="lib-note">值 <strong id="search-value">（空）</strong></span>
+                <mai-search id="live-search" placeholder="搜索模板" data-i18n="" data-i18n-placeholder-en="Search templates"></mai-search>
+                <span class="lib-note"><span data-i18n data-i18n-en="Value">值</span> <strong id="search-value" data-i18n="" data-i18n-en="(empty)">（空）</strong></span>
               </div>
             </article>
             <article class="lib-feature">
               <h3 class="text-titleMedium">无清除</h3>
               <div class="lib-stage">
-                <mai-search id="no-clear" placeholder="搜索技能"></mai-search>
+                <mai-search id="no-clear" placeholder="搜索技能" data-i18n="" data-i18n-placeholder-en="Search skills"></mai-search>
               </div>
             </article>
             <article class="lib-feature">
               <h3 class="text-titleMedium">禁用</h3>
               <div class="lib-stage">
-                <mai-search placeholder="不可用" value="示例" disabled></mai-search>
+                <mai-search placeholder="不可用" value="示例" disabled data-i18n="" data-i18n-placeholder-en="Unavailable" data-i18n-value-en="Example"></mai-search>
               </div>
             </article>
           </div>
@@ -104,7 +104,8 @@
     if (noClear) noClear.clearable = false;
     function sync() {
       if (!s || !out) return;
-      out.textContent = s.value.trim() ? s.value : "（空）";
+      var empty = window.MoreAIKit ? MoreAIKit.configuredText(out, "（空）") : "（空）";
+      out.textContent = s.value.trim() ? s.value : empty;
     }
     if (s) {
       s.addEventListener("input", sync);
