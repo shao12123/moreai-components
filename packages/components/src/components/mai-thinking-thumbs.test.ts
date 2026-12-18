@@ -317,6 +317,40 @@ describe('mai-thinking 缩略图：按图片身份配对', () => {
       'progress-expanded',
     );
   });
+
+  it('多个失败格带不同 key / name 各自渲染，data-thumb-key 唯一，缺省兼容旧调用', async () => {
+    const el = make();
+    el.phase = 'done';
+    el.open = true;
+    el.steps = [
+      {
+        status: 'done',
+        title: '生成幻灯片图片',
+        thumbs: [
+          { status: 'fail', key: 'fail-1', name: '第 2 页生成失败' },
+          { status: 'fail', key: 'fail-2' },
+          { status: 'fail' },
+        ],
+      },
+    ];
+    await el.updateComplete;
+
+    const fails = Array.from(el.querySelectorAll<HTMLElement>('.think-thumb.is-failed'));
+    expect(fails.length).toBe(3);
+    const keys = fails.map((node) => node.getAttribute('data-thumb-key'));
+    expect(keys).toEqual(['fail-1', 'fail-2', 'fail']);
+    expect(new Set(keys).size).toBe(3);
+    expect(fails.map((node) => node.getAttribute('aria-label'))).toEqual([
+      '第 2 页生成失败',
+      '图片生成失败',
+      '图片生成失败',
+    ]);
+    expect(el.steps[0].thumbs?.[0]).toEqual({
+      status: 'fail',
+      key: 'fail-1',
+      name: '第 2 页生成失败',
+    });
+  });
 });
 
 type MotionApi = { thumbsMotionMs?: number; thumbsMotionPadMs?: number };
@@ -497,5 +531,115 @@ describe('mai-thinking 缩略图：新图排队，不打断滑位', () => {
 
     vi.advanceTimersByTime(holdMs() * 2);
     expect(shownSrcs(el)).toEqual(['p1.png', 'p2.png']);
+  });
+
+  it('失败格 key 参与签名与配对：重排 / 新增 / 换 key / 删除', async () => {
+    const failKeys = (el: MaiThinking) =>
+      Array.from(el.querySelectorAll<HTMLElement>('.think-thumb.is-failed')).map((node) =>
+        node.getAttribute('data-thumb-key'),
+      );
+    const withThumbs = (thumbs: ThinkThumb[]) => [{ status: 'done' as const, title: '生成幻灯片图片', thumbs }];
+    const imgs: ThinkThumb[] = [
+      { src: 'p1.png', key: 'sha-1' },
+      { src: 'p2.png', key: 'sha-2' },
+    ];
+
+    const el = make();
+    el.phase = 'done';
+    el.open = true;
+    el.steps = withThumbs([
+      { status: 'fail', key: 'fail-a' },
+      { status: 'fail', key: 'fail-b' },
+      ...imgs,
+    ]);
+    await paint(el);
+    expect(failKeys(el)).toEqual(['fail-a', 'fail-b']);
+
+    /* 重排：两个失败格按 key 配对，各自拿到回位位移 */
+    el.steps = withThumbs([
+      { status: 'fail', key: 'fail-b' },
+      { status: 'fail', key: 'fail-a' },
+      ...imgs,
+    ]);
+    await paint(el);
+    expect(failKeys(el)).toEqual(['fail-b', 'fail-a']);
+    expect(el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="fail-a"]')?.style.transition).toContain(
+      'transform',
+    );
+    expect(el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="fail-b"]')?.style.transition).toContain(
+      'transform',
+    );
+    vi.advanceTimersByTime(holdMs());
+    await paint(el);
+
+    /* 新增：新失败格按自己的 key 淡入 */
+    el.steps = withThumbs([
+      { status: 'fail', key: 'fail-b' },
+      { status: 'fail', key: 'fail-a' },
+      { status: 'fail', key: 'fail-c' },
+      ...imgs,
+    ]);
+    await paint(el);
+    expect(failKeys(el)).toEqual(['fail-b', 'fail-a', 'fail-c']);
+    expect(el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="fail-c"]')?.style.transition).toContain(
+      'opacity',
+    );
+    vi.advanceTimersByTime(holdMs());
+    await paint(el);
+
+    /* 换 key：旧身份移除、新身份淡入，不沿用旧格子 */
+    el.steps = withThumbs([
+      { status: 'fail', key: 'fail-b' },
+      { status: 'fail', key: 'fail-a' },
+      { status: 'fail', key: 'fail-d' },
+      ...imgs,
+    ]);
+    await paint(el);
+    expect(failKeys(el)).toEqual(['fail-b', 'fail-a', 'fail-d']);
+    expect(el.querySelector('.think-thumb[data-thumb-key="fail-c"]')).toBeNull();
+    expect(el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="fail-d"]')?.style.transition).toContain(
+      'opacity',
+    );
+    vi.advanceTimersByTime(holdMs());
+    await paint(el);
+
+    /* 删除：后面的失败格滑位补空 */
+    el.steps = withThumbs([
+      { status: 'fail', key: 'fail-b' },
+      { status: 'fail', key: 'fail-d' },
+      ...imgs,
+    ]);
+    await paint(el);
+    expect(failKeys(el)).toEqual(['fail-b', 'fail-d']);
+    expect(el.querySelector('.think-thumb[data-thumb-key="fail-a"]')).toBeNull();
+    expect(el.querySelector<HTMLElement>('.think-thumb[data-thumb-key="fail-d"]')?.style.transition).toContain(
+      'transform',
+    );
+  });
+
+  it('失败格 key 变化在滑位期间排队，只改 name 立刻更新 aria-label', async () => {
+    const withThumbs = (thumbs: ThinkThumb[]) => [{ status: 'done' as const, title: '生成幻灯片图片', thumbs }];
+    const el = make();
+    el.phase = 'done';
+    el.open = true;
+    el.steps = withThumbs(images(2, true));
+    await paint(el);
+
+    /* 新增失败格触发排队窗口 */
+    el.steps = withThumbs([...images(2, true), { status: 'fail', key: 'fail-a', name: '失败 A' }]);
+    await paint(el);
+    expect(el.querySelector('.think-thumb[data-thumb-key="fail-a"]')?.getAttribute('aria-label')).toBe('失败 A');
+
+    /* 换 key 属于缩略图集合变化：排队，不立刻替换正在显示的格子 */
+    el.steps = withThumbs([...images(2, true), { status: 'fail', key: 'fail-b', name: '失败 B' }]);
+    await paint(el);
+    expect(el.querySelector('.think-thumb[data-thumb-key="fail-a"]')).not.toBeNull();
+    expect(el.querySelector('.think-thumb[data-thumb-key="fail-b"]')).toBeNull();
+
+    /* 只改 name 不进签名：即使仍在排队窗口，也立刻刷新无障碍文案 */
+    el.steps = withThumbs([...images(2, true), { status: 'fail', key: 'fail-a', name: '失败 A2' }]);
+    await paint(el);
+    expect(el.querySelector('.think-thumb[data-thumb-key="fail-a"]')?.getAttribute('aria-label')).toBe('失败 A2');
+    expect(el.querySelector('.think-thumb[data-thumb-key="fail-b"]')).toBeNull();
   });
 });

@@ -18,7 +18,16 @@ export type ThinkThumbImage = {
    */
   key?: string;
 };
-export type ThinkThumbFailed = { status: 'fail' };
+export type ThinkThumbFailed = {
+  status: 'fail';
+  /**
+   * 失败格身份：同一组 `thumbs` 内需唯一，跨渲染保持同一个值，开合 / 插删按它配对。
+   * 缺省为 `fail`；多个失败格并存时建议各自传 key，避免退化成同一配对身份。
+   */
+  key?: string;
+  /** 无障碍文案；缺省沿用内置「图片生成失败」。 */
+  name?: string;
+};
 export type ThinkThumbRunning = { status: 'run'; done?: number; total?: number; label?: string };
 
 /** 步骤内缩略图：图片、失败格、生成中格（生成中带进度）。 */
@@ -56,7 +65,10 @@ function thumbHoldMs(): number {
 
 /** 只认格子增删。生成中格的 done / total / 文案不进签名，避免秒表刷新被当成插图。 */
 function thumbToken(thumb: ThinkThumb, index: number): string {
-  if ('status' in thumb) return thumb.status === 'fail' ? 'fail' : 'run';
+  if ('status' in thumb) {
+    if (thumb.status === 'fail') return thumb.key ? `f:${thumb.key}` : 'fail';
+    return 'run';
+  }
   if (thumb.key) return `k:${thumb.key}`;
   return `p:${index}:${thumb.src}`;
 }
@@ -108,8 +120,8 @@ const FAIL_ICON = html`<svg
   />
 </svg>`;
 
-function failThumb(label: string) {
-  return html`<span class="think-thumb is-failed" role="img" aria-label=${label} data-thumb-key="fail"
+function failThumb(label: string, key?: string) {
+  return html`<span class="think-thumb is-failed" role="img" aria-label=${label} data-thumb-key=${key ?? 'fail'}
     >${FAIL_ICON}</span
   >`;
 }
@@ -144,7 +156,10 @@ function parseThumbs(value: unknown): ThinkThumb[] {
     if (!item || typeof item !== 'object') continue;
     const row = item as Record<string, unknown>;
     if (row.status === 'fail') {
-      thumbs.push({ status: 'fail' });
+      const thumb: ThinkThumbFailed = { status: 'fail' };
+      if (typeof row.name === 'string' && row.name) thumb.name = row.name;
+      if (typeof row.key === 'string' && row.key) thumb.key = row.key;
+      thumbs.push(thumb);
       continue;
     }
     if (row.status === 'run') {
@@ -196,7 +211,9 @@ function parseSteps(value: string | null): ThinkStep[] {
 }
 
 function renderThumb(thumb: ThinkThumb, failLabel: string, thumbLabel: string): TemplateResult | typeof nothing {
-  if ('status' in thumb) return thumb.status === 'fail' ? failThumb(failLabel) : nothing;
+  if ('status' in thumb) {
+    return thumb.status === 'fail' ? failThumb(thumb.name || failLabel, thumb.key) : nothing;
+  }
   return html`<span
     class="think-thumb"
     role="img"
@@ -237,9 +254,10 @@ function renderProgressThumb(
  * <mai-thinking phase="running" open clock="思考中 12秒" stage="生成大纲" steps='[...]'></mai-thinking>
  * <mai-thinking phase="done" open clock="已完成 用时1分34秒" steps='[...]'></mai-thinking>
  *
- * 步骤的 `thumbs` 由组件渲染：图片 `{src,name?,key?}`、失败格 `{status:'fail'}`、
+ * 步骤的 `thumbs` 由组件渲染：图片 `{src,name?,key?}`、失败格 `{status:'fail',key?,name?}`、
  * 生成中格 `{status:'run',done,total}`（也接受图片字符串简写）。
- * 图片的 `key` 是跨渲染的图片身份（缺省退回 DOM 顺序下标），开合与插删靠它配对。
+ * 图片与失败格的 `key` 是跨渲染身份（图片缺省退回 DOM 顺序下标，失败格缺省 `fail`），
+ * 开合与插删靠它配对；失败格的 `name` 写入 aria-label，缺省沿用内置「图片生成失败」。
  * 收起时首行合计 4 格（含生成中格），其余进展开区；行数 ≥ 2 才出现展开/收起。
  * 新缩略图按滑位时长排队：上一轮滑位或开合还没结束时不插入，等它自然播完再渲染下一批，
  * 不中途掐断动画。排队期间步骤文案停在已显示的那一批（进度数字和缩略图一致），
