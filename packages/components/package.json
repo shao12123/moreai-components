@@ -102,6 +102,14 @@
       "types": "./dist/types/components/mai-toast.d.ts",
       "default": "./dist/mai-toast.js"
     },
+    "./mai-feeds": {
+      "types": "./dist/types/components/mai-feeds.d.ts",
+      "default": "./dist/mai-feeds.js"
+    },
+    "./mai-feed-item": {
+      "types": "./dist/types/components/mai-feed-item.d.ts",
+      "default": "./dist/mai-feed-item.js"
+    },
     "./iife": "./dist/mai.iife.js",
     "./ui.css": "./dist/ui.css",
     "./package.json": "./package.json"

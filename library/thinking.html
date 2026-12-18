@@ -50,14 +50,19 @@
 
             <article class="lib-feature">
               <h3 class="text-titleMedium">进行中</h3>
-              <p><code>phase=&quot;running&quot;</code> + <code>stage</code> 扫光；当前步 <code>status=&quot;run&quot;</code>。</p>
+              <p><code>phase=&quot;running&quot;</code> + <code>stage</code> 扫光；当前步 <code>status=&quot;run&quot;</code>。这两步只有标题，用来看步骤之间的连线。</p>
               <div class="lib-stage" style="align-items:flex-start">
                 <mai-thinking
                   phase="running"
                   open
                   clock="思考中 12秒"
                   stage="生成大纲"
-                  steps='[{"status":"done","title":"读取角色工具","note":"已完成。"},{"status":"run","title":"生成大纲...","note":"整理结构与要点。"}]' data-i18n="" data-i18n-clock-en="Thinking · 12 sec" data-i18n-stage-en="Generate outline" data-i18n-steps-en='[{"status":"done","title":"Read role tools","note":"Done."},{"status":"run","title":"Generating the outline...","note":"Organize the structure and key points."}]'></mai-thinking>
+                  steps='[{"status":"done","title":"读取角色工具"},{"status":"run","title":"生成大纲..."}]'
+                  data-i18n=""
+                  data-i18n-clock-en="Thinking · 12 sec"
+                  data-i18n-stage-en="Generate outline"
+                  data-i18n-steps-en='[{"status":"done","title":"Read role tools"},{"status":"run","title":"Generating the outline..."}]'
+                ></mai-thinking>
               </div>
             </article>
 

@@ -89,7 +89,9 @@
         <h3 class="text-titleMedium">Token</h3>
         <ul class="rules-list">
           <li>唯一来源：<code>tokens/tokens.css</code></li>
-          <li>颜色 / 阴影 / 圆角 / 壳宽只写 <code>var(--…)</code></li>
+          <li>颜色 / 阴影 / 圆角 / 间距 / 壳宽只写 <code>var(--…)</code>。圆角、间距和状态见「颜色与字阶」</li>
+          <li>按钮和输入的禁用走 disabled token，浏览壳（Tab / Chip / 搜索）用 <code>--opacity-disabled</code>。不要混用，也不要 <code>pointer-events: none</code></li>
+          <li>图标优先 <code>mai-icon</code> 的 sm / md / lg（14 / 16 / 20）。顶栏 Tab 锁 20，市场 dense 锁 22，正圆按钮槽内 12.6。尺寸见「颜色与字阶」</li>
           <li>深色：<code>html.theme-dark</code> 与 <code>html.dark</code> 同一套值</li>
         </ul>
         <h3 class="text-titleMedium">落点</h3>

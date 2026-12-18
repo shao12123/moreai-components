@@ -276,7 +276,7 @@ html.theme-dark .inspire-card-cover {
   transition: opacity 0.15s ease;
 }
 
-.inspire-card:hover .inspire-card-fav,
+mai-feed-item:hover .inspire-card-fav,
 .inspire-card-fav:focus-visible,
 .inspire-card-fav.is-on,
 .inspire-card-fav[aria-pressed="true"] {

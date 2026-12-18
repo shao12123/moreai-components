@@ -10,6 +10,7 @@
         { href: "tabs.html", id: "tabs", name: "顶栏 Tab" },
         { href: "search.html", id: "search", name: "搜索壳" },
         { href: "chip.html", id: "chip", name: "Chip" },
+        { href: "feeds.html", id: "feeds", name: "资源流" },
         { href: "toast.html", id: "toast", name: "Toast" },
         { href: "icon.html", id: "icon", name: "图标" },
         { href: "avatar.html", id: "avatar", name: "头像" },

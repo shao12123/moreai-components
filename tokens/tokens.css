@@ -1322,6 +1322,9 @@ html.theme-dark,
   --space-6: 24px;
   --space-8: 32px;
 
+  /* 浏览壳禁用（Tab / Chip / 搜索）。浅色深色同一值。按钮和输入不用这一档。 */
+  --opacity-disabled: 0.45;
+
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 14px;

@@ -38,6 +38,8 @@ export default defineConfig({
         'mai-chip': 'src/components/mai-chip.ts',
         'mai-chips': 'src/components/mai-chips.ts',
         'mai-toast': 'src/components/mai-toast.ts',
+        'mai-feeds': 'src/components/mai-feeds.ts',
+        'mai-feed-item': 'src/components/mai-feed-item.ts',
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

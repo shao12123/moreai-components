@@ -247,13 +247,13 @@
         ICON_SHUFFLE +
         "换一批</button></div>" +
         (items.length
-          ? '<div class="market-featured-grid">' +
+          ? '<mai-feeds class="market-featured-grid" variant="compact" label="精选技能">' +
             items
               .map(function (item) {
                 return cardHtml(item, "skills", true);
               })
               .join("") +
-            "</div>"
+            "</mai-feeds>"
           : '<p class="market-empty">暂无精选技能</p>');
     }
 
@@ -330,52 +330,30 @@
     }
 
     function cardHtml(item, tab, featuredCard) {
-      var tags = (item.tags || [])
-        .slice(0, 3)
-        .map(function (tag) {
-          return '<mai-tag title="' + escapeHtml(tag) + '">' + escapeHtml(tag) + "</mai-tag>";
-        })
-        .join("");
-      var action =
-        tab === "experts"
-          ? '<button type="button" class="market-card-action" data-add="' +
-            escapeHtml(item.id) +
-            '" data-add-kind="experts">召唤</button>'
-          : '<button type="button" class="market-card-action market-card-action--icon" data-add="' +
-            escapeHtml(item.id) +
-            '" data-add-kind="' +
-            escapeHtml(tab) +
-            '" aria-label="' +
-            (tab === "skills" ? "安装" : "连接") +
-            " " +
-            escapeHtml(item.title) +
-            '">' +
-            ICON_PLUS +
-            "</button>";
+      var tags = (item.tags || []).slice(0, 3).join(",");
+      var actionLabel =
+        tab === "experts" ? "召唤" : (tab === "skills" ? "安装 " : "连接 ") + (item.title || "");
+      var desc = item.description || item.summary || "";
       return (
-        '<article class="market-card' +
-        (featuredCard ? " market-card--featured" : "") +
-        '" data-preview="' +
+        '<mai-feed-item id="' +
         escapeHtml(item.id) +
-        '" data-preview-kind="' +
-        escapeHtml(tab) +
-        '" tabindex="0">' +
-        '<div class="market-card-top">' +
-        iconHtml(item) +
-        '<span class="market-card-text"><strong>' +
-        escapeHtml(item.title) +
-        "</strong>" +
-        (item.alias ? '<span class="market-card-alias">' + escapeHtml(item.alias) + "</span>" : "") +
-        '<p class="market-card-desc">' +
-        escapeHtml(item.description || item.summary || "") +
-        "</p></span>" +
-        action +
-        "</div>" +
-        '<p class="market-card-summary">' +
-        escapeHtml(item.summary || item.description || "") +
-        "</p>" +
-        (tags ? '<div class="market-card-tags">' + tags + "</div>" : "") +
-        "</article>"
+        '" title="' +
+        escapeHtml(item.title || "") +
+        '" mark="' +
+        escapeHtml(item.iconText || (item.title || "").slice(0, 1)) +
+        '"' +
+        (item.iconColor ? ' mark-color="' + escapeHtml(item.iconColor) + '"' : "") +
+        (item.alias ? ' alias="' + escapeHtml(item.alias) + '"' : "") +
+        (tab === "experts" && (item.summary || item.description)
+          ? ' summary="' + escapeHtml(item.summary || item.description || "") + '"'
+          : "") +
+        (tab !== "experts" && desc ? ' description="' + escapeHtml(desc) + '"' : "") +
+        (tab === "experts" && tags ? ' tags="' + escapeHtml(tags) + '"' : "") +
+        ' action-label="' +
+        escapeHtml(actionLabel) +
+        '"' +
+        (featuredCard ? " featured" : "") +
+        "></mai-feed-item>"
       );
     }
 
@@ -387,6 +365,7 @@
       }
       if (!grid) return;
       grid.hidden = items.length === 0;
+      grid.variant = state.tab === "experts" ? "identity" : "compact";
       grid.innerHTML = items
         .map(function (item) {
           return cardHtml(item, state.tab, false);
@@ -630,12 +609,16 @@
       }
     });
 
-    root.addEventListener("keydown", function (e) {
-      var card = e.target.closest(".market-card[data-preview]");
-      if (card && root.contains(card) && (e.key === "Enter" || e.key === " ")) {
-        e.preventDefault();
-        openPreview(card.getAttribute("data-preview"), card.getAttribute("data-preview-kind"));
-      }
+    root.addEventListener("activate", function (e) {
+      var item = e.target && e.target.closest ? e.target.closest("mai-feed-item") : null;
+      if (!item || !root.contains(item)) return;
+      openPreview(item.id, state.tab);
+    });
+
+    root.addEventListener("action", function (e) {
+      var item = e.target && e.target.closest ? e.target.closest("mai-feed-item") : null;
+      if (!item || !root.contains(item)) return;
+      addToast(state.tab);
     });
 
     if (search) {

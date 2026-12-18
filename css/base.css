@@ -41,6 +41,30 @@ img {
   outline-offset: 2px;
 }
 
+.text-displayLarge {
+  font-size: var(--text-display-large-size);
+  line-height: var(--text-display-large-line);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-displayMedium {
+  font-size: var(--text-display-medium-size);
+  line-height: var(--text-display-medium-line);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-headlineLarge {
+  font-size: var(--text-headline-large-size);
+  line-height: var(--text-headline-large-line);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-headlineMedium {
+  font-size: var(--text-headline-medium-size);
+  line-height: var(--text-headline-medium-line);
+  font-weight: var(--font-weight-semibold);
+}
+
 .text-headlineSmall {
   font-size: var(--text-headline-small-size);
   line-height: var(--text-headline-small-line);
@@ -80,10 +104,31 @@ img {
   line-height: var(--text-body-small-line);
 }
 
+.text-markMedium {
+  font-size: var(--text-mark-medium-size);
+  line-height: var(--text-mark-medium-line);
+  font-weight: var(--font-weight-semibold);
+}
+
 .text-markSmall {
   font-size: var(--text-mark-small-size);
   line-height: var(--text-mark-small-line);
   font-weight: var(--font-weight-semibold);
+}
+
+.text-linkLarge {
+  font-size: var(--text-link-large-size);
+  line-height: var(--text-link-large-line);
+}
+
+.text-linkMedium {
+  font-size: var(--text-link-medium-size);
+  line-height: var(--text-link-medium-line);
+}
+
+.text-linkSmall {
+  font-size: var(--text-link-small-size);
+  line-height: var(--text-link-small-line);
 }
 
 .muted {

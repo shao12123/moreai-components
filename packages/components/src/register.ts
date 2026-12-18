@@ -32,6 +32,8 @@ import './components/mai-tabs';
 import './components/mai-search';
 import './components/mai-chips';
 import './components/mai-toast';
+import './components/mai-feeds';
+import './components/mai-feed-item';
 
 export { MaiButton, type ButtonSize, type ButtonType, type ButtonVariant } from './components/mai-button';
 export { MaiTag, type TagVariant } from './components/mai-tag';
@@ -68,6 +70,8 @@ export { MaiSearch } from './components/mai-search';
 export { MaiChip } from './components/mai-chip';
 export { MaiChips } from './components/mai-chips';
 export { MaiToast } from './components/mai-toast';
+export { MaiFeeds } from './components/mai-feeds';
+export { MaiFeedItem } from './components/mai-feed-item';
 export { ICON_CATALOG, type IconCatalogItem } from './icons/catalog';
 export { ICON_COUNT, ICON_GLYPHS, ICON_PROJECT_ID } from './icons/glyphs';
 export {

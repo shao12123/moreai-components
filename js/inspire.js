@@ -189,39 +189,24 @@
           .map(function (t) {
             var fav = isFav(t.id);
             return (
-              '<div class="inspire-card" data-id="' +
-              t.id +
-              '">' +
-              '<div class="inspire-card-cover" data-open="' +
-              t.id +
-              '" data-flip="' +
-              t.id +
-              '" data-slide="0" role="button" tabindex="0" aria-label="预览 ' +
+              '<mai-feed-item id="' +
+              escapeHtml(t.id) +
+              '" title="' +
               escapeHtml(t.name) +
+              '" cover="' +
+              escapeHtml(t.cover) +
               '">' +
-              '<img src="' +
-              t.cover +
-              '" alt="">' +
-              '<button type="button" class="inspire-card-fav' +
+              '<button slot="fav" type="button" class="inspire-card-fav' +
               (fav ? " is-on" : "") +
               '" data-fav="' +
-              t.id +
+              escapeHtml(t.id) +
               '" aria-pressed="' +
-              fav +
+              (fav ? "true" : "false") +
               '" aria-label="' +
               (fav ? "已收藏" : "收藏") +
               '">' +
               (fav ? ICON_STAR_FILL : ICON_STAR) +
-              "</button>" +
-              "</div>" +
-              '<button type="button" class="inspire-card-title" data-open="' +
-              t.id +
-              '" title="' +
-              escapeHtml(t.name) +
-              '">' +
-              escapeHtml(t.name) +
-              "</button>" +
-              "</div>"
+              "</button></mai-feed-item>"
             );
           })
           .join("");
@@ -362,11 +347,6 @@
         toggleFav(fav.getAttribute("data-fav"));
         return;
       }
-      var open = e.target.closest("[data-open]");
-      if (open && root.contains(open) && !e.target.closest("[data-fav]")) {
-        openPreview(open.getAttribute("data-open"));
-        return;
-      }
       var browse = e.target.closest("[data-inspire-browse]");
       if (browse) {
         state.favoritesOnly = false;
@@ -407,12 +387,10 @@
       }
     });
 
-    root.addEventListener("keydown", function (e) {
-      var cover = e.target.closest(".inspire-card-cover[data-open]");
-      if (cover && root.contains(cover) && (e.key === "Enter" || e.key === " ")) {
-        e.preventDefault();
-        openPreview(cover.getAttribute("data-open"));
-      }
+    root.addEventListener("activate", function (e) {
+      var item = e.target && e.target.closest ? e.target.closest("mai-feed-item") : null;
+      if (!item || !root.contains(item)) return;
+      openPreview(item.id);
     });
 
     if (search) {

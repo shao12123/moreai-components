@@ -23,7 +23,7 @@
   </header>
   <main class="catalog">
     <h1 class="text-headlineSmall">颜色与字阶</h1>
-    <p class="catalog-lead">色值、字阶、投影和壳宽只定义在 tokens/tokens.css。色块数字是浏览器算出来的，不要抄回页面。</p>
+    <p class="catalog-lead">色值、字阶、圆角、间距、投影和壳宽只定义在 tokens/tokens.css。色块数字是浏览器算出来的，不要抄回页面。</p>
 
     <section class="specimen">
       <h2 class="text-titleLarge">浅色</h2>
@@ -39,15 +39,118 @@
 
     <section class="specimen">
       <h2 class="text-titleLarge">字阶</h2>
-      <p class="catalog-lead">字阶以 Figma 为准（高于 Electron）。Inter + 平方简；标题 EN Semi Bold / CN Medium；正文 Regular；同档中文比英文小 2px。</p>
+      <p class="catalog-lead">字阶以 Figma 为准（高于 Electron）。Inter + 平方简；Display / Headline / Title 用 Semi Bold；正文和链接 Regular；Mark 用 Semi Bold。同档中文比英文小 2px。链接字号与同档正文相同，颜色另走品牌色。</p>
       <div class="card card-pad">
-        <div class="type-row"><span class="text-headlineSmall">Headline Small · 小号标题</span><small>EN 24/32 · CN 22/32</small></div>
-        <div class="type-row"><span class="text-titleLarge">Title Large · 标题大号</span><small>EN 20/28 · CN 18/28</small></div>
-        <div class="type-row"><span class="text-titleMedium">Title Medium · 标题中号</span><small>EN 16/24 · CN 14/24</small></div>
-        <div class="type-row"><span class="text-bodyLarge">Body Large · 正文大号</span><small>EN 16/24 · CN 14/24</small></div>
-        <div class="type-row"><span class="text-bodyMedium">Body Medium · 正文中号</span><small>EN 14/22 · CN 12/22</small></div>
-        <div class="type-row"><span class="text-bodySmall">Body Small · 正文小号</span><small>EN 12/20 · CN 10/20</small></div>
-        <div class="type-row"><span class="text-markSmall">Mark Small · 标记小号</span><small>EN 12/20 · CN 10/20</small></div>
+        <div class="type-row"><span class="text-displayLarge">Display Large</span><small>EN 64/76 · CN 62/76</small></div>
+        <div class="type-row"><span class="text-displayMedium">Display Medium</span><small>EN 48/56 · CN 46/56</small></div>
+        <div class="type-row"><span class="text-headlineLarge">Headline Large</span><small>EN 36/44 · CN 34/44</small></div>
+        <div class="type-row"><span class="text-headlineMedium">Headline Medium</span><small>EN 28/36 · CN 26/36</small></div>
+        <div class="type-row"><span class="text-headlineSmall">Headline Small</span><small>EN 24/32 · CN 22/32</small></div>
+        <div class="type-row"><span class="text-titleLarge">Title Large</span><small>EN 20/28 · CN 18/28</small></div>
+        <div class="type-row"><span class="text-titleMedium">Title Medium</span><small>EN 16/24 · CN 14/24</small></div>
+        <div class="type-row"><span class="text-titleSmall">Title Small</span><small>EN 14/22 · CN 12/22</small></div>
+        <div class="type-row"><span class="text-bodyLarge">Body Large</span><small>EN 16/24 · CN 14/24</small></div>
+        <div class="type-row"><span class="text-bodyMedium">Body Medium</span><small>EN 14/22 · CN 12/22</small></div>
+        <div class="type-row"><span class="text-bodySmall">Body Small</span><small>EN 12/20 · CN 10/20</small></div>
+        <div class="type-row"><span class="text-markMedium">Mark Medium</span><small>EN 14/22 · CN 12/22</small></div>
+        <div class="type-row"><span class="text-markSmall">Mark Small</span><small>EN 12/20 · CN 10/20</small></div>
+        <div class="type-row"><span class="text-linkLarge">Link Large</span><small>EN 16/24 · CN 14/24 · 同 Body Large</small></div>
+        <div class="type-row"><span class="text-linkMedium">Link Medium</span><small>EN 14/22 · CN 12/22 · 同 Body Medium</small></div>
+        <div class="type-row"><span class="text-linkSmall">Link Small</span><small>EN 12/20 · CN 10/20 · 同 Body Small</small></div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">形状</h2>
+      <p class="catalog-lead">圆角按零件取档，不要再写死像素。大号按钮浅色角目前是 10px，还没进 token，新代码不要沿用这个数。</p>
+      <div class="radius-grid">
+        <div class="radius-item">
+          <i style="border-radius: var(--radius-sm)"></i>
+          <div>
+            <strong>小圆角</strong>
+            <span>--radius-sm · 6px · 小号按钮</span>
+          </div>
+        </div>
+        <div class="radius-item">
+          <i style="border-radius: var(--radius-md)"></i>
+          <div>
+            <strong>默认圆角</strong>
+            <span>--radius-md · 8px · 按钮、输入、搜索、Chip、对话框、Toast</span>
+          </div>
+        </div>
+        <div class="radius-item">
+          <i style="border-radius: var(--radius-lg)"></i>
+          <div>
+            <strong>中圆角</strong>
+            <span>--radius-lg · 14px · 对话里的执行块</span>
+          </div>
+        </div>
+        <div class="radius-item">
+          <i style="border-radius: var(--radius-xl)"></i>
+          <div>
+            <strong>大圆角</strong>
+            <span>--radius-xl · 16px · 卡片、设置区块</span>
+          </div>
+        </div>
+        <div class="radius-item">
+          <i style="border-radius: var(--radius-composer)"></i>
+          <div>
+            <strong>输入壳</strong>
+            <span>--radius-composer · 20px · 对话输入区</span>
+          </div>
+        </div>
+        <div class="radius-item">
+          <i style="border-radius: var(--radius-pill)"></i>
+          <div>
+            <strong>胶囊</strong>
+            <span>--radius-pill · 全圆 · 标签、头像。正圆按钮仍写了 999px，新代码改用这一档</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">间距</h2>
+      <p class="catalog-lead">4px 一档，用来做内边距和空隙。缺 28px 这一档，不要自造 --space-7。</p>
+      <div class="card card-pad">
+        <div class="type-row"><span>紧</span><small>--space-1 · 4px · 图标和短字之间</small></div>
+        <div class="type-row"><span>控件内</span><small>--space-2 · 8px · 按钮内图标与文字、小号内边距</small></div>
+        <div class="type-row"><span>相关块</span><small>--space-3 · 12px · 同一组里的相邻块</small></div>
+        <div class="type-row"><span>卡片内</span><small>--space-4 · 16px · 卡片、对话框内边距，默认按钮左右</small></div>
+        <div class="type-row"><span>组与组</span><small>--space-5 · 20px · 标本区里两组内容</small></div>
+        <div class="type-row"><span>区块</span><small>--space-6 · 24px · 大号按钮左右、页面区块</small></div>
+        <div class="type-row"><span>大空档</span><small>--space-8 · 32px · 章节间距；也是默认头像盒</small></div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">状态</h2>
+      <p class="catalog-lead">悬停、按下、焦点、禁用按控件种类走，不要各写一套，也不要把按钮改成半透明。</p>
+      <div class="state-demo">
+        <button type="button" class="btn btn-primary">主按钮</button>
+        <button type="button" class="btn btn-primary" disabled>禁用</button>
+        <button type="button" class="btn btn-outline">线框</button>
+        <input class="field" value="输入" aria-label="输入示例">
+      </div>
+      <div class="card card-pad">
+        <div class="type-row"><span>悬停</span><small>按钮换对应的 <code>--btn-*-hover</code>。Tab 只把字色改成主文字。Chip 底用 <code>--bg-color-secondarycontainer</code></small></div>
+        <div class="type-row"><span>按下</span><small>按钮换 <code>--btn-*-active</code>。Tab 和 Chip 按下底用 <code>--bg-color-secondarycontainer-active</code>。搜索是输入框，按下不另做，焦点描边就是激活态</small></div>
+        <div class="type-row"><span>焦点</span><small>按钮用 <code>:focus-visible</code> 的 <code>--ring</code>，外偏 2px。输入和搜索去掉这圈，描边改 <code>--brand-color</code></small></div>
+        <div class="type-row"><span>禁用 · 按钮和输入</span><small>按钮用 <code>--btn-*-disabled-*</code> 或占位字色。输入用 <code>--field-disabled-bg</code> 加占位字色。光标 <code>not-allowed</code>，不用半透明，也不要 <code>pointer-events: none</code></small></div>
+        <div class="type-row"><span>禁用 · 浏览壳</span><small>Tab、Chip、搜索用 <code>--opacity-disabled</code>（0.45，浅色深色相同）加 <code>not-allowed</code></small></div>
+      </div>
+    </section>
+
+    <section class="specimen">
+      <h2 class="text-titleLarge">图标</h2>
+      <p class="catalog-lead"><code>mai-icon</code> 的三档跟字阶走，用英文标题字号，不跟中文减 2px。槽位里另有写死的尺寸，新代码不要再加一档。</p>
+      <div class="card card-pad">
+        <div class="type-row"><span>sm</span><small><code>size="sm"</code> · <code>--text-title-small-size</code> · 14px · 对话框关闭、思考步骤、文件卡动作被锁成同样的 14px</small></div>
+        <div class="type-row"><span>md</span><small>默认 · <code>--text-title-medium-size</code> · 16px · 按钮里的线稿图标、对话加号</small></div>
+        <div class="type-row"><span>lg</span><small><code>size="lg"</code> · <code>--text-title-large-size</code> · 20px · 与顶栏 Tab 图标同尺寸</small></div>
+        <div class="type-row"><span>顶栏 Tab</span><small>锁 20px，盖过子级 <code>mai-icon</code> 的 size。市场 <code>dense</code> 锁 22px</small></div>
+        <div class="type-row"><span>搜索</span><small>搜索图标 14px</small></div>
+        <div class="type-row"><span>写死、未进档</span><small>正圆按钮槽内 12.6px。错误卡关闭、对话积分和建议图标 12px</small></div>
       </div>
     </section>
 
