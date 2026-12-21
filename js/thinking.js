@@ -395,10 +395,7 @@
   var AURORA_ORBIT_R = Math.sqrt(0.5 / Math.PI);
   var AURORA_ORBIT_T = 10;
   var auroraState = {
-    root: null,
-    cv: null,
-    cx: null,
-    gr: null,
+    targets: [],
     probe: null,
     bg: [243, 247, 255],
     col: [
@@ -464,19 +461,18 @@
     return auroraParseColor(getComputedStyle(probe).color, fallback);
   }
 
-  function auroraLoadPalette() {
-    var root = auroraState.root;
-    if (!root) return;
-    auroraState.bg = auroraReadVar(root, "--aurora-bg", [243, 247, 255]);
-    auroraState.col = ["--aurora-c1", "--aurora-c2", "--aurora-c3", "--aurora-c4", "--aurora-c5"].map(function (name, i) {
-      return auroraReadVar(root, name, auroraState.col[i] || [10, 89, 247]);
+  function auroraLoadPalette(target) {
+    var root = target.root;
+    target.bg = auroraReadVar(root, "--aurora-bg", [243, 247, 255]);
+    target.col = ["--aurora-c1", "--aurora-c2", "--aurora-c3", "--aurora-c4", "--aurora-c5"].map(function (name, i) {
+      return auroraReadVar(root, name, (target.col && target.col[i]) || [10, 89, 247]);
     });
     var peakRaw = getComputedStyle(root).getPropertyValue("--aurora-peak").trim();
     var peak = Number(peakRaw);
     var dark =
       document.documentElement.classList.contains("theme-dark") ||
       document.documentElement.classList.contains("dark");
-    auroraState.peak = Number.isFinite(peak) ? peak : dark ? 0.85 : 0.4;
+    target.peak = Number.isFinite(peak) ? peak : dark ? 0.85 : 0.4;
   }
 
   function auroraEnsureGrain() {
@@ -484,6 +480,7 @@
     var n = document.createElement("canvas");
     n.width = n.height = 96;
     var c = n.getContext("2d");
+    if (!c) return "";
     var d = c.createImageData(96, 96);
     for (var i = 0; i < d.data.length; i += 4) {
       var v = Math.random() * 255;
@@ -495,16 +492,16 @@
     return auroraState.grain;
   }
 
-  function auroraDraw() {
-    var cx = auroraState.cx;
+  function auroraDraw(target) {
+    var cx = target.cx;
     if (!cx) return;
     var S = 72;
-    var bg = auroraState.bg;
-    var col = auroraState.col;
+    var bg = target.bg;
+    var col = target.col;
     var blobs = auroraState.blobs;
     var follow = auroraState.follow;
     var t = auroraState.t;
-    var peak = auroraState.peak;
+    var peak = target.peak;
     var ptr = auroraOrbitAt(t);
     var dark =
       document.documentElement.classList.contains("theme-dark") ||
@@ -533,8 +530,7 @@
 
   function auroraFrame(now) {
     auroraState.raf = 0;
-    var root = auroraState.root;
-    if (!root || !root.isConnected || !auroraState.vis) return;
+    if (!auroraState.targets.length || !auroraState.vis) return;
     var dt = Math.min(0.05, Math.max(0, (now - auroraState.last) / 1000));
     auroraState.last = now;
     auroraState.t += dt;
@@ -542,16 +538,19 @@
     var k = 1 - Math.pow(0.15, dt);
     auroraState.follow.x += (aim.x - auroraState.follow.x) * k;
     auroraState.follow.y += (aim.y - auroraState.follow.y) * k;
-    auroraDraw();
+    auroraState.targets.forEach(function (target) {
+      if (!target.root.isConnected || getComputedStyle(target.root).display === "none") return;
+      auroraDraw(target);
+    });
     auroraState.raf = requestAnimationFrame(auroraFrame);
   }
 
   function auroraRun() {
     if (auroraState.reduced) {
-      auroraDraw();
+      auroraState.targets.forEach(auroraDraw);
       return;
     }
-    if (!auroraState.raf && auroraState.vis && auroraState.root) {
+    if (!auroraState.raf && auroraState.vis && auroraState.targets.length) {
       auroraState.last = performance.now();
       auroraState.raf = requestAnimationFrame(auroraFrame);
     }
@@ -559,58 +558,61 @@
 
   function mountThinkAurora() {
     var candidates = document.querySelectorAll(".think-thumb.is-progress[data-aurora]");
-    var root = null;
-    for (var i = 0; i < candidates.length; i++) {
-      if (getComputedStyle(candidates[i]).display !== "none") {
-        root = candidates[i];
-        break;
-      }
-    }
-    if (!root) {
-      auroraState.root = null;
-      auroraState.cv = null;
-      auroraState.cx = null;
-      if (auroraState.raf) {
-        cancelAnimationFrame(auroraState.raf);
-        auroraState.raf = 0;
-      }
-      return;
-    }
-    var cv = root.querySelector("canvas");
-    var gr = root.querySelector(".think-aurora-gr");
-    if (!cv || !gr) return;
-    auroraState.root = root;
-    auroraState.cv = cv;
-    auroraState.cx = cv.getContext("2d");
-    auroraState.gr = gr;
+    var targets = [];
     if (!auroraState.probe) {
       var probe = document.createElement("div");
       probe.style.cssText =
         "position:absolute;left:-9999px;top:0;width:1px;height:1px;pointer-events:none;";
       auroraState.probe = probe;
     }
-    if (auroraState.probe.parentElement !== root) root.appendChild(auroraState.probe);
-    gr.style.backgroundImage = "url(" + auroraEnsureGrain() + ")";
+    var grain = auroraEnsureGrain();
+    for (var i = 0; i < candidates.length; i++) {
+      var root = candidates[i];
+      if (getComputedStyle(root).display === "none") continue;
+      var cv = root.querySelector("canvas");
+      var gr = root.querySelector(".think-aurora-gr");
+      var cx = cv && cv.getContext("2d");
+      if (!cx || !gr) continue;
+      var target = { root: root, cx: cx };
+      if (auroraState.probe.parentElement !== root) root.appendChild(auroraState.probe);
+      gr.style.backgroundImage = "url(" + grain + ")";
+      auroraLoadPalette(target);
+      targets.push(target);
+    }
+    auroraState.targets = targets;
+    if (!targets.length) {
+      if (auroraState.raf) {
+        cancelAnimationFrame(auroraState.raf);
+        auroraState.raf = 0;
+      }
+      return;
+    }
     auroraState.vis = true;
-    auroraLoadPalette();
     if (!auroraState.themeBound) {
       auroraState.themeBound = true;
       var mo = new MutationObserver(function () {
-        if (!auroraState.root) return;
-        auroraLoadPalette();
-        auroraDraw();
+        auroraState.targets.forEach(function (target) {
+          if (!target.root.isConnected) return;
+          if (auroraState.probe.parentElement !== target.root) target.root.appendChild(auroraState.probe);
+          auroraLoadPalette(target);
+          auroraDraw(target);
+        });
       });
       mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     }
     if ("IntersectionObserver" in window) {
       if (auroraState.io) auroraState.io.disconnect();
       auroraState.io = new IntersectionObserver(function (entries) {
-        auroraState.vis = entries[0].isIntersecting;
+        auroraState.vis = entries.some(function (entry) {
+          return entry.isIntersecting;
+        });
         auroraRun();
       });
-      auroraState.io.observe(root);
+      targets.forEach(function (target) {
+        auroraState.io.observe(target.root);
+      });
     }
-    auroraDraw();
+    targets.forEach(auroraDraw);
     auroraRun();
   }
 
