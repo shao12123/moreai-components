@@ -133,7 +133,7 @@
   width: 100%;
 }
 
-/* 图标底缘 4+14=18。线穿过步骤间距，接到下一条图标顶；下一条图标底色盖住重叠。 */
+/* 图标底缘 4+14=18。线从本条图标底缘画到下一条图标顶，只占步骤之间的空隙，不进入图标。 */
 .think-step:not(:last-child)::before {
   content: "";
   position: absolute;
@@ -152,7 +152,6 @@
   height: 14px;
   margin-top: 4px;
   flex: none;
-  background: var(--bg-color-container);
 }
 
 .think-step-layer {
@@ -730,7 +729,7 @@ html.theme-dark .think.paper-think .think-done-head .think-chev-box mai-icon {
 
 html.dark .think-step:not(:last-child)::before,
 html.theme-dark .think-step:not(:last-child)::before {
-  background: var(--component-border);
+  background: var(--color-gray-10);
 }
 
 html.dark .think-step-n,
