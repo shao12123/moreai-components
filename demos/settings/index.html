@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>系统设置 · MoreAI</title>
+    <link rel="stylesheet" href="../../tokens/tokens.css" />
+    <link rel="stylesheet" href="../../css/base.css" />
+    <link rel="stylesheet" href="../../css/shell.css" />
+    <link rel="stylesheet" href="../../packages/components/dist/ui.css" />
+    <link rel="stylesheet" href="page.css" />
+  </head>
+  <body>
+    <mai-app-shell>
+      <mai-toolbar state="expanded"></mai-toolbar>
+      <main class="main" id="root">
+        <div class="flex h-full flex-col">
+          <div class="flex items-center gap-3 border-b px-6 py-4">
+            <button id="mobile" aria-label="展开导航">☰</button>
+            <h1 class="text-foreground text-lg font-semibold">系统设置</h1>
+          </div>
+          <div id="layout" class="flex min-h-0 flex-1">
+            <nav class="w-48 shrink-0 overflow-y-auto border-r py-3">
+              <button data-tab="account" data-icon="user">账户信息</button>
+              <button data-tab="personalization">
+                <svg
+                  class="shrink-0"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  data-node-id="15513:1929"
+                >
+                  <path
+                    d="M11.5 5C11.5 3.89543 10.6046 3 9.5 3C8.39543 3 7.5 3.89543 7.5 5V6C7.5 6.55228 7.05228 7 6.5 7H3V11H4C6.20913 11 8 12.7909 8 15C8 17.2091 6.20913 19 4 19H3V21H16V18C16 17.4477 16.4477 17 17 17H19C20.1046 17 21 16.1046 21 15C21 13.8954 20.1046 13 19 13H17C16.4477 13 16 12.5523 16 12V7H12.5C11.9477 7 11.5 6.55228 11.5 6V5ZM17 5C17.5523 5 18 5.44772 18 6V11H19C21.2091 11 23 12.7909 23 15C23 17.2091 21.2091 19 19 19H18V22C18 22.5523 17.5523 23 17 23H2C1.44772 23 1 22.5523 1 22V18C1 17.4477 1.44772 17 2 17H4C5.10457 17 6 16.1046 6 15C6 13.8954 5.10457 13 4 13H2C1.44772 13 1 12.5523 1 12V6C1 5.44772 1.44772 5 2 5H5.5C5.5 2.79086 7.29087 1 9.5 1C11.7091 1 13.5 2.79086 13.5 5H17Z"
+                  /></svg
+                >个性化
+              </button>
+              <button data-tab="modelProvider" data-icon="box">模型提供商</button>
+            </nav>
+            <div id="account" class="flex-1 overflow-y-auto p-6">
+              <div class="mx-auto max-w-2xl space-y-2">
+                <h2 class="text-foreground text-lg font-semibold">账户管理</h2>
+                <div
+                  id="card"
+                  data-slot="card"
+                  class="bg-card text-card-foreground rounded-xl border p-6 shadow-sm"
+                >
+                  <div id="top" class="flex items-center justify-between">
+                    <div class="flex items-center gap-4 min-w-0">
+                      <button
+                        id="avatar"
+                        class="group relative cursor-pointer rounded-full shrink-0"
+                        aria-label="更换头像"
+                      >
+                        <img class="h-12 w-12 rounded-full object-cover" src="avatar.svg" alt="头像" /><span
+                          data-icon="camera"
+                          class="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 transition-opacity group-hover:opacity-100 text-white"
+                        ></span>
+                      </button>
+                      <input
+                        type="file"
+                        id="photo"
+                        accept="image/jpeg,image/png,image/gif,image/webp"
+                        hidden
+                      />
+                      <button
+                        id="edit"
+                        aria-label="修改用户名"
+                        class="group flex min-w-0 items-center gap-1.5 rounded-md text-left"
+                      >
+                        <span class="text-foreground truncate text-base font-medium" id="nickname"
+                          >Tourists</span
+                        ><span
+                          class="text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
+                          data-icon="edit"
+                        ></span>
+                      </button>
+                      <form hidden id="editor" class="flex min-w-0 items-center gap-1.5">
+                        <input
+                          aria-label="修改用户名"
+                          maxlength="50"
+                          required
+                          class="flex-1 font-medium"
+                        /><button
+                          type="button"
+                          id="cancel"
+                          class="text-muted-foreground p-1"
+                          data-icon="close"
+                          aria-label="取消修改"
+                        ></button
+                        ><button class="text-success p-1" data-icon="ok" aria-label="保存用户名"></button>
+                      </form>
+                    </div>
+                    <button class="btn btn-outline" id="logout">退出登录</button>
+                  </div>
+                  <div class="border-border my-5 border-t"></div>
+                  <div class="flex items-center justify-between py-2">
+                    <span class="text-foreground text-sm font-medium">邮箱</span
+                    ><span class="text-muted-foreground text-sm">t******s@example.com</span>
+                  </div>
+                  <div class="border-border my-3 border-t"></div>
+                  <div class="flex items-center justify-between py-2">
+                    <span class="text-foreground text-sm font-medium">手机号</span
+                    ><span class="text-muted-foreground text-sm">138****0628</span>
+                  </div>
+                  <div class="border-border my-3 border-t"></div>
+                  <div class="flex items-center justify-between py-2">
+                    <span class="text-foreground text-sm font-medium">账号 ID</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-muted-foreground font-mono text-sm" id="uid">1008627315</span
+                      ><button
+                        id="copy"
+                        data-icon="copy"
+                        class="text-muted-foreground hover:text-foreground"
+                        aria-label="复制账号 ID"
+                      ></button>
+                    </div>
+                  </div>
+                  <div class="border-border my-3 border-t"></div>
+                  <div class="py-2">
+                    <span class="text-foreground text-sm font-medium">累计 Token</span>
+                    <div class="mt-2">
+                      <div class="border-border bg-muted/30 overflow-hidden rounded-lg border text-sm">
+                        <div class="px-3 py-2.5">
+                          <div class="flex items-center justify-between gap-4 font-medium">
+                            <span>输入用量</span><span class="tabular-nums">986,240</span>
+                          </div>
+                          <div
+                            class="border-border text-muted-foreground mt-1.5 space-y-1 border-l pl-3 text-xs"
+                          >
+                            <div class="flex items-center justify-between gap-4">
+                              <span>输入</span><span class="tabular-nums">904,120</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                              <span>输入缓存</span><span class="tabular-nums">82,120</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="border-border border-t"></div>
+                        <div class="px-3 py-2.5">
+                          <div class="flex items-center justify-between gap-4 font-medium">
+                            <span>输出用量</span><span class="tabular-nums">298,320</span>
+                          </div>
+                          <div
+                            class="border-border text-muted-foreground mt-1.5 space-y-1 border-l pl-3 text-xs"
+                          >
+                            <div class="flex items-center justify-between gap-4">
+                              <span>输出</span><span class="tabular-nums">257,600</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                              <span>输出推理</span><span class="tabular-nums">40,720</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="border-border bg-background space-y-2 border-t px-3 py-2.5">
+                          <div class="flex items-center justify-between gap-4 font-medium">
+                            <span>合计</span><span class="tabular-nums">1,284,560</span>
+                          </div>
+                          <div class="flex items-center justify-between gap-4">
+                            <span>累计费用</span><span class="tabular-nums">$5.12</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-muted-foreground mt-2 text-xs leading-relaxed">
+                    按归到当前账号的模型调用累计，打开本页时更新。
+                  </p>
+                  <div class="border-border my-3 border-t"></div>
+                  <div class="flex items-center justify-between gap-4 py-2">
+                    <div class="min-w-0">
+                      <span class="text-foreground text-sm font-medium">退出组织</span>
+                      <p class="text-muted-foreground mt-0.5 text-xs leading-relaxed">
+                        退出后将无法访问当前组织内的项目与数据，可之后重新创建或加入其它组织。
+                      </p>
+                    </div>
+                    <button class="btn btn-danger-outline" id="leave">退出组织</button>
+                  </div>
+                  <div class="border-border my-3 border-t"></div>
+                  <div class="flex items-center justify-between py-2">
+                    <span class="text-foreground text-sm font-medium">注销账户</span
+                    ><button class="btn btn-danger-outline" id="remove">注销</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="personalization" class="prefKit settings flex-1 overflow-y-auto p-6" hidden>
+              <div class="mx-auto max-w-2xl">
+                <h2 class="text-titleLarge settings-head">个性化</h2>
+                <p>选择 MoreAI 可以记住哪些内容，以及如何在后续任务中使用它们。</p>
+                <div id="prefError" role="alert" hidden>
+                  无法读取或保存设置，已暂停使用记忆。<button class="btn btn-link" id="retry">重试</button>
+                </div>
+                <div id="prefBody">
+                  <section aria-labelledby="memoryHeading">
+                    <div class="pr setting-row">
+                      <div>
+                        <h3 class="text-titleMedium" id="memoryHeading">启用个性化</h3>
+                        <p id="summary"></p>
+                      </div>
+                      <button
+                        class="sw"
+                        role="switch"
+                        aria-label="个性化"
+                        id="master"
+                        aria-describedby="summary"
+                      ></button>
+                    </div>
+                    <p>当次要求始终优先。新任务立即应用设置，进行中的任务从下一步生效。</p>
+                  </section>
+                  <section aria-labelledby="manageHeading">
+                    <div class="pr setting-row">
+                      <div>
+                        <h3 class="text-titleMedium" id="manageHeading">记忆管理</h3>
+                        <p>查看和管理 MoreAI 记住的个人偏好与项目规范。</p>
+                      </div>
+                      <button class="btn btn-outline" id="manage">管理</button>
+                    </div>
+
+                    <div class="sourceBlock">
+                      <h3 class="text-titleMedium" id="sourceHeading">记忆来源</h3>
+                      <p id="sourceDescription">
+                        <span id="sourceOff">个性化已关闭，以下来源暂不生效。开启后将沿用之前的选择。</span
+                        ><span id="sourceOn" hidden
+                          >选择允许 MoreAI 整理记忆的来源。上传或授权引用的文件仅用于当次任务。</span
+                        >
+                      </p>
+                      <div
+                        class="sourceOptions"
+                        role="group"
+                        aria-labelledby="sourceHeading"
+                        aria-describedby="sourceDescription"
+                      >
+                        <div class="pr setting-row">
+                          <label for="source-chat" class="sourceName">AI 对话</label
+                          ><button
+                            id="source-chat"
+                            class="sw"
+                            role="switch"
+                            aria-label="AI 对话"
+                            data-src="AI 对话"
+                          ></button>
+                        </div>
+                        <div class="pr setting-row">
+                          <label for="source-task" class="sourceName">任务</label
+                          ><button
+                            id="source-task"
+                            class="sw"
+                            role="switch"
+                            aria-label="任务"
+                            data-src="任务"
+                          ></button>
+                        </div>
+                        <div class="pr setting-row">
+                          <label for="source-calendar" class="sourceName">日历</label
+                          ><button
+                            id="source-calendar"
+                            class="sw"
+                            role="switch"
+                            aria-label="日历"
+                            data-src="日历"
+                          ></button>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                  <section aria-labelledby="profileHeading">
+                    <h3 class="text-titleMedium flex items-center gap-2" id="profileHeading">
+                      行业与岗位<mai-tag variant="neutral">选填</mai-tag>
+                    </h3>
+                    <p>
+                      帮助 MoreAI 选择术语、案例和页序。未填写时按通用方式处理。<span id="profileHint"
+                        >开启个性化后可新增偏好。</span
+                      >
+                    </p>
+                    <label class="pr setting-row"
+                      >行业<select id="industry" class="profile-select" aria-label="行业">
+                        <button type="button">
+                          <selectedcontent></selectedcontent
+                          ><svg
+                            aria-hidden="true"
+                            class="text-icon-tertiary size-4"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                          >
+                            <path d="m6 9 6 6 6-6" />
+                          </svg>
+                        </button></select
+                    ></label>
+                    <label class="pr setting-row"
+                      >岗位 / 职能<select id="role" class="profile-select" aria-label="岗位或职能">
+                        <button type="button">
+                          <selectedcontent></selectedcontent
+                          ><svg
+                            aria-hidden="true"
+                            class="text-icon-tertiary size-4"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                          >
+                            <path d="m6 9 6 6 6-6" />
+                          </svg>
+                        </button></select
+                    ></label>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <div id="modelProvider" hidden class="flex-1 min-h-0 overflow-hidden p-5">
+              <div
+                id="models"
+                class="border-border flex h-full min-h-0 w-full overflow-hidden rounded-lg border"
+              >
+                <section
+                  class="border-border flex min-w-0 flex-[3] flex-col gap-6 overflow-y-auto border-r px-5 py-5"
+                >
+                  <div>
+                    <div class="mb-1">
+                      <h2 class="text-foreground text-lg font-medium">设置默认模型</h2>
+                      <p class="text-muted-foreground mt-0.5 text-sm">
+                        未配置时使用系统环境变量中的默认模型。
+                      </p>
+                    </div>
+                    <div id="defaults" class="border-border mt-4 space-y-4 rounded-lg border px-4 py-5"></div>
+                  </div>
+                  <div class="pb-2">
+                    <h2 class="text-foreground mb-3 text-lg font-medium">已添加的模型</h2>
+                    <div id="configured" class="space-y-3"></div>
+                  </div>
+                </section>
+                <aside class="flex min-w-0 flex-[2] flex-col overflow-hidden px-4 py-5">
+                  <h2 class="text-foreground mb-4 text-base font-medium">可选模型</h2>
+                  <div class="relative mb-3">
+                    <span
+                      data-icon="search"
+                      class="text-muted-foreground pointer-events-none absolute top-1/2 left-3 -translate-y-1/2"
+                    ></span
+                    ><input
+                      id="query"
+                      class="w-full"
+                      style="padding-left: 36px"
+                      placeholder="搜索厂商…"
+                      aria-label="搜索厂商"
+                    />
+                  </div>
+                  <div id="filters" class="mb-4 flex flex-wrap gap-1.5"></div>
+                  <div id="providers" class="min-h-0 flex-1 space-y-2.5 overflow-y-auto pr-1"></div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </mai-app-shell>
+    <dialog id="settingsModal" aria-labelledby="settingsTitle" aria-describedby="description">
+      <form class="dialog-card" method="dialog">
+        <header class="dialog-head">
+          <h2 id="settingsTitle" class="text-base font-semibold"></h2>
+          <button type="button" class="modalClose" aria-label="关闭">
+            <mai-icon name="guanbi-xiao" size="sm"></mai-icon>
+          </button>
+        </header>
+        <div id="description" class="text-sm text-muted-foreground"></div>
+        <footer class="flex justify-end gap-2">
+          <button value="cancel" class="btn btn-outline">取消</button
+          ><button value="yes" class="btn btn-primary">确定</button>
+        </footer>
+      </form>
+    </dialog>
+    <a
+      id="settingsAssistant"
+      href="../assistant-home/index.html"
+      target="_blank"
+      rel="noopener"
+      draggable="false"
+      aria-label="MoreAI 助手，打开新对话"
+      title="新对话"
+    >
+      <span
+        class="moreai-face moreai-face--avatar"
+        data-scheme="more"
+        data-variant="avatar"
+        data-state="idle"
+        aria-hidden="true"
+      >
+        <span class="moreai-face-rig"
+          ><span class="moreai-face-art">
+            <svg
+              class="moreai-face-orb"
+              viewBox="28 27.5 104 104"
+              width="50.0452"
+              height="50.0452"
+              aria-hidden="true"
+            >
+              <defs>
+                <filter
+                  id="assistantShade"
+                  x="27.9938"
+                  y="36.9991"
+                  width="104.012"
+                  height="85.0068"
+                  filterUnits="userSpaceOnUse"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                  <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                  <feColorMatrix
+                    in="SourceAlpha"
+                    type="matrix"
+                    values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                    result="hardAlpha"
+                  />
+                  <feOffset />
+                  <feGaussianBlur stdDeviation="16" />
+                  <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+                  <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0" />
+                  <feBlend mode="normal" in2="shape" result="effect1_innerShadow" />
+                  <feColorMatrix
+                    in="SourceAlpha"
+                    type="matrix"
+                    values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                    result="hardAlpha"
+                  />
+                  <feOffset />
+                  <feGaussianBlur stdDeviation="5.5" />
+                  <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+                  <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0" />
+                  <feBlend mode="normal" in2="effect1_innerShadow" result="effect2_innerShadow" />
+                </filter>
+                <filter
+                  id="assistantShadeDark"
+                  x="27.9938"
+                  y="36.9991"
+                  width="104.012"
+                  height="85.0068"
+                  filterUnits="userSpaceOnUse"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                  <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                  <feColorMatrix
+                    in="SourceAlpha"
+                    type="matrix"
+                    values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                    result="hardAlpha"
+                  />
+                  <feOffset />
+                  <feGaussianBlur stdDeviation="16" />
+                  <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+                  <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" />
+                  <feBlend mode="normal" in2="shape" result="effect1_innerShadow" />
+                  <feColorMatrix
+                    in="SourceAlpha"
+                    type="matrix"
+                    values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                    result="hardAlpha"
+                  />
+                  <feOffset />
+                  <feGaussianBlur stdDeviation="5.5" />
+                  <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+                  <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" />
+                  <feBlend mode="normal" in2="effect1_innerShadow" result="effect2_innerShadow" />
+                </filter>
+              </defs>
+              <g class="moreai-face-orb-shade" filter="url(#assistantShade)">
+                <path
+                  d="M80 45.125C84.9976 39.4588 92.4898 36.3704 100.263 37.1064C110.226 38.0499 118.558 45.0772 121.169 54.7383L131.169 91.7383C134.627 104.534 127.057 117.711 114.262 121.169C107.018 123.127 99.6536 121.549 93.998 117.491C89.9933 120.367 85.1229 122 80 122C74.8769 122 70.0058 120.367 66.001 117.491C60.3456 121.549 52.9815 123.127 45.7383 121.169C32.9426 117.711 25.3728 104.534 28.8311 91.7383L38.8311 54.7383L38.958 54.2871C41.7034 44.859 49.9299 38.0352 59.7373 37.1064C67.5102 36.3704 75.0024 39.4588 80 45.125Z"
+                  class="face-fill-faceLight"
+                />
+              </g>
+              <g class="moreai-face-orb-shade-dark" filter="url(#assistantShadeDark)">
+                <path
+                  d="M80 45.125C84.9976 39.4588 92.4898 36.3704 100.263 37.1064C110.226 38.0499 118.558 45.0772 121.169 54.7383L131.169 91.7383C134.627 104.534 127.057 117.711 114.262 121.169C107.018 123.127 99.6536 121.549 93.998 117.491C89.9933 120.367 85.1229 122 80 122C74.8769 122 70.0058 120.367 66.001 117.491C60.3456 121.549 52.9815 123.127 45.7383 121.169C32.9426 117.711 25.3728 104.534 28.8311 91.7383L38.8311 54.7383L38.958 54.2871C41.7034 44.859 49.9299 38.0352 59.7373 37.1064C67.5102 36.3704 75.0024 39.4588 80 45.125Z"
+                  class="face-fill-faceDark"
+                />
+              </g>
+            </svg>
+            <span class="moreai-blink">
+              <span class="moreai-sclera">
+                <svg
+                  class="moreai-blob-eyes"
+                  viewBox="28 27.5 104 104"
+                  width="50.0452"
+                  height="50.0452"
+                  aria-hidden="true"
+                >
+                  <ellipse cx="65" cy="76" rx="12" ry="14" class="face-fill-eyeWhite" />
+                  <ellipse cx="95" cy="76" rx="12" ry="14" class="face-fill-eyeWhite" />
+                </svg>
+              </span>
+              <span class="moreai-pupil">
+                <svg
+                  class="moreai-blob-eyes"
+                  viewBox="28 27.5 104 104"
+                  width="50.0452"
+                  height="50.0452"
+                  aria-hidden="true"
+                >
+                  <ellipse cx="65" cy="76" rx="6" ry="7" class="face-fill-eyeInk" />
+                  <ellipse cx="95" cy="76" rx="6" ry="7" class="face-fill-eyeInk" />
+                </svg>
+              </span>
+            </span>
+
+            <span class="moreai-shut">
+              <svg
+                class="moreai-blob-eyes"
+                viewBox="28 27.5 104 104"
+                width="50.0452"
+                height="50.0452"
+                aria-hidden="true"
+              >
+                <g transform="translate(27.9938 36.9991)">
+                  <path
+                    d="M25.5388 31.0228C26.0094 29.6824 27.5046 28.9721 28.8789 29.4362L47.1257 35.5978C47.6505 35.7751 48.0813 36.0987 48.3876 36.5048C48.6637 36.8272 48.8637 37.2195 48.9523 37.6606C49.2318 39.0535 48.3022 40.4006 46.8767 40.6689L27.9499 44.2311C26.5244 44.4994 25.1426 43.588 24.8631 42.1951C24.5837 40.8022 25.5124 39.4558 26.9378 39.1875L36.4013 37.4056L27.1747 34.2899C25.8005 33.8258 25.0682 32.3633 25.5388 31.0228Z"
+                    class="face-fill-eyeWhite"
+                  />
+                  <path
+                    d="M79.5195 31.0235C79.0489 29.6831 77.5528 28.9721 76.1785 29.4362L57.9316 35.5984C57.4055 35.7761 56.9738 36.1006 56.6673 36.5081C56.3926 36.8299 56.1942 37.2213 56.1059 37.661C55.8264 39.0538 56.7552 40.401 58.1806 40.6693L77.1075 44.2312C78.533 44.4995 79.9156 43.588 80.1951 42.1952C80.4746 40.8024 79.545 39.4561 78.1196 39.1878L68.6561 37.406L77.8828 34.2905C79.2568 33.8264 79.9899 32.3638 79.5195 31.0235Z"
+                    class="face-fill-eyeWhite"
+                  />
+                </g>
+              </svg>
+            </span> </span></span></span
+    ></a>
+    <mai-toast id="feedback"></mai-toast>
+    <script src="../../js/partial-sources.js"></script>
+    <script src="../../packages/components/dist/mai.iife.js"></script>
+    <script src="page.js"></script>
+  </body>
+</html>

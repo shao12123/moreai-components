@@ -1,9 +1,9 @@
 {
   "version": "0.2.2",
-  "demos": ["assistant-home", "conversation-detail"],
+  "demos": ["assistant-home", "conversation-detail", "settings"],
   "templates": ["blank-product-page", "conversation-scenario", "settings-block"],
   "gallery": {
-    "finished": ["assistant-home", "conversation-detail"],
+    "finished": ["assistant-home", "conversation-detail", "settings"],
     "examples_not_in_gallery": ["settings-model", "conversation-weekly"]
   }
 }
