@@ -26,37 +26,23 @@
       <p class="catalog-toc-label">目录</p>
       <a href="#light">浅色</a>
       <div class="catalog-toc-sub">
-        <a href="#light-brand">品牌与功能</a>
-        <a href="#light-text">文字</a>
-        <a href="#light-icon">图标</a>
-        <a href="#light-bg">背景</a>
-        <a href="#light-border">描边</a>
-        <a href="#light-sidebar">侧栏</a>
-        <a href="#light-scale">色阶</a>
-        <a href="#light-scale-brand">品牌色阶</a>
-        <a href="#light-scale-red">红色阶</a>
-        <a href="#light-scale-orange">橙色阶</a>
-        <a href="#light-scale-green">绿色阶</a>
-        <a href="#light-scale-purple">紫色阶</a>
-        <a href="#light-scale-cyan">青色阶</a>
-        <a href="#light-scale-gray">中性色阶</a>
+        <a href="#light-brand">品牌</a>
+        <a href="#light-red">红</a>
+        <a href="#light-orange">橙</a>
+        <a href="#light-green">绿</a>
+        <a href="#light-purple">紫</a>
+        <a href="#light-cyan">青</a>
+        <a href="#light-gray">中性</a>
       </div>
       <a href="#dark">深色</a>
       <div class="catalog-toc-sub">
-        <a href="#dark-brand">品牌与功能</a>
-        <a href="#dark-text">文字</a>
-        <a href="#dark-icon">图标</a>
-        <a href="#dark-bg">背景</a>
-        <a href="#dark-border">描边</a>
-        <a href="#dark-sidebar">侧栏</a>
-        <a href="#dark-scale">色阶</a>
-        <a href="#dark-scale-brand">品牌色阶</a>
-        <a href="#dark-scale-red">红色阶</a>
-        <a href="#dark-scale-orange">橙色阶</a>
-        <a href="#dark-scale-green">绿色阶</a>
-        <a href="#dark-scale-purple">紫色阶</a>
-        <a href="#dark-scale-cyan">青色阶</a>
-        <a href="#dark-scale-gray">中性色阶</a>
+        <a href="#dark-brand">品牌</a>
+        <a href="#dark-red">红</a>
+        <a href="#dark-orange">橙</a>
+        <a href="#dark-green">绿</a>
+        <a href="#dark-purple">紫</a>
+        <a href="#dark-cyan">青</a>
+        <a href="#dark-gray">中性</a>
       </div>
       <a href="#type">字阶</a>
       <a href="#shape">形状</a>
@@ -68,77 +54,21 @@
     </nav>
     <main class="catalog">
     <h1 class="text-headlineSmall">颜色与字阶</h1>
-    <p class="catalog-lead">色值、字阶、圆角、间距、投影和壳宽只定义在 tokens/tokens.css。色块数字是浏览器算出来的，不要抄回页面。语义色按用途分组；品牌、功能色和中性色另附完整色阶。</p>
+    <p class="catalog-lead">色值、字阶、圆角、间距、投影和壳宽只定义在 tokens/tokens.css。色块数字是浏览器算出来的，不要抄回页面。浅色、深色下面按色彩排列。每种颜色先出色阶，再写这种颜色用在哪些场景。</p>
 
     <section class="specimen" id="light">
       <h2 class="text-titleLarge">浅色</h2>
       <div class="scope-light">
-      <p class="catalog-lead">浅色主题下的语义色和基础色阶。页面写语义 token，色阶只给语义映射用。</p>
-      <div class="token-group" id="light-brand">
-        <h3 class="text-titleMedium">品牌与功能</h3>
-        <div class="swatch-grid" data-token-group="brand"></div>
-      </div>
-      <div class="token-group" id="light-text">
-        <h3 class="text-titleMedium">文字</h3>
-        <div class="swatch-grid" data-token-group="text"></div>
-      </div>
-      <div class="token-group" id="light-icon">
-        <h3 class="text-titleMedium">图标</h3>
-        <div class="swatch-grid" data-token-group="icon"></div>
-      </div>
-      <div class="token-group" id="light-bg">
-        <h3 class="text-titleMedium">背景</h3>
-        <div class="swatch-grid" data-token-group="bg"></div>
-      </div>
-      <div class="token-group" id="light-border">
-        <h3 class="text-titleMedium">描边</h3>
-        <div class="swatch-grid" data-token-group="border"></div>
-      </div>
-      <div class="token-group" id="light-sidebar">
-        <h3 class="text-titleMedium">侧栏</h3>
-        <div class="swatch-grid" data-token-group="sidebar"></div>
-      </div>
-      <div class="token-group" id="light-scale">
-        <h3 class="text-titleMedium">色阶</h3>
-        <p class="catalog-lead">1 最饱和，12 最浅。中性色从 1 到 14，数字越大越深。</p>
-        <div data-scale-root="light"></div>
-      </div>
+        <p class="catalog-lead">浅色主题。1 最饱和，12 最浅。中性色从 1 到 14，数字越大越深。页面写语义 token，色阶只给语义映射用。</p>
+        <div data-color-root="light"></div>
       </div>
     </section>
 
     <section class="specimen" id="dark">
       <h2 class="text-titleLarge">深色</h2>
       <div class="scope-dark">
-        <p class="catalog-lead">深色主题下的语义色。品牌和功能色阶走 <code>--color-*-dark-*</code>；中性色阶与浅色共用。</p>
-        <div class="token-group" id="dark-brand">
-          <h3 class="text-titleMedium">品牌与功能</h3>
-          <div class="swatch-grid" data-token-group="brand"></div>
-        </div>
-        <div class="token-group" id="dark-text">
-          <h3 class="text-titleMedium">文字</h3>
-          <div class="swatch-grid" data-token-group="text"></div>
-        </div>
-        <div class="token-group" id="dark-icon">
-          <h3 class="text-titleMedium">图标</h3>
-          <div class="swatch-grid" data-token-group="icon"></div>
-        </div>
-        <div class="token-group" id="dark-bg">
-          <h3 class="text-titleMedium">背景</h3>
-          <div class="swatch-grid" data-token-group="bg"></div>
-        </div>
-        <div class="token-group" id="dark-border">
-          <h3 class="text-titleMedium">描边</h3>
-          <div class="swatch-grid" data-token-group="border"></div>
-        </div>
-        <div class="token-group" id="dark-sidebar">
-          <h3 class="text-titleMedium">侧栏</h3>
-          <div class="swatch-grid" data-token-group="sidebar"></div>
-        </div>
-        <div class="token-group" id="dark-scale">
-          <h3 class="text-titleMedium">色阶</h3>
-          <p class="catalog-lead">深色色阶 1 最饱和，12 最深。中性色仍用 <code>--color-gray-*</code>。</p>
-          <div data-scale-root="dark"></div>
-        </div>
+        <p class="catalog-lead">深色主题。品牌和功能色阶走 <code>--color-*-dark-*</code>，1 最饱和，12 最深。中性色仍用 <code>--color-gray-*</code>。</p>
+        <div data-color-root="dark"></div>
       </div>
     </section>
 
@@ -310,86 +240,308 @@
   </main>
   </div>
   <script>
-    const groups = {
-      brand: [
-        ["品牌", "--brand-color"],
-        ["品牌悬停", "--brand-color-hover"],
-        ["品牌按下", "--brand-color-active"],
-        ["品牌禁用", "--brand-color-disabled"],
-        ["成功", "--success-color"],
-        ["成功悬停", "--success-color-hover"],
-        ["成功按下", "--success-color-active"],
-        ["成功禁用", "--success-color-disabled"],
-        ["警示", "--warning-color"],
-        ["警示悬停", "--warning-color-hover"],
-        ["警示按下", "--warning-color-active"],
-        ["警示禁用", "--warning-color-disabled"],
-        ["错误", "--error-color"],
-        ["错误悬停", "--error-color-hover"],
-        ["错误按下", "--error-color-active"],
-        ["错误禁用", "--error-color-disabled"]
-      ],
-      text: [
-        ["主文字", "--text-color-primary"],
-        ["次文字", "--text-color-secondary"],
-        ["三级文字", "--text-color-tertiary"],
-        ["四级文字", "--text-color-fourth"],
-        ["占位", "--text-color-placeholder"],
-        ["禁用", "--text-color-disabled"],
-        ["强调", "--text-color-emphasize"],
-        ["品牌文字", "--text-color-brand"],
-        ["链接", "--text-color-link"]
-      ],
-      icon: [
-        ["主图标", "--icon-color-primary"],
-        ["次图标", "--icon-color-secondary"],
-        ["三级图标", "--icon-color-tertiary"],
-        ["四级图标", "--icon-color-fourth"],
-        ["禁用", "--icon-color-disabled"],
-        ["强调", "--icon-color-emphasize"],
-        ["次强调", "--icon-color-sub-emphasize"]
-      ],
-      bg: [
-        ["页面底", "--bg-color-page"],
-        ["容器", "--bg-color-container"],
-        ["容器悬停", "--bg-color-container-hover"],
-        ["容器按下", "--bg-color-container-active"],
-        ["次要容器", "--bg-color-secondarycontainer"],
-        ["次要容器悬停", "--bg-color-secondarycontainer-hover"],
-        ["次要容器按下", "--bg-color-secondarycontainer-active"]
-      ],
-      border: [
-        ["描边", "--component-border"],
-        ["分割线", "--component-stroke"]
-      ],
-      sidebar: [
-        ["侧栏底", "--sidebar-canvas"],
-        ["侧栏", "--sidebar"],
-        ["侧栏文字", "--sidebar-foreground"],
-        ["导航未选", "--sidebar-nav-fg"],
-        ["导航悬停", "--sidebar-accent"],
-        ["导航选中", "--sidebar-accent-active"],
-        ["侧栏描边", "--sidebar-border"]
-      ]
-    };
-
-    const lightScales = [
-      ["brand", "品牌", "--color-brand-", 12],
-      ["red", "红 · 错误", "--color-red-", 12],
-      ["orange", "橙 · 警示", "--color-orange-", 12],
-      ["green", "绿 · 成功", "--color-green-", 12],
-      ["purple", "紫", "--color-purple-", 12],
-      ["cyan", "青", "--color-cyan-", 12],
-      ["gray", "中性", "--color-gray-", 14]
-    ];
-    const darkScales = [
-      ["brand", "品牌", "--color-brand-dark-", 12],
-      ["red", "红 · 错误", "--color-red-dark-", 12],
-      ["orange", "橙 · 警示", "--color-orange-dark-", 12],
-      ["green", "绿 · 成功", "--color-green-dark-", 12],
-      ["purple", "紫", "--color-purple-dark-", 12],
-      ["cyan", "青", "--color-cyan-dark-", 12],
-      ["gray", "中性", "--color-gray-", 14]
+    const colors = [
+      {
+        key: "brand",
+        title: "品牌",
+        lightPrefix: "--color-brand-",
+        darkPrefix: "--color-brand-dark-",
+        steps: 12,
+        usage: "主要按钮、链接、品牌文字、强调图标。待办、P2、侧栏选中也走这套色。",
+        scenes: [
+          {
+            title: "按钮与链接",
+            tokens: [
+              ["品牌", "--brand-color"],
+              ["品牌悬停", "--brand-color-hover"],
+              ["品牌按下", "--brand-color-active"],
+              ["品牌禁用", "--brand-color-disabled"],
+              ["链接", "--text-color-link"]
+            ]
+          },
+          {
+            title: "文字与图标",
+            tokens: [
+              ["强调文字", "--text-color-emphasize"],
+              ["品牌文字", "--text-color-brand"],
+              ["强调图标", "--icon-color-emphasize"],
+              ["次强调图标", "--icon-color-sub-emphasize"]
+            ]
+          },
+          {
+            title: "侧栏",
+            tokens: [
+              ["侧栏选中", "--sidebar-accent-active"]
+            ],
+            darkTokens: [
+              ["侧栏主色", "--sidebar-primary"],
+              ["侧栏选中", "--sidebar-accent-active"]
+            ]
+          },
+          {
+            title: "徽章与图表",
+            tokens: [
+              ["待办徽章底", "--badge-status-todo-bg"],
+              ["待办徽章字", "--badge-status-todo-fg"],
+              ["P2 徽章底", "--badge-severity-p2-bg"],
+              ["P2 徽章字", "--badge-severity-p2-fg"],
+              ["图表品牌色", "--chart-brand"]
+            ],
+            darkTokens: [
+              ["待办徽章底", "--badge-status-todo-bg"],
+              ["待办徽章字", "--badge-status-todo-fg"],
+              ["P2 徽章底", "--badge-severity-p2-bg"],
+              ["P2 徽章字", "--badge-severity-p2-fg"],
+              ["图表第一色", "--chart-1"],
+              ["图表品牌色", "--chart-brand"]
+            ]
+          }
+        ]
+      },
+      {
+        key: "red",
+        title: "红",
+        lightPrefix: "--color-red-",
+        darkPrefix: "--color-red-dark-",
+        steps: 12,
+        usage: "错误提示、危险操作、表单验证失败。阻塞、失败、高亮和 P0 徽章也用红。",
+        scenes: [
+          {
+            title: "错误与危险操作",
+            tokens: [
+              ["错误", "--error-color"],
+              ["错误悬停", "--error-color-hover"],
+              ["错误按下", "--error-color-active"],
+              ["错误禁用", "--error-color-disabled"]
+            ]
+          },
+          {
+            title: "徽章与图表",
+            tokens: [
+              ["阻塞徽章底", "--badge-status-blocked-bg"],
+              ["阻塞徽章字", "--badge-status-blocked-fg"],
+              ["失败徽章底", "--badge-run-failed-bg"],
+              ["失败徽章字", "--badge-run-failed-fg"],
+              ["高亮徽章底", "--badge-highlight-bg"],
+              ["高亮徽章字", "--badge-highlight-fg"],
+              ["P0 徽章底", "--badge-severity-p0-bg"],
+              ["P0 徽章字", "--badge-severity-p0-fg"],
+              ["图表错误色", "--chart-error"]
+            ],
+            darkTokens: [
+              ["阻塞徽章底", "--badge-status-blocked-bg"],
+              ["阻塞徽章字", "--badge-status-blocked-fg"],
+              ["失败徽章底", "--badge-run-failed-bg"],
+              ["失败徽章字", "--badge-run-failed-fg"],
+              ["高亮徽章底", "--badge-highlight-bg"],
+              ["高亮徽章字", "--badge-highlight-fg"],
+              ["P0 徽章底", "--badge-severity-p0-bg"],
+              ["P0 徽章字", "--badge-severity-p0-fg"],
+              ["图表第五色", "--chart-5"],
+              ["图表错误色", "--chart-error"]
+            ]
+          }
+        ]
+      },
+      {
+        key: "orange",
+        title: "橙",
+        lightPrefix: "--color-orange-",
+        darkPrefix: "--color-orange-dark-",
+        steps: 12,
+        usage: "警告提示、需要注意的操作。审核中、进行中、P1 徽章用橙。",
+        scenes: [
+          {
+            title: "警告",
+            tokens: [
+              ["警示", "--warning-color"],
+              ["警示悬停", "--warning-color-hover"],
+              ["警示按下", "--warning-color-active"],
+              ["警示禁用", "--warning-color-disabled"]
+            ]
+          },
+          {
+            title: "徽章与图表",
+            tokens: [
+              ["审核中徽章底", "--badge-status-in-review-bg"],
+              ["审核中徽章字", "--badge-status-in-review-fg"],
+              ["进行中徽章底", "--badge-status-in-progress-bg"],
+              ["进行中徽章字", "--badge-status-in-progress-fg"],
+              ["运行中徽章底", "--badge-run-running-bg"],
+              ["运行中徽章字", "--badge-run-running-fg"],
+              ["P1 徽章底", "--badge-severity-p1-bg"],
+              ["P1 徽章字", "--badge-severity-p1-fg"],
+              ["图表第一色", "--chart-1"],
+              ["图表第五色", "--chart-5"],
+              ["图表警示色", "--chart-warning"]
+            ],
+            darkTokens: [
+              ["审核中徽章底", "--badge-status-in-review-bg"],
+              ["审核中徽章字", "--badge-status-in-review-fg"],
+              ["进行中徽章底", "--badge-status-in-progress-bg"],
+              ["进行中徽章字", "--badge-status-in-progress-fg"],
+              ["运行中徽章底", "--badge-run-running-bg"],
+              ["运行中徽章字", "--badge-run-running-fg"],
+              ["P1 徽章底", "--badge-severity-p1-bg"],
+              ["P1 徽章字", "--badge-severity-p1-fg"],
+              ["图表第三色", "--chart-3"],
+              ["图表警示色", "--chart-warning"]
+            ]
+          }
+        ]
+      },
+      {
+        key: "green",
+        title: "绿",
+        lightPrefix: "--color-green-",
+        darkPrefix: "--color-green-dark-",
+        steps: 12,
+        usage: "成功提示、完成状态、表单验证成功。完成徽章用绿。",
+        scenes: [
+          {
+            title: "成功",
+            tokens: [
+              ["成功", "--success-color"],
+              ["成功悬停", "--success-color-hover"],
+              ["成功按下", "--success-color-active"],
+              ["成功禁用", "--success-color-disabled"]
+            ]
+          },
+          {
+            title: "徽章与图表",
+            tokens: [
+              ["完成徽章底", "--badge-status-done-bg"],
+              ["完成徽章字", "--badge-status-done-fg"],
+              ["图表第四色", "--chart-4"]
+            ],
+            darkTokens: [
+              ["完成徽章底", "--badge-status-done-bg"],
+              ["完成徽章字", "--badge-status-done-fg"]
+            ]
+          }
+        ]
+      },
+      {
+        key: "purple",
+        title: "紫",
+        lightPrefix: "--color-purple-",
+        darkPrefix: "--color-purple-dark-",
+        steps: 12,
+        usage: "逾期徽章。深色图表第四系列也用紫。",
+        scenes: [
+          {
+            title: "徽章与图表",
+            tokens: [
+              ["逾期徽章底", "--badge-status-overdue-bg"],
+              ["逾期徽章字", "--badge-status-overdue-fg"]
+            ],
+            darkTokens: [
+              ["逾期徽章底", "--badge-status-overdue-bg"],
+              ["逾期徽章字", "--badge-status-overdue-fg"],
+              ["图表第四色", "--chart-4"]
+            ]
+          }
+        ]
+      },
+      {
+        key: "cyan",
+        title: "青",
+        lightPrefix: "--color-cyan-",
+        darkPrefix: "--color-cyan-dark-",
+        steps: 12,
+        usage: "图表第二系列。",
+        scenes: [
+          {
+            title: "图表",
+            tokens: [
+              ["图表第二色", "--chart-2"],
+              ["图表青色", "--chart-cyan"]
+            ]
+          }
+        ]
+      },
+      {
+        key: "gray",
+        title: "中性",
+        lightPrefix: "--color-gray-",
+        darkPrefix: "--color-gray-",
+        steps: 14,
+        usage: "文字、图标、页面底、容器、描边和侧栏。白、黑和描边灰附在色阶后面。",
+        scenes: [
+          {
+            title: "文字",
+            tokens: [
+              ["主文字", "--text-color-primary"],
+              ["次文字", "--text-color-secondary"],
+              ["三级文字", "--text-color-tertiary"],
+              ["四级文字", "--text-color-fourth"],
+              ["占位", "--text-color-placeholder"],
+              ["禁用", "--text-color-disabled"]
+            ]
+          },
+          {
+            title: "图标",
+            tokens: [
+              ["主图标", "--icon-color-primary"],
+              ["次图标", "--icon-color-secondary"],
+              ["三级图标", "--icon-color-tertiary"],
+              ["四级图标", "--icon-color-fourth"],
+              ["禁用", "--icon-color-disabled"]
+            ]
+          },
+          {
+            title: "背景",
+            tokens: [
+              ["页面底", "--bg-color-page"],
+              ["容器", "--bg-color-container"],
+              ["容器悬停", "--bg-color-container-hover"],
+              ["容器按下", "--bg-color-container-active"],
+              ["次要容器", "--bg-color-secondarycontainer"],
+              ["次要容器悬停", "--bg-color-secondarycontainer-hover"],
+              ["次要容器按下", "--bg-color-secondarycontainer-active"]
+            ]
+          },
+          {
+            title: "描边",
+            tokens: [
+              ["描边", "--component-border"],
+              ["分割线", "--component-stroke"]
+            ]
+          },
+          {
+            title: "侧栏",
+            tokens: [
+              ["侧栏底", "--sidebar-canvas"],
+              ["侧栏", "--sidebar"],
+              ["侧栏主色", "--sidebar-primary"],
+              ["侧栏文字", "--sidebar-foreground"],
+              ["导航未选", "--sidebar-nav-fg"],
+              ["导航悬停", "--sidebar-accent"],
+              ["侧栏描边", "--sidebar-border"]
+            ],
+            darkTokens: [
+              ["侧栏底", "--sidebar-canvas"],
+              ["侧栏", "--sidebar"],
+              ["侧栏文字", "--sidebar-foreground"],
+              ["导航未选", "--sidebar-nav-fg"],
+              ["导航悬停", "--sidebar-accent"],
+              ["侧栏描边", "--sidebar-border"]
+            ]
+          },
+          {
+            title: "图表",
+            tokens: [
+              ["图表第三色", "--chart-3"],
+              ["图表轨道", "--chart-track"],
+              ["图表分割线", "--chart-split-line"]
+            ],
+            darkTokens: [
+              ["图表轨道", "--chart-track"],
+              ["图表分割线", "--chart-split-line"]
+            ]
+          }
+        ]
+      }
     ];
     const neutrals = [
       ["白", "--color-white-1"],
@@ -408,29 +560,29 @@
       root.appendChild(item);
     }
 
-    document.querySelectorAll("[data-token-group]").forEach((root) => {
-      (groups[root.getAttribute("data-token-group")] || []).forEach(([label, name]) => {
-        addSwatch(root, label, name);
-      });
-    });
+    function mountColors(theme) {
+      const root = document.querySelector('[data-color-root="' + theme + '"]');
+      colors.forEach((color) => {
+        const prefix = theme === "dark" ? color.darkPrefix : color.lightPrefix;
+        const family = document.createElement("div");
+        family.className = "color-family";
+        family.id = theme + "-" + color.key;
+        const title = document.createElement("h3");
+        title.className = "text-titleMedium";
+        title.textContent = color.title;
+        family.appendChild(title);
 
-    function mountScales(theme) {
-      const root = document.querySelector('[data-scale-root="' + theme + '"]');
-      const scales = theme === "dark" ? darkScales : lightScales;
-      scales.forEach(([key, title, prefix, count]) => {
         const block = document.createElement("div");
         block.className = "scale-block";
-        block.id = theme + "-scale-" + key;
-        block.setAttribute("data-steps", String(count));
+        block.setAttribute("data-steps", String(color.steps));
         const head = document.createElement("div");
         head.className = "scale-head";
-        head.innerHTML = "<strong></strong><code></code>";
-        head.querySelector("strong").textContent = title;
-        head.querySelector("code").textContent = prefix + "1 … " + prefix + count;
+        head.innerHTML = "<strong>色阶</strong><code></code>";
+        head.querySelector("code").textContent = prefix + "1 … " + prefix + color.steps;
         block.appendChild(head);
         const steps = document.createElement("div");
         steps.className = "scale-steps";
-        for (let i = 1; i <= count; i += 1) {
+        for (let i = 1; i <= color.steps; i += 1) {
           const name = prefix + i;
           const step = document.createElement("div");
           step.className = "scale-step";
@@ -441,17 +593,43 @@
           steps.appendChild(step);
         }
         block.appendChild(steps);
-        if (key === "gray") {
+        if (color.key === "gray") {
           const extra = document.createElement("div");
           extra.className = "swatch-grid";
           neutrals.forEach(([label, name]) => addSwatch(extra, label, name));
           block.appendChild(extra);
         }
-        root.appendChild(block);
+        family.appendChild(block);
+
+        const usageWrap = document.createElement("div");
+        usageWrap.className = "usage-block";
+        const usageTitle = document.createElement("h4");
+        usageTitle.textContent = "使用场景";
+        usageWrap.appendChild(usageTitle);
+        const usage = document.createElement("p");
+        usage.className = "catalog-lead";
+        usage.textContent = color.usage;
+        usageWrap.appendChild(usage);
+        family.appendChild(usageWrap);
+
+        color.scenes.forEach((scene) => {
+          const group = document.createElement("div");
+          group.className = "usage-block";
+          const heading = document.createElement("h4");
+          heading.textContent = scene.title;
+          group.appendChild(heading);
+          const grid = document.createElement("div");
+          grid.className = "swatch-grid";
+          const tokens = theme === "dark" && scene.darkTokens ? scene.darkTokens : scene.tokens;
+          tokens.forEach(([label, name]) => addSwatch(grid, label, name));
+          group.appendChild(grid);
+          family.appendChild(group);
+        });
+        root.appendChild(family);
       });
     }
-    mountScales("light");
-    mountScales("dark");
+    mountColors("light");
+    mountColors("dark");
 
     const toc = document.querySelector(".catalog-toc");
     const tocLinks = Array.from(toc.querySelectorAll("a"));
@@ -500,6 +678,7 @@
       lockId = location.hash.slice(1);
       lockUntil = Date.now() + 900;
       setActive(lockId);
+      document.getElementById(lockId)?.scrollIntoView();
     } else {
       setActive("light");
     }
