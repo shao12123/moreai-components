@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#302982"/>
+<rect x="320" y="255" width="38" height="85" rx="19" fill="#7263bd"/>
+<rect x="372" y="202" width="38" height="138" rx="19" fill="#bcb3fa"/>
+<rect x="424" y="150" width="38" height="190" rx="19" fill="#eefe7e"/>
+<rect x="476" y="202" width="38" height="138" rx="19" fill="#ada0fd"/>
+<rect x="528" y="92" width="38" height="248" rx="19" fill="#eefe7e"/>
+<rect x="580" y="30" width="38" height="310" rx="19" fill="#ae98ff"/>
+<text x="24" y="211" font-size="180" fill="#f3f3ff" font-family="Arial" font-weight="600">Q3</text>
+<text x="32" y="302" font-size="39" fill="#f3f3ff" font-family="Arial" font-weight="600">Market report</text>
+<text x="32" y="38" font-size="14" fill="#f3f3ff" font-family="Arial" font-weight="600">BUSINESS   /   03</text>
+</svg>

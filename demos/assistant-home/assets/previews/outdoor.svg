@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#7bb5db"/>
+<circle cx="465" cy="135" r="87" fill="#ffdf8f"/>
+<path d="M0 330L242 80L330 170L372 131L640 312V360H0" fill="#386766"/>
+<path d="M0 300L140 200L254 283L476 158L640 240V360H0" fill="#194b40"/>
+<text x="26" y="318" font-size="92" fill="#fff4df" font-family="Arial" font-weight="600">Outdoor AI</text>
+<text x="32" y="38" font-size="14" fill="#fff4df" font-family="Arial" font-weight="600">AGENT    /    PRODUCT LAUNCH</text>
+</svg>

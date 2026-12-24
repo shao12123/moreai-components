@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#163b52"/>
+<path d="M300 360V226l125 -60v520" fill="#e3b990"/>
+<path d="M310 229.2V360" stroke="#163b52" stroke-width="4"/>
+<path d="M325 222.0V360" stroke="#163b52" stroke-width="4"/>
+<path d="M340 214.8V360" stroke="#163b52" stroke-width="4"/>
+<path d="M355 207.6V360" stroke="#163b52" stroke-width="4"/>
+<path d="M370 200.4V360" stroke="#163b52" stroke-width="4"/>
+<path d="M385 193.2V360" stroke="#163b52" stroke-width="4"/>
+<path d="M400 186.0V360" stroke="#163b52" stroke-width="4"/>
+<path d="M415 178.8V360" stroke="#163b52" stroke-width="4"/>
+<path d="M425 360V150l125 -60v520" fill="#c1d3d4"/>
+<path d="M435 153.2V360" stroke="#163b52" stroke-width="4"/>
+<path d="M450 146.0V360" stroke="#163b52" stroke-width="4"/>
+<path d="M465 138.8V360" stroke="#163b52" stroke-width="4"/>
+<path d="M480 131.6V360" stroke="#163b52" stroke-width="4"/>
+<path d="M495 124.4V360" stroke="#163b52" stroke-width="4"/>
+<path d="M510 117.2V360" stroke="#163b52" stroke-width="4"/>
+<path d="M525 110.0V360" stroke="#163b52" stroke-width="4"/>
+<path d="M540 102.8V360" stroke="#163b52" stroke-width="4"/>
+<path d="M550 360V92l125 -60v520" fill="#e1e8df"/>
+<path d="M560 95.2V360" stroke="#163b52" stroke-width="4"/>
+<path d="M575 88.0V360" stroke="#163b52" stroke-width="4"/>
+<path d="M590 80.8V360" stroke="#163b52" stroke-width="4"/>
+<path d="M605 73.6V360" stroke="#163b52" stroke-width="4"/>
+<path d="M620 66.4V360" stroke="#163b52" stroke-width="4"/>
+<path d="M635 59.2V360" stroke="#163b52" stroke-width="4"/>
+<path d="M650 52.0V360" stroke="#163b52" stroke-width="4"/>
+<path d="M665 44.8V360" stroke="#163b52" stroke-width="4"/>
+<text x="30" y="145" font-size="68" fill="#fff4df" font-family="Georgia" font-weight="400">Real Estate</text>
+<text x="30" y="213" font-size="64" fill="#fff4df" font-family="Georgia" font-weight="400">All-Hands</text>
+<text x="32" y="38" font-size="14" fill="#fff4df" font-family="Arial" font-weight="600">QUARTERLY  /  UPDATE</text>
+</svg>

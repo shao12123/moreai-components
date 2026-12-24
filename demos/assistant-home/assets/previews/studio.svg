@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#202020"/>
+<circle cx="96" cy="162" r="82" fill="#d8baff"/>
+<circle cx="247" cy="202" r="82" fill="#fa5a36"/>
+<circle cx="394" cy="162" r="82" fill="#fdcd33"/>
+<circle cx="546" cy="202" r="82" fill="#6378eb"/>
+<text x="109" y="219" font-size="136" fill="#fff4df" font-family="Arial" font-weight="600">Studio</text>
+<text x="32" y="38" font-size="14" fill="#fff4df" font-family="Arial" font-weight="600">DESIGN PORTFOLIO</text>
+</svg>

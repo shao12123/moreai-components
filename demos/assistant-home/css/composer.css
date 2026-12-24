@@ -1,0 +1,364 @@
+/* 对话输入 mai-composer：首页 home 壳 + 与 conversation.css 共用的 chat figma / 加号。 */
+
+mai-composer {
+  display: block;
+}
+
+mai-composer[hidden] {
+  display: none;
+}
+
+/* —— 首页 variant=home —— */
+
+.home-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(740px, 100%);
+  margin: 0 auto;
+  padding: 6px;
+  /* 加号/速度菜单向上弹出，不能裁切 */
+  overflow: visible;
+  border: 1px solid var(--composer-home-shell-border);
+  border-radius: var(--chat-composer-radius);
+  background: var(--composer-home-shell-bg);
+  box-shadow: var(--composer-home-shell-shadow);
+}
+
+.home-modes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 16px;
+}
+
+.home-mode {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--composer-home-mode-fg);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.home-mode:hover {
+  color: var(--composer-home-mode-fg-hover);
+}
+
+.home-mode.is-on {
+  background: var(--composer-home-mode-on-bg);
+  color: var(--composer-home-mode-fg-hover);
+  font-weight: 500;
+  box-shadow: var(--composer-home-mode-on-shadow);
+}
+
+.home-panel {
+  display: flex;
+  flex-direction: column;
+  height: 140px;
+  padding: 12px;
+  border-radius: var(--radius-composer);
+  background: var(--composer-home-panel-bg);
+}
+
+.home-panel.has-slot-top {
+  height: auto;
+  min-height: 140px;
+}
+
+.home-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 88px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.home-panel.has-slot-top .home-field {
+  height: auto;
+  min-height: 88px;
+}
+
+.home-panel textarea,
+.home-composer textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 22px;
+  padding: 0;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: var(--composer-home-field-fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  outline: none;
+}
+
+.home-panel textarea::placeholder,
+.home-composer textarea::placeholder {
+  color: var(--composer-home-placeholder);
+  font-weight: 400;
+}
+
+.home-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  margin-top: auto;
+  gap: 8px;
+  flex: none;
+}
+
+.home-icon-btn,
+.home-send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--chat-composer-plus-foreground);
+  cursor: pointer;
+}
+
+.home-icon-btn mai-icon,
+.home-send mai-icon {
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.home-icon-btn:hover,
+.home-icon-btn[aria-expanded="true"] {
+  background: var(--composer-home-icon-hover);
+}
+
+.home-send {
+  border-radius: var(--radius-pill);
+  background: var(--composer-send-fill);
+  color: var(--color-white-1, #fff);
+}
+
+.home-send mai-icon {
+  font-size: 14px;
+}
+
+.home-send.is-off,
+.home-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.home-plus,
+.home-speed {
+  position: relative;
+}
+
+.home-plus .composer-plus-menu {
+  z-index: 30;
+}
+
+.home-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 166px;
+  padding: 10px;
+  border: 0.5px solid var(--chat-composer-border, #dcdcdc);
+  border-radius: var(--radius-xl);
+  background: var(--chat-surface, #fff);
+  box-shadow: var(--shadow-2);
+}
+
+.home-menu[hidden] {
+  display: none;
+}
+
+.home-menu button {
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--composer-home-mode-fg-hover);
+  font-size: 14px;
+  line-height: 22px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-menu button:hover,
+.home-menu button.is-on {
+  background: var(--composer-home-icon-hover);
+}
+
+.home-speed-menu {
+  right: 0;
+  left: auto;
+  width: 112px;
+  padding: 6px;
+  border: 1px solid var(--composer-home-menu-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgb(20 30 50 / 14%);
+}
+
+.home-meta {
+  display: flex;
+  align-items: center;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-left: auto;
+  max-width: 100%;
+}
+
+.home-credits {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 26px;
+  max-width: 100%;
+  padding: 0 4px 0 10px;
+  border: 1px solid var(--composer-home-credits-border);
+  border-radius: var(--radius-pill);
+  background: var(--composer-home-credits-bg);
+  color: rgb(0 0 0 / 80%);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.home-credits > span {
+  flex: none;
+}
+
+.home-credits > mai-icon[name="shandian"] {
+  flex: none;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.home-credits[hidden] {
+  display: none;
+}
+
+html.dark .home-credits,
+html.theme-dark .home-credits {
+  color: rgb(255 255 255 / 85%);
+}
+
+.home-linkish {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: var(--composer-home-upgrade);
+  background-clip: text;
+  color: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  -webkit-text-fill-color: transparent;
+  cursor: pointer;
+}
+
+.home-credits .home-icon-btn {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: rgb(0 0 0 / 30%);
+}
+
+.home-credits .home-icon-btn mai-icon {
+  font-size: 12px;
+}
+
+html.dark .home-credits .home-icon-btn,
+html.theme-dark .home-credits .home-icon-btn {
+  color: rgb(255 255 255 / 45%);
+}
+
+.home-speed-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--composer-home-mode-fg-hover);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.home-speed-btn::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-left: 4px;
+  background: currentColor;
+  clip-path: polygon(18% 32%, 50% 64%, 82% 32%, 82% 46%, 50% 78%, 18% 46%);
+}
+
+.home-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 30px;
+  margin: 15px auto 0;
+  padding: 0 8px;
+  list-style: none;
+}
+
+.home-suggest button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--composer-home-suggest-fg);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.home-suggest button:hover {
+  color: var(--composer-home-suggest-hover);
+}
+
+.home-suggest mai-icon {
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0.72;
+}
+
+/* —— chat：宿主宽度对齐内页 —— */
+
+mai-composer[variant="chat"] .composer.composer-figma {
+  width: 100%;
+}

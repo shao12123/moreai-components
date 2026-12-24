@@ -81,7 +81,7 @@
 
 - 现网：`src/components/avatar.tsx`；定稿动效 chatdemo「AI形象优化」scheme=2（库内 `assets/moreai-orb.png` + `.ai-face`）
 - 库：`mai-avatar`（`kind`：face / user / static；face 的 `state`：idle / thinking / streaming / done / error；可选 `label`、`orb-src`）。样式随 `@moreai-carry/ui` 打入 `ai-face.css`；运行时复用 `js/ai-face.js`。静态 `.ai-face` / `.avatar-fallback` 仍可供旧页过渡，新产品优先 `mai-avatar`
-- 预览：[`library/avatar.html`](../library/avatar.html)；对话内页 [`demos/conversation-detail`](../demos/conversation-detail/) 可仍挂静态过渡（`assistant-home` 无对话形象）
+- 预览：[`library/avatar.html`](../library/avatar.html)；对话内页 [`demos/conversation-detail`](../demos/conversation-detail/) 可仍挂静态过渡；`demos/assistant-home` 的对话态带动态脸
 - 状态：MoreAI 五态 + 用户字标 + 静态缩略；`prefers-reduced-motion` 关闭跟指针与晃动
 - 禁止：对话里用字标或静态 PNG 冒充 MoreAI；漏掉名称「MoreAI」（可用 `label="MoreAI"`）；搬 scheme 1/3 或浮层 `drag`；整页再抄一份 `.ai-face` 样式/脚本
 

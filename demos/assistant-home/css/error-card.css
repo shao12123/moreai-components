@@ -1,0 +1,134 @@
+/* 错误卡 .net-card — 对齐 chatdemo/生成异常与恢复；标本 library/error.html */
+
+.msg-notice {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  color: var(--text-color-primary);
+}
+
+.msg-notice p {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.msg-tone {
+  flex: none;
+  display: inline-flex;
+  margin-top: 3px;
+  color: var(--err-icon);
+}
+
+.msg-notice-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.act-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #84acfb;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #4a85ff 0%, #3370ff 100%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.act-primary:hover {
+  background:
+    linear-gradient(90deg, rgba(10, 89, 247, 0.5), rgba(10, 89, 247, 0.5)),
+    linear-gradient(180deg, #4a85ff 0%, #3370ff 100%);
+}
+
+.net-wrap {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.net-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--err-card);
+}
+
+.net-main {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--err-text);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.net-main .msg-tone {
+  color: var(--err-icon);
+}
+
+.net-card.recovered .msg-tone {
+  color: var(--err-ok);
+}
+
+.net-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.net-x {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--err-text-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.net-x:hover {
+  background: var(--err-x-hover);
+  color: var(--err-text);
+}
+
+.net-x svg {
+  display: block;
+}
+
+.net-status {
+  margin: 0;
+  color: var(--err-text-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.net-wrap.is-dismissed {
+  display: none;
+}
+
+html.dark .act-primary,
+html.theme-dark .act-primary {
+  border-color: color-mix(in srgb, var(--brand-color) 55%, #84acfb);
+}

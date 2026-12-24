@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#eee5cc"/>
+<path d="M335 360V171a127 127 0 0 1 254 0V360" fill="#de8350"/>
+<circle cx="462" cy="160" r="62" fill="#ffda86"/>
+<path d="M335 228L589 185V360H335" fill="#3a554c"/>
+<path d="M335 275L589 214V360H335" fill="#172e2b"/>
+<text x="25" y="202" font-size="107" fill="#21352e" font-family="Georgia" font-weight="400">Hotel</text>
+<text x="32" y="263" font-size="34" fill="#21352e" font-family="Georgia" font-weight="600">L I C E R I A</text>
+<text x="32" y="38" font-size="14" fill="#21352e" font-family="Arial" font-weight="600">STAY  /  01</text>
+</svg>

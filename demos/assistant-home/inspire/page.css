@@ -1,0 +1,57 @@
+/* 灵感社区页：仅场景壳，零件样式见 css/inspire.css */
+
+.main-fill {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-fill > .inspire {
+  flex: 1;
+}
+
+.app { height: 100dvh; min-height: 0; }
+/* Use the same palette as the assistant for the library and preview controls. */
+.main-fill {
+  background: var(--mono-paper);
+  color: var(--mono-ink);
+  --text-color-primary: var(--mono-ink);
+  --text-color-secondary: var(--mono-muted);
+  --text-color-placeholder: var(--mono-muted);
+  --component-border: var(--mono-line);
+  --bg-color-container: var(--mono-panel);
+  --bg-color-container-hover: var(--mono-raised);
+  --bg-color-secondarycontainer: var(--mono-raised);
+  --bg-color-secondarycontainer-active: var(--sidebar-accent-active);
+  --btn-primary-bg: var(--mono-ink);
+  --btn-primary-fg: var(--mono-paper);
+  --btn-primary-hover: color-mix(in srgb, var(--mono-ink) 88%, var(--mono-panel));
+  --btn-primary-active: var(--mono-muted);
+  --btn-outline-border: var(--mono-line);
+  --btn-outline-fg: var(--mono-ink);
+  --btn-outline-hover-border: var(--mono-muted);
+  --btn-outline-hover-bg: var(--mono-raised);
+  --btn-outline-active-bg: var(--sidebar-accent-active);
+  --ring: var(--mono-ink);
+}
+.inspire-empty-art { filter: grayscale(1); }
+html:not(.dark, .theme-dark) .mai-feed-cover { box-shadow: none; }
+@media (max-width: 900px) {
+  .inspire-dialog-card { height: min(90dvh, 50vw + 310px); overflow-y: auto; }
+  .inspire-stage { min-height: 230px; }
+  .inspire-stage-main { background: transparent; }
+  .inspire-stage-main img { object-fit: contain; }
+}
+@media (max-width: 800px) {
+  .sidebar nav { flex: none; align-items: center; overflow: auto hidden; }
+  .sidebar .nav-group { display: flex; align-items: center; }
+  .sidebar :is(.sidebar-nav-primary, .sidebar-nav-secondary, .nav-group-body) {
+    flex-direction: row;
+    align-items: center;
+    width: max-content;
+    flex: none;
+    margin-top: 0;
+  }
+  .inspire-top { flex-wrap: wrap; }
+}

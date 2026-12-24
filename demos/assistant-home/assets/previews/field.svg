@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#f7f3d7"/>
+<ellipse cx="449" cy="120" rx="28" ry="89" fill="#507738" transform="rotate(0 449 180)"/>
+<ellipse cx="449" cy="120" rx="28" ry="89" fill="#507738" transform="rotate(30 449 180)"/>
+<ellipse cx="449" cy="120" rx="28" ry="89" fill="#507738" transform="rotate(60 449 180)"/>
+<ellipse cx="449" cy="120" rx="28" ry="89" fill="#507738" transform="rotate(90 449 180)"/>
+<ellipse cx="449" cy="120" rx="28" ry="89" fill="#507738" transform="rotate(120 449 180)"/>
+<ellipse cx="449" cy="120" rx="28" ry="89" fill="#507738" transform="rotate(150 449 180)"/>
+<ellipse cx="449" cy="120" rx="28" ry="89" fill="#507738" transform="rotate(180 449 180)"/>
+<ellipse cx="449" cy="120" rx="28" ry="89" fill="#507738" transform="rotate(210 449 180)"/>
+<ellipse cx="449" cy="120" rx="28" ry="89" fill="#507738" transform="rotate(240 449 180)"/>
+<ellipse cx="449" cy="120" rx="28" ry="89" fill="#507738" transform="rotate(270 449 180)"/>
+<ellipse cx="449" cy="120" rx="28" ry="89" fill="#507738" transform="rotate(300 449 180)"/>
+<ellipse cx="449" cy="120" rx="28" ry="89" fill="#507738" transform="rotate(330 449 180)"/>
+<circle cx="449" cy="180" r="42" fill="#fda532"/>
+<text x="28" y="160" font-size="98" fill="#375029" font-family="Georgia" font-weight="600">Field</text>
+<text x="28" y="263" font-size="98" fill="#375029" font-family="Georgia" font-weight="600">Notes</text>
+<text x="32" y="38" font-size="14" fill="#375029" font-family="Arial" font-weight="600">BOTANICAL    /    VOL. 01</text>
+</svg>

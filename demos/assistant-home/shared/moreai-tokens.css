@@ -1,0 +1,207 @@
+/**
+ * MoreAI Demo / 卡片库 · 公共语义色（B0）
+ *
+ * 取值对齐 moreai-electron 现网：
+ *   src/styles/tokens/colors-semantic.css
+ * Demo 开关：html.theme-dark（产品为 html.dark，语义相同）
+ *
+ * 用法：
+ *   <link rel="stylesheet" href="shared/moreai-tokens.css" />          <!-- 仓库根 HTML -->
+ *   <link rel="stylesheet" href="../../shared/moreai-tokens.css" />   <!-- chat-cards/... -->
+ *
+ * 规则：业务 / 卡片只写 var(--…)，禁止 #1f2329 #646a73 #8f959e #c9cdd4 #eceef2 #f5f6f7 #165dff
+ * 对照表：docs/CHATDEMO-STANDARDS.md §5 · 对话目录-PRD.md 文首「工程 30 秒对照」
+ */
+
+:root {
+  /* —— 语义（工程同名） —— */
+  --text-color-primary: #000000;
+  --text-color-secondary: #66686c;
+  --text-color-tertiary: #8b8e93;
+  --text-color-placeholder: #8b8e93;
+  --text-color-disabled: #b0b3b8;
+
+  --bg-color-page: #e9ebee; /* gray-2 */
+  --bg-color-container: #ffffff;
+  --bg-color-secondarycontainer: #eef0f3; /* gray-1 */
+
+  --component-border: #dcdcdc; /* gray-4-border，现网 */
+  --component-stroke: #dcdcdc;
+
+  --brand-color: #0a59f7;
+  --brand-color-hover: #6c9bfa; /* 现网 hover=brand-5；规范表曾写 brand-3，以现网为准 */
+  --brand-color-soft: #f3f7ff; /* brand-12 */
+  --brand-color-hover-line: #b5cdfd; /* brand-8 */
+
+  --success-color: #64bb5c;
+  --success-color-bg: #e9f5e7;
+  --warning-color: #ed6f21;
+  --error-color: #e84026;
+
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  /* —— Demo 常用别名（指向语义，勿另赋飞书灰） —— */
+  --page: var(--bg-color-page);
+  --card: var(--bg-color-container);
+  /* 对话目录等：--secondary = 次要容器底；场景壳若把 secondary 当文字色，须在页面内覆盖为 text-color-secondary */
+  --secondary: var(--bg-color-secondarycontainer);
+  --ink: var(--text-color-primary);
+  --sub: var(--text-color-secondary);
+  --muted: var(--text-color-placeholder);
+  --faint: var(--text-color-placeholder); /* 形态墙三级字；场景壳多用 --muted */
+  --line: var(--component-stroke);
+  --border: var(--component-border);
+  --brand: var(--brand-color);
+
+  /* 场景壳别名（建群 / 邮件 / 天气…） */
+  --card-line: var(--component-border);
+  --nav: var(--text-color-secondary);
+  --label: var(--text-color-placeholder);
+  --placeholder: var(--text-color-placeholder);
+  --chip: color-mix(in srgb, var(--text-color-primary) 4%, transparent);
+  --chip-line: var(--component-border);
+  --hover: var(--brand-color-soft);
+  --brand-soft: var(--brand-color-soft);
+  --brand-deep: var(--brand-color);
+  --brand-hover: var(--brand-color-hover);
+  --brand-active: var(--brand-color);
+  --send: var(--brand-color);
+  --stage: var(--page);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  /* 建群/邮件等卡片局部 --gc-*（旧飞书灰 → 现网语义） */
+  --gc-bg: var(--bg-color-container);
+  --gc-ink: var(--text-color-primary);
+  --gc-muted: var(--text-color-secondary);
+  --gc-faint: var(--text-color-placeholder);
+  --gc-placeholder: var(--text-color-disabled);
+  --gc-line: var(--component-border);
+  --gc-line-soft: var(--bg-color-secondarycontainer);
+  --gc-input: var(--bg-color-container);
+  --gc-hover: var(--bg-color-page);
+  --gc-check: var(--bg-color-container);
+  --gc-avatar: var(--brand-color-soft);
+  --gc-avatar-ink: var(--brand-color);
+  --gc-pop: var(--bg-color-container);
+  --gc-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+
+  /* 错误卡 --err-*（conversations / error_card） */
+  --err-card: var(--bg-color-secondarycontainer);
+  --err-text: var(--text-color-primary);
+  --err-text-2: var(--text-color-secondary);
+  --err-icon: #e84026;
+  --err-ok: var(--success-color);
+  --err-x-hover: color-mix(in srgb, var(--text-color-primary) 6%, transparent);
+
+  /* 行程对比 / tip / table --rt-*（≡ 现网语义；方案色保留） */
+  --rt-text-1: var(--text-color-primary);
+  --rt-text-2: var(--text-color-secondary);
+  --rt-text-3: var(--text-color-secondary);
+  --rt-text-4: var(--text-color-placeholder);
+  --rt-card: var(--bg-color-secondarycontainer);
+  --rt-block: var(--bg-color-container);
+  --rt-table: var(--bg-color-container);
+  --rt-table-head: var(--bg-color-secondarycontainer);
+  --rt-dot: var(--bg-color-container);
+  --rt-line: var(--component-border);
+  --rt-line-soft: var(--component-stroke);
+  --rt-divider: var(--component-stroke);
+  --rt-hover-line: var(--brand-color-hover-line);
+  --rt-pick-bg: var(--success-color-bg);
+  --rt-pick-fg: var(--success-color);
+  --rt-tip-icon: var(--warning-color);
+  --rt-brand: var(--brand-color);
+  --rt-plan-1: var(--brand-color);
+  --rt-plan-2: #8c3bfe;
+  --rt-plan-3: #00a7ad;
+
+  /* 路线壳杂项 */
+  --mark: #3370ff;
+  --file-on: #e5edff;
+  --avatar: #dae6fe;
+
+  /* doc_summary brief --b-*（≡ 现网） */
+  --b-bg: var(--bg-color-container);
+  --b-line: var(--component-border);
+  --b-sec: var(--bg-color-secondarycontainer);
+  --b-ink: var(--text-color-primary);
+  --b-t2: var(--text-color-secondary);
+  --b-t3: var(--text-color-placeholder);
+  --b-body: var(--text-color-secondary);
+  --b-tag-bg: var(--brand-color-soft);
+  --b-point-bg: color-mix(in srgb, var(--brand-color) 8%, transparent);
+  --b-tbl-line: var(--component-border);
+  --b-tbl-bg: var(--bg-color-container);
+  --b-tbl-alt: var(--bg-color-page);
+  --b-tbl-head: var(--bg-color-secondarycontainer);
+  --b-tbl-ink: var(--text-color-primary);
+  --b-notes-bg: var(--bg-color-page);
+  --b-white: var(--bg-color-container);
+  --b-white-line: var(--component-border);
+  --b-tip-bg: var(--bg-color-secondarycontainer);
+  --b-tip-ink: var(--text-color-primary);
+  --b-tip-2: var(--text-color-secondary);
+  --b-tip-dot: var(--text-color-placeholder);
+  --b-tip-ico: var(--warning-color);
+
+  --font: "HarmonyOS Sans SC", "HarmonyOS Sans", "PingFang SC", "Noto Sans SC", -apple-system,
+    BlinkMacSystemFont, sans-serif;
+}
+
+/* .scope-dark：形态墙内嵌深色对照块，与 html.theme-dark 同值 */
+html.theme-dark,
+.scope-dark {
+  --text-color-primary: #ffffff;
+  /* 现网深色：secondary / tertiary / placeholder / disabled 合并为同一 muted */
+  --text-color-secondary: #c5c8ce;
+  --text-color-tertiary: #c5c8ce;
+  --text-color-placeholder: #c5c8ce;
+  --text-color-disabled: #c5c8ce;
+
+  --bg-color-page: #090b0e; /* gray-14 */
+  --bg-color-container: #111216; /* gray-13 */
+  --bg-color-secondarycontainer: #191a1d; /* gray-12 · 色阶名为准 */
+
+  --component-border: #2a2d33;
+  --component-stroke: #2a2d33;
+
+  /* 现网：brand-dark-1 再提亮约 15% */
+  --brand-color: color-mix(in srgb, #317af7 85%, #ffffff);
+  --brand-color-hover: #2255ad; /* brand-dark-4，贴近现网 hover 映射 */
+  --brand-color-soft: #0a1831; /* brand-dark-9 */
+  --brand-color-hover-line: #2762c6; /* brand-dark-3 */
+
+  --success-color: #5ba854;
+  --success-color-bg: #122211;
+  --warning-color: #db6b42;
+  --error-color: #d94838;
+
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+
+  /* 场景壳 / --gc-* 深色跟随语义（勿再写飞书灰或白透明度字面量） */
+  --chip: rgba(255, 255, 255, 0.06);
+  --hover: var(--bg-color-secondarycontainer);
+  --shadow: none;
+
+  --gc-bg: var(--bg-color-secondarycontainer);
+  --gc-line-soft: var(--component-border);
+  --gc-input: var(--bg-color-container);
+  --gc-hover: rgba(255, 255, 255, 0.06);
+  --gc-check: var(--bg-color-container);
+  --gc-avatar: #1c2140;
+  --gc-avatar-ink: #b7c0ff;
+  --gc-pop: var(--bg-color-secondarycontainer);
+  --gc-shadow: none;
+
+  --err-x-hover: rgba(255, 255, 255, 0.08);
+
+  --rt-plan-2: #7f45e2;
+  --rt-plan-3: #00afaf;
+
+  --file-on: #0a1831;
+  --avatar: #0f254a;
+
+  --b-point-bg: color-mix(in srgb, #317af7 18%, transparent);
+  --b-tbl-alt: #15161a;
+  --b-notes-bg: #0d0e11;
+}

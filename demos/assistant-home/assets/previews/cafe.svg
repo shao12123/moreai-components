@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#f7d877"/>
+<circle cx="485" cy="176" r="149" fill="#c44729"/>
+<circle cx="485" cy="176" r="119" fill="#ffefce"/>
+<circle cx="485" cy="176" r="88" fill="#6d2b17"/>
+<circle cx="485" cy="176" r="74" fill="#ac5b32"/>
+<path d="M485 225Q390 139 463 138Q482 137 485 160Q493 122 520 140Q562 164 485 225" fill="#ffefce"/>
+<text x="26" y="153" font-size="99" fill="#642819" font-family="Georgia" font-weight="600">Home</text>
+<text x="26" y="261" font-size="116" fill="#642819" font-family="Georgia" font-weight="600">Café</text>
+<text x="32" y="38" font-size="14" fill="#642819" font-family="Arial" font-weight="600">FOOD   +   COFFEE</text>
+</svg>

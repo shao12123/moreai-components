@@ -1,0 +1,779 @@
+/* 对话列。结构对齐 chatdemo：头像 + MoreAI、paper-exec 思考、错误卡、输入框。 */
+@import url("./error-card.css");
+
+.conversation {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--bg-color-page);
+}
+
+.messages {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-6) 0 var(--space-3);
+}
+
+.messages-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(var(--messages-max-width), calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.user-msg {
+  align-self: flex-end;
+  max-width: 80%;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-brand-10) 50%, transparent);
+  color: var(--text-color-primary);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+}
+
+/* 用户轮次：时间 + icon 悬停显现 */
+.user-turn {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+}
+
+.user-meta {
+  display: flex;
+  max-height: 22px;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.user-turn:hover .user-meta,
+.user-turn:focus-within .user-meta {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.user-meta time {
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.user-meta-btns {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.assistant-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 736px;
+}
+
+.think-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.think-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  margin-left: -8px;
+}
+
+.think-name {
+  color: var(--text-color-primary);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* mai-avatar 自带身份行边距时，外层 think-row 不再叠一层左偏移 */
+.think-row:has(> mai-avatar) {
+  margin-left: 0;
+  min-height: 0;
+}
+
+.think-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-color-secondary);
+  font-size: var(--text-body-small-size);
+  line-height: var(--text-body-small-line);
+}
+
+.think.run .think-status b {
+  color: var(--text-color-primary);
+}
+
+.think:not(.open) .think-body {
+  display: none;
+}
+
+.exec.paper-exec {
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-color-container);
+}
+
+.exec-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--success-color);
+  font-size: var(--text-body-small-size);
+  line-height: var(--text-body-small-line);
+}
+
+.exec-check {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--success-color);
+}
+
+.exec-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exec-item {
+  display: flex;
+  gap: var(--space-2);
+  color: var(--text-color-secondary);
+  font-size: var(--text-body-small-size);
+  line-height: var(--text-body-small-line);
+}
+
+.exec-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  margin-top: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--text-color-placeholder);
+}
+
+.exec-item.run .exec-copy > span {
+  color: var(--text-color-primary);
+}
+
+.exec-note {
+  display: block;
+  color: var(--text-color-placeholder);
+}
+
+.ai-reply {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.msg-actions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.msg-act {
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-color-secondary);
+}
+
+.msg-act:hover,
+.msg-act.is-on {
+  color: var(--brand-color);
+}
+
+.turn-actions-wrap {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.turn-actions {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 16px;
+}
+
+.turn-actions-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.turn-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.turn-icon-btn:hover {
+  background: color-mix(in srgb, var(--text-color-primary) 4%, transparent);
+}
+
+.turn-icon-btn.is-on,
+.turn-icon-btn[aria-pressed="true"] {
+  color: var(--brand-color);
+}
+
+.turn-glyph {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.chat-credits {
+  margin: 4px 0;
+  color: var(--text-color-secondary);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.chat-time {
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+/* 错误卡见 css/error-card.css（上文件 @import） */
+
+.tip {
+  width: 100%;
+  padding: 12px 16px 14px;
+  border-radius: 14px;
+  background: var(--bg-color-secondarycontainer);
+}
+
+.tip-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: var(--text-color-primary);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.tip-h .tip-icon,
+.tip-icon {
+  flex: none;
+  display: inline-flex;
+  color: var(--warning-color);
+}
+
+.tip-icon svg {
+  display: block;
+}
+
+.tip ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tip li {
+  position: relative;
+  padding-left: 12px;
+  color: var(--text-color-secondary);
+  font-size: 13px;
+  line-height: 21px;
+}
+
+.tip li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-color-fourth);
+}
+
+.tip li b {
+  color: var(--text-color-primary);
+  font-weight: 600;
+}
+
+.ask-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: 14px var(--space-4);
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-xl);
+  background: var(--bg-color-container);
+}
+
+.ask-card > strong {
+  color: var(--text-color-primary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.ask-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.choice {
+  height: var(--field-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+  cursor: pointer;
+  font: inherit;
+}
+
+.choice.is-on,
+.choice:hover {
+  border-color: var(--brand-color);
+  background: var(--brand-soft);
+  color: var(--brand-color);
+}
+
+.composer-wrap {
+  padding-bottom: var(--space-4);
+}
+
+.composer {
+  width: min(var(--messages-max-width), calc(100% - 40px));
+  margin: 0 auto;
+  padding: var(--space-3);
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-composer);
+  background: var(--bg-color-container);
+  box-shadow: var(--shadow-composer);
+}
+
+.composer:focus-within {
+  border-color: var(--brand-color);
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  resize: none;
+  background: transparent;
+}
+
+.composer textarea:focus {
+  outline: none;
+}
+
+.composer-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-2);
+}
+
+.composer-send {
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background:
+    var(--composer-send-fill) padding-box,
+    var(--composer-send-rim) border-box;
+  color: var(--color-white-1);
+}
+
+.composer-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.composer-send:hover:not(:disabled) {
+  background:
+    linear-gradient(0deg, var(--composer-send-hover-overlay), var(--composer-send-hover-overlay)) padding-box,
+    var(--composer-send-fill) padding-box,
+    var(--color-brand-6) border-box;
+}
+
+/* 线上 ConversationInput variant=figma，MessageInputBase layout=composer */
+.composer.composer-figma {
+  position: relative;
+  display: flex;
+  min-height: 120px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--chat-composer-radius);
+  overflow: visible;
+  background: var(--chat-surface);
+  box-shadow: var(--chat-figma-composer-shadow);
+  transition: box-shadow 0.15s ease;
+}
+
+.composer.composer-figma:focus-within {
+  border-color: transparent;
+  box-shadow:
+    var(--chat-figma-composer-shadow),
+    0 0 0 0.5px var(--chat-composer-focus-border);
+}
+
+.composer.composer-figma textarea {
+  flex: 1;
+  min-height: 52px;
+  padding: 16px 16px 0;
+  color: var(--chat-foreground, var(--foreground));
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  resize: none;
+}
+
+.composer.composer-figma textarea::placeholder {
+  color: var(--chat-figma-placeholder);
+}
+
+.composer.composer-figma .composer-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  margin-top: auto;
+  padding: 0 16px 16px;
+  gap: 8px;
+}
+
+.composer.composer-figma .composer-plus-wrap {
+  position: relative;
+}
+
+.composer.composer-figma .composer-plus {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--chat-composer-plus-foreground);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.composer.composer-figma .composer-plus:hover,
+.composer.composer-figma .composer-plus[aria-expanded="true"] {
+  background: color-mix(in srgb, #000 6%, transparent);
+}
+
+.composer.composer-figma .composer-plus mai-icon {
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.composer-plus-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 166px;
+  padding: 10px;
+  border: 0.5px solid #dcdcdc;
+  border-radius: var(--radius-xl);
+  background: var(--chat-surface);
+  box-shadow: var(--chat-resource-menu-shadow);
+}
+
+.composer-plus-menu[hidden] {
+  display: none;
+}
+
+.composer-plus-menu > button[data-plus] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  width: 100%;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--chat-foreground, var(--foreground));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.composer-plus-menu > button[data-plus] > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.composer-plus-menu > button[data-plus]:hover,
+.composer-plus-menu > button[data-plus].is-on {
+  background: var(--chat-resource-menu-hover);
+}
+
+.composer-plus-ico {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.composer-plus-chev {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  opacity: 0.55;
+}
+
+.composer-plus-divider {
+  height: 1px;
+  margin: 2px 0;
+  background: var(--chat-resource-menu-divider);
+}
+
+.composer-plus-sub {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% + 4px);
+  z-index: 21;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 200px;
+  padding: 10px;
+  border: 0.5px solid #dcdcdc;
+  border-radius: var(--radius-xl);
+  background: var(--chat-surface);
+  box-shadow: var(--chat-resource-menu-shadow);
+}
+
+.composer-plus-sub[hidden] {
+  display: none;
+}
+
+.composer-plus-sub.is-resource {
+  width: 240px;
+  padding: 10px;
+  gap: 4px;
+}
+
+.composer-plus-sub.is-wide {
+  width: 280px;
+}
+
+.composer-plus-sub > button,
+.composer-plus-list > button,
+.composer-plus-panel-foot > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  width: 100%;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--chat-foreground, var(--foreground));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.composer-plus-sub > button:hover,
+.composer-plus-list > button:hover,
+.composer-plus-panel-foot > button:hover {
+  background: var(--chat-resource-menu-hover);
+}
+
+.composer-plus-search {
+  position: relative;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.composer-plus-search svg {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--chat-resource-menu-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.composer-plus-search input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px 0 34px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--chat-resource-menu-search);
+  color: var(--chat-foreground, var(--foreground));
+  font-size: 14px;
+  line-height: 22px;
+  outline: none;
+}
+
+.composer-plus-search input::placeholder {
+  color: var(--chat-resource-menu-muted);
+}
+
+.composer-plus-list {
+  display: flex;
+  max-height: 190px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+}
+
+.composer-plus-list > button > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.composer-plus-avatar {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 4px;
+  background: var(--tone, #3c6ee8);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.composer-plus-panel-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 0.5px solid var(--chat-resource-menu-divider);
+}
+
+.composer-plus-panel-foot svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+html.dark .composer-plus-menu,
+html.theme-dark .composer-plus-menu,
+html.dark .composer-plus-sub,
+html.theme-dark .composer-plus-sub {
+  border-color: var(--border);
+}
+
+html.dark .composer.composer-figma .composer-plus:hover,
+html.theme-dark .composer.composer-figma .composer-plus:hover,
+html.dark .composer.composer-figma .composer-plus[aria-expanded="true"],
+html.theme-dark .composer.composer-figma .composer-plus[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--color-white-1) 6%, transparent);
+}
+
+.composer.composer-figma .composer-send {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--chat-figma-send);
+  color: var(--color-white-1);
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.composer.composer-figma .composer-send mai-icon {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.composer.composer-figma .composer-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.composer.composer-figma .composer-send:hover:not(:disabled) {
+  background: var(--chat-figma-send-hover);
+}
+
+/* 助理首页加号容器也可挂二级菜单 */
+.home-plus {
+  position: relative;
+}
+
+.home-plus .composer-plus-menu {
+  z-index: 30;
+}
