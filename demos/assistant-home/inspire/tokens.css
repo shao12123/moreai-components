@@ -642,13 +642,15 @@ html.theme-dark,
   --composer-send-hover-overlay: color-mix(in srgb, var(--color-white-1) 12%, transparent);
   /* 助理首页 composer 外壳（Figma ∩ AssistantPptLanding） */
   --composer-home-shell-border: rgb(16 24 40 / 5%);
-  --composer-home-shell-bg: color-mix(in srgb, var(--color-brand-1) 4%, transparent);
+  --composer-home-shell-bg: var(--bg-color-container);
   --composer-home-shell-shadow: 0 10px 10px rgb(40 80 160 / 4%), 0 2px 8px rgb(16 24 40 / 4%);
   --composer-home-mode-fg: rgb(0 0 0 / 60%);
   --composer-home-mode-fg-hover: rgb(0 0 0 / 90%);
-  --composer-home-mode-on-bg: #fff;
-  --composer-home-mode-on-shadow: 0 1px 1.5px rgb(0 26 72 / 12%);
+  --composer-home-mode-on-bg: var(--bg-color-secondarycontainer-hover);
+  --composer-home-mode-on-shadow: none;
   --composer-home-panel-bg: #fff;
+  --composer-home-panel-rim: color-mix(in srgb, var(--color-black) 8%, transparent);
+  --composer-home-panel-rim-focus: color-mix(in srgb, var(--color-black) 18%, transparent);
   --composer-home-field-fg: #111;
   --composer-home-placeholder: rgb(0 0 0 / 30%);
   --composer-home-icon-hover: rgb(0 0 0 / 6%);
@@ -709,6 +711,8 @@ html.theme-dark,
   --composer-home-mode-on-bg: var(--color-gray-11);
   --composer-home-mode-on-shadow: 0 1px 1.5px rgb(0 0 0 / 55%);
   --composer-home-panel-bg: var(--background);
+  --composer-home-panel-rim: color-mix(in srgb, var(--color-white-1) 7%, transparent);
+  --composer-home-panel-rim-focus: color-mix(in srgb, var(--color-white-1) 16%, transparent);
   --composer-home-field-fg: #fff;
   --composer-home-placeholder: rgb(255 255 255 / 35%);
   --composer-home-icon-hover: rgb(255 255 255 / 8%);

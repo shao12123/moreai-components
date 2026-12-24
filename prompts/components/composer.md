@@ -27,6 +27,7 @@
 - `credits-text` / `credits-hidden`（home）
 - `modes` / `suggestions` / `speeds`：JSON 字符串数组
 - 首页建议词是胶囊按钮，文字默认 `--text-color-secondary`，悬停 `--text-color-primary`
+- 首页模式选中底浅色用 `--bg-color-secondarycontainer-hover`，外壳底 `--bg-color-container`，内面板描边 `--composer-home-panel-rim`，和助手首页一致
 
 ## 事件
 
