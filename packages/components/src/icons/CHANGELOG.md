@@ -2,6 +2,10 @@
 
 记录 iconfont 项目 5245901 进入组件库之后的字形变化。只记新增、删除和字体文件更换，不记组件接口。
 
+## 2026-12-24
+
+- 新增 `gexinghua`（个性化）、`jiyi`（记忆）。来源：Figma「icon」页 symbol `个性化`（node `15513:1929`，24×24）和 `记忆`（node `15513:16`，24×24）；填充路径放大到 1024 雪碧图。非 iconfont 下载包内字形。
+
 ## 2026-12-14
 
 - 新增 `shandian`（闪电）。来源：Figma 层 `zap 1`（node `274:29833`，12×12），仓库已有副本 `demos/assistant-home/assets/icon-zap.svg`；路径放大到 1024 雪碧图。非 iconfont 下载包内字形。
