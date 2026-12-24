@@ -402,6 +402,77 @@
   --icon-color-sub-emphasize: color-mix(in srgb, var(--brand-color) 40%, var(--color-white-1));
 }
 
+/* 标本区强制浅色语义，避免整页切到深色后「浅色」色块跟着变。 */
+.scope-light {
+  --background: var(--color-white-1);
+  --foreground: var(--color-black);
+  --card: var(--color-white-1);
+  --card-foreground: var(--color-gray-14);
+  --popover: var(--color-white-1);
+  --popover-foreground: var(--color-gray-14);
+  --primary: var(--color-gray-12);
+  --primary-foreground: var(--color-gray-1);
+  --secondary: var(--color-gray-1);
+  --secondary-foreground: var(--color-gray-12);
+  --muted: var(--color-gray-1);
+  --muted-foreground: var(--color-gray-7);
+  --accent: var(--color-gray-1);
+  --accent-foreground: var(--color-gray-12);
+  --destructive: var(--color-red-1);
+  --destructive-foreground: #fff;
+  --border: var(--color-gray-4-border);
+  --input: var(--color-gray-4-border);
+  --ring: var(--color-gray-6);
+  --sidebar: var(--color-gray-1);
+  --sidebar-canvas: #ffffff;
+  --sidebar-foreground: var(--color-gray-14);
+  --sidebar-accent: var(--color-gray-3);
+  --sidebar-accent-active: #e5edff;
+  --sidebar-nav-fg: var(--color-gray-9);
+  --sidebar-border: var(--color-gray-4-border);
+  --brand-color: var(--color-brand-1);
+  --brand-color-hover: var(--color-brand-5);
+  --brand-color-active: var(--color-brand-3);
+  --brand-color-disabled: color-mix(in srgb, var(--color-brand-1) 30%, transparent);
+  --error-color: var(--color-red-1);
+  --error-color-hover: var(--color-red-5);
+  --error-color-active: var(--color-red-3);
+  --error-color-disabled: color-mix(in srgb, var(--color-red-1) 30%, transparent);
+  --warning-color: var(--color-orange-1);
+  --warning-color-hover: var(--color-orange-5);
+  --warning-color-active: var(--color-orange-3);
+  --warning-color-disabled: color-mix(in srgb, var(--color-orange-1) 30%, transparent);
+  --success-color: var(--color-green-1);
+  --success-color-hover: var(--color-green-5);
+  --success-color-active: var(--color-green-3);
+  --success-color-disabled: color-mix(in srgb, var(--color-green-1) 30%, transparent);
+  --bg-color-page: var(--color-gray-2);
+  --bg-color-container: var(--color-white-1);
+  --bg-color-container-hover: var(--color-gray-1);
+  --bg-color-container-active: var(--color-gray-3);
+  --bg-color-secondarycontainer: var(--color-gray-1);
+  --bg-color-secondarycontainer-hover: var(--color-gray-2);
+  --bg-color-secondarycontainer-active: var(--color-gray-4);
+  --component-stroke: var(--color-gray-4-border);
+  --component-border: var(--color-gray-4-border);
+  --text-color-primary: var(--color-black);
+  --text-color-secondary: #66686c;
+  --text-color-tertiary: #8b8e93;
+  --text-color-fourth: #b0b3b8;
+  --text-color-placeholder: #8b8e93;
+  --text-color-disabled: #b0b3b8;
+  --text-color-emphasize: var(--brand-color);
+  --text-color-brand: var(--brand-color);
+  --text-color-link: var(--brand-color);
+  --icon-color-primary: var(--color-black);
+  --icon-color-secondary: #66686c;
+  --icon-color-tertiary: #8b8e93;
+  --icon-color-fourth: #b0b3b8;
+  --icon-color-disabled: var(--icon-color-fourth);
+  --icon-color-emphasize: var(--brand-color);
+  --icon-color-sub-emphasize: color-mix(in srgb, var(--brand-color) 40%, var(--color-white-1));
+}
+
 /* ========================================
    Dark 模式 - 语义色定义
    ======================================== */
