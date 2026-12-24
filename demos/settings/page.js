@@ -946,17 +946,26 @@
           if (end > start) parts.push({ span, start, end, text: node.data.slice(start, end) });
         }
         if (!parts.length) return;
-        const rect = range.getBoundingClientRect(),
-          bounds = summary.getBoundingClientRect();
-        if (rect.bottom < bounds.top || rect.top > bounds.bottom) return;
+        // Anchor to the first visible selected text fragment, even when later lines wrap left.
+        const bounds = summary.getBoundingClientRect();
+        const fragment = document.createRange();
+        let rect;
+        for (const { span, start, end } of parts) {
+          fragment.setStart(span.firstChild, start);
+          fragment.setEnd(span.firstChild, end);
+          rect = [...fragment.getClientRects()].find(
+            (box) => box.width > 0 && box.bottom > bounds.top && box.top < bounds.bottom,
+          );
+          if (rect) break;
+        }
+        if (!rect) return;
         pending = parts;
         change.hidden = false;
-        const parent = change.offsetParent.getBoundingClientRect();
-        change.style.left =
-          Math.max(bounds.left + 6, Math.min(bounds.right - change.offsetWidth - 6, rect.left + 8)) -
-          parent.left +
-          'px';
-        change.style.top = Math.max(bounds.top - 36, rect.top - change.offsetHeight - 5) - parent.top + 'px';
+        const parent = change.offsetParent;
+        const origin = parent.getBoundingClientRect();
+        const left = Math.max(bounds.left + 6, Math.min(bounds.right - change.offsetWidth - 6, rect.left));
+        change.style.left = left - origin.left - parent.clientLeft + 'px';
+        change.style.top = Math.max(bounds.top - 36, rect.top - change.offsetHeight - 5) - origin.top + 'px';
       }
       hideChange();
       setQuote(null);
