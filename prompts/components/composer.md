@@ -26,6 +26,7 @@
 - `mode` / `speed`（home）
 - `credits-text` / `credits-hidden`（home）
 - `modes` / `suggestions` / `speeds`：JSON 字符串数组
+- 首页建议词是胶囊按钮，文字默认 `--text-color-secondary`，悬停 `--text-color-primary`
 
 ## 事件
 
