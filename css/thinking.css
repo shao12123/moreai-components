@@ -739,6 +739,26 @@ html.theme-dark .think-step-agent {
   color: color-mix(in srgb, var(--text-color-primary) 40%, transparent);
 }
 
+html.dark .think-thumb,
+html.theme-dark .think-thumb {
+  background: color-mix(in srgb, var(--color-brand-12) 12%, transparent);
+}
+
+html.dark .think-thumb.is-failed,
+html.theme-dark .think-thumb.is-failed {
+  background: color-mix(in srgb, var(--error-color) 12%, var(--bg-color-container));
+}
+
+html.dark .think-thumb-ghost,
+html.theme-dark .think-thumb-ghost {
+  background: var(--color-brand-dark-9);
+}
+
+html.dark .think-thumb-ghost.is-failed-ghost,
+html.theme-dark .think-thumb-ghost.is-failed-ghost {
+  background: color-mix(in srgb, var(--error-color) 12%, var(--bg-color-container));
+}
+
 html.dark .think-thumb.is-progress,
 html.theme-dark .think-thumb.is-progress {
   --aurora-bg: #0a1831;
