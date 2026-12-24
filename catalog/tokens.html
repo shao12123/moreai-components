@@ -21,23 +21,128 @@
       <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
     </div>
   </header>
-  <main class="catalog">
+  <div class="catalog-layout">
+    <nav class="catalog-toc" aria-label="本页目录">
+      <p class="catalog-toc-label">目录</p>
+      <a href="#light">浅色</a>
+      <div class="catalog-toc-sub">
+        <a href="#light-brand">品牌与功能</a>
+        <a href="#light-text">文字</a>
+        <a href="#light-icon">图标</a>
+        <a href="#light-bg">背景</a>
+        <a href="#light-border">描边</a>
+        <a href="#light-sidebar">侧栏</a>
+        <a href="#light-scale">色阶</a>
+        <a href="#light-scale-brand">品牌色阶</a>
+        <a href="#light-scale-red">红色阶</a>
+        <a href="#light-scale-orange">橙色阶</a>
+        <a href="#light-scale-green">绿色阶</a>
+        <a href="#light-scale-purple">紫色阶</a>
+        <a href="#light-scale-cyan">青色阶</a>
+        <a href="#light-scale-gray">中性色阶</a>
+      </div>
+      <a href="#dark">深色</a>
+      <div class="catalog-toc-sub">
+        <a href="#dark-brand">品牌与功能</a>
+        <a href="#dark-text">文字</a>
+        <a href="#dark-icon">图标</a>
+        <a href="#dark-bg">背景</a>
+        <a href="#dark-border">描边</a>
+        <a href="#dark-sidebar">侧栏</a>
+        <a href="#dark-scale">色阶</a>
+        <a href="#dark-scale-brand">品牌色阶</a>
+        <a href="#dark-scale-red">红色阶</a>
+        <a href="#dark-scale-orange">橙色阶</a>
+        <a href="#dark-scale-green">绿色阶</a>
+        <a href="#dark-scale-purple">紫色阶</a>
+        <a href="#dark-scale-cyan">青色阶</a>
+        <a href="#dark-scale-gray">中性色阶</a>
+      </div>
+      <a href="#type">字阶</a>
+      <a href="#shape">形状</a>
+      <a href="#space">间距</a>
+      <a href="#state">状态</a>
+      <a href="#icon">图标</a>
+      <a href="#shell">应用壳</a>
+      <a href="#shadow">投影</a>
+    </nav>
+    <main class="catalog">
     <h1 class="text-headlineSmall">颜色与字阶</h1>
-    <p class="catalog-lead">色值、字阶、圆角、间距、投影和壳宽只定义在 tokens/tokens.css。色块数字是浏览器算出来的，不要抄回页面。</p>
+    <p class="catalog-lead">色值、字阶、圆角、间距、投影和壳宽只定义在 tokens/tokens.css。色块数字是浏览器算出来的，不要抄回页面。语义色按用途分组；品牌、功能色和中性色另附完整色阶。</p>
 
-    <section class="specimen">
+    <section class="specimen" id="light">
       <h2 class="text-titleLarge">浅色</h2>
-      <div class="swatch-grid" id="light-swatches"></div>
-    </section>
-
-    <section class="specimen">
-      <h2 class="text-titleLarge">深色</h2>
-      <div class="scope-dark">
-        <div class="swatch-grid" id="dark-swatches"></div>
+      <div class="scope-light">
+      <p class="catalog-lead">浅色主题下的语义色和基础色阶。页面写语义 token，色阶只给语义映射用。</p>
+      <div class="token-group" id="light-brand">
+        <h3 class="text-titleMedium">品牌与功能</h3>
+        <div class="swatch-grid" data-token-group="brand"></div>
+      </div>
+      <div class="token-group" id="light-text">
+        <h3 class="text-titleMedium">文字</h3>
+        <div class="swatch-grid" data-token-group="text"></div>
+      </div>
+      <div class="token-group" id="light-icon">
+        <h3 class="text-titleMedium">图标</h3>
+        <div class="swatch-grid" data-token-group="icon"></div>
+      </div>
+      <div class="token-group" id="light-bg">
+        <h3 class="text-titleMedium">背景</h3>
+        <div class="swatch-grid" data-token-group="bg"></div>
+      </div>
+      <div class="token-group" id="light-border">
+        <h3 class="text-titleMedium">描边</h3>
+        <div class="swatch-grid" data-token-group="border"></div>
+      </div>
+      <div class="token-group" id="light-sidebar">
+        <h3 class="text-titleMedium">侧栏</h3>
+        <div class="swatch-grid" data-token-group="sidebar"></div>
+      </div>
+      <div class="token-group" id="light-scale">
+        <h3 class="text-titleMedium">色阶</h3>
+        <p class="catalog-lead">1 最饱和，12 最浅。中性色从 1 到 14，数字越大越深。</p>
+        <div data-scale-root="light"></div>
+      </div>
       </div>
     </section>
 
-    <section class="specimen">
+    <section class="specimen" id="dark">
+      <h2 class="text-titleLarge">深色</h2>
+      <div class="scope-dark">
+        <p class="catalog-lead">深色主题下的语义色。品牌和功能色阶走 <code>--color-*-dark-*</code>；中性色阶与浅色共用。</p>
+        <div class="token-group" id="dark-brand">
+          <h3 class="text-titleMedium">品牌与功能</h3>
+          <div class="swatch-grid" data-token-group="brand"></div>
+        </div>
+        <div class="token-group" id="dark-text">
+          <h3 class="text-titleMedium">文字</h3>
+          <div class="swatch-grid" data-token-group="text"></div>
+        </div>
+        <div class="token-group" id="dark-icon">
+          <h3 class="text-titleMedium">图标</h3>
+          <div class="swatch-grid" data-token-group="icon"></div>
+        </div>
+        <div class="token-group" id="dark-bg">
+          <h3 class="text-titleMedium">背景</h3>
+          <div class="swatch-grid" data-token-group="bg"></div>
+        </div>
+        <div class="token-group" id="dark-border">
+          <h3 class="text-titleMedium">描边</h3>
+          <div class="swatch-grid" data-token-group="border"></div>
+        </div>
+        <div class="token-group" id="dark-sidebar">
+          <h3 class="text-titleMedium">侧栏</h3>
+          <div class="swatch-grid" data-token-group="sidebar"></div>
+        </div>
+        <div class="token-group" id="dark-scale">
+          <h3 class="text-titleMedium">色阶</h3>
+          <p class="catalog-lead">深色色阶 1 最饱和，12 最深。中性色仍用 <code>--color-gray-*</code>。</p>
+          <div data-scale-root="dark"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="specimen" id="type">
       <h2 class="text-titleLarge">字阶</h2>
       <p class="catalog-lead">字阶以 Figma 为准（高于 Electron）。Inter + 平方简；Display / Headline / Title 用 Semi Bold；正文和链接 Regular；Mark 用 Semi Bold。同档中文比英文小 2px。链接字号与同档正文相同，颜色另走品牌色。</p>
       <div class="card card-pad">
@@ -60,7 +165,7 @@
       </div>
     </section>
 
-    <section class="specimen">
+    <section class="specimen" id="shape">
       <h2 class="text-titleLarge">形状</h2>
       <p class="catalog-lead">圆角按零件取档，不要再写死像素。大号按钮浅色角目前是 10px，还没进 token，新代码不要沿用这个数。</p>
       <div class="radius-grid">
@@ -109,7 +214,7 @@
       </div>
     </section>
 
-    <section class="specimen">
+    <section class="specimen" id="space">
       <h2 class="text-titleLarge">间距</h2>
       <p class="catalog-lead">4px 一档，用来做内边距和空隙。缺 28px 这一档，不要自造 --space-7。</p>
       <div class="card card-pad">
@@ -123,7 +228,7 @@
       </div>
     </section>
 
-    <section class="specimen">
+    <section class="specimen" id="state">
       <h2 class="text-titleLarge">状态</h2>
       <p class="catalog-lead">悬停、按下、焦点、禁用按控件种类走，不要各写一套，也不要把按钮改成半透明。</p>
       <div class="state-demo">
@@ -141,7 +246,7 @@
       </div>
     </section>
 
-    <section class="specimen">
+    <section class="specimen" id="icon">
       <h2 class="text-titleLarge">图标</h2>
       <p class="catalog-lead"><code>mai-icon</code> 的三档跟字阶走，用英文标题字号，不跟中文减 2px。槽位里另有写死的尺寸，新代码不要再加一档。</p>
       <div class="card card-pad">
@@ -154,7 +259,7 @@
       </div>
     </section>
 
-    <section class="specimen">
+    <section class="specimen" id="shell">
       <h2 class="text-titleLarge">应用壳</h2>
       <p class="catalog-lead">侧栏加一块主区。主区占满侧栏以外的宽度。展开 210，收起 64。产物分栏不属于外壳。</p>
       <div class="card card-pad">
@@ -175,7 +280,7 @@
       </div>
     </section>
 
-    <section class="specimen">
+    <section class="specimen" id="shadow">
       <h2 class="text-titleLarge">投影</h2>
       <p class="catalog-lead">对齐 Figma Shadow（@td-shadow-1/2/3）。卡片 / 气泡 / 弹窗分别落到 1 / 2 / 3。</p>
       <div class="shadow-grid">
@@ -203,37 +308,221 @@
       </div>
     </section>
   </main>
+  </div>
   <script>
-    const tokens = [
-      ["品牌", "--brand-color"],
-      ["成功", "--success-color"],
-      ["警示", "--warning-color"],
-      ["错误", "--error-color"],
-      ["主文字", "--text-color-primary"],
-      ["次文字", "--text-color-secondary"],
-      ["占位", "--text-color-placeholder"],
-      ["禁用", "--text-color-disabled"],
-      ["页面底", "--bg-color-page"],
-      ["容器", "--bg-color-container"],
-      ["次要容器", "--bg-color-secondarycontainer"],
-      ["描边", "--component-border"],
-      ["导航选中", "--sidebar-accent-active"]
+    const groups = {
+      brand: [
+        ["品牌", "--brand-color"],
+        ["品牌悬停", "--brand-color-hover"],
+        ["品牌按下", "--brand-color-active"],
+        ["品牌禁用", "--brand-color-disabled"],
+        ["成功", "--success-color"],
+        ["成功悬停", "--success-color-hover"],
+        ["成功按下", "--success-color-active"],
+        ["成功禁用", "--success-color-disabled"],
+        ["警示", "--warning-color"],
+        ["警示悬停", "--warning-color-hover"],
+        ["警示按下", "--warning-color-active"],
+        ["警示禁用", "--warning-color-disabled"],
+        ["错误", "--error-color"],
+        ["错误悬停", "--error-color-hover"],
+        ["错误按下", "--error-color-active"],
+        ["错误禁用", "--error-color-disabled"]
+      ],
+      text: [
+        ["主文字", "--text-color-primary"],
+        ["次文字", "--text-color-secondary"],
+        ["三级文字", "--text-color-tertiary"],
+        ["四级文字", "--text-color-fourth"],
+        ["占位", "--text-color-placeholder"],
+        ["禁用", "--text-color-disabled"],
+        ["强调", "--text-color-emphasize"],
+        ["品牌文字", "--text-color-brand"],
+        ["链接", "--text-color-link"]
+      ],
+      icon: [
+        ["主图标", "--icon-color-primary"],
+        ["次图标", "--icon-color-secondary"],
+        ["三级图标", "--icon-color-tertiary"],
+        ["四级图标", "--icon-color-fourth"],
+        ["禁用", "--icon-color-disabled"],
+        ["强调", "--icon-color-emphasize"],
+        ["次强调", "--icon-color-sub-emphasize"]
+      ],
+      bg: [
+        ["页面底", "--bg-color-page"],
+        ["容器", "--bg-color-container"],
+        ["容器悬停", "--bg-color-container-hover"],
+        ["容器按下", "--bg-color-container-active"],
+        ["次要容器", "--bg-color-secondarycontainer"],
+        ["次要容器悬停", "--bg-color-secondarycontainer-hover"],
+        ["次要容器按下", "--bg-color-secondarycontainer-active"]
+      ],
+      border: [
+        ["描边", "--component-border"],
+        ["分割线", "--component-stroke"]
+      ],
+      sidebar: [
+        ["侧栏底", "--sidebar-canvas"],
+        ["侧栏", "--sidebar"],
+        ["侧栏文字", "--sidebar-foreground"],
+        ["导航未选", "--sidebar-nav-fg"],
+        ["导航悬停", "--sidebar-accent"],
+        ["导航选中", "--sidebar-accent-active"],
+        ["侧栏描边", "--sidebar-border"]
+      ]
+    };
+
+    const lightScales = [
+      ["brand", "品牌", "--color-brand-", 12],
+      ["red", "红 · 错误", "--color-red-", 12],
+      ["orange", "橙 · 警示", "--color-orange-", 12],
+      ["green", "绿 · 成功", "--color-green-", 12],
+      ["purple", "紫", "--color-purple-", 12],
+      ["cyan", "青", "--color-cyan-", 12],
+      ["gray", "中性", "--color-gray-", 14]
     ];
-    function mount(id) {
-      const root = document.getElementById(id);
-      tokens.forEach(([label, name]) => {
-        const item = document.createElement("div");
-        item.className = "swatch";
-        item.setAttribute("data-swatch", name);
-        item.style.setProperty("--swatch", "var(" + name + ")");
-        item.innerHTML = "<i></i><span><b></b><code class=\"swatch-value\"></code></span>";
-        item.querySelector("b").textContent = label + " " + name;
-        root.appendChild(item);
+    const darkScales = [
+      ["brand", "品牌", "--color-brand-dark-", 12],
+      ["red", "红 · 错误", "--color-red-dark-", 12],
+      ["orange", "橙 · 警示", "--color-orange-dark-", 12],
+      ["green", "绿 · 成功", "--color-green-dark-", 12],
+      ["purple", "紫", "--color-purple-dark-", 12],
+      ["cyan", "青", "--color-cyan-dark-", 12],
+      ["gray", "中性", "--color-gray-", 14]
+    ];
+    const neutrals = [
+      ["白", "--color-white-1"],
+      ["黑", "--color-black"],
+      ["描边灰", "--color-gray-4-border"]
+    ];
+
+    function addSwatch(root, label, name) {
+      const item = document.createElement("div");
+      item.className = "swatch";
+      item.setAttribute("data-swatch", name);
+      item.style.setProperty("--swatch", "var(" + name + ")");
+      item.innerHTML = "<i></i><span><b></b><code class=\"swatch-name\"></code><code class=\"swatch-value\"></code></span>";
+      item.querySelector("b").textContent = label;
+      item.querySelector(".swatch-name").textContent = name;
+      root.appendChild(item);
+    }
+
+    document.querySelectorAll("[data-token-group]").forEach((root) => {
+      (groups[root.getAttribute("data-token-group")] || []).forEach(([label, name]) => {
+        addSwatch(root, label, name);
+      });
+    });
+
+    function mountScales(theme) {
+      const root = document.querySelector('[data-scale-root="' + theme + '"]');
+      const scales = theme === "dark" ? darkScales : lightScales;
+      scales.forEach(([key, title, prefix, count]) => {
+        const block = document.createElement("div");
+        block.className = "scale-block";
+        block.id = theme + "-scale-" + key;
+        block.setAttribute("data-steps", String(count));
+        const head = document.createElement("div");
+        head.className = "scale-head";
+        head.innerHTML = "<strong></strong><code></code>";
+        head.querySelector("strong").textContent = title;
+        head.querySelector("code").textContent = prefix + "1 … " + prefix + count;
+        block.appendChild(head);
+        const steps = document.createElement("div");
+        steps.className = "scale-steps";
+        for (let i = 1; i <= count; i += 1) {
+          const name = prefix + i;
+          const step = document.createElement("div");
+          step.className = "scale-step";
+          step.setAttribute("data-swatch", name);
+          step.style.setProperty("--swatch", "var(" + name + ")");
+          step.innerHTML = "<i></i><b></b><code class=\"swatch-value\"></code>";
+          step.querySelector("b").textContent = String(i);
+          steps.appendChild(step);
+        }
+        block.appendChild(steps);
+        if (key === "gray") {
+          const extra = document.createElement("div");
+          extra.className = "swatch-grid";
+          neutrals.forEach(([label, name]) => addSwatch(extra, label, name));
+          block.appendChild(extra);
+        }
+        root.appendChild(block);
       });
     }
-    mount("light-swatches");
-    mount("dark-swatches");
+    mountScales("light");
+    mountScales("dark");
+
+    const toc = document.querySelector(".catalog-toc");
+    const tocLinks = Array.from(toc.querySelectorAll("a"));
+    const sections = tocLinks
+      .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+      .filter(Boolean);
+    let lockId = "";
+    let lockUntil = 0;
+
+    function setActive(id) {
+      tocLinks.forEach((link) => {
+        const on = link.getAttribute("href") === "#" + id;
+        link.classList.toggle("is-active", on);
+        if (on) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function spy() {
+      if (Date.now() < lockUntil && lockId) {
+        setActive(lockId);
+        return;
+      }
+      const offset = 80;
+      let current = sections[0] ? sections[0].id : "";
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top - offset <= 0) current = section.id;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = sections[sections.length - 1].id;
+      }
+      if (current) setActive(current);
+    }
+
+    tocLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        lockId = link.getAttribute("href").slice(1);
+        lockUntil = Date.now() + 900;
+        setActive(lockId);
+        link.scrollIntoView({ block: "nearest" });
+      });
+    });
+    window.addEventListener("scroll", spy, { passive: true });
+    window.addEventListener("resize", spy);
+    if (location.hash) {
+      lockId = location.hash.slice(1);
+      lockUntil = Date.now() + 900;
+      setActive(lockId);
+    } else {
+      setActive("light");
+    }
+    spy();
   </script>
   <script src="../js/kit.js"></script>
+  <script>
+    function compactScaleValues() {
+      document.querySelectorAll(".scale-step .swatch-value").forEach((el) => {
+        const raw = (el.textContent || "").trim();
+        if (raw.startsWith("#")) return;
+        el.title = raw;
+        const match = raw.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (!match) return;
+        el.textContent = "#" + [match[1], match[2], match[3]]
+          .map((part) => Number(part).toString(16).padStart(2, "0"))
+          .join("");
+      });
+    }
+    compactScaleValues();
+    document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+      requestAnimationFrame(compactScaleValues);
+    });
+  </script>
 </body>
 </html>
