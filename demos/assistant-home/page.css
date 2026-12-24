@@ -270,7 +270,7 @@ html.theme-dark .home-title {
   height: 32px;
   padding: 0 8px;
   border-radius: var(--radius-md);
-  background: var(--composer-home-credits-border);
+  background: var(--mono-line);
   color: var(--chat-file-ppt-foreground);
   font-size: 14px;
   line-height: 22px;
@@ -487,15 +487,13 @@ body {
   --composer-home-shell-border: var(--mono-line);
   --composer-home-shell-shadow: var(--mono-shadow);
   --composer-home-panel-bg: #fff;
-  --composer-home-mode-on-bg: #fff;
+  --composer-home-mode-on-bg: var(--bg-color-container-active);
   --composer-home-mode-on-shadow: var(--mono-depth);
   --composer-home-mode-fg: rgb(0 0 0 / 60%);
   --composer-home-mode-fg-hover: rgb(0 0 0 / 90%);
   --composer-home-placeholder: rgb(0 0 0 / 30%);
-  --composer-home-suggest-fg: rgb(0 34 83 / 60%);
-  --composer-home-suggest-hover: var(--mono-ink);
-  --composer-home-credits-bg: var(--mono-raised);
-  --composer-home-credits-border: var(--mono-line);
+  --composer-home-suggest-fg: var(--text-color-secondary);
+  --composer-home-suggest-hover: var(--text-color-primary);
   --composer-send-fill: var(--mono-ink);
   --chat-composer-plus-foreground: #333333;
   --chat-file-ppt-foreground: var(--text-color-primary);
@@ -512,7 +510,8 @@ html:is(.dark, .theme-dark) body {
   --composer-home-mode-fg: rgb(255 255 255 / 60%);
   --composer-home-mode-fg-hover: var(--mono-ink);
   --composer-home-placeholder: rgb(255 255 255 / 35%);
-  --composer-home-suggest-fg: rgb(255 255 255 / 55%);
+  --composer-home-suggest-fg: var(--text-color-secondary);
+  --composer-home-suggest-hover: var(--text-color-primary);
   --chat-composer-plus-foreground: var(--mono-ink);
   --chat-file-ppt-foreground: var(--mono-ink);
   --sidebar-foreground: var(--mono-ink);
@@ -527,7 +526,7 @@ html:is(.dark, .theme-dark) .home-dialog { color: var(--mono-ink); }
 .home-dialog-card { background: var(--bg-color-container); }
 .home-card img { border-color: var(--mono-line); }
 .home-chip img,
-.home-credits > mai-icon, .home-plus, .home-speed, .home-suggest mai-icon,
+.home-plus, .home-speed, .home-suggest mai-icon,
 .composer-plus-menu {
   filter: grayscale(1);
 }
@@ -541,7 +540,7 @@ html:is(.dark, .theme-dark) .home-dialog { color: var(--mono-ink); }
   --glass-soft-shadow: transparent;
   --composer-home-shell-border: var(--glass-clear);
   --composer-home-shell-shadow: 0 8px 24px -8px var(--glass-soft-shadow);
-  --composer-home-mode-on-bg: #fff;
+  --composer-home-mode-on-bg: var(--bg-color-container-active);
   --composer-home-mode-on-shadow: none;
 }
 
@@ -684,7 +683,7 @@ html:not(.dark, .theme-dark) .main {
 
 :where(.main[data-scheme]) .home .home-suggest button:is(:hover, :focus-visible) {
   background-color: var(--suggest-hover);
-  color: var(--mono-ink);
+  color: var(--composer-home-suggest-hover);
 }
 
 .home .composer-lens {
@@ -730,7 +729,7 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
 }
 .home .home-composer-mount:has(.has-lens) .home-suggest button:is(:hover, :focus-visible) {
   background-color: rgb(from var(--mono-ink) r g b / 9%);
-  color: var(--mono-ink);
+  color: var(--composer-home-suggest-hover);
 }
 
 [data-background-menu] .user-menu-sub {
@@ -834,7 +833,7 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
   .app:has(.home-stage) .sidebar-org { min-height: 40px; padding-block: 0; }
 }
 
-/* 色彩规范落点。主色、纸色、积分条和未登记描边保持原样。 */
+/* 色彩规范落点。主色、纸色和未登记描边保持原样。积分胶囊跟组件库 token。 */
 .home-suggest {
   --suggest-text: var(--composer-home-suggest-fg);
 }

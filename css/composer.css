@@ -327,7 +327,7 @@ html.theme-dark .home-credits .home-icon-btn {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 30px;
+  gap: 8px 10px;
   margin: 15px auto 0;
   padding: 0 8px;
   list-style: none;
@@ -337,17 +337,21 @@ html.theme-dark .home-credits .home-icon-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 0;
-  border: 0;
-  background: transparent;
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-color-container);
   color: var(--composer-home-suggest-fg);
   font-size: 12px;
   line-height: 18px;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-.home-suggest button:hover {
+.home-suggest button:is(:hover, :focus-visible) {
+  background: var(--bg-color-container-hover);
   color: var(--composer-home-suggest-hover);
 }
 
