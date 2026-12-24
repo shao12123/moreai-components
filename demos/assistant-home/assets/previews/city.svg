@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#f5ad3c"/>
+<path d="M0 360V225H66V151H126V268H203V181H242V360M354 360V146H396V65L418 19L440 65V265H471V161H550V246H591V114H640V360" fill="#204da0"/>
+<text x="23" y="144" font-size="134" fill="#fff4df" font-family="Georgia" font-weight="600">City</text>
+<text x="137" y="298" font-size="136" fill="#fff4df" font-family="Georgia" font-weight="600">Guide</text>
+<text x="32" y="38" font-size="14" fill="#fff4df" font-family="Arial" font-weight="600">WEEKEND WALKS</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#e2fc39"/>
+<rect x="432" y="28" width="44" height="299" fill="#131313" transform="rotate(0.0 454 177)"/>
+<rect x="432" y="28" width="44" height="299" fill="#131313" transform="rotate(22.5 454 177)"/>
+<rect x="432" y="28" width="44" height="299" fill="#131313" transform="rotate(45.0 454 177)"/>
+<rect x="432" y="28" width="44" height="299" fill="#131313" transform="rotate(67.5 454 177)"/>
+<rect x="432" y="28" width="44" height="299" fill="#131313" transform="rotate(90.0 454 177)"/>
+<rect x="432" y="28" width="44" height="299" fill="#131313" transform="rotate(112.5 454 177)"/>
+<rect x="432" y="28" width="44" height="299" fill="#131313" transform="rotate(135.0 454 177)"/>
+<rect x="432" y="28" width="44" height="299" fill="#131313" transform="rotate(157.5 454 177)"/>
+<text x="26" y="163" font-size="88" fill="#191919" font-family="Arial" font-weight="600">Brand</text>
+<text x="26" y="257" font-size="100" fill="#191919" font-family="Arial" font-weight="600">2026</text>
+<text x="32" y="38" font-size="14" fill="#191919" font-family="Arial" font-weight="600">VISUAL SYSTEMS</text>
+</svg>

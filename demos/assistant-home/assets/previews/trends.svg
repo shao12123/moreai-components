@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#31211d"/>
+<circle cx="551" cy="271" r="239" fill="#e8b3df"/>
+<circle cx="551" cy="271" r="184" fill="#f57034"/>
+<circle cx="551" cy="271" r="129" fill="#ffd18e"/>
+<circle cx="551" cy="271" r="74" fill="#fbebe7"/>
+<text x="32" y="152" font-size="70" fill="#fff4df" font-family="Georgia" font-weight="400">Customer</text>
+<text x="32" y="232" font-size="78" fill="#fff4df" font-family="Georgia" font-weight="400">Trends</text>
+<text x="32" y="38" font-size="14" fill="#fff4df" font-family="Arial" font-weight="600">RESEARCH     /    INSIGHTS</text>
+</svg>

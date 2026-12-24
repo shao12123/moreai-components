@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#7d1831"/>
+<circle cx="520" cy="173" r="10" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="22" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="34" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="46" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="58" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="70" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="82" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="94" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="106" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="118" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="130" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="142" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="154" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="166" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="178" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="190" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="202" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="214" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="226" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="238" stroke="#db806d" stroke-width="3" fill="none"/>
+<circle cx="520" cy="173" r="250" stroke="#db806d" stroke-width="3" fill="none"/>
+<text x="25" y="168" font-size="104" fill="#fff4df" font-family="Georgia" font-weight="400">Annual</text>
+<text x="25" y="274" font-size="104" fill="#fff4df" font-family="Georgia" font-weight="400">Review</text>
+<text x="32" y="38" font-size="14" fill="#fff4df" font-family="Arial" font-weight="600">YEAR IN NUMBERS</text>
+</svg>

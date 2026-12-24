@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#fe723d"/>
+<circle cx="427" cy="181" r="131" fill="#182e42"/>
+<circle cx="523" cy="181" r="104" fill="#e9d3f8"/>
+<text x="25" y="156" font-size="71" fill="#fff4df" font-family="Arial" font-weight="600">Partner</text>
+<text x="25" y="232" font-size="71" fill="#fff4df" font-family="Arial" font-weight="600">Program</text>
+<text x="32" y="38" font-size="14" fill="#fff4df" font-family="Arial" font-weight="600">CHANNEL    /    PROPOSAL</text>
+</svg>
