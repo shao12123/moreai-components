@@ -1,0 +1,60 @@
+/**
+ * 组件画廊暂用的旧色彩。
+ * 对话输入页不加载本文件。页面仍只写语义 token，色值只留在 tokens 目录。
+ */
+
+:root {
+  --color-gray-1: #eef0f3;
+  --color-gray-2: #e9ebee;
+  --color-gray-3: #e3e4e7;
+  --color-gray-4: #d8d9dd;
+  --color-gray-4-border: #dcdcdc;
+  --color-gray-5: #c1c3c6;
+  --color-gray-6: #a3a4a8;
+  --color-gray-7: #888a8d;
+  --color-gray-8: #75767a;
+  --color-gray-9: #5e6063;
+  --color-gray-10: #434448;
+  --color-gray-11: #292b2e;
+  --color-gray-12: #191a1d;
+  --color-gray-13: #111216;
+  --color-gray-14: #090b0e;
+
+  --btn-primary-bg: var(--color-brand-1);
+  --btn-primary-fg: var(--color-brand-12);
+  --btn-primary-hover: var(--color-brand-3);
+  --btn-primary-active: var(--color-brand-5);
+  --btn-primary-disabled-bg: var(--color-brand-10);
+  --btn-primary-disabled-fg: var(--color-brand-1);
+  --btn-outline-hover-border: var(--color-brand-1);
+
+  --chat-figma-send: var(--color-brand-1);
+  --chat-figma-send-hover: var(--color-brand-3);
+  --composer-send-from: var(--color-brand-1);
+  --composer-send-to: var(--color-brand-1);
+  --composer-send-fg: var(--color-brand-12);
+  --composer-send-rim: linear-gradient(180deg, var(--color-brand-6) 0%, color-mix(in srgb, var(--color-brand-6) 0%, transparent) 100%);
+  --composer-send-hover-overlay: color-mix(in srgb, var(--color-brand-1) 50%, transparent);
+  --send: var(--brand-color);
+  --text-color-link: var(--brand-color);
+}
+
+html.dark,
+html.theme-dark,
+.dark,
+.scope-dark {
+  --text-color-link: var(--brand-color);
+  --btn-primary-bg: var(--color-brand-dark-1);
+  --btn-primary-fg: var(--color-brand-dark-12);
+  --btn-primary-hover: var(--color-brand-dark-3);
+  --btn-primary-active: var(--color-brand-dark-5);
+  --btn-primary-disabled-bg: var(--color-brand-dark-9);
+  --btn-primary-disabled-fg: var(--color-brand-dark-1);
+  --btn-outline-hover-border: var(--color-brand-dark-1);
+  --composer-send-from: var(--color-brand-dark-1);
+  --composer-send-to: var(--color-brand-dark-1);
+  --composer-send-fg: var(--color-brand-dark-12);
+  --chat-figma-send: var(--color-brand-dark-1);
+  --chat-figma-send-hover: var(--color-brand-dark-3);
+  --send: var(--brand-color);
+}

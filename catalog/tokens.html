@@ -59,7 +59,7 @@
     <section class="specimen" id="light">
       <h2 class="text-titleLarge">浅色</h2>
       <div class="scope-light">
-        <p class="catalog-lead">浅色主题。品牌 1 最强，12 最浅。中性色从 1 到 14，数字越大越深。页面写语义 token，色阶只给语义映射用。</p>
+        <p class="catalog-lead">浅色主题。主色和中性色共用 1 到 14，数字越大越深。浅色主按钮用 12。关键链接用蓝色。页面写语义 token，色阶只给语义映射用。</p>
         <div data-color-root="light"></div>
       </div>
     </section>
@@ -67,7 +67,7 @@
     <section class="specimen" id="dark">
       <h2 class="text-titleLarge">深色</h2>
       <div class="scope-dark">
-        <p class="catalog-lead">深色主题。品牌和功能色阶走 <code>--color-*-dark-*</code>。品牌 1 最亮，12 最深。中性色仍用 <code>--color-gray-*</code>。</p>
+        <p class="catalog-lead">深色主题。主色仍用 <code>--color-gray-*</code>，主按钮改用浅档。功能色阶走 <code>--color-*-dark-*</code>。链接用提亮后的品牌蓝。</p>
         <div data-color-root="dark"></div>
       </div>
     </section>
@@ -247,7 +247,7 @@
         lightPrefix: "--color-brand-",
         darkPrefix: "--color-brand-dark-",
         steps: 12,
-        usage: "主要按钮、链接、品牌文字、强调图标。待办、P2、侧栏选中也走这套色。",
+        usage: "当前品牌色阶是墨色。关键链接不走这套，另用蓝色。",
         scenes: [
           {
             title: "按钮与链接",
@@ -466,7 +466,7 @@
         lightPrefix: "--color-gray-",
         darkPrefix: "--color-gray-",
         steps: 14,
-        usage: "文字、图标、页面底、容器、描边和侧栏。白、黑和描边灰附在色阶后面。",
+        usage: "主色和中性色共用这一套。浅色主按钮和主文字用深档，深色主按钮用浅档。背景、描边、侧栏也从这里取。白和黑附在色阶后面。",
         scenes: [
           {
             title: "文字",
@@ -499,6 +499,15 @@
               ["次要容器", "--bg-color-secondarycontainer"],
               ["次要容器悬停", "--bg-color-secondarycontainer-hover"],
               ["次要容器按下", "--bg-color-secondarycontainer-active"]
+            ]
+          },
+          {
+            title: "主按钮",
+            tokens: [
+              ["主按钮底", "--btn-primary-bg"],
+              ["主按钮字", "--btn-primary-fg"],
+              ["主按钮悬停", "--btn-primary-hover"],
+              ["主按钮按下", "--btn-primary-active"]
             ]
           },
           {

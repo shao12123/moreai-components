@@ -319,15 +319,15 @@ html.theme-dark .btn-lg {
 
 .btn-link {
   background: transparent;
-  color: var(--brand-color);
+  color: var(--text-color-link);
 }
 
 .btn-link:hover:not(:disabled) {
-  color: var(--brand-color-hover);
+  color: var(--text-color-link);
 }
 
 .btn-link:active:not(:disabled) {
-  color: var(--brand-color-active);
+  color: var(--text-color-link);
 }
 
 .btn-link:disabled {

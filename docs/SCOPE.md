@@ -2,7 +2,7 @@
 
 组件库服务一件事：同学不找设计，也能搭出和 MOREAI 桌面端同一套视觉的 demo，再交给开发实现。第一期不替换 Electron 里的生产组件，也不接真实接口。
 
-颜色以 `moreai-electron` 现网 token 为准；字阶以 Figma「Typography · Inter / 平方简」为准（与 Electron `text-styles.css` 冲突时跟 Figma）。对话结构以 `chatdemo` 已定稿的思考过程、错误卡、输入框为准，不另画一套。
+颜色以 `tokens/tokens.css` 为准：主色和中性色共用 `--color-gray-*`，关键链接用 `--color-link`。组件画廊除对话输入外先加载 `tokens/tokens-legacy.css`，继续用旧色。字阶以 Figma「Typography · Inter / 平方简」为准（与 Electron `text-styles.css` 冲突时跟 Figma）。对话结构以 `chatdemo` 已定稿的思考过程、错误卡、输入框为准，不另画一套。
 
 ## 第一期做这些
 
@@ -14,7 +14,7 @@
 - 字阶设计：Figma `yqXDOTr2jDco9DVso8EVXs` node `14786:418`（Inter + 平方简；中文同档 -2px）
 - 投影设计：Figma 同文件 node `5002:476` → `--shadow-1` / `--shadow-2` / `--shadow-3`（@td-shadow-1/2/3）
 - 应用壳：侧栏展开 210 / 收起 64 + 一块主区（占满剩余宽）；对话内页主区内的产物列属工作台分栏，不算壳第三栏
-- 库：`tokens/tokens.css`
+- 库：`tokens/tokens.css`；画廊旧色覆盖：`tokens/tokens-legacy.css`
 - 状态：浅色、深色（`html.dark` 与 `html.theme-dark` 同一套值）
 - 禁止：页面、组件、demo 里写死色值或投影；禁止飞书灰和品牌色字面量；字阶不要回退成 Electron 的 76 行高或 HarmonyOS 优先
 

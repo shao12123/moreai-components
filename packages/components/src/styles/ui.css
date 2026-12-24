@@ -241,15 +241,15 @@ mai-button > .mai-btn-ghost:disabled {
 
 mai-button > .mai-btn-link {
   background: transparent;
-  color: var(--brand-color);
+  color: var(--text-color-link);
 }
 
 mai-button > .mai-btn-link:hover:not(:disabled) {
-  color: var(--brand-color-hover);
+  color: var(--text-color-link);
 }
 
 mai-button > .mai-btn-link:active:not(:disabled) {
-  color: var(--brand-color-active);
+  color: var(--text-color-link);
 }
 
 mai-button > .mai-btn-link:disabled {
