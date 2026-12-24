@@ -2,7 +2,7 @@
 
 组件库服务一件事：同学不找设计，也能搭出和 MOREAI 桌面端同一套视觉的 demo，再交给开发实现。第一期不替换 Electron 里的生产组件，也不接真实接口。
 
-颜色以 `tokens/tokens.css` 为准：主色和中性色共用 `--color-gray-*`，此前品牌蓝保留为 `--color-blue-*` / `--color-blue-dark-*`，关键链接用 `--color-link`（浅色取蓝 1）。组件画廊除对话输入外先加载 `tokens/tokens-legacy.css`，继续用旧色。字阶以 Figma「Typography · Inter / 平方简」为准（与 Electron `text-styles.css` 冲突时跟 Figma）。对话结构以 `chatdemo` 已定稿的思考过程、错误卡、输入框为准，不另画一套。
+颜色以 `tokens/tokens.css` 为准：主色和中性色共用 `--color-gray-*`，此前品牌蓝保留为 `--color-blue-*` / `--color-blue-dark-*`，关键链接浅色取蓝 1、深色取深色蓝 1。组件画廊除对话输入外先加载 `tokens/tokens-legacy.css`，继续用旧色。字阶以 Figma「Typography · Inter / 平方简」为准（与 Electron `text-styles.css` 冲突时跟 Figma）。对话结构以 `chatdemo` 已定稿的思考过程、错误卡、输入框为准，不另画一套。
 
 ## 第一期做这些
 
