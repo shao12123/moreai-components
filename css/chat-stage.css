@@ -1,5 +1,5 @@
 /* MoreAI 工作台分栏（对话列 + 产物列）。勿并进 shell.css。
- * 拖缝蓝线 #3370ff 来自线上成品字面量。
+ * 拖缝线跟主色。
  */
 
 .chat-workspace {
@@ -155,7 +155,7 @@
   inset: 0 -8px;
 }
 
-/* 悬停/拖拽：蓝渐变竖线（线上 #3370FF 中段渐隐） */
+/* 悬停/拖拽：主色竖线，中段实、两端渐隐 */
 .chat-stage-handle-line {
   pointer-events: none;
   position: absolute;
@@ -163,9 +163,9 @@
   width: 2px;
   background: linear-gradient(
     180deg,
-    rgba(51, 112, 255, 0) 0%,
-    #3370ff 48.08%,
-    rgba(51, 112, 255, 0) 100%
+    color-mix(in srgb, var(--brand-color) 0%, transparent) 0%,
+    var(--brand-color) 48.08%,
+    color-mix(in srgb, var(--brand-color) 0%, transparent) 100%
   );
   opacity: 0;
   transform: translateX(-50%);

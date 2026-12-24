@@ -5,8 +5,8 @@
   inset: 0;
   overflow: hidden;
   --surface: #fff;
-  --chat-accent: #0a59f7;
-  --chat-arrow: white;
+  --chat-accent: var(--brand-color);
+  --chat-arrow: var(--color-brand-12);
   --chat-label: #98a2b3;
   --chat-stroke: #e7e9ee;
   --chat-inset: #f6f7f9;
@@ -154,6 +154,9 @@ html:is(.dark,.theme-dark) .chat-view .composer.composer-figma {
 .chat-view .composer.composer-figma .composer-send {width: 32px; height: 32px; background: var(--chat-accent); color: var(--chat-arrow);}
 .chat-view .composer.composer-figma .composer-send:disabled {opacity: .5;}
 .chat-view .composer.composer-figma .composer-send svg {color: var(--chat-arrow);}
+html:is(.dark,.theme-dark) .chat-view {
+  --chat-arrow: var(--color-brand-dark-12);
+}
 html:is(.dark,.theme-dark) .chat-view .composer-send:hover:not(:disabled) {background: var(--mono-ink);}
 html:is(.dark,.theme-dark) .chat-view .exec-bar svg [stroke] {stroke: var(--mono-ink);}
 html:is(.dark,.theme-dark) .chat-view .composer-plus-wrap {filter: grayscale(1);}

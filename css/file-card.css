@@ -3,8 +3,8 @@
 .file-card {
   --file-card-border: #eef0f3;
   --file-card-hover-bg: rgba(9, 11, 14, 0.04);
-  --file-card-selected-border: #3370ff;
-  --file-card-selected-bg: var(--color-brand-12, #f3f7ff);
+  --file-card-selected-border: var(--brand-color);
+  --file-card-selected-bg: var(--color-brand-12);
   --file-card-rail-bg: #f5f5f6;
   --file-card-title: #1e293b;
   --file-card-meta: rgba(0, 0, 0, 0.4);
@@ -76,8 +76,8 @@
 }
 
 .file-card-icon-docx {
-  background: var(--color-brand-11, #e6eefe);
-  color: #3370ff;
+  background: var(--color-brand-11);
+  color: var(--brand-color);
 }
 
 .file-card-icon-pdf {

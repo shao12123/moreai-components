@@ -35,10 +35,10 @@
   justify-content: center;
   height: 30px;
   padding: 0 12px;
-  border: 1px solid #84acfb;
+  border: 1px solid var(--color-brand-6);
   border-radius: 8px;
-  background: linear-gradient(180deg, #4a85ff 0%, #3370ff 100%);
-  color: #fff;
+  background: var(--brand-color);
+  color: var(--color-brand-12);
   font-size: 14px;
   font-weight: var(--font-weight-regular);
   line-height: 22px;
@@ -46,9 +46,7 @@
 }
 
 .act-primary:hover {
-  background:
-    linear-gradient(90deg, rgba(10, 89, 247, 0.5), rgba(10, 89, 247, 0.5)),
-    linear-gradient(180deg, #4a85ff 0%, #3370ff 100%);
+  background: var(--brand-color-hover);
 }
 
 .net-wrap {
@@ -130,5 +128,5 @@
 
 html.dark .act-primary,
 html.theme-dark .act-primary {
-  border-color: color-mix(in srgb, var(--brand-color) 55%, #84acfb);
+  border-color: color-mix(in srgb, var(--brand-color) 55%, var(--color-brand-6));
 }
