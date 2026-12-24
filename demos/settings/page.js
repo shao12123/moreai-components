@@ -614,6 +614,7 @@
         sel.value = previous;
         const d = popup('自定义' + label),
           input = el('mai-input', '');
+        d.classList.add('compactPreference');
         input.placeholder = id === 'industry' ? '请输入行业，例如新能源' : '请输入岗位或职能，例如交互设计师';
         input.value = options.includes(previous) ? '' : previous;
         d.append(input);
@@ -668,7 +669,8 @@
       return d;
     }
     function footer(d, label, fn, cls = 'btn btn-primary') {
-      const cancel = button('取消', () => d.close(), d.danger ? 'btn btn-ghost' : 'btn btn-outline'),
+      const cancelStyle = d.classList.contains('compactPreference') ? 'btn btn-ghost' : 'btn btn-outline';
+      const cancel = button('取消', () => d.close(), cancelStyle),
         ok = button(label, fn, cls);
       cancel.slot = ok.slot = 'actions';
       d.append(cancel, ok);
@@ -678,7 +680,7 @@
       allItems = allItems || items.length === state.items.length;
       const ids = new Set(items.map((m) => m.id)),
         d = popup(allItems ? '删除全部记忆' : '删除记忆');
-      d.classList.add('memoryDelete');
+      d.classList.add('memoryDelete', 'compactPreference');
       d.danger = true;
       d.noClose = true;
       d.append(
@@ -895,8 +897,7 @@
         'summaryUnquote',
       );
       cancelQuote.ariaLabel = cancelQuote.title = '取消引用';
-      cancelQuote.innerHTML =
-        '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4 4 8 8m0-8-8 8"/></svg>';
+      cancelQuote.innerHTML = '<mai-icon name="guanbi-xiao" size="sm" aria-hidden="true"></mai-icon>';
       quote.innerHTML =
         '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><path d="M2 3v4a3 3 0 0 0 3 3h8m-3-3 3 3-3 3"/></svg>';
       quote.append(quoted, cancelQuote);
