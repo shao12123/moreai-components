@@ -1503,68 +1503,20 @@ select > button {
 .summaryReading ::selection {
   background: color-mix(in srgb, var(--brand-color) 21%, transparent);
 }
-.summaryComposer {
+.memoryManager .summaryComposer {
+  display: block;
   margin: 8px 16px 16px;
-  border-radius: var(--chat-composer-radius);
-  background: var(--chat-surface);
-  box-shadow: var(--chat-figma-composer-shadow);
-  border: 0;
-  transition: box-shadow 0.15s ease;
 }
-.summaryComposer:focus-within {
-  box-shadow:
-    var(--chat-figma-composer-shadow),
-    0 0 0 0.5px var(--chat-composer-focus-border);
+.summaryComposer .composer-plus-wrap {
+  display: none;
 }
-.summaryEntry {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  padding: 10px 11px 10px 17px;
+.summaryComposer .composer-send {
+  margin-left: auto;
 }
-.summaryEntry textarea {
-  box-sizing: border-box;
-  flex: 1;
-  min-width: 0;
-  min-height: 28px;
-  max-height: min(108px, 20dvh);
-  padding: 3px 0;
-  resize: none;
-  background: none;
-  color: var(--chat-foreground);
-  font-weight: 400;
-  font-family: inherit;
-  font-size: var(--text-body-medium-size);
-  line-height: var(--text-body-medium-line);
-  border: 0;
-  outline: none;
-  scrollbar-width: thin;
+.summaryComposer .summaryQuote:not([hidden]) + textarea {
+  padding-top: 0;
 }
-.summaryEntry textarea::placeholder {
-  color: var(--chat-figma-placeholder);
-}
-.summaryEntry .summarySend {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-pill);
-  color: var(--color-white-1);
-  background: var(--chat-figma-send);
-  transition: background-color 0.15s ease, opacity 0.15s ease;
-}
-.summaryEntry .summarySend:hover:not(:disabled) {
-  background: var(--chat-figma-send-hover);
-}
-.summaryEntry .summarySend:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-.summaryUnquote mai-icon,
-.summarySend mai-icon {
+.summaryUnquote mai-icon {
   display: grid;
   place-items: center;
   font-size: 14px;
@@ -1625,11 +1577,8 @@ select > button {
   color: var(--text-color-secondary);
 }
 @media (max-height: 450px) {
-  .summaryComposer {
+  .memoryManager .summaryComposer {
     margin: 4px 10px 8px;
-  }
-  .summaryEntry {
-    padding-block: 5px;
   }
 }
 .summaryEmpty {

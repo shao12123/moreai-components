@@ -875,24 +875,17 @@
           summary.append(section);
         }
       }
-      const composer = el('div', '', 'summaryComposer');
+      const composer = el('mai-composer', '', 'summaryComposer');
+      composer.variant = 'chat';
       const problem = el('div', '', 'summaryProblem');
       problem.setAttribute('role', 'status');
       const quote = el('div', '', 'summaryQuote'),
         quoted = el('span', '');
-      const entry = el('div', '', 'summaryEntry'),
-        input = el('textarea', '');
-      input.rows = 1;
-      input.maxLength = 500;
-      input.ariaLabel = '更新记忆摘要';
-      const send = button('', submitUpdate, 'summarySend');
-      send.ariaLabel = send.title = '发送';
-      send.innerHTML = '<mai-icon name="shang-xiao" aria-hidden="true"></mai-icon>';
       const cancelQuote = button(
         '',
         () => {
           setQuote(null);
-          input.focus();
+          focusEditor();
         },
         'summaryUnquote',
       );
@@ -901,35 +894,36 @@
       quote.innerHTML =
         '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><path d="M2 3v4a3 3 0 0 0 3 3h8m-3-3 3 3-3 3"/></svg>';
       quote.append(quoted, cancelQuote);
-      entry.append(input, send);
-      composer.append(quote, entry);
+      composer.updateComplete.then(() => {
+        const field = composer.querySelector('textarea');
+        field.maxLength = 500;
+        field.ariaLabel = '更新记忆摘要';
+        field.before(quote);
+      });
       let selectionParts = null,
         pending = null;
       function setQuote(parts) {
         selectionParts = parts;
         quote.hidden = !parts;
         quoted.textContent = quoted.title = parts?.map((p) => p.text).join('') || '';
-        input.placeholder = parts ? '进行更改' : '询问或更新';
+        composer.placeholder = parts ? '进行更改' : '询问或更新';
         problem.hidden = true;
       }
-      function resizeInput() {
-        send.disabled = !input.value.trim();
-        input.style.height = 'auto';
-        input.style.height = input.scrollHeight + 'px';
-        problem.hidden = true;
+      function focusEditor() {
+        composer.querySelector('textarea')?.focus();
       }
-      input.oninput = resizeInput;
-      input.onkeydown = (e) => {
-        if (e.isComposing || e.keyCode === 229) return;
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          submitUpdate();
-        }
-        if (e.key === 'Escape' && selectionParts) {
-          e.preventDefault();
+      composer.addEventListener('input', () => (problem.hidden = true));
+      composer.addEventListener('submit', (event) => {
+        if (event.target === composer) submitUpdate();
+      });
+      composer.addEventListener('keydown', (event) => {
+        if (event.isComposing || event.keyCode === 229) {
+          event.stopPropagation();
+        } else if (event.key === 'Escape' && selectionParts) {
+          event.preventDefault();
           setQuote(null);
         }
-      };
+      }, true);
       const change = button(
         '更改',
         () => {
@@ -937,7 +931,7 @@
           setQuote(pending);
           document.getSelection().removeAllRanges();
           hideChange();
-          input.focus();
+          focusEditor();
         },
         'summaryChange',
       );
@@ -975,7 +969,6 @@
       }
       hideChange();
       setQuote(null);
-      resizeInput();
       document.addEventListener('selectionchange', showChange);
       d.addEventListener('open-change', (e) => {
         if (!e.detail.open) document.removeEventListener('selectionchange', showChange);
@@ -984,10 +977,10 @@
       function explain(message) {
         problem.hidden = false;
         problem.textContent = message;
-        input.focus();
+        focusEditor();
       }
       function submitUpdate() {
-        const request = input.value.trim();
+        const request = composer.value.trim();
         if (!request) return;
         const spans = [...summary.querySelectorAll('p span')];
         const clean = (s) => s.trim().replace(/^[“「"](.+)[”」"]$/s, '$1');
@@ -1076,11 +1069,11 @@
           m.summaryEdited = true;
         }
         if (!commit()) return;
-        input.value = '';
-        resizeInput();
+        composer.value = '';
+
         setQuote(null);
         refresh();
-        input.focus();
+        focusEditor();
         toast('记忆摘要已更新');
       }
       d.append(summary, problem, composer, change, search, list, footer);
