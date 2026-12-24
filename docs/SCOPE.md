@@ -155,7 +155,7 @@
 ### 图片宫格 Image grid
 
 - 库：`mai-image-grid`（`images` JSON：`{src,alt?,name?}` 或 URL 字符串；`collapsed` 默认 true）。标本挂在 [`library/thinking.html`](../library/thinking.html)，独立预览 [`library/image-grid.html`](../library/image-grid.html)；整页 [`demos/image-grid`](../demos/image-grid/) 挂同一组件。
-- 契约：宫格铺满对话列，列宽与输入框同为 `min(var(--messages-max-width), calc(100% - 40px))`；一行最多 4 张，格子 `aspect-ratio: 1`，间距 `--space-1`，圆角 `--radius-lg`，描边 `--component-border`；不足 4 张仍按四列格子尺寸，不拉满整行；超过 4 张默认只显示前 4 张，第 4 张叠 `+N`（N = 总数 − 4）和「查看全部」，点开后向下展开；展开后底部「收起图片」复用 `.think-thumbs-toggle`（文案在前、12px thinking 收起图标在后，字号 12/20，颜色 `--text-color-primary`）。点 `+N` 派发 `expand`，点收起派发 `collapse`。
+- 契约：宫格铺满对话列，列宽与输入框同为 `min(var(--messages-max-width), calc(100% - 40px))`；一行最多 4 张，格子 `aspect-ratio: 1`，间距 `--space-1`，圆角 `--radius-lg`，描边 `--component-border`；不足 4 张仍按四列格子尺寸，不拉满整行；超过 4 张默认只显示前 4 张，第 4 张叠 `+N`（N = 总数 − 4）和「查看全部」，点开后向下展开；展开后底部「收起图片」复用 `.think-thumbs-toggle`（文案在前、12px thinking 收起图标在后，字号 12/20，颜色 `--text-color-primary`）。开合高度动画对齐 thinking 缩略图：多出来的行放在裁切区，用 `grid-template-rows` 在 `0fr` / `1fr` 之间过渡，时长 0.5 秒，曲线 `cubic-bezier(0.3, 0.9, 0.3, 1)`，动画中底部渐隐遮罩闪一下；`prefers-reduced-motion: reduce` 时关掉这段动画。点 `+N` 派发 `expand`，点收起派发 `collapse`。
 - 与 Thinking 缩略图分开：`mai-thinking` 步骤内仍是 86px 格、失败 / 生成中、身份配对；不要用图片宫格替换步骤 thumbs，也不要把宫格做成 86px 固定格。
 - 禁止：demo 再抄一份宫格样式 / 脚本；用文字按钮冒充收起；把宫格里的输入或头像重写成非 MAI 零件。
 

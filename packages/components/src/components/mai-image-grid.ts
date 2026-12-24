@@ -1,5 +1,5 @@
 import { html, nothing, svg, type TemplateResult } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement, property, state } from 'lit/decorators.js';
 import { MaiElement } from '../mai-element';
 
 export type ImageGridItem = {
@@ -9,6 +9,8 @@ export type ImageGridItem = {
 };
 
 const COLLAPSED_COUNT = 4;
+const MOTION_MS = 500;
+const MOTION_PAD_MS = 40;
 
 const COLLAPSE_ICON = svg`<svg class="is-collapse" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
   <path
@@ -45,9 +47,14 @@ function parseImages(value: string | null): ImageGridItem[] {
   }
 }
 
+function prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+}
+
 /**
  * 对话图片宫格。一行最多 4 张，格子随容器宽度均分；不足 4 张时单张尺寸不变。
  * 超过 4 张时默认收起，第 4 张显示隐藏张数，点开后向下展开，底部收起钮对齐 thinking 缩略图开合。
+ * 开合高度动画对齐 thinking 缩略图：多出来的行在裁切区里用 grid-template-rows 拉开或收起。
  *
  * <mai-image-grid images='[{"src":"a.png","alt":"图 1"},{"src":"b.png"}]'></mai-image-grid>
  *
@@ -56,6 +63,9 @@ function parseImages(value: string | null): ImageGridItem[] {
 @customElement('mai-image-grid')
 export class MaiImageGrid extends MaiElement {
   #assignedImages: ImageGridItem[] = [];
+  #motionTimer = 0;
+  #motionGen = 0;
+  #motionArmed = false;
 
   @property({
     attribute: 'images',
@@ -76,16 +86,58 @@ export class MaiImageGrid extends MaiElement {
   @property({ type: Boolean, reflect: true })
   collapsed = true;
 
+  @state()
+  private animating = false;
+
   protected override contentSelector(): string | null {
     return null;
+  }
+
+  override disconnectedCallback(): void {
+    this.#clearMotion();
+    super.disconnectedCallback();
   }
 
   #label(item: ImageGridItem, index: number): string {
     return item.alt || item.name || this.maiText('imageGrid.image', { n: index + 1 });
   }
 
+  #clearMotion(): void {
+    this.#motionGen += 1;
+    this.#motionArmed = false;
+    if (this.#motionTimer) {
+      window.clearTimeout(this.#motionTimer);
+      this.#motionTimer = 0;
+    }
+  }
+
+  #endMotion(gen: number): void {
+    if (gen !== this.#motionGen) return;
+    this.#clearMotion();
+    this.animating = false;
+  }
+
+  #armMotion(): void {
+    if (this.#motionTimer) window.clearTimeout(this.#motionTimer);
+    const gen = this.#motionGen + 1;
+    this.#motionGen = gen;
+    this.#motionArmed = true;
+    const more = this.querySelector('.image-grid-more-wrap');
+    const finish = () => this.#endMotion(gen);
+    if (more) {
+      const onEnd = (event: Event) => {
+        if (event.target !== more) return;
+        more.removeEventListener('transitionend', onEnd);
+        finish();
+      };
+      more.addEventListener('transitionend', onEnd);
+    }
+    this.#motionTimer = window.setTimeout(finish, MOTION_MS + MOTION_PAD_MS);
+  }
+
   #setCollapsed(next: boolean): void {
-    if (this.collapsed === next) return;
+    if (this.collapsed === next || this.animating) return;
+    const overflow = this.#assignedImages.length > COLLAPSED_COUNT;
     this.collapsed = next;
     this.dispatchEvent(
       new CustomEvent(next ? 'collapse' : 'expand', {
@@ -94,6 +146,17 @@ export class MaiImageGrid extends MaiElement {
         detail: { collapsed: next, hidden: Math.max(0, this.#assignedImages.length - COLLAPSED_COUNT) },
       }),
     );
+    if (!overflow || prefersReducedMotion()) {
+      this.animating = false;
+      return;
+    }
+    this.animating = true;
+  }
+
+  protected override updated(): void {
+    super.updated();
+    if (this.animating && !this.#motionArmed) this.#armMotion();
+    if (!this.animating) this.#motionArmed = false;
   }
 
   #renderTile(item: ImageGridItem, index: number, more: boolean): TemplateResult {
@@ -120,18 +183,34 @@ export class MaiImageGrid extends MaiElement {
     const images = this.#assignedImages;
     const overflow = images.length > COLLAPSED_COUNT;
     const collapsed = overflow && this.collapsed;
-    const visible = collapsed ? images.slice(0, COLLAPSED_COUNT) : images;
+    const head = overflow ? images.slice(0, COLLAPSED_COUNT) : images;
+    const extra = overflow ? images.slice(COLLAPSED_COUNT) : [];
+    const showCollapse = overflow && (!collapsed || this.animating);
 
     return html`
-      <div class="image-grid ${collapsed ? 'is-collapsed' : ''}">
-        <div class="image-grid-tiles">
-          ${visible.map((item, index) => this.#renderTile(item, index, collapsed && index === COLLAPSED_COUNT - 1))}
+      <div class="image-grid ${collapsed ? 'is-collapsed' : ''} ${this.animating ? 'is-animating' : ''}">
+        <div class="image-grid-viewport">
+          <div class="image-grid-tiles image-grid-head">
+            ${head.map((item, index) =>
+              this.#renderTile(item, index, collapsed && index === COLLAPSED_COUNT - 1),
+            )}
+          </div>
+          ${overflow
+            ? html`<div class="image-grid-more-wrap" aria-hidden=${collapsed && !this.animating ? 'true' : 'false'}>
+                <div class="image-grid-clip">
+                  <div class="image-grid-tiles image-grid-extra">
+                    ${extra.map((item, index) => this.#renderTile(item, index + COLLAPSED_COUNT, false))}
+                  </div>
+                  <i class="image-grid-fade" aria-hidden="true"></i>
+                </div>
+              </div>`
+            : nothing}
         </div>
-        ${overflow && !collapsed
+        ${showCollapse
           ? html`<button
               type="button"
               class="think-thumbs-toggle image-grid-collapse"
-              aria-expanded="true"
+              aria-expanded=${collapsed ? 'false' : 'true'}
               @click=${() => this.#setCollapsed(true)}
             >
               <span class="think-thumbs-toggle-label">${this.maiText('imageGrid.collapse')}</span>

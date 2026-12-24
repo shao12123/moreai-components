@@ -31,7 +31,9 @@ describe('mai-image-grid', () => {
   it('超过 4 张时默认收起，第 4 张显示隐藏张数', async () => {
     const el = make(pics(5));
     await el.updateComplete;
-    expect(el.querySelectorAll('.image-grid-tile')).toHaveLength(4);
+    expect(el.querySelectorAll('.image-grid-head .image-grid-tile')).toHaveLength(4);
+    expect(el.querySelectorAll('.image-grid-extra .image-grid-tile')).toHaveLength(1);
+    expect(el.querySelector('.image-grid')?.classList.contains('is-collapsed')).toBe(true);
     expect(el.querySelector('.image-grid-more-count')?.textContent).toBe('+1');
     expect(el.querySelector('.image-grid-collapse')).toBeNull();
   });
@@ -43,14 +45,19 @@ describe('mai-image-grid', () => {
     more?.click();
     await el.updateComplete;
     expect(el.collapsed).toBe(false);
+    expect(el.querySelector('.image-grid')?.classList.contains('is-collapsed')).toBe(false);
     expect(el.querySelectorAll('.image-grid-tile')).toHaveLength(8);
+    expect(el.querySelector('.image-grid-more-wrap')?.getAttribute('aria-hidden')).toBe('false');
     const collapse = el.querySelector('.image-grid-collapse');
     expect(collapse?.querySelector('.think-thumbs-toggle-label')?.textContent).toBe('收起图片');
     expect(collapse?.lastElementChild?.classList.contains('think-thumbs-toggle-ico')).toBe(true);
+    await new Promise((resolve) => window.setTimeout(resolve, 560));
+    await el.updateComplete;
     collapse?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     await el.updateComplete;
     expect(el.collapsed).toBe(true);
-    expect(el.querySelectorAll('.image-grid-tile')).toHaveLength(4);
+    expect(el.querySelector('.image-grid')?.classList.contains('is-collapsed')).toBe(true);
+    expect(el.querySelectorAll('.image-grid-head .image-grid-tile')).toHaveLength(4);
     expect(el.querySelector('.image-grid-more-count')?.textContent).toBe('+4');
   });
 

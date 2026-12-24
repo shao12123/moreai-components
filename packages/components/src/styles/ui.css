@@ -1370,11 +1370,84 @@ mai-image-grid .image-grid {
   width: 100%;
 }
 
+mai-image-grid .image-grid-viewport {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
 mai-image-grid .image-grid-tiles {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-1);
   width: 100%;
+}
+
+mai-image-grid .image-grid-more-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  width: 100%;
+  transition: grid-template-rows 0.5s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+mai-image-grid .image-grid.is-collapsed .image-grid-more-wrap {
+  grid-template-rows: 0fr;
+}
+
+mai-image-grid .image-grid-clip {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+mai-image-grid .image-grid-extra {
+  padding-top: var(--space-1);
+}
+
+mai-image-grid .image-grid-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-color-container) 10%, transparent) 0%,
+    color-mix(in srgb, var(--bg-color-container) 70%, transparent) 100%
+  );
+}
+
+mai-image-grid .image-grid.is-animating .image-grid-fade {
+  animation: image-grid-fade-pulse 0.5s linear forwards;
+}
+
+@keyframes image-grid-fade-pulse {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  mai-image-grid .image-grid-more-wrap,
+  mai-image-grid .image-grid-fade {
+    transition: none;
+    animation: none;
+  }
 }
 
 mai-image-grid .image-grid-tile {
