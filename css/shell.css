@@ -80,7 +80,7 @@ html.theme-dark .sidebar {
   place-items: center;
   border-radius: var(--radius-md);
   background: var(--brand-color);
-  color: var(--color-white-1);
+  color: var(--btn-primary-fg);
   font-size: var(--text-mark-small-size);
   font-weight: var(--font-weight-semibold);
   transition: opacity 0.15s ease;

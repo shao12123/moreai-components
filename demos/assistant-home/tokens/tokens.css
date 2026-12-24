@@ -29,18 +29,18 @@
   /* ========================================
      主题色 (Brand Colors)
      ======================================== */
-  --color-brand-12: #f3f7ff;
-  --color-brand-11: #e6eefe;
-  --color-brand-10: #dae6fe;
-  --color-brand-9: #cedefd;
-  --color-brand-8: #b5cdfd;
-  --color-brand-7: #9dbdfc;
-  --color-brand-6: #84acfb;
-  --color-brand-5: #6c9bfa;
-  --color-brand-4: #548bf9;
-  --color-brand-3: #3b7af9;
-  --color-brand-2: #236af8;
-  --color-brand-1: #0a59f7;
+  --color-brand-12: #f9fbff;
+  --color-brand-11: #e4e6eb;
+  --color-brand-10: #cfd2d7;
+  --color-brand-9: #bbbdc3;
+  --color-brand-8: #a6a9af;
+  --color-brand-7: #91949b;
+  --color-brand-6: #7c8088;
+  --color-brand-5: #676b74;
+  --color-brand-4: #525760;
+  --color-brand-3: #3e424c;
+  --color-brand-2: #292e38;
+  --color-brand-1: #141924;
 
   /* ========================================
      功能色 - Red (Error)
@@ -151,18 +151,18 @@
   /* ========================================
      Dark 模式 - 主题色 (Brand Colors)
      ======================================== */
-  --color-brand-dark-12: #02060c;
-  --color-brand-dark-11: #050c19;
-  --color-brand-dark-10: #071225;
-  --color-brand-dark-9: #0a1831;
-  --color-brand-dark-8: #0f254a;
-  --color-brand-dark-7: #143163;
-  --color-brand-dark-6: #193d7c;
-  --color-brand-dark-5: #1d4994;
-  --color-brand-dark-4: #2255ad;
-  --color-brand-dark-3: #2762c6;
-  --color-brand-dark-2: #2c6ede;
-  --color-brand-dark-1: #317af7;
+  --color-brand-dark-12: #0f0f0f;
+  --color-brand-dark-11: #232323;
+  --color-brand-dark-10: #383838;
+  --color-brand-dark-9: #4c4c4c;
+  --color-brand-dark-8: #616161;
+  --color-brand-dark-7: #757575;
+  --color-brand-dark-6: #8a8a8a;
+  --color-brand-dark-5: #9e9e9e;
+  --color-brand-dark-4: #b3b3b3;
+  --color-brand-dark-3: #c7c7c7;
+  --color-brand-dark-2: #dcdcdc;
+  --color-brand-dark-1: #f0f0f0;
 
   /* ========================================
      Dark 模式 - 功能色 Red (Error)
@@ -306,7 +306,7 @@
   --sidebar-primary: var(--color-gray-12);
   --sidebar-primary-foreground: var(--color-gray-1);
   --sidebar-accent: var(--color-gray-3);
-  --sidebar-accent-active: #e5edff;
+  --sidebar-accent-active: #dde1e9;
   --sidebar-accent-foreground: var(--color-gray-12);
   --sidebar-nav-fg: var(--color-gray-9);
   --sidebar-border: var(--color-gray-4-border);
@@ -391,7 +391,7 @@
   --icon-color-fourth: #b0b3b8;
   --icon-color-disabled: var(--icon-color-fourth);
   --icon-color-emphasize: var(--brand-color);
-  --icon-color-sub-emphasize: color-mix(in srgb, var(--brand-color) 40%, var(--color-white-1));
+  --icon-color-sub-emphasize: color-mix(in srgb, var(--color-brand-1) 40%, var(--color-brand-12));
 }
 
 /* ========================================
@@ -437,9 +437,9 @@ html.theme-dark,
   --sidebar-mask: var(--sidebar);
   --sidebar-foreground: var(--color-white-1);
   --sidebar-primary: var(--color-brand-dark-1);
-  --sidebar-primary-foreground: var(--color-white-1);
+  --sidebar-primary-foreground: var(--color-brand-dark-12);
   --sidebar-accent: var(--color-gray-12);
-  --sidebar-accent-active: var(--color-brand-dark-8);
+  --sidebar-accent-active: #2a2a2a;
   --sidebar-accent-foreground: var(--color-white-1);
   /* 侧栏未选中项：实色浅灰 */
   --sidebar-nav-fg: #b8bcc4;
@@ -448,9 +448,9 @@ html.theme-dark,
 
   /* ----------------------------------------
      品牌色（Brand Colors）- Dark 模式
-     深色底上品牌/功能色在 dark-1 基础上再提亮约 15%，避免发灰发暗
+     深色主色就是 dark-1，不再提亮
      ---------------------------------------- */
-  --brand-color: color-mix(in srgb, var(--color-brand-dark-1) 85%, var(--color-white-1));
+  --brand-color: var(--color-brand-dark-1);
   --brand-color-hover: var(--color-brand-dark-4);
   --brand-color-active: var(--color-brand-dark-2);
   --brand-color-disabled: color-mix(in srgb, var(--color-brand-dark-1) 30%, transparent);
@@ -574,7 +574,7 @@ html.theme-dark,
     var(--color-gray-12) 45.7%
   );
   --chat-start-background:
-    linear-gradient(rgb(10 89 247 / 4%), rgb(10 89 247 / 4%)),
+    linear-gradient(color-mix(in srgb, var(--color-brand-1) 4%, transparent), color-mix(in srgb, var(--color-brand-1) 4%, transparent)),
     linear-gradient(rgb(255 255 255 / 45%), rgb(255 255 255 / 45%));
   --chat-start-active-background: color-mix(in srgb, var(--color-brand-1) 4%, var(--chat-surface));
   --chat-figma-placeholder: color-mix(in srgb, #191a1d 40%, var(--chat-surface));
@@ -582,17 +582,18 @@ html.theme-dark,
   --chat-start-shortcut-shadow: inset 0 0 0 0.5px var(--chat-surface), 0 4px 12px rgb(23 28 34 / 4%);
   --chat-figma-composer-shadow:
     inset 0 0 0 0.5px var(--chat-surface), 0 20px 48px rgb(10 24 49 / 8%), inset 0 0 12px var(--chat-surface);
-  --chat-figma-send: #165dff;
-  --chat-figma-send-hover: #1e61ea;
+  --chat-figma-send: var(--color-brand-1);
+  --chat-figma-send-hover: var(--color-brand-3);
   /* Figma 584:29924 发送圆钮：竖向品牌渐变 + brand6 顶沿描边。 */
-  --composer-send-from: #4a85ff;
-  --composer-send-to: #3370ff;
+  --composer-send-from: var(--color-brand-1);
+  --composer-send-to: var(--color-brand-1);
+  --composer-send-fg: var(--color-brand-12);
   --composer-send-fill: linear-gradient(180deg, var(--composer-send-from) 0%, var(--composer-send-to) 100%);
-  --composer-send-rim: linear-gradient(180deg, var(--color-brand-6) 0%, rgb(132 172 251 / 0%) 100%);
+  --composer-send-rim: linear-gradient(180deg, var(--color-brand-6) 0%, color-mix(in srgb, var(--color-brand-6) 0%, transparent) 100%);
   --composer-send-hover-overlay: color-mix(in srgb, var(--color-brand-1) 50%, transparent);
   /* 助理首页 composer 外壳（Figma ∩ AssistantPptLanding） */
   --composer-home-shell-border: rgb(16 24 40 / 5%);
-  --composer-home-shell-bg: rgb(10 89 247 / 4%);
+  --composer-home-shell-bg: color-mix(in srgb, var(--color-brand-1) 4%, transparent);
   --composer-home-shell-shadow: 0 10px 10px rgb(40 80 160 / 4%), 0 2px 8px rgb(16 24 40 / 4%);
   --composer-home-mode-fg: rgb(0 0 0 / 60%);
   --composer-home-mode-fg-hover: rgb(0 0 0 / 90%);
@@ -693,7 +694,7 @@ html.theme-dark,
   --market-skill-action: #f1f2f4;
   --market-skill-example: #f4f5f7;
   --market-skill-example-text: #383d47;
-  --market-skill-brand-gradient: linear-gradient(to bottom, #4a85ff, #3370ff);
+  --market-skill-brand-gradient: linear-gradient(to bottom, var(--color-brand-1), var(--color-brand-1));
   --market-skill-featured-shadow: var(--shadow-1);
   --market-skill-dialog-shadow: var(--shadow-3);
   /* Figma Shadow @td-shadow-2：市场资源操作菜单。 */
@@ -754,17 +755,17 @@ html.theme-dark,
   --pricing-toggle-thumb-shadow: 0 2px 4px rgb(46 119 255 / 15%);
   --pricing-toggle-muted: #4e4a4a;
   --pricing-toggle-active: #0d182b;
-  --pricing-save: #3b6dff;
-  --pricing-accent: #2e77ff;
-  --pricing-accent-border: #3988f5;
-  --pricing-check-bg: #e7f1ff;
-  --pricing-check-stroke: #0a59f7;
-  --pricing-off-badge: rgb(46 119 255 / 10%);
+  --pricing-save: var(--color-brand-1);
+  --pricing-accent: var(--color-brand-1);
+  --pricing-accent-border: var(--color-brand-1);
+  --pricing-check-bg: var(--color-brand-12);
+  --pricing-check-stroke: var(--color-brand-1);
+  --pricing-off-badge: color-mix(in srgb, var(--color-brand-1) 10%, transparent);
   --pricing-pro-badge-bg: #0d182b;
   --pricing-pro-badge-fg: var(--color-white-1);
-  --pricing-cta-primary-from: #4a85ff;
-  --pricing-cta-primary-to: #3370ff;
-  --pricing-cta-primary-border: #84acfb;
+  --pricing-cta-primary-from: var(--color-brand-1);
+  --pricing-cta-primary-to: var(--color-brand-1);
+  --pricing-cta-primary-border: var(--color-brand-6);
   --pricing-cta-pro-bg: #0d182b;
   --pricing-cta-muted-bg: #f1f5f9;
   --pricing-cta-muted-fg: #94a3b8;
@@ -970,9 +971,9 @@ html.theme-dark,
   --calendar-task-title-fg: #555555;
   --calendar-grid-line: #f0f1f3;
   --calendar-grid-line-strong: #dee0e3;
-  --calendar-event-manual-bg: #e8f1ff;
-  --calendar-event-manual-border: #3370ff;
-  --calendar-event-manual-fg: #245bdb;
+  --calendar-event-manual-bg: var(--color-brand-12);
+  --calendar-event-manual-border: var(--color-brand-1);
+  --calendar-event-manual-fg: var(--color-brand-1);
   --calendar-event-feishu-bg: #e8f8f7;
   --calendar-event-feishu-border: #14c0c0;
   --calendar-event-feishu-fg: #0d7373;
@@ -982,7 +983,7 @@ html.theme-dark,
   --calendar-event-existing-bg: #f2f3f5;
   --calendar-event-existing-border: #c9cdd4;
   --calendar-event-existing-fg: #86909c;
-  --calendar-today-col-bg: color-mix(in srgb, #3370ff 6%, transparent);
+  --calendar-today-col-bg: color-mix(in srgb, var(--color-brand-1) 6%, transparent);
   --calendar-muted-day: #c0c4cc;
   --calendar-header-fg: #646a73;
   --calendar-day-number: #1f2329;
@@ -1052,7 +1053,7 @@ html.theme-dark,
   --chart-track: #2a2d33;
   --chart-axis-text: #c5c8ce;
   --chart-split-line: #2a2d33;
-  --chart-brand: #6fa0ff;
+  --chart-brand: var(--color-brand-dark-1);
   --chart-success: #5eead4;
   --chart-error: #f87171;
   --chart-cyan: #22d3ee;
@@ -1267,11 +1268,11 @@ html.theme-dark,
   --shadow-composer: var(--chat-composer-shadow); /* 对话输入区沿用现网 chat token */
 
   --btn-primary-bg: var(--color-brand-1);
-  --btn-primary-fg: var(--color-white-1);
+  --btn-primary-fg: var(--color-brand-12);
   --btn-primary-hover: var(--color-brand-3);
   --btn-primary-active: var(--color-brand-5);
   --btn-primary-disabled-bg: var(--color-brand-10);
-  --btn-primary-disabled-fg: var(--color-white-1);
+  --btn-primary-disabled-fg: var(--color-brand-1);
 
   --btn-danger-bg: var(--error-color);
   --btn-danger-hover: var(--error-color-hover);
@@ -1334,7 +1335,7 @@ html.theme-dark,
   --rt-plan-1: var(--brand-color);
   --rt-plan-2: var(--color-purple-1);
   --rt-plan-3: var(--color-cyan-1);
-  --avatar-fallback: var(--color-brand-10);
+  --avatar-fallback: #dde1e9;
   --avatar-fallback-ink: var(--brand-color);
 }
 
@@ -1343,9 +1344,16 @@ html.theme-dark,
 .dark,
 .scope-dark {
   --btn-primary-bg: var(--color-brand-dark-1);
+  --btn-primary-fg: var(--color-brand-dark-12);
   --btn-primary-hover: var(--color-brand-dark-3);
   --btn-primary-active: var(--color-brand-dark-5);
   --btn-primary-disabled-bg: var(--color-brand-dark-9);
+  --btn-primary-disabled-fg: var(--color-brand-dark-1);
+  --composer-send-from: var(--color-brand-dark-1);
+  --composer-send-to: var(--color-brand-dark-1);
+  --composer-send-fg: var(--color-brand-dark-12);
+  --chat-figma-send: var(--color-brand-dark-1);
+  --chat-figma-send-hover: var(--color-brand-dark-3);
   --btn-secondary-bg: var(--color-gray-11);
   --btn-secondary-hover: var(--color-gray-10);
   --btn-secondary-active: var(--color-gray-9);
@@ -1362,7 +1370,7 @@ html.theme-dark,
   --field-disabled-bg: var(--color-gray-13);
   --brand-soft: var(--color-brand-dark-8);
   --hover: var(--color-brand-dark-8);
-  --avatar-fallback: var(--color-brand-dark-8);
+  --avatar-fallback: #2a2a2a;
   --shadow-composer: none;
   --err-x-hover: rgba(255, 255, 255, 0.08);
 }

@@ -1314,7 +1314,7 @@ mai-feed-item[featured] > .mai-feed-card {
   border-radius: 8px;
   background-image: var(--market-skill-brand-gradient, none);
   background-color: var(--brand-color);
-  color: var(--color-white-1, #fff);
+  color: var(--btn-primary-fg);
   font-size: 12px;
   line-height: 20px;
   font-weight: var(--font-weight-medium);

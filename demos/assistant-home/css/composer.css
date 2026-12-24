@@ -149,7 +149,7 @@ mai-composer[hidden] {
 .home-send {
   border-radius: var(--radius-pill);
   background: var(--composer-send-fill);
-  color: var(--color-white-1, #fff);
+  color: var(--composer-send-fg);
 }
 
 .home-send mai-icon {

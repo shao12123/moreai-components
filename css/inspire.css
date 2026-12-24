@@ -662,27 +662,27 @@ mai-button.inspire-icon-btn {
 
 mai-button.inspire-icon-btn.is-on > .mai-btn,
 mai-button.inspire-icon-btn[aria-pressed="true"] > .mai-btn {
-  background: #e8f0fe;
-  border-color: #d5dde9;
-  color: #0a59f7;
+  background: var(--color-brand-12);
+  border-color: var(--color-brand-10);
+  color: var(--brand-color);
 }
 
 mai-button.inspire-icon-btn.is-on > .mai-btn:hover:not(:disabled),
 mai-button.inspire-icon-btn[aria-pressed="true"] > .mai-btn:hover:not(:disabled) {
-  background: #d9e7fd;
+  background: var(--color-brand-11);
 }
 
 html.dark mai-button.inspire-icon-btn.is-on > .mai-btn,
 html.theme-dark mai-button.inspire-icon-btn.is-on > .mai-btn,
 html.dark mai-button.inspire-icon-btn[aria-pressed="true"] > .mai-btn,
 html.theme-dark mai-button.inspire-icon-btn[aria-pressed="true"] > .mai-btn {
-  background: rgba(10, 89, 247, 0.2);
-  color: #4a9bff;
+  background: color-mix(in srgb, var(--brand-color) 20%, transparent);
+  color: var(--brand-color);
 }
 
 html.dark mai-button.inspire-icon-btn.is-on > .mai-btn:hover:not(:disabled),
 html.theme-dark mai-button.inspire-icon-btn.is-on > .mai-btn:hover:not(:disabled) {
-  background: rgba(10, 89, 247, 0.28);
+  background: color-mix(in srgb, var(--brand-color) 28%, transparent);
 }
 
 mai-button.inspire-icon-btn.is-busy .mai-btn__content > mai-icon,

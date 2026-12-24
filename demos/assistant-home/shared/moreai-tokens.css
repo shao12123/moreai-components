@@ -28,10 +28,10 @@
   --component-border: #dcdcdc; /* gray-4-border，现网 */
   --component-stroke: #dcdcdc;
 
-  --brand-color: #0a59f7;
-  --brand-color-hover: #6c9bfa; /* 现网 hover=brand-5；规范表曾写 brand-3，以现网为准 */
-  --brand-color-soft: #f3f7ff; /* brand-12 */
-  --brand-color-hover-line: #b5cdfd; /* brand-8 */
+  --brand-color: #141924;
+  --brand-color-hover: #676b74; /* brand-5 */
+  --brand-color-soft: #f9fbff; /* brand-12 */
+  --brand-color-hover-line: #a6a9af; /* brand-8 */
 
   --success-color: #64bb5c;
   --success-color-bg: #e9f5e7;
@@ -116,9 +116,9 @@
   --rt-plan-3: #00a7ad;
 
   /* 路线壳杂项 */
-  --mark: #3370ff;
-  --file-on: #e5edff;
-  --avatar: #dae6fe;
+  --mark: #141924;
+  --file-on: #dde1e9;
+  --avatar: #dde1e9;
 
   /* doc_summary brief --b-*（≡ 现网） */
   --b-bg: var(--bg-color-container);
@@ -165,11 +165,11 @@ html.theme-dark,
   --component-border: #2a2d33;
   --component-stroke: #2a2d33;
 
-  /* 现网：brand-dark-1 再提亮约 15% */
-  --brand-color: color-mix(in srgb, #317af7 85%, #ffffff);
-  --brand-color-hover: #2255ad; /* brand-dark-4，贴近现网 hover 映射 */
-  --brand-color-soft: #0a1831; /* brand-dark-9 */
-  --brand-color-hover-line: #2762c6; /* brand-dark-3 */
+  /* 深色主色就是 dark-1 */
+  --brand-color: #f0f0f0;
+  --brand-color-hover: #b3b3b3; /* brand-dark-4 */
+  --brand-color-soft: #4c4c4c; /* brand-dark-9 */
+  --brand-color-hover-line: #c7c7c7; /* brand-dark-3 */
 
   --success-color: #5ba854;
   --success-color-bg: #122211;
@@ -198,10 +198,10 @@ html.theme-dark,
   --rt-plan-2: #7f45e2;
   --rt-plan-3: #00afaf;
 
-  --file-on: #0a1831;
-  --avatar: #0f254a;
+  --file-on: #2a2a2a;
+  --avatar: #2a2a2a;
 
-  --b-point-bg: color-mix(in srgb, #317af7 18%, transparent);
+  --b-point-bg: color-mix(in srgb, #f0f0f0 18%, transparent);
   --b-tbl-alt: #15161a;
   --b-notes-bg: #0d0e11;
 }

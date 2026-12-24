@@ -432,7 +432,7 @@
   background:
     var(--composer-send-fill) padding-box,
     var(--composer-send-rim) border-box;
-  color: var(--color-white-1);
+  color: var(--composer-send-fg);
 }
 
 .composer-send:disabled {
@@ -749,7 +749,7 @@ html.theme-dark .composer.composer-figma .composer-plus[aria-expanded="true"] {
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--chat-figma-send);
-  color: var(--color-white-1);
+  color: var(--composer-send-fg);
   transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 

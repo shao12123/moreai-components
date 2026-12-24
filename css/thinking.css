@@ -397,7 +397,7 @@
   opacity: 1;
   box-sizing: border-box;
   transition: opacity 0.12s ease;
-  background: var(--color-brand-12, #f3f7ff);
+  background: var(--color-brand-12);
 }
 
 .think-thumb-ghost.is-out {
@@ -516,7 +516,7 @@
   border-radius: 12px;
   overflow: hidden;
   flex: none;
-  background: var(--color-brand-12, #f3f7ff);
+  background: var(--color-brand-12);
   font: inherit;
   color: inherit;
   cursor: default;
@@ -547,9 +547,9 @@
 
 /* 生成中占位格 + aurora（Lucian #319 MIT · MoreAI 色板） */
 .think-thumb.is-progress {
-  --aurora-bg: #f3f7ff;
-  --aurora-c1: #0a59f7;
-  --aurora-c2: #4a85ff;
+  --aurora-bg: var(--color-brand-12);
+  --aurora-c1: var(--color-brand-1);
+  --aurora-c2: var(--color-brand-5);
   --aurora-c3: #7b8ef5;
   --aurora-c4: #9b7ae8;
   --aurora-c5: #8470e0;
@@ -761,9 +761,9 @@ html.theme-dark .think-thumb-ghost.is-failed-ghost {
 
 html.dark .think-thumb.is-progress,
 html.theme-dark .think-thumb.is-progress {
-  --aurora-bg: #0a1831;
-  --aurora-c1: #317af7;
-  --aurora-c2: #2255ad;
+  --aurora-bg: var(--color-brand-dark-9);
+  --aurora-c1: var(--color-brand-dark-1);
+  --aurora-c2: var(--color-brand-dark-4);
   --aurora-c3: #5b6ef0;
   --aurora-c4: #7f45e2;
   --aurora-c5: #6a5ad6;

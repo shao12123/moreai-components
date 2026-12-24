@@ -1,7 +1,7 @@
 /* 首页和灵感社区共用的中性色。升级入口继续使用组件库的渐变。 */
 body {
-  --mono-ink: color-mix(in srgb, var(--color-gray-12) 65%, var(--color-brand-dark-9));
-  --mono-paper: color-mix(in srgb, var(--color-white-1) 48%, var(--color-brand-12));
+  --mono-ink: var(--color-brand-1);
+  --mono-paper: var(--color-brand-12);
   --mono-panel: color-mix(in srgb, var(--color-white-1) 75%, var(--color-brand-12));
   --mono-side: color-mix(in srgb, var(--mono-ink) 3%, var(--mono-paper));
   --mono-raised: color-mix(in srgb, var(--mono-ink) 5%, var(--mono-panel));
@@ -37,8 +37,8 @@ html:not(.dark, .theme-dark) body {
 }
 
 html:is(.dark, .theme-dark) body {
-  --mono-ink: color-mix(in srgb, var(--color-white-1) 94%, var(--color-black));
-  --mono-paper: color-mix(in srgb, var(--color-black) 94%, var(--color-white-1));
+  --mono-ink: var(--color-brand-dark-1);
+  --mono-paper: var(--color-brand-dark-12);
   --mono-panel: color-mix(in srgb, var(--color-black) 87%, var(--color-white-1));
   --mono-side: color-mix(in srgb, var(--color-black) 91%, var(--color-white-1));
 }
