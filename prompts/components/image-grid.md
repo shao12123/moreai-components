@@ -22,3 +22,4 @@
 3. 展开后的收起钮复用 thinking 缩略图开合：文案在前、图标在后。不要用 `.btn` 文案冒充。
 4. 描边用 `--component-border`，颜色只写 `var(--…)`。
 5. 页面上若同时有头像、输入框，继续用已有 `mai-avatar` / `mai-composer`，不要重写。
+6. 会话侧要打开现有图片查看器时监听 `image-click`：`detail` 为 `{ index, item }`，`index` 始终按完整 `images` 数组计，`item` 为规范化后的 `{ src, alt?, name? }`。第 4 张上的 `+N` 只负责展开，不会派发单图点击；收起后隐藏的图片不可聚焦，也不触发。

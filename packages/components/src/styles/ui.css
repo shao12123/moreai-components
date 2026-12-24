@@ -1470,6 +1470,28 @@ mai-image-grid .image-grid-tile img {
   object-fit: cover;
 }
 
+mai-image-grid .image-grid-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+mai-image-grid .image-grid-image:disabled {
+  cursor: default;
+}
+
+mai-image-grid .image-grid-image:focus-visible,
+mai-image-grid .image-grid-more:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: -1px;
+}
+
 mai-image-grid .image-grid-more {
   position: absolute;
   inset: 0;
@@ -1501,4 +1523,3 @@ mai-image-grid .image-grid-more-label {
 mai-image-grid .image-grid-collapse {
   display: inline-flex;
 }
-

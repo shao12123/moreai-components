@@ -174,6 +174,15 @@
               </div>
             </article>
 
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">图片宫格 · 点击单张</h3>
+              <p>每张图都是真实按钮，支持鼠标点击和键盘 Enter / Space，聚焦时有可见焦点圈。激活后派发 <code>image-click</code>，<code>detail</code> 为 <code>{ index, item }</code>；第 4 张上的 +N 只负责展开，不派发单图点击。</p>
+              <div class="lib-stage" style="align-items:stretch;width:100%;max-width:736px">
+                <mai-image-grid data-image-grid-demo="5"></mai-image-grid>
+              </div>
+              <p class="lib-note" aria-live="polite" data-image-grid-event>点任意一张图查看 image-click 的 detail。</p>
+            </article>
+
           </div>
         </section>
 
@@ -312,6 +321,10 @@
     { src: "page-1.png", alt: "Page 1" },
     { src: "page-2.png", alt: "Page 2" },
   ];
+  grid.addEventListener("image-click", ({ detail }) =&gt; {
+    // detail.index 是完整 images 数组的下标；detail.item 是规范化后的项
+    openViewer(detail.item);
+  });
 &lt;/script&gt;
 
 &lt;mai-image-grid id="more-pages"&gt;&lt;/mai-image-grid&gt;
@@ -325,7 +338,7 @@
     { src: "page-5.png" },
   ];
 &lt;/script&gt;</code></pre>
-          <p><code>images</code> 用 JS property 传正常对象数组，不在 HTML 里写 JSON 字符串；数组项是 <code>{ src, alt?, name? }</code>，也可以直接传 URL 字符串。</p>
+          <p><code>images</code> 用 JS property 传正常对象数组，不在 HTML 里写 JSON 字符串；数组项是 <code>{ src, alt?, name? }</code>，也可以直接传 URL 字符串。<code>image-click</code> 冒泡且跨 Shadow 边界，<code>detail.index</code> 始终按完整 <code>images</code> 数组计数，<code>detail.item</code> 为规范化后的项；第 4 张上的 <code>+N</code> 只展开，不派发该事件。</p>
         </section>
 
         <section class="lib-spec" aria-labelledby="image-grid-spec">
@@ -343,6 +356,7 @@
               </thead>
               <tbody>
                 <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>图片描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--ring" data-kind="color"><td><code>--ring</code></td><td>图片按钮焦点圈</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--bg-color-secondarycontainer" data-kind="color"><td><code>--bg-color-secondarycontainer</code></td><td>格子底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>收起文案</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--space-1" data-kind="text"><td><code>--space-1</code></td><td>格间距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
@@ -387,6 +401,7 @@
                 </tr>
               </thead>
               <tbody>
+                <tr><td><code>image-click</code></td><td><code>CustomEvent</code>（冒泡、composed）</td><td><code>{ index: number, item: ImageGridItem }</code></td><td>点击或键盘激活某张图时派发。<code>index</code> 为该图在完整 <code>images</code> 数组中的下标，<code>item</code> 为规范化后的项（如 URL 字符串会变成 <code>{ src }</code>）。第 4 张上的 +N 只展开，不派发此事件；收起后隐藏的图片不可聚焦，也不触发。</td></tr>
                 <tr><td><code>expand</code></td><td><code>CustomEvent</code>（冒泡）</td><td><code>{ collapsed: false, hidden: number }</code></td><td>点第 4 张上的 +N 后派发，组件自己展开。</td></tr>
                 <tr><td><code>collapse</code></td><td><code>CustomEvent</code>（冒泡）</td><td><code>{ collapsed: true, hidden: number }</code></td><td>点「收起图片」后派发，组件自己收回前 4 张。</td></tr>
               </tbody>
@@ -483,6 +498,13 @@
       }
       document.querySelectorAll("[data-image-grid-demo]").forEach(function (grid) {
         grid.images = pages(Number(grid.getAttribute("data-image-grid-demo")));
+        grid.addEventListener("image-click", function (event) {
+          var item = event.detail.item;
+          var output = document.querySelector("[data-image-grid-event]");
+          if (output) {
+            output.textContent = "image-click · index = " + event.detail.index + " · item = " + (item.alt || item.name || item.src);
+          }
+        });
       });
     })();
   </script>

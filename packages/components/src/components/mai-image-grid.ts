@@ -8,6 +8,13 @@ export type ImageGridItem = {
   name?: string;
 };
 
+export type ImageGridClickDetail = {
+  /** 该图在完整 `images` 数组中的下标，不随收起 / 展开变化。 */
+  index: number;
+  /** 规范化后的图片项（URL 字符串会转成 `{ src }`）。 */
+  item: ImageGridItem;
+};
+
 const COLLAPSED_COUNT = 4;
 const MOTION_MS = 500;
 const MOTION_PAD_MS = 40;
@@ -54,6 +61,8 @@ function prefersReducedMotion(): boolean {
  * grid.images = [{ src: 'a.png', alt: '图 1' }, { src: 'b.png' }];
  * ```
  *
+ * 点图片（或聚焦后按 Enter / Space）派发 `image-click`，`detail` 为 `{ index, item }`，
+ * `index` 始终指向完整 `images` 数组。第 4 张上的 +N 覆盖层只负责展开，不派发单图点击。
  * 点 +N 派发 `expand`；点收起派发 `collapse`。`collapsed` 可从外部写回。
  */
 @customElement('mai-image-grid')
@@ -150,11 +159,61 @@ export class MaiImageGrid extends MaiElement {
     if (!this.animating) this.#motionArmed = false;
   }
 
+  #isImageEnabled(index: number): boolean {
+    if (!this.#assignedImages[index]) return false;
+    const overflow = this.#assignedImages.length > COLLAPSED_COUNT;
+    if (!overflow) return true;
+    if (index < COLLAPSED_COUNT) {
+      return !(this.collapsed && index === COLLAPSED_COUNT - 1);
+    }
+    return !this.collapsed;
+  }
+
+  #emitImageClick(index: number): void {
+    if (!this.#isImageEnabled(index)) return;
+    const item = this.#assignedImages[index];
+    if (!item) return;
+    this.dispatchEvent(
+      new CustomEvent<ImageGridClickDetail>('image-click', {
+        bubbles: true,
+        composed: true,
+        detail: { index, item },
+      }),
+    );
+  }
+
+  #onImageClick = (event: Event): void => {
+    const index = Number((event.currentTarget as HTMLElement | null)?.dataset.index);
+    if (!Number.isInteger(index)) return;
+    this.#emitImageClick(index);
+  };
+
+  #onImageKeydown = (event: KeyboardEvent): void => {
+    if (event.key !== 'Enter' && event.key !== ' ' && event.key !== 'Spacebar') return;
+    event.preventDefault();
+    const index = Number((event.currentTarget as HTMLElement | null)?.dataset.index);
+    if (!Number.isInteger(index)) return;
+    this.#emitImageClick(index);
+  };
+
   #renderTile(item: ImageGridItem, index: number, more: boolean): TemplateResult {
     const hidden = Math.max(0, this.#assignedImages.length - COLLAPSED_COUNT);
+    const disabled = !this.#isImageEnabled(index);
+    const label = this.#label(item, index);
     return html`
       <div class="image-grid-tile ${more ? 'is-more' : ''}">
-        <img src=${item.src} alt=${this.#label(item, index)} />
+        <button
+          type="button"
+          class="image-grid-image"
+          data-index=${index}
+          aria-label=${label}
+          tabindex=${disabled ? -1 : 0}
+          ?disabled=${disabled}
+          @click=${this.#onImageClick}
+          @keydown=${this.#onImageKeydown}
+        >
+          <img src=${item.src} alt=${label} />
+        </button>
         ${more
           ? html`<button
               type="button"
@@ -187,7 +246,11 @@ export class MaiImageGrid extends MaiElement {
             )}
           </div>
           ${overflow
-            ? html`<div class="image-grid-more-wrap" aria-hidden=${collapsed && !this.animating ? 'true' : 'false'}>
+            ? html`<div
+                class="image-grid-more-wrap"
+                aria-hidden=${collapsed && !this.animating ? 'true' : 'false'}
+                ?inert=${collapsed}
+              >
                 <div class="image-grid-clip">
                   <div class="image-grid-tiles image-grid-extra">
                     ${extra.map((item, index) => this.#renderTile(item, index + COLLAPSED_COUNT, false))}
