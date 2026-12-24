@@ -492,8 +492,8 @@ body {
   --composer-home-mode-fg: rgb(0 0 0 / 60%);
   --composer-home-mode-fg-hover: rgb(0 0 0 / 90%);
   --composer-home-placeholder: rgb(0 0 0 / 30%);
-  --composer-home-suggest-fg: rgb(0 34 83 / 60%);
-  --composer-home-suggest-hover: var(--mono-ink);
+  --composer-home-suggest-fg: var(--text-color-secondary);
+  --composer-home-suggest-hover: var(--text-color-primary);
   --composer-home-credits-bg: var(--mono-raised);
   --composer-home-credits-border: var(--mono-line);
   --composer-send-fill: var(--mono-ink);
@@ -512,7 +512,8 @@ html:is(.dark, .theme-dark) body {
   --composer-home-mode-fg: rgb(255 255 255 / 60%);
   --composer-home-mode-fg-hover: var(--mono-ink);
   --composer-home-placeholder: rgb(255 255 255 / 35%);
-  --composer-home-suggest-fg: rgb(255 255 255 / 55%);
+  --composer-home-suggest-fg: var(--text-color-secondary);
+  --composer-home-suggest-hover: var(--text-color-primary);
   --chat-composer-plus-foreground: var(--mono-ink);
   --chat-file-ppt-foreground: var(--mono-ink);
   --sidebar-foreground: var(--mono-ink);
@@ -684,7 +685,7 @@ html:not(.dark, .theme-dark) .main {
 
 :where(.main[data-scheme]) .home .home-suggest button:is(:hover, :focus-visible) {
   background-color: var(--suggest-hover);
-  color: var(--mono-ink);
+  color: var(--composer-home-suggest-hover);
 }
 
 .home .composer-lens {
@@ -730,7 +731,7 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
 }
 .home .home-composer-mount:has(.has-lens) .home-suggest button:is(:hover, :focus-visible) {
   background-color: rgb(from var(--mono-ink) r g b / 9%);
-  color: var(--mono-ink);
+  color: var(--composer-home-suggest-hover);
 }
 
 [data-background-menu] .user-menu-sub {

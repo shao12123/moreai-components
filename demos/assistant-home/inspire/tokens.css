@@ -655,8 +655,8 @@ html.theme-dark,
   --composer-home-credits-border: #ffe7f2;
   --composer-home-credits-bg: linear-gradient(to bottom, #fff, #fef4ff);
   --composer-home-upgrade: linear-gradient(to right, #ff3b34, #fb5bae);
-  --composer-home-suggest-fg: rgb(0 34 83 / 60%);
-  --composer-home-suggest-hover: #073fa8;
+  --composer-home-suggest-fg: var(--text-color-secondary);
+  --composer-home-suggest-hover: var(--text-color-primary);
   --composer-home-menu-border: rgb(16 24 40 / 6%);
 }
 
@@ -714,8 +714,8 @@ html.theme-dark,
   --composer-home-icon-hover: rgb(255 255 255 / 8%);
   --composer-home-credits-border: rgb(255 231 242 / 40%);
   --composer-home-credits-bg: linear-gradient(to bottom, var(--card), color-mix(in srgb, #fb5bae 12%, var(--card)));
-  --composer-home-suggest-fg: rgb(255 255 255 / 55%);
-  --composer-home-suggest-hover: var(--brand-color, var(--color-brand-1));
+  --composer-home-suggest-fg: var(--text-color-secondary);
+  --composer-home-suggest-hover: var(--text-color-primary);
   --composer-home-menu-border: rgb(255 255 255 / 10%);
 }
 
