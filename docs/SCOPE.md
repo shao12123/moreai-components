@@ -152,6 +152,13 @@
 - 契约：内部仍是 `.think.paper-think`；进行中 = 计时行 + stage 头；完成/异常收口 =「已完成 用时…」；步骤 `done|run|fail` 三层 icon 走 `mai-icon`（`xiaoyan-xiao` / `jiazai` / `guanbi-xiao`），图标无底色，步骤连线只画在相邻图标之间的空隙里，随步骤内容高度伸缩；浅色连线用 `--text-color-placeholder`，深色连线用 `--color-gray-10`，对齐 Thinking 场景；头部开合箭头对齐 Thinking 场景单 chevron（朝右，`.open` 时旋转 90°），不用 `zhankai1`/`shouqi1`；步骤 `thumbs` 字段（图片 `{src,name?,key?}` / 失败 / 生成中进度）由组件渲染首行与展开区，缩略图一行 4 格；图片格边框保持透明，浅色底用 `--color-brand-12`，深色底用 `--color-brand-12` 的 12% 透明混合，避免深色下露出浅色描边；开合与插删按图片身份（`key`，缺省退回 DOM 顺序）配对，动画期间被重渲染不闪、不错配；插删时新图淡入、老图按身份平滑滑位补位，不传 `key` 只淡入、不滑位；新图赶上正在播放的滑位或开合时排队，等这一轮自然结束后再渲染，进度文案与已显示的缩略图保持一致，`clock` / `stage` 仍实时更新；只有缩略图增删或展开/收起才滑位
 - 禁止：产品演示用 `.exec-list` / `.exec-dot`；自造蓝圈 loading / 红字 Stopped 头；用对话内页冒充 Thinking 完整预览；只在某 demo 页内私写半套
 
+### 图片宫格 Image grid
+
+- 库：`mai-image-grid`（`images` JSON：`{src,alt?,name?}` 或 URL 字符串；`collapsed` 默认 true）。标本挂在 [`library/thinking.html`](../library/thinking.html)，独立预览 [`library/image-grid.html`](../library/image-grid.html)；整页 [`demos/image-grid`](../demos/image-grid/) 挂同一组件。
+- 契约：宫格铺满对话列，列宽与输入框同为 `min(var(--messages-max-width), calc(100% - 40px))`；一行最多 4 张，格子 `aspect-ratio: 1`，间距 `--space-1`，圆角 `--radius-lg`，描边 `--component-border`；不足 4 张仍按四列格子尺寸，不拉满整行；超过 4 张默认只显示前 4 张，第 4 张叠 `+N`（N = 总数 − 4）和「查看全部」，点开后向下展开；展开后底部「收起图片」复用 `.think-thumbs-toggle`（文案在前、12px thinking 收起图标在后，字号 12/20，颜色 `--text-color-primary`）。点 `+N` 派发 `expand`，点收起派发 `collapse`。
+- 与 Thinking 缩略图分开：`mai-thinking` 步骤内仍是 86px 格、失败 / 生成中、身份配对；不要用图片宫格替换步骤 thumbs，也不要把宫格做成 86px 固定格。
+- 禁止：demo 再抄一份宫格样式 / 脚本；用文字按钮冒充收起；把宫格里的输入或头像重写成非 MAI 零件。
+
 ### 文件卡 File card
 
 - 现网 / 设计：Figma MoreAI 典型场景 FileArtifact（Normal / Hover 下载轨 / Active 蓝边 / Disable）；类型 md/docx/pdf/png/xlsx/pptx

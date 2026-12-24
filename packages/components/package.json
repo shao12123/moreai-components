@@ -41,6 +41,10 @@
       "types": "./dist/types/components/mai-thinking.d.ts",
       "default": "./dist/mai-thinking.js"
     },
+    "./mai-image-grid": {
+      "types": "./dist/types/components/mai-image-grid.d.ts",
+      "default": "./dist/mai-image-grid.js"
+    },
     "./thinking": "./dist/thinking.js",
     "./mai-dialog": {
       "types": "./dist/types/components/mai-dialog.d.ts",

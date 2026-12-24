@@ -23,6 +23,7 @@ export default defineConfig({
         'mai-input': 'src/components/mai-input.ts',
         'mai-textarea': 'src/components/mai-textarea.ts',
         'mai-thinking': 'src/components/mai-thinking.ts',
+        'mai-image-grid': 'src/components/mai-image-grid.ts',
         'mai-dialog': 'src/components/mai-dialog.ts',
         'mai-avatar': 'src/components/mai-avatar.ts',
         'mai-card': 'src/components/mai-card.ts',

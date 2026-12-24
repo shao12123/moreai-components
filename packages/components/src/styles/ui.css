@@ -1356,3 +1356,76 @@ mai-feed-item[featured] > .mai-feed-card {
   }
 }
 
+/* —— 图片宫格 —— */
+mai-image-grid {
+  display: block;
+  width: 100%;
+}
+
+mai-image-grid .image-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+mai-image-grid .image-grid-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1);
+  width: 100%;
+}
+
+mai-image-grid .image-grid-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-color-secondarycontainer);
+}
+
+mai-image-grid .image-grid-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+mai-image-grid .image-grid-more {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--color-black) 62%, transparent);
+  color: var(--color-white-1);
+  font: inherit;
+  cursor: pointer;
+}
+
+mai-image-grid .image-grid-more-count {
+  font-size: var(--text-title-medium-size);
+  line-height: var(--text-title-medium-line);
+  font-weight: var(--font-weight-semibold);
+}
+
+mai-image-grid .image-grid-more-label {
+  font-size: var(--text-body-small-size);
+  line-height: var(--text-body-small-line);
+}
+
+mai-image-grid .image-grid-collapse {
+  display: inline-flex;
+}
+

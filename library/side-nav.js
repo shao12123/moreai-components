@@ -30,6 +30,7 @@
         { href: "conversation.html", id: "conversation", name: "对话列" },
         { href: "composer.html", id: "composer", name: "对话输入" },
         { href: "thinking.html", id: "thinking", name: "思考过程" },
+        { href: "image-grid.html", id: "image-grid", name: "图片宫格" },
         { href: "file-card.html", id: "file-card", name: "文件卡" },
         { href: "chat-stage.html", id: "chat-stage", name: "工作台分栏" },
         { href: "error.html", id: "error", name: "错误卡" },

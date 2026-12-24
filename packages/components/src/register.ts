@@ -19,6 +19,7 @@ import './components/mai-icon';
 import './components/mai-input';
 import './components/mai-textarea';
 import './components/mai-thinking';
+import './components/mai-image-grid';
 import './components/mai-dialog';
 import './components/mai-avatar';
 import './components/mai-card';
@@ -46,6 +47,7 @@ export {
   type ThinkStep,
   type ThinkStepStatus,
 } from './components/mai-thinking';
+export { MaiImageGrid, type ImageGridItem } from './components/mai-image-grid';
 export { MaiDialog, type DialogSize } from './components/mai-dialog';
 export {
   MaiAvatar,
