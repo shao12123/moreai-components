@@ -17,7 +17,7 @@
 
 ## 硬约束
 
-1. 用 `mai-image-grid`，`images` 写 JSON。不要在 demo 的 `page.css` / 页内脚本再画一套宫格。
+1. 用 `mai-image-grid`，通过 JS property 给 `images` 传正常对象数组（如 `el.images = [{ src, alt }]`），不要写 JSON 字符串。不要在 demo 的 `page.css` / 页内脚本再画一套宫格。
 2. 一行最多 4 张；不足 4 张时单张尺寸与四列时相同。超过 4 张默认收起，第 4 张显示 `+N`，点开后按 thinking 缩略图的高度动效向下展开。
 3. 展开后的收起钮复用 thinking 缩略图开合：文案在前、图标在后。不要用 `.btn` 文案冒充。
 4. 描边用 `--component-border`，颜色只写 `var(--…)`。

@@ -154,9 +154,7 @@
               <h3 class="text-titleMedium">图片宫格 · 不足 4 张</h3>
               <p><code>mai-image-grid</code>。2 张仍按四列格子尺寸排在一行，不拉满整行，也不出现 +N。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%;max-width:736px">
-                <mai-image-grid
-                  images='[{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=1","alt":"Page 1"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=2","alt":"Page 2"}]'
-                ></mai-image-grid>
+                <mai-image-grid data-image-grid-demo="2"></mai-image-grid>
               </div>
             </article>
 
@@ -164,9 +162,7 @@
               <h3 class="text-titleMedium">图片宫格 · 4 张</h3>
               <p>刚好一行铺满。没有隐藏张，不出现收起钮。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%;max-width:736px">
-                <mai-image-grid
-                  images='[{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=1","alt":"Page 1"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=2","alt":"Page 2"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=3","alt":"Page 3"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=4","alt":"Page 4"}]'
-                ></mai-image-grid>
+                <mai-image-grid data-image-grid-demo="4"></mai-image-grid>
               </div>
             </article>
 
@@ -174,9 +170,7 @@
               <h3 class="text-titleMedium">图片宫格 · 超过 4 张</h3>
               <p>默认收起。第 4 张显示隐藏张数，点开后按 thinking 缩略图的高度动效向下展开全部。收起钮文案在前、图标在后。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%;max-width:736px">
-                <mai-image-grid
-                  images='[{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=1","alt":"Page 1"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=2","alt":"Page 2"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=3","alt":"Page 3"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=4","alt":"Page 4"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=5","alt":"Page 5"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=6","alt":"Page 6"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=7","alt":"Page 7"},{"src":"../demos/conversation-detail/assets/thinking/ppt-thumb.png?grid=8","alt":"Page 8"}]'
-                ></mai-image-grid>
+                <mai-image-grid data-image-grid-demo="8"></mai-image-grid>
               </div>
             </article>
 
@@ -310,13 +304,28 @@
 
         <section class="lib-usage" aria-labelledby="image-grid-usage">
           <h2 id="image-grid-usage" class="text-titleLarge lib-section-title">图片宫格用法</h2>
-          <pre class="lib-code"><code>&lt;mai-image-grid
-  images='[{"src":"page-1.png","alt":"Page 1"},{"src":"page-2.png","alt":"Page 2"}]'
-&gt;&lt;/mai-image-grid&gt;
+          <pre class="lib-code"><code>&lt;mai-image-grid id="pages"&gt;&lt;/mai-image-grid&gt;
 
-&lt;mai-image-grid
-  images='[{"src":"page-1.png"},{"src":"page-2.png"},{"src":"page-3.png"},{"src":"page-4.png"},{"src":"page-5.png"}]'
-&gt;&lt;/mai-image-grid&gt;</code></pre>
+&lt;script&gt;
+  const grid = document.getElementById("pages");
+  grid.images = [
+    { src: "page-1.png", alt: "Page 1" },
+    { src: "page-2.png", alt: "Page 2" },
+  ];
+&lt;/script&gt;
+
+&lt;mai-image-grid id="more-pages"&gt;&lt;/mai-image-grid&gt;
+
+&lt;script&gt;
+  document.getElementById("more-pages").images = [
+    { src: "page-1.png" },
+    { src: "page-2.png" },
+    { src: "page-3.png" },
+    { src: "page-4.png" },
+    { src: "page-5.png" },
+  ];
+&lt;/script&gt;</code></pre>
+          <p><code>images</code> 用 JS property 传正常对象数组，不在 HTML 里写 JSON 字符串；数组项是 <code>{ src, alt?, name? }</code>，也可以直接传 URL 字符串。</p>
         </section>
 
         <section class="lib-spec" aria-labelledby="image-grid-spec">
@@ -347,7 +356,7 @@
 
         <section class="lib-api" aria-labelledby="image-grid-api">
           <h2 id="image-grid-api" class="text-titleLarge lib-section-title">图片宫格参数与事件</h2>
-          <p><code>images</code> 在 HTML 里写 JSON 字符串，JS 属性收数组。超过 4 张时默认 <code>collapsed</code>。</p>
+          <p><code>images</code> 用 JS property 传正常对象数组（<code>el.images = [{ src, alt? }, ...]</code>），不从 HTML attribute 解析 JSON 字符串。超过 4 张时默认 <code>collapsed</code>。</p>
           <h3 class="text-titleMedium">属性</h3>
           <div class="lib-table-wrap">
             <table class="lib-table">
@@ -360,7 +369,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td><code>images</code></td><td><code>ImageGridItem[]</code>（HTML 写 JSON 字符串）</td><td><code>[]</code></td><td>图片列表。项为 <code>{ src, alt?, name? }</code>，也可直接写 URL 字符串。</td></tr>
+                <tr><td><code>images</code></td><td><code>ImageGridItem[]</code>（JS property 传值）</td><td><code>[]</code></td><td>图片列表，必须用 JS 赋值。项为 <code>{ src, alt?, name? }</code>，也可直接传 URL 字符串。不接受 HTML attribute 的 JSON 字符串。</td></tr>
                 <tr><td><code>collapsed</code></td><td><code>boolean</code></td><td><code>true</code></td><td>超过 4 张时是否收起。不足 4 张时忽略。</td></tr>
                 <tr><td><code>locale</code></td><td><code>&quot;zh-CN&quot; | &quot;en-US&quot;</code></td><td>跟随全局</td><td>只覆盖这一实例。「查看全部」「收起图片」随语言变。</td></tr>
               </tbody>
@@ -459,6 +468,22 @@
           render(initial.map(cloneThumb));
         });
       }
+    })();
+  </script>
+  <script>
+    /* 图片宫格演示：用 JS property 传正常对象数组。 */
+    (function () {
+      var thumb = "../demos/conversation-detail/assets/thinking/ppt-thumb.png";
+      function pages(count) {
+        var list = [];
+        for (var i = 1; i <= count; i += 1) {
+          list.push({ src: thumb + "?grid=" + i, alt: "Page " + i });
+        }
+        return list;
+      }
+      document.querySelectorAll("[data-image-grid-demo]").forEach(function (grid) {
+        grid.images = pages(Number(grid.getAttribute("data-image-grid-demo")));
+      });
     })();
   </script>
 </body>

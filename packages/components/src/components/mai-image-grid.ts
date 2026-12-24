@@ -38,15 +38,6 @@ function imagesFromList(data: unknown): ImageGridItem[] {
   return images;
 }
 
-function parseImages(value: string | null): ImageGridItem[] {
-  if (!value) return [];
-  try {
-    return imagesFromList(JSON.parse(value) as unknown);
-  } catch {
-    return [];
-  }
-}
-
 function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 }
@@ -56,7 +47,12 @@ function prefersReducedMotion(): boolean {
  * 超过 4 张时默认收起，第 4 张显示隐藏张数，点开后向下展开，底部收起钮对齐 thinking 缩略图开合。
  * 开合高度动画对齐 thinking 缩略图：多出来的行在裁切区里用 grid-template-rows 拉开或收起。
  *
- * <mai-image-grid images='[{"src":"a.png","alt":"图 1"},{"src":"b.png"}]'></mai-image-grid>
+ * `images` 只通过 JS property 传正常对象数组，不从 HTML attribute 解析 JSON 字符串：
+ *
+ * ```js
+ * const grid = document.querySelector('mai-image-grid');
+ * grid.images = [{ src: 'a.png', alt: '图 1' }, { src: 'b.png' }];
+ * ```
  *
  * 点 +N 派发 `expand`；点收起派发 `collapse`。`collapsed` 可从外部写回。
  */
@@ -67,17 +63,12 @@ export class MaiImageGrid extends MaiElement {
   #motionGen = 0;
   #motionArmed = false;
 
-  @property({
-    attribute: 'images',
-    converter: {
-      fromAttribute: parseImages,
-    },
-  })
+  @property({ attribute: false })
   get images(): ImageGridItem[] {
     return this.#assignedImages;
   }
 
-  set images(value: ImageGridItem[] | string[] | null | undefined) {
+  set images(value: Array<ImageGridItem | string> | null | undefined) {
     const old = this.#assignedImages;
     this.#assignedImages = imagesFromList(value);
     this.requestUpdate('images', old);
