@@ -7,6 +7,7 @@
  *   src/styles/tokens/colors-semantic.css
  *   src/styles/tokens/colors-component.css
  * 主色改为首页墨色阶：浅色 1 为 #141924、12 为 #f9fbff；深色 1 为 #f0f0f0、12 为 #0f0f0f。
+ * 此前品牌蓝保留为 --color-blue-* / --color-blue-dark-*。关键链接浅色用蓝 1，深色用提亮后的 --color-link-dark。
  *
  * 字阶以 Figma 为准（高于 Electron text-styles.css）：
  *   Typography · Inter / 平方简（file yqXDOTr2jDco9DVso8EVXs, node 14786:418）。
@@ -124,6 +125,22 @@
   --color-cyan-1: #00a7ad;
 
   /* ========================================
+     蓝色 (此前品牌蓝)
+     ======================================== */
+  --color-blue-12: #f3f7ff;
+  --color-blue-11: #e6eefe;
+  --color-blue-10: #dae6fe;
+  --color-blue-9: #cedefd;
+  --color-blue-8: #b5cdfd;
+  --color-blue-7: #9dbdfc;
+  --color-blue-6: #84acfb;
+  --color-blue-5: #6c9bfa;
+  --color-blue-4: #548bf9;
+  --color-blue-3: #3b7af9;
+  --color-blue-2: #236af8;
+  --color-blue-1: #0a59f7;
+
+  /* ========================================
      中性色 (Neutral Colors)
      ======================================== */
   --color-white-1: #ffffff;
@@ -143,7 +160,7 @@
   --color-gray-12: #1b1e23;
   --color-gray-13: #12151a;
   --color-gray-14: #0b0d11;
-  --color-link: #0a59f7;
+  --color-link: var(--color-blue-1);
   --color-link-dark: #5b93f8;
 
   /* ========================================
@@ -166,6 +183,22 @@
   --color-brand-dark-3: #c7c7c7;
   --color-brand-dark-2: #dcdcdc;
   --color-brand-dark-1: #f0f0f0;
+
+  /* ========================================
+     Dark 模式 - 蓝色
+     ======================================== */
+  --color-blue-dark-12: #02060c;
+  --color-blue-dark-11: #050c19;
+  --color-blue-dark-10: #071225;
+  --color-blue-dark-9: #0a1831;
+  --color-blue-dark-8: #0f254a;
+  --color-blue-dark-7: #143163;
+  --color-blue-dark-6: #193d7c;
+  --color-blue-dark-5: #1d4994;
+  --color-blue-dark-4: #2255ad;
+  --color-blue-dark-3: #2762c6;
+  --color-blue-dark-2: #2c6ede;
+  --color-blue-dark-1: #317af7;
 
   /* ========================================
      Dark 模式 - 功能色 Red (Error)

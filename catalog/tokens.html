@@ -27,6 +27,7 @@
       <a href="#light">浅色</a>
       <div class="catalog-toc-sub">
         <a href="#light-brand">品牌</a>
+        <a href="#light-blue">蓝</a>
         <a href="#light-red">红</a>
         <a href="#light-orange">橙</a>
         <a href="#light-green">绿</a>
@@ -37,6 +38,7 @@
       <a href="#dark">深色</a>
       <div class="catalog-toc-sub">
         <a href="#dark-brand">品牌</a>
+        <a href="#dark-blue">蓝</a>
         <a href="#dark-red">红</a>
         <a href="#dark-orange">橙</a>
         <a href="#dark-green">绿</a>
@@ -59,7 +61,7 @@
     <section class="specimen" id="light">
       <h2 class="text-titleLarge">浅色</h2>
       <div class="scope-light">
-        <p class="catalog-lead">浅色主题。主色和中性色共用 1 到 14，数字越大越深。浅色主按钮用 12。关键链接用蓝色。页面写语义 token，色阶只给语义映射用。</p>
+        <p class="catalog-lead">浅色主题。主色和中性色共用 1 到 14，数字越大越深。浅色主按钮用 12。关键链接用此前品牌蓝的 1 档。页面写语义 token，色阶只给语义映射用。</p>
         <div data-color-root="light"></div>
       </div>
     </section>
@@ -67,14 +69,14 @@
     <section class="specimen" id="dark">
       <h2 class="text-titleLarge">深色</h2>
       <div class="scope-dark">
-        <p class="catalog-lead">深色主题。主色仍用 <code>--color-gray-*</code>，主按钮改用浅档。功能色阶走 <code>--color-*-dark-*</code>。链接用提亮后的品牌蓝。</p>
+        <p class="catalog-lead">深色主题。主色仍用 <code>--color-gray-*</code>，主按钮改用浅档。功能色阶走 <code>--color-*-dark-*</code>。蓝色阶走此前品牌蓝的深色 12 档。链接用提亮后的蓝。</p>
         <div data-color-root="dark"></div>
       </div>
     </section>
 
     <section class="specimen" id="type">
       <h2 class="text-titleLarge">字阶</h2>
-      <p class="catalog-lead">字阶以 Figma 为准（高于 Electron）。Inter + 平方简；Display / Headline / Title 用 Semi Bold；正文和链接 Regular；Mark 用 Semi Bold。同档中文比英文小 2px。链接字号与同档正文相同，颜色另走品牌色。</p>
+      <p class="catalog-lead">字阶以 Figma 为准（高于 Electron）。Inter + 平方简；Display / Headline / Title 用 Semi Bold；正文和链接 Regular；Mark 用 Semi Bold。同档中文比英文小 2px。链接字号与同档正文相同，颜色走链接色。</p>
       <div class="card card-pad">
         <div class="type-row"><span class="text-displayLarge">Display Large</span><small>EN 64/76 · CN 62/76</small></div>
         <div class="type-row"><span class="text-displayMedium">Display Medium</span><small>EN 48/56 · CN 46/56</small></div>
@@ -89,7 +91,7 @@
         <div class="type-row"><span class="text-bodySmall">Body Small</span><small>EN 12/20 · CN 10/20</small></div>
         <div class="type-row"><span class="text-markMedium">Mark Medium</span><small>EN 14/22 · CN 12/22</small></div>
         <div class="type-row"><span class="text-markSmall">Mark Small</span><small>EN 12/20 · CN 10/20</small></div>
-        <div class="type-row"><span class="text-linkLarge">Link Large</span><small>EN 16/24 · CN 14/24 · 同 Body Large</small></div>
+        <div class="type-row"><span class="text-linkLarge">Link Large</span><small>EN 16/24 · CN 14/24 · 同 Body Large · 颜色走链接色</small></div>
         <div class="type-row"><span class="text-linkMedium">Link Medium</span><small>EN 14/22 · CN 12/22 · 同 Body Medium</small></div>
         <div class="type-row"><span class="text-linkSmall">Link Small</span><small>EN 12/20 · CN 10/20 · 同 Body Small</small></div>
       </div>
@@ -247,16 +249,15 @@
         lightPrefix: "--color-brand-",
         darkPrefix: "--color-brand-dark-",
         steps: 12,
-        usage: "当前品牌色阶是墨色。关键链接不走这套，另用蓝色。",
+        usage: "当前品牌色阶是墨色。关键链接不走这套，另用蓝色阶。",
         scenes: [
           {
-            title: "按钮与链接",
+            title: "按钮",
             tokens: [
               ["品牌", "--brand-color"],
               ["品牌悬停", "--brand-color-hover"],
               ["品牌按下", "--brand-color-active"],
-              ["品牌禁用", "--brand-color-disabled"],
-              ["链接", "--text-color-link"]
+              ["品牌禁用", "--brand-color-disabled"]
             ]
           },
           {
@@ -294,6 +295,27 @@
               ["P2 徽章字", "--badge-severity-p2-fg"],
               ["图表第一色", "--chart-1"],
               ["图表品牌色", "--chart-brand"]
+            ]
+          }
+        ]
+      },
+      {
+        key: "blue",
+        title: "蓝",
+        lightPrefix: "--color-blue-",
+        darkPrefix: "--color-blue-dark-",
+        steps: 12,
+        usage: "此前的品牌蓝，浅色和深色各 12 档。关键链接用这套：浅色取 1 档，深色另用提亮后的链接蓝。",
+        scenes: [
+          {
+            title: "链接",
+            tokens: [
+              ["链接", "--text-color-link"],
+              ["浅色链接", "--color-link"]
+            ],
+            darkTokens: [
+              ["链接", "--text-color-link"],
+              ["深色链接", "--color-link-dark"]
             ]
           }
         ]
