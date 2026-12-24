@@ -100,7 +100,8 @@
 .dark #root select:disabled {
   background: var(--color-gray-13);
 }
-#root select:enabled:is(:hover, :focus-visible, :open) {
+#root select:not(.profile-select):enabled:hover,
+#root select:enabled:is(:focus-visible, :open) {
   border-color: var(--brand-color);
 }
 #settingsModal {
@@ -997,7 +998,7 @@ select {
 select:disabled {
   cursor: not-allowed;
 }
-select:enabled:hover,
+select:not(.profile-select):enabled:hover,
 select:enabled:focus-visible {
   border-color: var(--brand-color);
 }
