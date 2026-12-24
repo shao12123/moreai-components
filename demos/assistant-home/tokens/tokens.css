@@ -127,21 +127,23 @@
      ======================================== */
   --color-white-1: #ffffff;
 
-  --color-gray-1: #eef0f3;
-  --color-gray-2: #e9ebee;
-  --color-gray-3: #e3e4e7;
-  --color-gray-4: #d8d9dd;
-  --color-gray-4-border: #dcdcdc;
-  --color-gray-5: #c1c3c6;
-  --color-gray-6: #a3a4a8;
-  --color-gray-7: #888a8d;
-  --color-gray-8: #75767a;
-  --color-gray-9: #5e6063;
-  --color-gray-10: #434448;
-  --color-gray-11: #292b2e;
-  --color-gray-12: #191a1d;
-  --color-gray-13: #111216;
-  --color-gray-14: #090b0e;
+  --color-gray-1: #f4f6f8;
+  --color-gray-2: #eceef1;
+  --color-gray-3: #e3e6ea;
+  --color-gray-4: #d5d8dd;
+  --color-gray-4-border: #d5d8dd;
+  --color-gray-5: #c0c4ca;
+  --color-gray-6: #a3a7ae;
+  --color-gray-7: #868b93;
+  --color-gray-8: #6b7078;
+  --color-gray-9: #545960;
+  --color-gray-10: #3e434a;
+  --color-gray-11: #2a2e34;
+  --color-gray-12: #1b1e23;
+  --color-gray-13: #12151a;
+  --color-gray-14: #0b0d11;
+  --color-link: #0a59f7;
+  --color-link-dark: #5b93f8;
 
   /* ========================================
      纯黑色 (用于文字/图标透明度计算)
@@ -380,7 +382,7 @@
   --text-color-disabled: #b0b3b8;
   --text-color-emphasize: var(--brand-color);
   --text-color-brand: var(--brand-color);
-  --text-color-link: var(--brand-color);
+  --text-color-link: var(--color-link);
 
   /* ----------------------------------------
      图标颜色（Icon Colors）
@@ -509,7 +511,7 @@ html.theme-dark,
   --text-color-disabled: var(--muted-foreground);
   --text-color-emphasize: var(--brand-color);
   --text-color-brand: var(--brand-color);
-  --text-color-link: var(--brand-color);
+  --text-color-link: var(--color-link);
 
   /* ----------------------------------------
      图标颜色 - Dark 模式
@@ -582,15 +584,15 @@ html.theme-dark,
   --chat-start-shortcut-shadow: inset 0 0 0 0.5px var(--chat-surface), 0 4px 12px rgb(23 28 34 / 4%);
   --chat-figma-composer-shadow:
     inset 0 0 0 0.5px var(--chat-surface), 0 20px 48px rgb(10 24 49 / 8%), inset 0 0 12px var(--chat-surface);
-  --chat-figma-send: var(--color-brand-1);
-  --chat-figma-send-hover: var(--color-brand-3);
+  --chat-figma-send: var(--color-gray-12);
+  --chat-figma-send-hover: var(--color-gray-11);
   /* Figma 584:29924 发送圆钮：竖向品牌渐变 + brand6 顶沿描边。 */
-  --composer-send-from: var(--color-brand-1);
-  --composer-send-to: var(--color-brand-1);
-  --composer-send-fg: var(--color-brand-12);
+  --composer-send-from: var(--color-gray-12);
+  --composer-send-to: var(--color-gray-12);
+  --composer-send-fg: var(--color-white-1);
   --composer-send-fill: linear-gradient(180deg, var(--composer-send-from) 0%, var(--composer-send-to) 100%);
-  --composer-send-rim: linear-gradient(180deg, var(--color-brand-6) 0%, color-mix(in srgb, var(--color-brand-6) 0%, transparent) 100%);
-  --composer-send-hover-overlay: color-mix(in srgb, var(--color-brand-1) 50%, transparent);
+  --composer-send-rim: linear-gradient(180deg, var(--color-gray-10) 0%, color-mix(in srgb, var(--color-gray-10) 0%, transparent) 100%);
+  --composer-send-hover-overlay: color-mix(in srgb, var(--color-white-1) 12%, transparent);
   /* 助理首页 composer 外壳（Figma ∩ AssistantPptLanding） */
   --composer-home-shell-border: rgb(16 24 40 / 5%);
   --composer-home-shell-bg: color-mix(in srgb, var(--color-brand-1) 4%, transparent);
@@ -1267,12 +1269,12 @@ html.theme-dark,
   --shadow-dialog: var(--shadow-3); /* 上层：弹窗 / 全局提示 */
   --shadow-composer: var(--chat-composer-shadow); /* 对话输入区沿用现网 chat token */
 
-  --btn-primary-bg: var(--color-brand-1);
-  --btn-primary-fg: var(--color-brand-12);
-  --btn-primary-hover: var(--color-brand-3);
-  --btn-primary-active: var(--color-brand-5);
-  --btn-primary-disabled-bg: var(--color-brand-10);
-  --btn-primary-disabled-fg: var(--color-brand-1);
+  --btn-primary-bg: var(--color-gray-12);
+  --btn-primary-fg: var(--color-white-1);
+  --btn-primary-hover: var(--color-gray-11);
+  --btn-primary-active: var(--color-gray-10);
+  --btn-primary-disabled-bg: var(--color-gray-4);
+  --btn-primary-disabled-fg: var(--color-gray-8);
 
   --btn-danger-bg: var(--error-color);
   --btn-danger-hover: var(--error-color-hover);
@@ -1289,7 +1291,7 @@ html.theme-dark,
 
   --btn-outline-border: var(--color-gray-4);
   --btn-outline-hover-bg: var(--color-gray-1);
-  --btn-outline-hover-border: var(--color-brand-1);
+  --btn-outline-hover-border: var(--color-gray-12);
   --btn-outline-active-bg: var(--color-gray-3);
   --btn-outline-disabled-border: var(--color-gray-3);
   --btn-outline-fg: var(--text-color-primary);
@@ -1321,7 +1323,7 @@ html.theme-dark,
   --hover: var(--color-brand-12);
   --card-line: var(--component-border);
   --placeholder: var(--text-color-placeholder);
-  --send: var(--brand-color);
+  --send: var(--color-gray-12);
   --stage: var(--bg-color-page);
   --shadow: var(--shadow-composer);
 
@@ -1343,24 +1345,28 @@ html.dark,
 html.theme-dark,
 .dark,
 .scope-dark {
-  --btn-primary-bg: var(--color-brand-dark-1);
-  --btn-primary-fg: var(--color-brand-dark-12);
-  --btn-primary-hover: var(--color-brand-dark-3);
-  --btn-primary-active: var(--color-brand-dark-5);
-  --btn-primary-disabled-bg: var(--color-brand-dark-9);
-  --btn-primary-disabled-fg: var(--color-brand-dark-1);
-  --composer-send-from: var(--color-brand-dark-1);
-  --composer-send-to: var(--color-brand-dark-1);
-  --composer-send-fg: var(--color-brand-dark-12);
-  --chat-figma-send: var(--color-brand-dark-1);
-  --chat-figma-send-hover: var(--color-brand-dark-3);
+  --text-color-link: var(--color-link-dark);
+  --btn-primary-bg: var(--color-gray-3);
+  --btn-primary-fg: var(--color-gray-12);
+  --btn-primary-hover: var(--color-gray-2);
+  --btn-primary-active: var(--color-gray-4);
+  --btn-primary-disabled-bg: var(--color-gray-11);
+  --btn-primary-disabled-fg: var(--color-gray-8);
+  --composer-send-from: var(--color-gray-3);
+  --composer-send-to: var(--color-gray-3);
+  --composer-send-fg: var(--color-gray-12);
+  --composer-send-rim: linear-gradient(180deg, var(--color-gray-5) 0%, color-mix(in srgb, var(--color-gray-5) 0%, transparent) 100%);
+  --composer-send-hover-overlay: color-mix(in srgb, var(--color-gray-12) 12%, transparent);
+  --chat-figma-send: var(--color-gray-3);
+  --chat-figma-send-hover: var(--color-gray-2);
+  --send: var(--color-gray-3);
   --btn-secondary-bg: var(--color-gray-11);
   --btn-secondary-hover: var(--color-gray-10);
   --btn-secondary-active: var(--color-gray-9);
   --btn-secondary-disabled-bg: var(--color-gray-13);
   --btn-outline-border: var(--border);
   --btn-outline-hover-bg: color-mix(in srgb, var(--color-white-1) 6%, transparent);
-  --btn-outline-hover-border: var(--color-brand-dark-1);
+  --btn-outline-hover-border: var(--color-gray-3);
   --btn-outline-active-bg: color-mix(in srgb, var(--color-white-1) 10%, transparent);
   --btn-outline-disabled-border: var(--border);
   --btn-ghost-hover: color-mix(in srgb, var(--color-white-1) 6%, transparent);
