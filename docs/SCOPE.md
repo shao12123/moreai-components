@@ -140,7 +140,7 @@
 
 - 现网：首页 `AssistantPptLanding`；内页 `ConversationInput variant=figma` + `MessageInputBase`；加号 `composer-plus-menu.tsx` / `assistant-plus-menu.tsx`
 - 库：`mai-composer`（`variant` home|chat；展示页 [library/composer.html](../library/composer.html)）。样式 `css/composer.css` + `css/conversation.css`（figma 壳 / 加号）打进 `@moreai-carry/ui`；加号脚本 `js/composer-plus.js`
-- home：模式 Tab、积分条、速度、建议词；chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
+- home：模式 Tab、积分条、速度、建议词胶囊；chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
 - 状态：空 / 可发送、禁用、加号开合、home 模式与速度切换、建议词填入
 - 禁止：与 `mai-input` 混用；灵感网格 / 提及 / 技能面板 / 流式停止塞进本标签；library 与 demo 各抄半套输入框
 
