@@ -729,7 +729,7 @@ input:not(.mai-field):not(.mai-search__field):focus {
 }
 #prefBody .pr > span,
 #prefBody .pr > .sourceName,
-#prefBody label.pr {
+#prefBody .profile-row {
   font-size: var(--text-title-small-size);
   font-weight: 400;
 }
@@ -762,7 +762,7 @@ input:not(.mai-field):not(.mai-search__field):focus {
 #prefBody p + .pr {
   margin-top: var(--space-4);
 }
-#prefBody label.pr + label.pr {
+#prefBody .profile-row + .profile-row {
   margin-top: var(--space-4);
 }
 #prefBody .sourceOptions .pr + .pr {
@@ -994,8 +994,7 @@ select {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-select:disabled,
-.pr.setting-row:has(select:disabled) {
+select:disabled {
   cursor: not-allowed;
 }
 select:enabled:hover,
