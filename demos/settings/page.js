@@ -822,6 +822,9 @@
         const hasItems = state.items.length > 0;
         if (!hasItems) managing = false;
         d.classList.toggle('reading', !managing);
+        hideChange();
+        composer.hidden = managing;
+        if (managing || !hasItems) setQuote(null);
         summary.hidden = managing;
         list.hidden = search.hidden = footer.hidden = !managing;
         erase.hidden = stamp.hidden = managing || !hasItems;
@@ -840,7 +843,9 @@
           if (!sections.has(topic)) sections.set(topic, []);
           const saved = original.get(m.id) === m.text && descriptions.get(m.id);
           const content = saved || (m.pid ? '「' + m.project + '」项目：' : '') + m.text;
-          sections.get(topic).push(content);
+          const span = el('span', m.summaryEdited ? m.text : content);
+          span.memory = m;
+          sections.get(topic).push(span);
         }
         if (!sections.size) {
           const empty = el('div', '', 'summaryEmpty');
@@ -862,11 +867,222 @@
         const order = (title) => (title === '概览' ? 0 : title === '项目规范与用语' ? 2 : 1);
         for (const [title, lines] of [...sections].sort(([a], [b]) => order(a) - order(b))) {
           const section = el('section', '');
-          section.append(el('h3', title), el('p', lines.join('')));
+          const paragraph = el('p', '');
+          paragraph.append(...lines);
+          section.append(el('h3', title), paragraph);
           summary.append(section);
         }
       }
-      d.append(summary, search, list, footer);
+      const composer = el('div', '', 'summaryComposer');
+      const problem = el('div', '', 'summaryProblem');
+      problem.setAttribute('role', 'status');
+      const quote = el('div', '', 'summaryQuote'),
+        quoted = el('span', '');
+      const entry = el('div', '', 'summaryEntry'),
+        input = el('textarea', '');
+      input.rows = 1;
+      input.maxLength = 500;
+      input.ariaLabel = '更新记忆摘要';
+      const send = button('', submitUpdate, 'summarySend');
+      send.ariaLabel = send.title = '发送';
+      send.innerHTML = '<mai-icon name="shang-xiao" aria-hidden="true"></mai-icon>';
+      const cancelQuote = button(
+        '',
+        () => {
+          setQuote(null);
+          input.focus();
+        },
+        'summaryUnquote',
+      );
+      cancelQuote.ariaLabel = cancelQuote.title = '取消引用';
+      cancelQuote.innerHTML =
+        '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4 4 8 8m0-8-8 8"/></svg>';
+      quote.innerHTML =
+        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><path d="M2 3v4a3 3 0 0 0 3 3h8m-3-3 3 3-3 3"/></svg>';
+      quote.append(quoted, cancelQuote);
+      entry.append(input, send);
+      composer.append(quote, entry);
+      let selectionParts = null,
+        pending = null;
+      function setQuote(parts) {
+        selectionParts = parts;
+        quote.hidden = !parts;
+        quoted.textContent = quoted.title = parts?.map((p) => p.text).join('') || '';
+        input.placeholder = parts ? '进行更改' : '询问或更新';
+        problem.hidden = true;
+      }
+      function resizeInput() {
+        send.disabled = !input.value.trim();
+        input.style.height = 'auto';
+        input.style.height = input.scrollHeight + 'px';
+        problem.hidden = true;
+      }
+      input.oninput = resizeInput;
+      input.onkeydown = (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          submitUpdate();
+        }
+        if (e.key === 'Escape' && selectionParts) {
+          e.preventDefault();
+          setQuote(null);
+        }
+      };
+      const change = button(
+        '更改',
+        () => {
+          if (!pending) return;
+          setQuote(pending);
+          document.getSelection().removeAllRanges();
+          hideChange();
+          input.focus();
+        },
+        'summaryChange',
+      );
+      change.onmousedown = (e) => e.preventDefault();
+      function hideChange() {
+        change.hidden = true;
+        pending = null;
+      }
+      function showChange() {
+        hideChange();
+        const sel = document.getSelection();
+        if (!d.open || managing || !sel.rangeCount || sel.isCollapsed) return;
+        const range = sel.getRangeAt(0);
+        if (!summary.contains(range.commonAncestorContainer)) return;
+        const parts = [];
+        for (const span of summary.querySelectorAll('p span')) {
+          const node = span.firstChild;
+          if (!node || !range.intersectsNode(node)) continue;
+          const start = node === range.startContainer ? range.startOffset : 0;
+          const end = node === range.endContainer ? range.endOffset : node.length;
+          if (end > start) parts.push({ span, start, end, text: node.data.slice(start, end) });
+        }
+        if (!parts.length) return;
+        const rect = range.getBoundingClientRect(),
+          bounds = summary.getBoundingClientRect();
+        if (rect.bottom < bounds.top || rect.top > bounds.bottom) return;
+        pending = parts;
+        change.hidden = false;
+        const parent = change.offsetParent.getBoundingClientRect();
+        change.style.left =
+          Math.max(bounds.left + 6, Math.min(bounds.right - change.offsetWidth - 6, rect.left + 8)) -
+          parent.left +
+          'px';
+        change.style.top = Math.max(bounds.top - 36, rect.top - change.offsetHeight - 5) - parent.top + 'px';
+      }
+      hideChange();
+      setQuote(null);
+      resizeInput();
+      document.addEventListener('selectionchange', showChange);
+      d.addEventListener('open-change', (e) => {
+        if (!e.detail.open) document.removeEventListener('selectionchange', showChange);
+      });
+      summary.addEventListener('scroll', hideChange);
+      function explain(message) {
+        problem.hidden = false;
+        problem.textContent = message;
+        input.focus();
+      }
+      function submitUpdate() {
+        const request = input.value.trim();
+        if (!request) return;
+        const spans = [...summary.querySelectorAll('p span')];
+        const clean = (s) => s.trim().replace(/^[“「"](.+)[”」"]$/s, '$1');
+        const command = request.replace(/^(?:请|帮我|麻烦|帮忙)+/, '').trim();
+        const replace = command.match(
+          /^(?:把|将)?(.+?)(?:修改为|更新为|替换成|替换为|改成|改为|换成)\s*[：:]?\s*(.+)$/s,
+        );
+        const remove = command.match(/^(?:删除|去掉|移除|忘记)\s*(.*)$/s);
+        const add = command.match(/^(?:新增|添加|补充|记住|增加)(?:一条)?(?:记忆)?[：:\s]*(.+)$/s);
+        // Match page counts like “8页” against “8 页” without changing surrounding spacing.
+        function findText(text, target) {
+          if (!target) return null;
+          const escape = (char) => char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const pattern = [...target.replace(/\s/g, '')].map(escape).join('\\s*');
+          const matches = [...text.matchAll(new RegExp(pattern, 'gu'))];
+          return matches.length === 1 ? matches[0] : null;
+        }
+        const edits = new Map();
+        const ambig = '请划选要修改的原文，点击「更改」后再发送。';
+        if (selectionParts?.some((p) => !summary.contains(p.span))) {
+          setQuote(null);
+          return explain('摘要已变化，请重新划选。');
+        }
+        if (selectionParts) {
+          let value = clean(
+            command.replace(
+              /^(?:把|将)?(?:这段文字|这段内容|这部分|这里|它|所选内容|选中内容)?(?:修改为|更新为|替换为|替换成|改为|改成|换成)[：:\s]*/,
+              '',
+            ),
+          );
+          if (remove && /^(?:这段文字|这段内容|这部分|这里|它|所选内容|选中内容|这条记忆)?$/.test(remove[1]))
+            value = '';
+          else if (replace && value === command) {
+            const target = clean(replace[1]);
+            const matches = selectionParts.filter((p) => findText(p.text, target));
+            if (matches.length !== 1) return explain('在引用中找不到唯一匹配的文字，请直接输入替换内容。');
+            const part = matches[0],
+              match = findText(part.text, target);
+            const text = part.span.textContent,
+              offset = part.start + match.index;
+            edits.set(part.span, text.slice(0, offset) + clean(replace[2]) + text.slice(offset + match[0].length));
+          } else if (remove) return explain('请只划选要删除的内容，再输入「删除」。');
+          if (!edits.size)
+            for (const { span, start, end } of selectionParts) {
+              edits.set(span, span.textContent.slice(0, start) + value + span.textContent.slice(end));
+              value = '';
+            }
+        } else if ((replace && !add) || remove) {
+          const target = clean(remove ? remove[1] : replace[1]);
+          const matches = spans.filter((s) => findText(s.textContent, target));
+          if (!target || matches.length !== 1) return explain(ambig);
+          const span = matches[0];
+          const match = findText(span.textContent, target),
+            text = span.textContent;
+          edits.set(
+            span,
+            text.slice(0, match.index) +
+              (remove ? '' : clean(replace[2])) +
+              text.slice(match.index + match[0].length),
+          );
+        } else {
+          if (!add && !/^(?:我|以后|今后|偏好|喜欢|希望|习惯|默认|优先|不要)/.test(command))
+            return explain('试试「把品牌蓝改成深蓝」或「记住我喜欢简洁的标题」。');
+          const text = (add ? add[1] : command).trim();
+          if (!text) return;
+          state.items.push({
+            id: crypto.randomUUID(),
+            text: /[。！？.!?]$/.test(text) ? text : text + '。',
+            type: '表达偏好',
+            scope: '用户',
+            source: '设置页',
+            paused: false,
+            last: Date.now(),
+          });
+        }
+        if ([...edits.keys()].some((s) => isProfile(s.memory))) return explain('行业与岗位请在个性化设置中修改。');
+        if (edits.size && [...edits].every(([s, t]) => s.textContent === t))
+          return explain('内容没有变化，请输入新的内容。');
+        for (const [span, text] of edits) {
+          const m = span.memory;
+          if (!text.trim()) {
+            state.items = state.items.filter((item) => item !== m);
+            continue;
+          }
+          m.text = text.trim();
+          m.summaryEdited = true;
+        }
+        if (!commit()) return;
+        input.value = '';
+        resizeInput();
+        setQuote(null);
+        refresh();
+        input.focus();
+        toast('记忆摘要已更新');
+      }
+      d.append(summary, problem, composer, change, search, list, footer);
       d.updateComplete.then(() => {
         const header = d.querySelector('.dialog-head');
         header.prepend(back);
