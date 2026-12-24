@@ -821,11 +821,12 @@
         } else summary.focus();
       }
       function renderSummary() {
-        const hasItems = state.items.length > 0;
+        const visibleItems = state.enabled ? state.items.filter((m) => !expired(m) && !m.paused) : [];
+        const hasItems = visibleItems.length > 0;
         if (!hasItems) managing = false;
         d.classList.toggle('reading', !managing);
         hideChange();
-        composer.hidden = managing;
+        composer.hidden = managing || !hasItems;
         if (managing || !hasItems) setQuote(null);
         summary.hidden = managing;
         list.hidden = search.hidden = footer.hidden = !managing;
@@ -839,8 +840,7 @@
         if (managing) return;
         summary.replaceChildren();
         const sections = new Map();
-        for (const m of state.items) {
-          if (expired(m) || m.paused) continue;
+        for (const m of visibleItems) {
           const topic = m.pid ? '项目规范与用语' : m.scope === '用户' ? '概览' : m.scope.split(' · ').pop();
           if (!sections.has(topic)) sections.set(topic, []);
           const saved = original.get(m.id) === m.text && descriptions.get(m.id);
@@ -853,16 +853,7 @@
           const empty = el('div', '', 'summaryEmpty');
           empty.innerHTML =
             '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 2.5C9.63575 2.5 11.0878 3.28565 12 4.5C12.9122 3.28565 14.3643 2.5 16 2.5H21.5C22.0523 2.5 22.5 2.94772 22.5 3.5V18C22.5 18.5523 22.0523 19 21.5 19H15C13.8954 19 13 19.8954 13 21C13 21.5523 12.5523 22 12 22C11.4477 22 11 21.5523 11 21C11 19.8954 10.1046 19 9 19H2.5C1.94772 19 1.5 18.5523 1.5 18V3.5C1.5 2.94772 1.94772 2.5 2.5 2.5H8ZM3.5 17H9C9.72875 17 10.4116 17.1956 11 17.5361V7.5C11 5.84313 9.65687 4.5 8 4.5H3.5V17ZM16 4.5C14.3431 4.5 13 5.84313 13 7.5V17.5361C13.5884 17.1956 14.2712 17 15 17H20.5V4.5H16Z"/></svg>';
-          empty.append(
-            el(
-              'div',
-              hasItems
-                ? '目前没有生效中的记忆。'
-                : state.enabled
-                  ? 'MoreAI 还不太了解你。随着对话增多，你会在这里看到它记住的内容。'
-                  : 'MoreAI 还不太了解你。开启个性化后，随着对话增多，你会在这里看到它记住的内容。',
-            ),
-          );
+          empty.append(el('div', 'MoreAI 还不太了解你。随着对话增多，你会在这里看到它记住的内容。'));
           summary.append(empty);
           return;
         }
@@ -906,7 +897,7 @@
         selectionParts = parts;
         quote.hidden = !parts;
         quoted.textContent = quoted.title = parts?.map((p) => p.text).join('') || '';
-        composer.placeholder = parts ? '进行更改' : '询问或更新';
+        composer.placeholder = parts ? '进行更新' : '询问或更新';
         problem.hidden = true;
       }
       function focusEditor() {
@@ -925,7 +916,7 @@
         }
       }, true);
       const change = button(
-        '更改',
+        '更新',
         () => {
           if (!pending) return;
           setQuote(pending);
@@ -999,7 +990,7 @@
           return matches.length === 1 ? matches[0] : null;
         }
         const edits = new Map();
-        const ambig = '请划选要修改的原文，点击「更改」后再发送。';
+        const ambig = '请划选要修改的原文，点击「更新」后再发送。';
         if (selectionParts?.some((p) => !summary.contains(p.span))) {
           setQuote(null);
           return explain('摘要已变化，请重新划选。');
@@ -1211,6 +1202,7 @@
         const scroll = list.scrollTop;
         bulk.disabled = !state.items.length;
         list.replaceChildren();
+        if (!managing) return;
         const term = search.value.trim().toLowerCase();
         const rows = term
           ? state.items.filter((m) =>
