@@ -487,7 +487,7 @@ body {
   --composer-home-shell-border: var(--mono-line);
   --composer-home-shell-shadow: var(--mono-shadow);
   --composer-home-panel-bg: #fff;
-  --composer-home-mode-on-bg: var(--bg-color-container-active);
+  --composer-home-mode-on-bg: var(--bg-color-secondarycontainer);
   --composer-home-mode-on-shadow: var(--mono-depth);
   --composer-home-mode-fg: rgb(0 0 0 / 60%);
   --composer-home-mode-fg-hover: rgb(0 0 0 / 90%);
@@ -540,7 +540,7 @@ html:is(.dark, .theme-dark) .home-dialog { color: var(--mono-ink); }
   --glass-soft-shadow: transparent;
   --composer-home-shell-border: var(--glass-clear);
   --composer-home-shell-shadow: 0 8px 24px -8px var(--glass-soft-shadow);
-  --composer-home-mode-on-bg: var(--bg-color-container-active);
+  --composer-home-mode-on-bg: var(--bg-color-secondarycontainer);
   --composer-home-mode-on-shadow: none;
 }
 
