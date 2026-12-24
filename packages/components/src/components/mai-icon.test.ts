@@ -66,7 +66,9 @@ describe('mai-icon', () => {
     expect(Object.keys(ICON_GLYPHS)).toHaveLength(ICON_COUNT);
     expect(ICON_CATALOG).toHaveLength(ICON_COUNT);
     expect(ICON_CATALOG.some((item) => item.name === '项目历史' && item.fontClass === 'xiangmulishi')).toBe(true);
-    expect(ICON_COUNT).toBe(124);
+    expect(ICON_CATALOG.some((item) => item.name === '个性化' && item.fontClass === 'gexinghua')).toBe(true);
+    expect(ICON_CATALOG.some((item) => item.name === '记忆' && item.fontClass === 'jiyi')).toBe(true);
+    expect(ICON_COUNT).toBe(126);
     const first = make('sousuo');
     const second = make('guanbi');
     await first.updateComplete;
