@@ -29,18 +29,18 @@
   /* ========================================
      主题色 (Brand Colors)
      ======================================== */
-  --color-brand-12: #f9fbff;
-  --color-brand-11: #e4e6eb;
-  --color-brand-10: #cfd2d7;
-  --color-brand-9: #bbbdc3;
-  --color-brand-8: #a6a9af;
-  --color-brand-7: #91949b;
-  --color-brand-6: #7c8088;
-  --color-brand-5: #676b74;
-  --color-brand-4: #525760;
-  --color-brand-3: #3e424c;
-  --color-brand-2: #292e38;
-  --color-brand-1: #141924;
+  --color-brand-12: var(--color-gray-1);
+  --color-brand-11: var(--color-gray-2);
+  --color-brand-10: var(--color-gray-3);
+  --color-brand-9: var(--color-gray-4);
+  --color-brand-8: var(--color-gray-5);
+  --color-brand-7: var(--color-gray-6);
+  --color-brand-6: var(--color-gray-7);
+  --color-brand-5: var(--color-gray-8);
+  --color-brand-4: var(--color-gray-9);
+  --color-brand-3: var(--color-gray-10);
+  --color-brand-2: var(--color-gray-11);
+  --color-brand-1: var(--color-gray-12);
 
   /* ========================================
      功能色 - Red (Error)
@@ -169,18 +169,18 @@
   /* ========================================
      Dark 模式 - 主题色 (Brand Colors)
      ======================================== */
-  --color-brand-dark-12: #0f0f0f;
-  --color-brand-dark-11: #232323;
-  --color-brand-dark-10: #383838;
-  --color-brand-dark-9: #4c4c4c;
-  --color-brand-dark-8: #616161;
-  --color-brand-dark-7: #757575;
-  --color-brand-dark-6: #8a8a8a;
-  --color-brand-dark-5: #9e9e9e;
-  --color-brand-dark-4: #b3b3b3;
-  --color-brand-dark-3: #c7c7c7;
-  --color-brand-dark-2: #dcdcdc;
-  --color-brand-dark-1: #f0f0f0;
+  --color-brand-dark-12: var(--color-gray-14);
+  --color-brand-dark-11: var(--color-gray-13);
+  --color-brand-dark-10: var(--color-gray-12);
+  --color-brand-dark-9: var(--color-gray-11);
+  --color-brand-dark-8: var(--color-gray-10);
+  --color-brand-dark-7: var(--color-gray-9);
+  --color-brand-dark-6: var(--color-gray-8);
+  --color-brand-dark-5: var(--color-gray-7);
+  --color-brand-dark-4: var(--color-gray-6);
+  --color-brand-dark-3: var(--color-gray-5);
+  --color-brand-dark-2: var(--color-gray-4);
+  --color-brand-dark-1: var(--color-gray-3);
 
   /* ========================================
      Dark 模式 - 蓝色
