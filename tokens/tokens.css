@@ -344,7 +344,7 @@
   --sidebar-primary: var(--color-gray-12);
   --sidebar-primary-foreground: var(--color-gray-1);
   --sidebar-accent: var(--color-gray-3);
-  --sidebar-accent-active: #dde1e9;
+  --sidebar-accent-active: #e5edff;
   --sidebar-accent-foreground: var(--color-gray-12);
   --sidebar-nav-fg: #5e6063;
   --sidebar-border: var(--color-gray-4-border);
@@ -465,7 +465,7 @@
   --sidebar-canvas: #ffffff;
   --sidebar-foreground: #090b0e;
   --sidebar-accent: var(--color-gray-3);
-  --sidebar-accent-active: #dde1e9;
+  --sidebar-accent-active: #e5edff;
   --sidebar-nav-fg: #5e6063;
   --sidebar-border: var(--color-gray-4-border);
   --brand-color: var(--color-brand-1);
