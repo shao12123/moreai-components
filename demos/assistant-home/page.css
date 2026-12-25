@@ -245,11 +245,6 @@ html:is(.dark,.theme-dark) .home-stage { --shade-tone: 0 0 0; }
   text-align: center;
 }
 
-html.dark .home-title,
-html.theme-dark .home-title {
-  color: var(--color-white-1);
-}
-
 /* 输入框样式见 css/composer.css + mai-composer；本页只留挂载与模板 chip */
 .home-composer-mount {
   width: min(740px, 100%);
