@@ -221,7 +221,7 @@
   const backLens=document.createElement('canvas');
   backLens.setAttribute('aria-hidden','true');
   const backCtx=backLens.getContext('2d');
-  back.prepend(backLens);
+  if(back) back.prepend(backLens);
   // file:// images cannot be uploaded directly to WebGL in standard Chrome.
   const wall=main.querySelector('.wall');
   const maps=new Map();
@@ -238,9 +238,9 @@
     maps.set(name,map);
   }
   const covers=document.createElement('canvas'), paint=covers.getContext('2d');
-  const tiles=Array.from(wall.querySelectorAll('.tile img'),img=>({
+  const tiles=wall ? Array.from(wall.querySelectorAll('.tile img'),img=>({
     img, map:maps.get(img.getAttribute('src'))
-  }));
+  })) : [];
   function coverTexture(){
     const texture=gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -261,9 +261,10 @@
       if(active)render(active);
     });
   }
-  wall.addEventListener('wall-pan',()=>{shellView.key=backView.key='';requestLens();});
+  wall?.addEventListener('wall-pan',()=>{shellView.key=backView.key='';requestLens();});
   main.querySelector('.home').addEventListener('scroll',requestLens,{passive:true});
   function updateCovers(view,box,dark,mix,width,height){
+    if(!wall) return false;
     const bounds=wall.getBoundingClientRect();
     const key=[box.x,box.y,bounds.y,bounds.width,width,height,dark,devicePixelRatio].join('/');
     if(view.key===key)return false;
@@ -330,7 +331,7 @@
     // Reuse the same shader and drawing buffer. The return button samples
     // its own patch of the wall and only needs a new frame when that changes.
     gl.uniform1f(uniform.panelRadius,0);
-    if(!back.hidden){
+    if(back && !back.hidden){
       const box=back.getBoundingClientRect();
       const tw=Math.ceil(box.width)+2*pad, th=Math.ceil(box.height)+2*pad;
       if(box.width && updateCovers(backView,box,dark,mix,tw,th)){
@@ -381,7 +382,7 @@
   }
   lens.addEventListener('webglcontextlost',()=>{
     shell.classList.remove('has-lens');
-    back.classList.remove('has-glass');
+    back?.classList.remove('has-glass');
   });
   window.renderComposerLens=render;
   const layer=main.querySelector('.home-galaxy:not([hidden])');

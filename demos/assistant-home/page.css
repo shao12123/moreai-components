@@ -75,8 +75,6 @@ html:is(.dark, .theme-dark) .home-shader {
   height: 15px;
 }
 
-/* The sticky viewport and its trailing spacer give the page one scroll range. */
-.home::after { content: ""; display: block; height: 85%; }
 .home-stage {
   position: sticky;
   top: 0;
@@ -85,8 +83,6 @@ html:is(.dark, .theme-dark) .home-shader {
   isolation: isolate;
   --progress: 0;
   --compact: clamp(0, 4 * var(--progress) - 3, 1);
-  /* Match homeLayout before the first ResizeObserver callback. */
-  --wall-y: max(374px, 100% - clamp(96px, 50vh - 125px, 330px));
 }
 /* Anchor the fade to the sticky viewport, independently of the moving wall. */
 .home-stage::after {
@@ -127,114 +123,8 @@ html:is(.dark, .theme-dark) .home-shader {
   margin-top: calc(40px * (1 - var(--progress, 0)));
 }
 .home-intro .home-composer { width: 100%; }
-.home-inspiration {
-  --preview-gutter: calc(var(--preview-inset, 0px) + var(--template-gutter, 2%) * var(--preview-scale, 1));
-  position: absolute;
-  inset: 0;
-  transform: translateY(var(--wall-y));
-}
-.home-inspiration .home-section {
-  position: absolute;
-  bottom: 100%;
-  left: var(--preview-gutter);
-  margin: 0 0 12px;
-  opacity: var(--section-opacity, 1);
-}
-.home-community {
-  position: absolute;
-  right: var(--preview-gutter);
-  bottom: calc(100% + 12px);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  line-height: 36px;
-  color: var(--text-color-secondary);
-  text-decoration: none;
-  font-size: 14px;
-  opacity: var(--section-opacity, 1);
-}
-.home-community:hover, .home-community:focus-visible { color: var(--text-color-primary); }
-html:is(.dark, .theme-dark) .home-community:hover,
-html:is(.dark, .theme-dark) .home-community:focus-visible { color: var(--mono-ink); }
-.home-inspiration .wall:not(.expanded) { touch-action: pan-y; cursor: auto; }
-.home-inspiration .wall.expanded { touch-action: pinch-zoom; }
-.home-inspiration .wall { transform-origin: 50% 0; }
-.home-inspiration .lens { top: calc(var(--row-height) / 2); }
-.home-inspiration .wall.expanded .tile { cursor: grab; }
-.home-inspiration .wall.expanded.dragging { cursor: grabbing; }
-.home-inspiration .card { clip-path: inset(0 round var(--tile-radius)); }
 .home-stage { --shade-tone: 255 255 255; }
 html:is(.dark,.theme-dark) .home-stage { --shade-tone: 0 0 0; }
-/* The resting preview fades into the page without filtering its covers. */
-.home-inspiration::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 var(--wall-y);
-  pointer-events: none;
-  z-index: 1;
-  background: linear-gradient(to top, color-mix(in srgb, var(--mono-paper) 76%, transparent), transparent 52%);
-  opacity: max(0, 1 - var(--progress) * 1.35);
-}
-.home-inspiration .shade {
-  --tone: var(--shade-tone);
-  --inset: var(--shade-height, 129px);
-  bottom: var(--wall-y);
-  opacity: min(1, var(--progress) * 1.35);
-}
-.home-return:not([hidden]) {
-  position: absolute;
-  z-index: 3;
-  top: 16px;
-  left: clamp(72px, 100% - 255px, 50%);
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 14px;
-  height: 38px;
-  border-radius: 99px;
-  border: 1px solid rgb(from var(--mono-ink) r g b / 14%);
-  background: rgb(from var(--mono-panel) r g b / 75%);
-  backdrop-filter: blur(16px);
-  color: var(--mono-ink);
-  cursor: pointer;
-}
-/* Keep the optical rim visible while lifting the button face on hover. */
-.home-return::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background: rgb(from var(--mono-ink) r g b / 15%);
-  box-shadow: inset 0 0 0 1px rgb(from var(--mono-ink) r g b / 32%);
-  opacity: 0;
-  transition: opacity 150ms ease;
-}
-.home-return:is(:hover, :focus-visible)::after { opacity: 1; }
-.home-return:active::after { opacity: .55; }
-@media (prefers-reduced-motion: no-preference) {
-  .home-return > svg { transition: transform 150ms ease; }
-  .home-return:is(:hover, :focus-visible) > svg { transform: translateY(-2px); }
-}
-.home-return > canvas {
-  position: absolute;
-  inset: -1px;
-  width: calc(100% + 2px);
-  height: calc(100% + 2px);
-  pointer-events: none;
-  z-index: -1;
-  display: none;
-}
-.home-return.has-glass:not([hidden]) {
-  background: transparent;
-  border-color: transparent;
-  backdrop-filter: blur(15px) saturate(125%);
-  box-shadow: 0 3px 12px rgb(0 0 0 / 12%);
-}
-.home-return.has-glass > canvas { display: block; }
-
 
 .home-title {
   margin: 0 0 30px;
@@ -724,9 +614,6 @@ html:not(.dark, .theme-dark) .main {
 html:is(.dark, .theme-dark) .home .home-composer-mount:has(.has-lens) .home-suggest button {
   box-shadow: 0 2px 5px rgb(0 0 0 / 6%);
 }
-html:not(.dark, .theme-dark) .home-inspiration .card {
-  box-shadow: none;
-}
 .home .home-composer-mount:has(.has-lens) .home-suggest button:is(:hover, :focus-visible) {
   background-color: rgb(from var(--mono-ink) r g b / 9%);
   color: var(--composer-home-suggest-hover);
@@ -744,7 +631,6 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
 @media (max-width: 800px) {
   /* Reserve the toolbar's two rows until the sidebar partial is mounted. */
   .app:has(.home-stage) > [data-partial="toolbar"] { flex: 0 0 120px; }
-  .home-stage { --wall-y: max(326px, 100% - clamp(96px, 50vh - 125px, 330px)); }
   .app:has(.home-stage) .sidebar nav {
     flex: none;
     align-items: center;
@@ -808,24 +694,13 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
 }
 
 /* Keep the editor and card widths stable on short screens. */
-@media (max-height: 510px) {
-  .home-stage { --wall-y: max(326px, 100% - clamp(96px, 50vh - 125px, 330px)); }
-
-}
 @media (max-width: 800px) and (max-height: 510px) {
-  .home-stage { --wall-y: max(326px, 100% - 60px); }
   .app:has(.home-stage) > [data-partial="toolbar"] { flex-basis: 54px; }
   .app:has(.home-stage) .sidebar { flex-direction: row; height: 54px; }
   .app:has(.home-stage) .sidebar nav { flex: 1; min-width: 0; }
 }
-@media (max-height: 440px) {
-  .home-stage { --wall-y: max(310px, 100% - 96px); }
-  .home-inspiration .home-section { line-height: 24px; margin-bottom: 8px; }
-  .home-inspiration .home-community { line-height: 24px; bottom: calc(100% + 8px); }
-}
 @media (max-height: 370px), (max-width: 800px) and (max-height: 440px) {
   .home .home-stage .home-suggest { display: none; }
-  .home-stage { --wall-y: max(268px, 100% - 60px); }
 }
 @media (max-width: 800px) and (max-height: 390px) {
   .app:has(.home-stage) > [data-partial="toolbar"] { flex-basis: 40px; }
