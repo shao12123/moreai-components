@@ -329,8 +329,8 @@
   --chart-4: var(--color-green-1);
   --chart-5: var(--color-orange-3);
   --sidebar: var(--color-gray-1);
-  /* 侧栏底跟灰阶 gray-2；渐变叠层仍用下面的 sidebar-gradient。 */
-  --sidebar-canvas: var(--color-gray-2);
+  /* Figma 助理chat 侧边栏 53:4259 白底 + 53:4260 渐变叠层 */
+  --sidebar-canvas: #ffffff;
   --sidebar-gradient: linear-gradient(
     180deg,
     rgba(248, 250, 255, 0.8) 0%,
@@ -462,7 +462,7 @@
   --input: var(--color-gray-4-border);
   --ring: var(--color-gray-6);
   --sidebar: var(--color-gray-1);
-  --sidebar-canvas: var(--color-gray-2);
+  --sidebar-canvas: #ffffff;
   --sidebar-foreground: #090b0e;
   --sidebar-accent: var(--color-gray-3);
   --sidebar-accent-active: #dde1e9;
