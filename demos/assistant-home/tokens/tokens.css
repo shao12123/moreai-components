@@ -676,6 +676,8 @@ html.theme-dark,
   --chat-surface: var(--card);
   --chat-foreground: var(--foreground);
   --chat-muted: var(--text-color-secondary);
+  /* 深色用户气泡现色尚未进入规范，不沿用浅色 --chat-user-msg-bg。 */
+  --chat-user-msg-bg: initial;
   --chat-selected: var(--color-green-dark-1);
   --chat-control-foreground: var(--text-color-secondary);
   --chat-composer-border: var(--border);
