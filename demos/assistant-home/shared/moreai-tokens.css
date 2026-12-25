@@ -15,13 +15,13 @@
 
 :root {
   /* —— 语义（工程同名） —— */
-  --text-color-primary: #000000;
+  --text-color-primary: #1b1e23;
   --text-color-secondary: #66686c;
   --text-color-tertiary: #8b8e93;
   --text-color-placeholder: #8b8e93;
   --text-color-disabled: #b0b3b8;
 
-  --bg-color-page: #e9ebee; /* gray-2 */
+  --bg-color-page: #eceef1; /* gray-2 */
   --bg-color-container: #ffffff;
   --bg-color-secondarycontainer: #eef0f3; /* gray-1 */
 
@@ -154,7 +154,7 @@ html.theme-dark,
   --text-color-primary: #ffffff;
   /* 现网深色：secondary / tertiary / placeholder / disabled 合并为同一 muted */
   --text-color-secondary: #c5c8ce;
-  --text-color-tertiary: #c5c8ce;
+  --text-color-tertiary: #a3a7ae;
   --text-color-placeholder: #c5c8ce;
   --text-color-disabled: #c5c8ce;
 
@@ -162,7 +162,7 @@ html.theme-dark,
   --bg-color-container: #111216; /* gray-13 */
   --bg-color-secondarycontainer: #191a1d; /* gray-12 · 色阶名为准 */
 
-  --component-border: #2a2d33;
+  --component-border: #34383f;
   --component-stroke: #2a2d33;
 
   /* 深色主色就是 dark-1 */
