@@ -482,7 +482,7 @@ html.theme-dark,
   --sidebar-primary-foreground: var(--color-brand-dark-12);
   --sidebar-accent: var(--color-gray-12);
   --sidebar-accent-active: #2a2a2a;
-  --sidebar-accent-foreground: var(--color-white-1);
+  --sidebar-accent-foreground: var(--color-gray-3);
   /* 侧栏未选中项：实色浅灰 */
   --sidebar-nav-fg: #b8bcc4;
   --sidebar-border: #2a2d33;
@@ -531,8 +531,8 @@ html.theme-dark,
   /* ----------------------------------------
      背景色（Background Colors）- Dark 模式
      ---------------------------------------- */
-  --bg-color-page: var(--color-gray-14);
-  --bg-color-container: var(--color-gray-13);
+  --bg-color-page: #171717;
+  --bg-color-container: var(--color-gray-14);
   --bg-color-container-hover: var(--color-gray-12);
   --bg-color-container-active: var(--color-gray-11);
   --bg-color-secondarycontainer: var(--color-gray-12);
@@ -550,7 +550,7 @@ html.theme-dark,
      文字颜色 - Dark 模式
      与 foreground / muted-foreground 对齐，避免 text-text-* 在 Electron 暗色下掉成近黑。
      ---------------------------------------- */
-  --text-color-primary: var(--foreground);
+  --text-color-primary: var(--color-gray-3);
   --text-color-secondary: var(--muted-foreground);
   --text-color-tertiary: var(--muted-foreground);
   --text-color-fourth: var(--muted-foreground);
@@ -581,6 +581,7 @@ html.theme-dark,
   --chat-surface: #ffffff;
   --chat-foreground: #1a1a1a;
   --chat-muted: #8c8c8c;
+  --chat-user-msg-bg: #eef2ff;
   --chat-selected: #00bfa5;
   --chat-control-foreground: #5e5e5e;
   --chat-composer-border: #e6e6e6;
