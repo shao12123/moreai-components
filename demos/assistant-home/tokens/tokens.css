@@ -386,7 +386,7 @@
      背景色（Background Colors）
      使用场景：页面背景、容器背景、层级区分等
      ---------------------------------------- */
-  --bg-color-page: var(--color-gray-2);
+  --bg-color-page: var(--color-gray-1);
   --bg-color-container: var(--color-white-1);
   --bg-color-container-hover: var(--color-gray-1);
   --bg-color-container-active: var(--color-gray-3);

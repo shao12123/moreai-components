@@ -10,7 +10,7 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  background: var(--bg-color-page);
+  background: var(--mono-paper);
 }
 
 html:is(.dark, .theme-dark) .main {

@@ -12,7 +12,7 @@
   --chat-inset: #f6f7f9;
   font-family: Inter, "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   color: var(--text-color-primary);
-  background: var(--bg-color-page);
+  background: var(--color-gray-2);
   padding: 8px;
 }
 html:is(.dark,.theme-dark) .chat-view {
