@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../assistant-home/assets/appearance.js"></script>
   <title>灵感社区 · MOREAI</title>
-  <link rel="stylesheet" href="../../tokens/tokens.css">
-  <link rel="stylesheet" href="../../tokens/tokens-legacy.css">
-  <link rel="stylesheet" href="../../tokens/tokens-legacy-pages.css">
-  <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/shell.css">
-  <link rel="stylesheet" href="../../packages/components/dist/ui.css">
-  <link rel="stylesheet" href="../../css/inspire.css">
-  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="../assistant-home/inspire/tokens.css">
+  <link rel="stylesheet" href="../assistant-home/inspire/base.css">
+  <link rel="stylesheet" href="../assistant-home/css/shell.css">
+  <link rel="stylesheet" href="../assistant-home/inspire/ui.css">
+  <link rel="stylesheet" href="../assistant-home/inspire/inspire.css?v=2026.12.22-73">
+  <link rel="stylesheet" href="../assistant-home/css/appearance.css?v=2026.12.22-7">
+  <link rel="stylesheet" href="../assistant-home/inspire/page.css?v=2026.12.21-37">
 </head>
 <body data-demo-nav="inspire">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -32,9 +32,9 @@
 <symbol id="icon-jiazai" viewBox="0 0 1024 1024"><path d="M469.333333 199.082667V120.874667a42.666667 42.666667 0 1 1 85.333334 0v78.208a42.666667 42.666667 0 1 1-85.333334 0zM670.592 151.978667a42.666667 42.666667 0 0 1 73.856 42.666666l-39.082667 67.712a42.666667 42.666667 0 0 1-73.898666-42.666666l39.125333-67.712zM829.354667 279.466667a42.666667 42.666667 0 0 1 42.666666 73.941333L804.266667 392.533333a42.666667 42.666667 0 1 1-42.666667-73.856l67.754667-39.125333zM903.125333 469.333333a42.666667 42.666667 0 1 1 0 85.333334h-78.208a42.666667 42.666667 0 1 1 0-85.333334h78.208zM745.984 647.125333a42.666667 42.666667 0 0 1 58.282667-15.616l67.754666 39.125334a42.666667 42.666667 0 1 1-42.666666 73.856l-67.754667-39.082667a42.666667 42.666667 0 0 1-15.616-58.282667zM647.082667 746.026667a42.666667 42.666667 0 0 1 58.282666 15.616l39.082667 67.754666a42.666667 42.666667 0 1 1-73.856 42.666667L631.466667 804.266667a42.666667 42.666667 0 0 1 15.616-58.282667zM469.333333 903.082667v-78.208a42.666667 42.666667 0 0 1 85.333334 0v78.208a42.666667 42.666667 0 1 1-85.333334 0zM318.592 761.6a42.666667 42.666667 0 0 1 73.856 42.666667l-39.082667 67.797333a42.666667 42.666667 0 0 1-73.898666-42.666667l39.125333-67.754666zM219.733333 631.466667a42.666667 42.666667 0 0 1 42.666667 73.941333l-67.754667 39.082667a42.666667 42.666667 0 1 1-42.666666-73.898667l67.712-39.125333zM199.125333 469.333333a42.666667 42.666667 0 1 1 0 85.333334H120.917333a42.666667 42.666667 0 1 1 0-85.333334h78.208zM136.32 295.125333a42.666667 42.666667 0 0 1 58.325333-15.658666l67.712 39.125333a42.666667 42.666667 0 0 1-42.666666 73.898667l-67.712-39.082667a42.666667 42.666667 0 0 1-15.658667-58.282667zM295.082667 136.32a42.666667 42.666667 0 0 1 58.282666 15.658667l39.082667 67.712a42.666667 42.666667 0 1 1-73.856 42.666666L279.466667 194.645333a42.666667 42.666667 0 0 1 15.616-58.325333z"></path></symbol>
 </svg>
 
-  <mai-app-shell>
-    <mai-toolbar state="expanded"></mai-toolbar>
-    <main class="main main-fill">
+  <div class="app">
+    <div data-partial="toolbar" data-partial-state="expanded"></div>
+    <main class="main main-fill" data-scheme="4">
       <div class="inspire" data-inspire>
         <div class="inspire-top">
           <mai-tabs label="PPT演示 收藏">
@@ -47,7 +47,11 @@
           </mai-tabs>
           <mai-search data-inspire-search placeholder="搜索模板"></mai-search>
         </div>
-        <mai-chips data-inspire-chips></mai-chips>
+        <div class="category-scroll">
+          <mai-chips data-inspire-chips data-glass-host role="group" aria-label="模板类型">
+            <canvas aria-hidden="true"></canvas>
+          </mai-chips>
+        </div>
         <mai-feeds class="inspire-grid" variant="cover" label="模板" data-inspire-grid></mai-feeds>
         <div class="inspire-empty" data-inspire-empty hidden>
           <img class="inspire-empty-art" src="assets/favorites-empty.png" alt="" width="128" height="88">
@@ -91,16 +95,30 @@
         <mai-toast data-inspire-toast></mai-toast>
       </div>
     </main>
-  </mai-app-shell>
+  </div>
 
   <script src="../../js/partial-sources.js"></script>
-  <script src="../../packages/components/dist/mai.iife.js"></script>
-  <script src="../../js/kit.js"></script>
-  <script src="../../js/inspire.js"></script>
-  <script src="../../js/demo-nav.js"></script>
+  <script src="../../js/partials.js"></script>
+  <script src="../assistant-home/inspire/mai.iife.js"></script>
+  <script src="../assistant-home/inspire/vendor/category-glass.js?v=2026.12.22-72"></script>
+  <script src="../assistant-home/inspire/inspire.js?v=2026.12.22-70"></script>
   <script src="data.js"></script>
   <script>
-    MoreAIInspire.mount(document.querySelector("[data-inspire]"), window.INSPIRE_TEMPLATES || []);
+    const home = new URL("../assistant-home/index.html", location.href);
+    document.addEventListener("moreai-partials-ready", () => {
+      const chat = document.querySelector(".sidebar nav .nav-item.is-active");
+      document.querySelectorAll(".sidebar nav .nav-item.is-active").forEach(item => item.classList.remove("is-active"));
+      chat.addEventListener("click", () => location.assign(home));
+      const current = document.querySelector('[data-nav-id="inspire"]');
+      current.closest("[data-nav-group]").classList.remove("is-closed");
+      current.classList.add("is-active");
+      current.setAttribute("aria-current", "page");
+      current.href = location.href;
+    });
+    MoreAIInspire.mount(document.querySelector("[data-inspire]"), window.INSPIRE_TEMPLATES, id => {
+      home.searchParams.set("template", id);
+      location.assign(home);
+    });
   </script>
 </body>
 </html>

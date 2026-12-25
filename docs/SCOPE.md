@@ -2,7 +2,7 @@
 
 组件库服务一件事：同学不找设计，也能搭出和 MOREAI 桌面端同一套视觉的 demo，再交给开发实现。第一期不替换 Electron 里的生产组件，也不接真实接口。
 
-颜色以 `tokens/tokens.css` 为准：主色和中性色共用 `--color-gray-*`，`--color-brand-*` 挂到这套灰阶。此前品牌蓝保留为 `--color-blue-*` / `--color-blue-dark-*`，关键链接浅色取蓝 1、深色取深色蓝 1。组件画廊除对话输入外先加载 `tokens/tokens-legacy.css`，主色回到修改主色前的品牌蓝；对话输入页不加载这份覆盖，发送钮仍用当前灰阶主色。整页画廊除助理首页及其灵感社区外，加载同一份旧色，并再加载 `tokens/tokens-legacy-pages.css`，发送钮回到修改主色前的蓝色。助理首页保持当前灰阶主色。字阶以 Figma「Typography · Inter / 平方简」为准（与 Electron `text-styles.css` 冲突时跟 Figma）。对话结构以 `chatdemo` 已定稿的思考过程、错误卡、输入框为准，不另画一套。
+颜色以 `tokens/tokens.css` 为准：主色和中性色共用 `--color-gray-*`，`--color-brand-*` 挂到这套灰阶。此前品牌蓝保留为 `--color-blue-*` / `--color-blue-dark-*`，关键链接浅色取蓝 1、深色取深色蓝 1。组件画廊除对话输入外先加载 `tokens/tokens-legacy.css`，主色回到修改主色前的品牌蓝；对话输入页不加载这份覆盖，发送钮仍用当前灰阶主色。整页画廊除助理首页、首页里的灵感社区，以及整页画廊的灵感社区外，加载同一份旧色，并再加载 `tokens/tokens-legacy-pages.css`，发送钮回到修改主色前的蓝色。助理首页和两处灵感社区保持当前灰阶主色。字阶以 Figma「Typography · Inter / 平方简」为准（与 Electron `text-styles.css` 冲突时跟 Figma）。对话结构以 `chatdemo` 已定稿的思考过程、错误卡、输入框为准，不另画一套。
 
 ## 第一期做这些
 
@@ -14,7 +14,7 @@
 - 字阶设计：Figma `yqXDOTr2jDco9DVso8EVXs` node `14786:418`（Inter + 平方简；中文同档 -2px）
 - 投影设计：Figma 同文件 node `5002:476` → `--shadow-1` / `--shadow-2` / `--shadow-3`（@td-shadow-1/2/3）
 - 应用壳：侧栏展开 210 / 收起 64 + 一块主区（占满剩余宽）；对话内页主区内的产物列属工作台分栏，不算壳第三栏
-- 库：`tokens/tokens.css`；画廊旧色覆盖：`tokens/tokens-legacy.css`（组件画廊除对话输入外，主色回到品牌蓝）；整页旧色：`tokens/tokens-legacy-pages.css`（首页以外的成品页，发送钮回到修改主色前的蓝色）
+- 库：`tokens/tokens.css`；画廊旧色覆盖：`tokens/tokens-legacy.css`（组件画廊除对话输入外，主色回到品牌蓝）；整页旧色：`tokens/tokens-legacy-pages.css`（首页、首页灵感社区和整页画廊灵感社区以外的成品页，发送钮回到修改主色前的蓝色）
 - 状态：浅色、深色（`html.dark` 与 `html.theme-dark` 同一套值）
 - 禁止：页面、组件、demo 里写死色值或投影；禁止飞书灰和品牌色字面量；字阶不要回退成 Electron 的 76 行高或 HarmonyOS 优先
 
@@ -199,7 +199,7 @@
 ### 灵感社区 Inspire（成品页）
 
 - 现网：`src/pages/Dashboard/Inspire/index.tsx` + `ppt-templates/*`（预览弹层）
-- 成品：[`demos/inspire/`](../demos/inspire/)；共用 [`css/inspire.css`](../css/inspire.css) + [`js/inspire.js`](../js/inspire.js)
+- 成品：[`demos/inspire/`](../demos/inspire/) 挂首页灵感社区同一套样式和脚本，见 [`demos/assistant-home/inspire/`](../demos/assistant-home/inspire/)。场景数据仍用 [`demos/inspire/data.js`](../demos/inspire/data.js)
 - 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格（`mai-feeds variant="cover"`，收藏钮 `slot="fav"`）、收藏空态插画、预览弹层（缩略轨 + 侧栏圆形 fav/download 挂 `mai-button` `round` +「使用该模板」挂 `mai-button`）。顶栏 / chip / toast 挂 `mai-tabs`（`mai-icon`）/`mai-search`/`mai-chips`/`mai-toast`
 - 禁止：做成 PPT 编辑器或落地页编辑器；接真实模板下载 / 上架接口
 
