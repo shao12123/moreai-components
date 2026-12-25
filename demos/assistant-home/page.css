@@ -501,7 +501,7 @@ body {
 
 html:is(.dark, .theme-dark) body {
   --composer-home-panel-bg: var(--background);
-  --composer-home-mode-on-bg: #292b2e;
+  --composer-home-mode-on-bg: #2a2a2a;
   --composer-home-mode-fg: rgb(255 255 255 / 60%);
   --composer-home-mode-fg-hover: var(--mono-ink);
   --composer-home-placeholder: rgb(255 255 255 / 35%);
@@ -544,7 +544,7 @@ html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-composer {
   --glass-sheen: rgb(from var(--color-white-1) r g b / 7%);
   --glass-soft-shadow: rgb(from var(--color-black) r g b / 24%);
   --composer-home-panel-bg: var(--background);
-  --composer-home-mode-on-bg: #292b2e;
+  --composer-home-mode-on-bg: #2a2a2a;
 }
 
 :where(.main[data-scheme]) .home .home-mode.is-on {

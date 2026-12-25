@@ -11,22 +11,22 @@
   --chat-stroke: #e7e9ee;
   --chat-inset: #f6f7f9;
   font-family: Inter, "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  color: #000;
-  background: #e9ebee;
+  color: var(--text-color-primary);
+  background: var(--color-gray-2);
   padding: 8px;
 }
 html:is(.dark,.theme-dark) .chat-view {
-  --surface: var(--mono-paper);
+  --surface: #111216;
   --chat-accent: var(--mono-ink);
-  --chat-arrow: var(--mono-paper);
-  --chat-label: var(--mono-muted);
+  --chat-arrow: #111216;
+  --chat-label: var(--text-color-tertiary);
   --chat-stroke: var(--mono-line);
   --chat-inset: var(--mono-panel);
-  --component-border: var(--mono-line);
+  --component-border: var(--component-stroke);
   --text-color-secondary: var(--mono-muted);
   --chat-figma-placeholder: var(--mono-muted);
   --chat-figma-send-hover: var(--mono-ink);
-  background: var(--mono-side);
+  background: #090b0e;
   color: var(--mono-ink);
 }
 .chat-panel {
@@ -85,10 +85,10 @@ html:is(.dark,.theme-dark) .chat-view {
   font-size: 14px;
   line-height: 24px;
 }
-html:is(.dark,.theme-dark) .chat-view .user-msg {background: var(--mono-raised); color: var(--mono-ink);}
+html:is(.dark,.theme-dark) .chat-view .user-msg {background: var(--chat-user-msg-bg); color: var(--mono-ink);}
 .chat-view .assistant-turn {margin: 20px 0 12px; gap: 8px;}
 .chat-view .think-row {margin: 0; min-height: 50px;}
-.chat-view .think-name {color: #1c2330; font-size: 16px; line-height: 24px; font-weight: 600;}
+.chat-view .think-name {color: var(--text-color-primary); font-size: 16px; line-height: 24px; font-weight: 600;}
 html:is(.dark,.theme-dark) .chat-view .think-name {color: var(--mono-ink);}
 .chat-view .think-status {
   display: flex;
