@@ -1,33 +1,35 @@
 /**
  * 组件画廊暂用的旧色彩。
- * 对话输入页不加载本文件。页面仍只写语义 token，色值只留在 tokens 目录。
+ * 除对话输入外，主色回到修改主色之前的品牌蓝。
+ * 对话输入页不加载本文件。发送钮仍钉在当前中性主色，避免画廊里的对话输入跟着变蓝。
+ * 页面仍只写语义 token，色值只留在 tokens 目录。
  */
 
 :root {
-  --color-brand-12: #f9fbff;
-  --color-brand-11: #e4e6eb;
-  --color-brand-10: #cfd2d7;
-  --color-brand-9: #bbbdc3;
-  --color-brand-8: #a6a9af;
-  --color-brand-7: #91949b;
-  --color-brand-6: #7c8088;
-  --color-brand-5: #676b74;
-  --color-brand-4: #525760;
-  --color-brand-3: #3e424c;
-  --color-brand-2: #292e38;
-  --color-brand-1: #141924;
-  --color-brand-dark-12: #0f0f0f;
-  --color-brand-dark-11: #232323;
-  --color-brand-dark-10: #383838;
-  --color-brand-dark-9: #4c4c4c;
-  --color-brand-dark-8: #616161;
-  --color-brand-dark-7: #757575;
-  --color-brand-dark-6: #8a8a8a;
-  --color-brand-dark-5: #9e9e9e;
-  --color-brand-dark-4: #b3b3b3;
-  --color-brand-dark-3: #c7c7c7;
-  --color-brand-dark-2: #dcdcdc;
-  --color-brand-dark-1: #f0f0f0;
+  --color-brand-12: var(--color-blue-12);
+  --color-brand-11: var(--color-blue-11);
+  --color-brand-10: var(--color-blue-10);
+  --color-brand-9: var(--color-blue-9);
+  --color-brand-8: var(--color-blue-8);
+  --color-brand-7: var(--color-blue-7);
+  --color-brand-6: var(--color-blue-6);
+  --color-brand-5: var(--color-blue-5);
+  --color-brand-4: var(--color-blue-4);
+  --color-brand-3: var(--color-blue-3);
+  --color-brand-2: var(--color-blue-2);
+  --color-brand-1: var(--color-blue-1);
+  --color-brand-dark-12: var(--color-blue-dark-12);
+  --color-brand-dark-11: var(--color-blue-dark-11);
+  --color-brand-dark-10: var(--color-blue-dark-10);
+  --color-brand-dark-9: var(--color-blue-dark-9);
+  --color-brand-dark-8: var(--color-blue-dark-8);
+  --color-brand-dark-7: var(--color-blue-dark-7);
+  --color-brand-dark-6: var(--color-blue-dark-6);
+  --color-brand-dark-5: var(--color-blue-dark-5);
+  --color-brand-dark-4: var(--color-blue-dark-4);
+  --color-brand-dark-3: var(--color-blue-dark-3);
+  --color-brand-dark-2: var(--color-blue-dark-2);
+  --color-brand-dark-1: var(--color-blue-dark-1);
 
   --color-gray-1: #eef0f3;
   --color-gray-2: #e9ebee;
@@ -45,41 +47,55 @@
   --color-gray-13: #111216;
   --color-gray-14: #090b0e;
 
+  --icon-color-sub-emphasize: color-mix(in srgb, var(--brand-color) 40%, var(--color-white-1));
+
   --btn-primary-bg: var(--color-brand-1);
-  --btn-primary-fg: var(--color-brand-12);
+  --btn-primary-fg: var(--color-white-1);
   --btn-primary-hover: var(--color-brand-3);
   --btn-primary-active: var(--color-brand-5);
   --btn-primary-disabled-bg: var(--color-brand-10);
-  --btn-primary-disabled-fg: var(--color-brand-1);
+  --btn-primary-disabled-fg: var(--color-white-1);
   --btn-outline-hover-border: var(--color-brand-1);
 
-  --chat-figma-send: var(--color-brand-1);
-  --chat-figma-send-hover: var(--color-brand-3);
-  --composer-send-from: var(--color-brand-1);
-  --composer-send-to: var(--color-brand-1);
-  --composer-send-fg: var(--color-brand-12);
-  --composer-send-rim: linear-gradient(180deg, var(--color-brand-6) 0%, color-mix(in srgb, var(--color-brand-6) 0%, transparent) 100%);
-  --composer-send-hover-overlay: color-mix(in srgb, var(--color-brand-1) 50%, transparent);
-  --send: var(--brand-color);
+  /* 对话输入发送钮保持当前灰阶主色，不跟画廊品牌蓝。 */
+  --chat-figma-send: #1b1e23;
+  --chat-figma-send-hover: #2a2e34;
+  --composer-send-from: #1b1e23;
+  --composer-send-to: #1b1e23;
+  --composer-send-fg: var(--color-white-1);
+  --composer-send-rim: linear-gradient(180deg, #3e434a 0%, rgb(62 67 74 / 0%) 100%);
+  --composer-send-hover-overlay: rgb(255 255 255 / 12%);
+  --send: #1b1e23;
+
   --text-color-link: var(--brand-color);
+  --avatar-fallback: var(--color-brand-10);
+  --avatar-fallback-ink: var(--brand-color);
 }
 
 html.dark,
 html.theme-dark,
 .dark,
 .scope-dark {
+  --brand-color: color-mix(in srgb, var(--color-brand-dark-1) 85%, var(--color-white-1));
   --text-color-link: var(--brand-color);
+  --icon-color-sub-emphasize: var(--muted-foreground);
+
   --btn-primary-bg: var(--color-brand-dark-1);
-  --btn-primary-fg: var(--color-brand-dark-12);
+  --btn-primary-fg: var(--color-white-1);
   --btn-primary-hover: var(--color-brand-dark-3);
   --btn-primary-active: var(--color-brand-dark-5);
   --btn-primary-disabled-bg: var(--color-brand-dark-9);
-  --btn-primary-disabled-fg: var(--color-brand-dark-1);
+  --btn-primary-disabled-fg: var(--color-white-1);
   --btn-outline-hover-border: var(--color-brand-dark-1);
-  --composer-send-from: var(--color-brand-dark-1);
-  --composer-send-to: var(--color-brand-dark-1);
-  --composer-send-fg: var(--color-brand-dark-12);
-  --chat-figma-send: var(--color-brand-dark-1);
-  --chat-figma-send-hover: var(--color-brand-dark-3);
-  --send: var(--brand-color);
+
+  --chat-figma-send: #e3e6ea;
+  --chat-figma-send-hover: #eceef1;
+  --composer-send-from: #e3e6ea;
+  --composer-send-to: #e3e6ea;
+  --composer-send-fg: #1b1e23;
+  --composer-send-rim: linear-gradient(180deg, #c0c4ca 0%, rgb(192 196 202 / 0%) 100%);
+  --composer-send-hover-overlay: rgb(27 30 35 / 12%);
+  --send: #e3e6ea;
+
+  --avatar-fallback: var(--color-brand-dark-8);
 }
