@@ -78,7 +78,7 @@ html:is(.dark,.theme-dark) .chat-view {
 .chat-view .user-msg {
   max-width: 86%;
   color: inherit;
-  background: #eef2ff;
+  background: var(--chat-user-msg-bg);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 10px 14px;
