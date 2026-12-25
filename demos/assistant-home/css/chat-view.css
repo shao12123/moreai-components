@@ -160,8 +160,6 @@ html:is(.dark,.theme-dark) .chat-view {
 html:is(.dark,.theme-dark) .chat-view .composer-send:hover:not(:disabled) {background: var(--mono-ink);}
 html:is(.dark,.theme-dark) .chat-view .exec-bar svg [stroke] {stroke: var(--mono-ink);}
 html:is(.dark,.theme-dark) .chat-view .composer-plus-wrap {filter: grayscale(1);}
-.main[data-chat-entering] .home-inspiration::after,
-.main[data-chat-entering] .home-inspiration .shade,
 .main[data-chat-entering] .home-panel textarea {
   opacity: 0;
   transition: opacity 170ms ease-out;

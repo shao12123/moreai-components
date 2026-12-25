@@ -6,17 +6,23 @@
   min-height: 0;
   height: 100%;
   overflow: auto;
-  padding: 20px 20px 22px;
+  padding: 0 20px 22px;
   background: transparent;
   font-family: "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
 }
 
 .inspire-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-shrink: 0;
+  margin: 0 -20px;
+  padding: 20px 20px 12px;
+  background: var(--mono-paper);
 }
 
 .inspire-tabs {
@@ -297,7 +303,7 @@ mai-feeds.inspire-grid {
   margin-top: 20px;
 }
 
-/* Match the home wall's 12% short-side radius and hover caption. */
+/* Match the home template radius: 12% of the shorter side. */
 .inspire-grid mai-feed-item {
   container-type: inline-size;
 }
