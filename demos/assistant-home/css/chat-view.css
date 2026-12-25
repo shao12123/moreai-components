@@ -16,16 +16,17 @@
   padding: 8px;
 }
 html:is(.dark,.theme-dark) .chat-view {
-  --surface: var(--mono-paper);
+  --surface: #111216;
   --chat-accent: var(--mono-ink);
-  --chat-arrow: var(--mono-paper);
+  --chat-arrow: #111216;
   --chat-label: var(--text-color-tertiary);
   --chat-stroke: var(--mono-line);
   --chat-inset: var(--mono-panel);
+  --component-border: var(--component-stroke);
   --text-color-secondary: var(--mono-muted);
   --chat-figma-placeholder: var(--mono-muted);
   --chat-figma-send-hover: var(--mono-ink);
-  background: var(--mono-side);
+  background: #090b0e;
   color: var(--mono-ink);
 }
 .chat-panel {
