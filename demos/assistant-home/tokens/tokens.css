@@ -336,13 +336,13 @@
   );
   /* 滚动吸顶/吸底实色：与渐变中段叠在白底上的观感一致 */
   --sidebar-mask: #eef5ff;
-  --sidebar-foreground: var(--color-gray-14);
+  --sidebar-foreground: #090b0e;
   --sidebar-primary: var(--color-gray-12);
   --sidebar-primary-foreground: var(--color-gray-1);
   --sidebar-accent: var(--color-gray-3);
   --sidebar-accent-active: #dde1e9;
   --sidebar-accent-foreground: var(--color-gray-12);
-  --sidebar-nav-fg: var(--color-gray-9);
+  --sidebar-nav-fg: #5e6063;
   --sidebar-border: var(--color-gray-4-border);
   --sidebar-ring: var(--color-gray-6);
 
@@ -386,7 +386,7 @@
      背景色（Background Colors）
      使用场景：页面背景、容器背景、层级区分等
      ---------------------------------------- */
-  --bg-color-page: var(--color-gray-2);
+  --bg-color-page: var(--color-gray-1);
   --bg-color-container: var(--color-white-1);
   --bg-color-container-hover: var(--color-gray-1);
   --bg-color-container-active: var(--color-gray-3);
@@ -408,7 +408,7 @@
      ---------------------------------------- */
   --text-color-primary: var(--color-black);
   --text-color-secondary: #66686c;
-  --text-color-tertiary: #8b8e93;
+  --text-color-tertiary: #98a2b3;
   --text-color-fourth: #b0b3b8;
   --text-color-placeholder: #8b8e93;
   --text-color-disabled: #b0b3b8;
@@ -465,11 +465,11 @@ html.theme-dark,
   --chart-3: var(--color-orange-3);
   --chart-4: var(--color-purple-dark-1);
   --chart-5: var(--color-red-dark-1);
-  --sidebar: var(--color-gray-14);
+  --sidebar: #171717;
   --sidebar-canvas: var(--sidebar);
   --sidebar-gradient: none;
   --sidebar-mask: var(--sidebar);
-  --sidebar-foreground: var(--color-white-1);
+  --sidebar-foreground: var(--color-gray-3);
   --sidebar-primary: var(--color-brand-dark-1);
   --sidebar-primary-foreground: var(--color-brand-dark-12);
   --sidebar-accent: var(--color-gray-12);
@@ -621,7 +621,7 @@ html.theme-dark,
   /* Figma 584:29924 发送圆钮：竖向品牌渐变 + brand6 顶沿描边。 */
   --composer-send-from: var(--color-gray-12);
   --composer-send-to: var(--color-gray-12);
-  --composer-send-fg: var(--color-white-1);
+  --composer-send-fg: var(--color-gray-1);
   --composer-send-fill: linear-gradient(180deg, var(--composer-send-from) 0%, var(--composer-send-to) 100%);
   --composer-send-rim: linear-gradient(180deg, var(--color-gray-10) 0%, color-mix(in srgb, var(--color-gray-10) 0%, transparent) 100%);
   --composer-send-hover-overlay: color-mix(in srgb, var(--color-white-1) 12%, transparent);
@@ -1390,7 +1390,7 @@ html.theme-dark,
   --btn-primary-disabled-fg: var(--color-gray-8);
   --composer-send-from: var(--color-gray-3);
   --composer-send-to: var(--color-gray-3);
-  --composer-send-fg: var(--color-gray-12);
+  --composer-send-fg: var(--color-gray-14);
   --composer-send-rim: linear-gradient(180deg, var(--color-gray-5) 0%, color-mix(in srgb, var(--color-gray-5) 0%, transparent) 100%);
   --composer-send-hover-overlay: color-mix(in srgb, var(--color-gray-12) 12%, transparent);
   --chat-figma-send: var(--color-gray-3);
