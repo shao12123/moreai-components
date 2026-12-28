@@ -7,11 +7,11 @@
   <title>专家·技能·连接器 · MOREAI</title>
   <link rel="stylesheet" href="../../tokens/tokens.css?v=20261228-palette4">
   <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/category-switch.css?v=20261228-navmarket">
-  <link rel="stylesheet" href="../../css/shell.css?v=20261228-navmarket">
+  <link rel="stylesheet" href="../../css/category-switch.css?v=20261228-project2">
+  <link rel="stylesheet" href="../../css/shell.css?v=20261228-project2">
   <link rel="stylesheet" href="../../packages/components/dist/ui.css?v=20261228-palette2">
   <link rel="stylesheet" href="../assistant-home/css/appearance.css?v=20261228-palette2">
-  <link rel="stylesheet" href="../../css/market.css?v=20261228-navmarket">
+  <link rel="stylesheet" href="../../css/market.css?v=20261228-project2">
   <link rel="stylesheet" href="page.css?v=20261228-palette2">
 </head>
 <body data-demo-nav="market">
@@ -63,20 +63,20 @@
           </header>
           <section class="market-scenes" data-market-scenes aria-label="专家场景"></section>
           <section class="market-featured" data-market-featured hidden aria-label="精选技能"></section>
+          <div class="market-recommend" data-market-recommend hidden></div>
+          <div class="market-toolbar" data-expert-toolbar>
+            <mai-tabs class="market-kind-tabs" label="专家类型">
+              <mai-tab value="expert" data-kind="expert" selected>专家</mai-tab>
+              <mai-tab value="team" data-kind="team">专家团</mai-tab>
+            </mai-tabs>
+            <div class="category-scroll market-sort-scroll">
+              <mai-chips class="market-sort" data-glass-host role="group" aria-label="专家排序">
+                <canvas aria-hidden="true"></canvas>
+              </mai-chips>
+            </div>
+          </div>
           <div class="market-catalog" data-expert-catalog-surface>
-            <div class="market-recommend" data-market-recommend hidden></div>
             <div class="market-filters">
-              <div class="market-toolbar" data-expert-toolbar>
-                <mai-tabs class="market-kind-tabs" label="专家类型">
-                  <mai-tab value="expert" data-kind="expert" selected>专家</mai-tab>
-                  <mai-tab value="team" data-kind="team">专家团</mai-tab>
-                </mai-tabs>
-                <div class="category-scroll market-sort-scroll">
-                  <mai-chips class="market-sort" data-glass-host role="group" aria-label="专家排序">
-                    <canvas aria-hidden="true"></canvas>
-                  </mai-chips>
-                </div>
-              </div>
               <div class="category-scroll market-category-scroll">
                 <mai-chips class="market-categories" data-market-categories data-glass-host role="group" aria-label="资源分类">
                   <canvas aria-hidden="true"></canvas>
@@ -97,10 +97,10 @@
     </main>
   </mai-app-shell>
 
-  <script src="../../js/partial-sources.js?v=20261228-nav1"></script>
+  <script src="../../js/partial-sources.js?v=20261228-project2"></script>
   <script src="../../packages/components/dist/mai.iife.js?v=20261228-navmarket"></script>
   <script src="../../js/category-switch.js?v=20261228-navmarket"></script>
-  <script src="../../js/market.js?v=20261228-navmarket"></script>
+  <script src="../../js/market.js?v=20261228-project2"></script>
   <script src="data.js?v=20261228-input5"></script>
   <script>
     MoreAIMarket.mount(document.querySelector("[data-market]"), window.MARKET_DATA);

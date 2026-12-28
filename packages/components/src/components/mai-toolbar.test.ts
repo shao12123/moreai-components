@@ -109,6 +109,17 @@ describe('整页共用侧栏', () => {
     expect(arrow.getAttribute('aria-expanded')).toBe('true');
   });
 
+  it('项目分组的加号位于标题和独立折叠按钮之间，两个开关同步', async () => {
+    const el = await mount();
+    const buttons = el.querySelectorAll<HTMLButtonElement>('.nav-section-head > button');
+    expect(buttons).toHaveLength(3);
+    expect(buttons[1].hasAttribute('data-project-add')).toBe(true);
+    buttons[2].click();
+    expect(buttons[0].getAttribute('aria-expanded')).toBe('false');
+    buttons[0].click();
+    expect(buttons[2].getAttribute('aria-expanded')).toBe('true');
+  });
+
   it('项目默认展开首项，点击项目可展开空状态，子会话与最近列表一致', async () => {
     const el = await mount();
     const [first, second] = el.querySelectorAll<HTMLButtonElement>('[data-project]');

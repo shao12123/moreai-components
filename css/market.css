@@ -279,67 +279,22 @@ html:is(.dark, .theme-dark) .market-scenes::before {
   position: sticky;
   top: 0;
   z-index: 4;
-  margin: -12px -20px 0;
-  padding: 12px 20px 0;
+  margin: -16px -20px 0;
+  padding: 16px 20px 0;
   --edge-color: var(--bg-color-page);
 }
 .market-filters[hidden] { display: none; }
 .market-filters:not([hidden]) + .market-results + .market-grid { margin-top: 4px; }
 .market-filters:not([hidden]) + .market-results:not([hidden]) { margin-top: 12px; }
-.market-filters .market-toolbar { margin-bottom: 12px; }
 .market-filters .market-category-scroll { margin-bottom: 0; }
-.market-filters .market-sort .mai-chip-btn { font-size: var(--text-body-medium-size); }
-.market-header, .market-filters { font-family: var(--font-inspire); }
+.market-header, .market-toolbar, .market-filters { font-family: var(--font-inspire); }
 .market-page mai-feeds[preset="expert"] { gap: 16px; }
-.market-page :is(.mai-feed-skill, .mai-feed-connector) {
-  display: block;
-  height: 100%;
-  min-height: 154px;
-  padding: 20px;
-  border-radius: 16px;
-  cursor: pointer;
-}
-.market-page :is(.mai-feed-skill, .mai-feed-connector):is(:hover, :focus-within) {
-  background: var(--market-library-hover);
-}
-.market-page :is(.mai-feed-skill__main, .mai-feed-connector__main) {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  grid-template-rows: 48px auto;
-  align-items: center;
-  align-content: start;
-  height: 100%;
-  gap: 12px;
-}
-.market-page :is(.mai-feed-skill__id, .mai-feed-connector__id) { display: contents; }
-.market-page .mai-feed-connector .mai-feed-icon { border-radius: 16px; }
 .market-page .mai-feed-card .mai-feed-icon--mark { color: var(--color-white-1); }
-.market-page :is(.mai-feed-skill__desc, .mai-feed-connector__desc) {
-  grid-column: 1 / -1;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  white-space: normal;
-  color: var(--market-connector-muted);
+.market-page mai-feeds[preset="compact"] {
+  --market-skill-muted: var(--market-expert-summary);
+  --market-surface-soft: var(--market-expert-hover);
 }
-.market-page :is(.mai-feed-skill__actions, .mai-feed-connector__actions) {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  margin: 0;
-  transition: opacity .15s ease;
-}
-@media (hover: hover) {
-  .market-page :is(.mai-feed-skill, .mai-feed-connector):not(:hover, :focus-within)
-    :is(.mai-feed-skill__actions, .mai-feed-connector__actions) {
-    opacity: 0;
-    pointer-events: none;
-  }
-}
-.market-page .mai-feed-card :is(.mai-feed-skill__add, .mai-feed-connector__add, .mai-feed-expert__summon) {
+.market-page .mai-feed-card .mai-feed-expert__summon {
   width: auto;
   min-width: 42px;
   height: 24px;
@@ -351,9 +306,7 @@ html:is(.dark, .theme-dark) .market-scenes::before {
   font-size: 12px;
   line-height: 22px;
 }
-.market-page :is(.mai-feed-skill__add, .mai-feed-connector__add) mai-icon { display: none; }
-.market-page :is(.mai-feed-skill__add, .mai-feed-connector__add)::after { content: attr(aria-label); }
-.market-page .mai-feed-card :is(.mai-feed-skill__add, .mai-feed-connector__add, .mai-feed-expert__summon):hover:not(:disabled) {
+.market-page .mai-feed-card .mai-feed-expert__summon:hover:not(:disabled) {
   background: var(--btn-primary-hover);
   color: var(--btn-primary-fg);
 }
@@ -379,15 +332,11 @@ html:is(.dark, .theme-dark) .market-scenes::before {
   display: none !important;
 }
 
-.market-category-scroll {
-  margin-top: -12px;
-  margin-bottom: 4px;
-}
+.market-category-scroll { margin-top: -12px; }
 .market-sort-scroll {
   margin: -12px;
   padding: 12px;
 }
-.market-sort .mai-chip-btn { font-size: var(--text-body-small-size); }
 
 /* 专家 identity 卡 */
 .market-card {
@@ -690,10 +639,6 @@ html:is(.dark, .theme-dark) .market-scenes::before {
 
 .market-card--featured {
   box-shadow: var(--mono-shadow);
-}
-
-.market-catalog.is-skills .market-toolbar {
-  display: none;
 }
 
 .market-empty {

@@ -26,7 +26,7 @@
   user-select: none;
   -webkit-user-select: none;
 }
-html:is(.dark,.theme-dark) .main-fill mai-chips[data-glass-host] {
+:where(html.dark, html.theme-dark) .main-fill mai-chips[data-glass-host] {
   --pill-fill: color-mix(in srgb, var(--color-white-1) 26.3%, var(--color-black));
   background: color-mix(in srgb, var(--color-white-1) 11%, transparent);
 }

@@ -264,7 +264,7 @@
         ICON_SHUFFLE +
         "换一批</button></div>" +
         (items.length
-          ? '<mai-feeds class="market-featured-grid" preset="expert" label="精选技能">' +
+          ? '<mai-feeds class="market-featured-grid" preset="compact" label="精选技能">' +
             items
               .map(function (item) {
                 return cardHtml(item, "skills", true);
@@ -355,7 +355,7 @@
       }
       if (!grid) return;
       grid.hidden = items.length === 0;
-      grid.preset = "expert";
+      grid.preset = state.tab === "experts" ? "expert" : "compact";
       grid.innerHTML = items
         .map(function (item) {
           return cardHtml(item, state.tab, false);
@@ -495,8 +495,6 @@
       }
       if (createBtn) createBtn.hidden = state.tab !== "skills";
       if (customBtn) customBtn.hidden = state.tab !== "connectors";
-      var catalog = root.querySelector("[data-expert-catalog-surface]");
-      if (catalog) catalog.classList.toggle("is-skills", state.tab === "skills");
     }
 
     function syncUrl() {
@@ -518,7 +516,7 @@
       renderRecommendHead();
       renderToolbar();
       renderCategories();
-      filters.hidden = toolbar.hidden && categories.parentElement.hidden;
+      filters.hidden = categories.parentElement.hidden;
       renderGrid();
       syncSticky();
       syncUrl();
@@ -549,7 +547,6 @@
       }
       var kind = e.target.closest("[data-kind]");
       if (kind && root.contains(kind)) {
-        resetResults();
         state.kind = kind.getAttribute("data-kind");
         state.category = "";
         render();
@@ -557,7 +554,6 @@
       }
       var sort = e.target.closest("[data-sort]");
       if (sort && root.contains(sort)) {
-        resetResults();
         state.sort[state.kind] = sort.getAttribute("data-sort");
         render();
         return;
