@@ -93,7 +93,7 @@
                     + vec3(1.,.37,.1)*exp(-pow(abs(d-3.1)/1.05,2.));
         dispersion += mix(-.22,.29,dark)*weight*light*fringe;
       }
-      // CSS blurs the live wall. Only composite refraction at the capsule edge.
+      // Leave the wall visible through the center and refract only the capsule edge.
       if (returnButton) {
         float rim = 1.-smoothstep(.25,1.6,d);
         float alpha = coverage*(.56*(1.-smoothstep(1.,9.,d))+.24*rim);

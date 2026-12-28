@@ -98,9 +98,9 @@ html:is(.dark, .theme-dark) .home-shader {
   z-index: 1;
   opacity: var(--top-shade, 0);
   background: linear-gradient(to bottom,
-    rgb(var(--shade-tone) / .98),
-    rgb(var(--shade-tone) / .80) 30%,
-    rgb(var(--shade-tone) / .34) 70%,
+    rgb(var(--shade-tone) / .76),
+    rgb(var(--shade-tone) / .58) 30%,
+    rgb(var(--shade-tone) / .22) 70%,
     rgb(var(--shade-tone) / 0));
 }
 .home-intro {
@@ -172,7 +172,6 @@ html:is(.dark,.theme-dark) .home-stage { --shade-tone: 0 0 0; }
   border-radius: 99px;
   border: 1px solid rgb(from var(--mono-ink) r g b / 14%);
   background: transparent;
-  backdrop-filter: blur(15px) saturate(125%);
   color: var(--mono-ink);
   cursor: pointer;
 }
