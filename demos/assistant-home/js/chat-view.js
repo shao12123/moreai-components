@@ -143,6 +143,18 @@ window.createChatView = function(main,home,composer) {
     follow.updateComplete.then(resizeInput);
     log.replaceChildren();
     appendTurn(detail.message,detail.mode || '工作助手');
+    // Only the currently mounted demo chat is resumable. Never persist its text.
+    document.querySelector('.sidebar[data-sidebar]')?.dispatchEvent(new CustomEvent('sidebar-project-chat', {
+      detail: detail.projectId ? {
+        id: detail.projectId,
+        title: detail.value?.trim().slice(0, 36) || '新建对话',
+        open() {
+          if (!chat.hidden) return;
+          history.pushState({assistantChat:true}, '', '#conversation');
+          show(true);
+        }
+      } : null
+    }));
   }
   function show(open) {
     main.removeAttribute('data-chat-entering');

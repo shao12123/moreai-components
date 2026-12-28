@@ -109,14 +109,57 @@ describe('整页共用侧栏', () => {
     expect(arrow.getAttribute('aria-expanded')).toBe('true');
   });
 
+  it('项目默认展开首项，点击项目可展开空状态，子会话与最近列表一致', async () => {
+    const el = await mount();
+    const [first, second] = el.querySelectorAll<HTMLButtonElement>('[data-project]');
+    expect(first.getAttribute('aria-expanded')).toBe('true');
+    expect(second.getAttribute('aria-expanded')).toBe('false');
+    expect(el.querySelectorAll('[data-project-chats] a').length).toBe(2);
+    second.click();
+    expect(second.getAttribute('aria-expanded')).toBe('true');
+    expect(el.querySelectorAll('[data-project-chats]')[1].textContent).toBe('还没有对话');
+    expect(el.querySelectorAll('[data-project-chat]').length).toBe(2);
+  });
+
+  it('保留旧演示项目并让重命名、删除不影响其他项目的 ID', async () => {
+    sessionStorage.setItem('moreai.demo.projects', JSON.stringify(['旧项目']));
+    const el = await mount();
+    // happy-dom does not implement the HTML popover methods.
+    const menu = el.querySelector<HTMLElement>('.project-actions')!;
+    menu.showPopover = () => { menu.hidden = false; };
+    menu.hidePopover = () => { menu.hidden = true; };
+    const row = () => el.querySelector<HTMLElement>('[data-project-entry="2"]')!;
+    const open = (action: string) => {
+      row().querySelector<HTMLButtonElement>('[aria-haspopup]')!.click();
+      el.querySelector<HTMLButtonElement>(`[data-project-action="${action}"]`)!.click();
+      return document.querySelector<HTMLDialogElement>('dialog[open]')!;
+    };
+    expect(row().textContent).toContain('旧项目');
+    const rename = open('rename');
+    const input = rename.querySelector('input')!;
+    input.value = '新名称';
+    input.dispatchEvent(new Event('input'));
+    rename.querySelector<HTMLButtonElement>('[type=submit]')!.click();
+    expect(row().textContent).toContain('新名称');
+    open('delete').querySelector<HTMLButtonElement>('[type=submit]')!.click();
+    expect(row()).toBeNull();
+    expect(el.querySelector('[data-project-entry="0"]')?.textContent).toContain('UI测试');
+    expect(el.querySelector('[data-project-count]')?.textContent).toBe('项目列表(2)');
+  });
+
   it('任务文字打开默认子项，收起侧栏后项目可在浮层访问', async () => {
     const el = await mount();
     el.querySelector<HTMLButtonElement>('[data-nav-default="my-tasks"]')!.click();
     expect(el.querySelector('[aria-current="page"]')?.getAttribute('data-nav-id')).toBe('my-tasks');
     el.querySelector<HTMLButtonElement>('[data-project-add]')!.click();
-    const input = el.querySelector<HTMLInputElement>('.nav-project-name')!;
+    const dialog = document.querySelector<HTMLDialogElement>('.sidebar-project-dialog')!;
+    const input = dialog.querySelector<HTMLInputElement>('.nav-project-name')!;
+    const submit = dialog.querySelector<HTMLButtonElement>('[type=submit]')!;
+    expect(submit.disabled).toBe(true);
     input.value = '新增项目';
-    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    input.dispatchEvent(new Event('input'));
+    expect(submit.disabled).toBe(false);
+    submit.click();
     el.querySelector<HTMLButtonElement>('[data-sidebar-collapse]')!.click();
     expect(el.state).toBe('collapsed');
     el.querySelector<HTMLButtonElement>('[data-collapsed-flyout="projects"]')!.click();

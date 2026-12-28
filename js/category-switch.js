@@ -8,7 +8,7 @@
 
     if (!chips) return function () {};
 
-    var stationary = chips.hasAttribute("data-inspire-chips");
+    var stationary = !!chips.closest(".inspire, .market-page");
     var highlight = document.createElement("span");
     highlight.setAttribute("data-glass-highlight", "");
     highlight.setAttribute("aria-hidden", "true");

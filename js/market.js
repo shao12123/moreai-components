@@ -68,6 +68,20 @@
     if (["experts", "skills", "connectors"].indexOf(state.tab) < 0) state.tab = "experts";
 
     var grid = root.querySelector("[data-market-grid]");
+    var scroll = root.querySelector("[data-market-scroll]");
+    var filters = root.querySelector(".market-filters");
+    function syncSticky() {
+      if (filters.hidden) return;
+      var viewportTop = scroll.getBoundingClientRect().top;
+      filters.classList.toggle("is-scrolled", scroll.scrollTop > 0 && filters.getBoundingClientRect().top <= viewportTop);
+    }
+    scroll.addEventListener("scroll", syncSticky, { passive: true });
+    new ResizeObserver(syncSticky).observe(scroll);
+    function resetResults() {
+      if (!filters.classList.contains("is-scrolled")) return;
+      scroll.scrollTop += filters.parentElement.getBoundingClientRect().top
+        - scroll.getBoundingClientRect().top + parseFloat(getComputedStyle(filters).marginTop);
+    }
     var scenes = root.querySelector("[data-market-scenes]");
     var featured = root.querySelector("[data-market-featured]");
     var recommend = root.querySelector("[data-market-recommend]");
@@ -250,7 +264,7 @@
         ICON_SHUFFLE +
         "换一批</button></div>" +
         (items.length
-          ? '<mai-feeds class="market-featured-grid" preset="compact" label="精选技能">' +
+          ? '<mai-feeds class="market-featured-grid" preset="expert" label="精选技能">' +
             items
               .map(function (item) {
                 return cardHtml(item, "skills", true);
@@ -341,7 +355,7 @@
       }
       if (!grid) return;
       grid.hidden = items.length === 0;
-      grid.preset = state.tab === "experts" ? "expert" : "compact";
+      grid.preset = "expert";
       grid.innerHTML = items
         .map(function (item) {
           return cardHtml(item, state.tab, false);
@@ -504,7 +518,9 @@
       renderRecommendHead();
       renderToolbar();
       renderCategories();
+      filters.hidden = toolbar.hidden && categories.parentElement.hidden;
       renderGrid();
+      syncSticky();
       syncUrl();
     }
 
@@ -523,7 +539,7 @@
         if (state.tab === tab.getAttribute("data-market-tab")) return;
         state.tab = tab.getAttribute("data-market-tab");
         state.query = "";
-        root.querySelector("[data-market-scroll]").scrollTop = 0;
+        scroll.scrollTop = 0;
         state.category = "";
         state.skillCategory = "";
         state.kind = "expert";
@@ -533,6 +549,7 @@
       }
       var kind = e.target.closest("[data-kind]");
       if (kind && root.contains(kind)) {
+        resetResults();
         state.kind = kind.getAttribute("data-kind");
         state.category = "";
         render();
@@ -540,6 +557,7 @@
       }
       var sort = e.target.closest("[data-sort]");
       if (sort && root.contains(sort)) {
+        resetResults();
         state.sort[state.kind] = sort.getAttribute("data-sort");
         render();
         return;
@@ -547,10 +565,8 @@
       var cat = e.target.closest("[data-cat]");
       if (cat && root.contains(cat)) {
         if (state.tab === "skills") state.skillCategory = cat.getAttribute("data-cat") || "";
-        else {
-          state.category = cat.getAttribute("data-cat") || "";
-          root.querySelector("[data-market-scroll]").scrollTop = 0;
-        }
+        else state.category = cat.getAttribute("data-cat") || "";
+        resetResults();
         render();
         return;
       }
@@ -622,7 +638,7 @@
       search.addEventListener("input", function () {
         state.query = search.value || "";
         if (state.query.trim()) state.category = "";
-        root.querySelector("[data-market-scroll]").scrollTop = 0;
+        scroll.scrollTop = 0;
         render();
       });
     }

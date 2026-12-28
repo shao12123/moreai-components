@@ -661,25 +661,18 @@
       // The component gallery has no live sidebar. Use the same project fixtures
       // and session data, without mounting a second navigation tree.
       const sample = document.createElement('template');
-      if (!document.querySelector('.sidebar [data-project-add]')) {
-        sample.innerHTML = window.MoreAIPartialSources?.toolbar || '';
-      }
-      const defaults = Array.from(sample.content.querySelectorAll('[data-project] .nav-text'), el => el.textContent);
-      const local = [];
-      const projectKey = 'moreai.demo.projects';
-      try {
-        const saved = JSON.parse(sessionStorage.getItem(projectKey));
-        if (Array.isArray(saved)) local.push(...saved.filter(name => typeof name === 'string'));
-      } catch { /* Keep session projects in memory. */ }
-      const projects = () => defaults.length
-        ? [
-            ...local.map((title, index) => ({ title, id: String(defaults.length + index) })).reverse(),
-            ...defaults.map((title, id) => ({ title, id: String(id) }))
-          ]
-        : Array.from(document.querySelectorAll('.sidebar [data-project-entry]'), row => ({
-        title: row.querySelector('.nav-text').textContent,
-        id: new URL(row.nextElementSibling.querySelector('a').href).searchParams.get('project')
-      }));
+      sample.innerHTML = window.MoreAIPartialSources?.toolbar || '';
+      const store = window.MoreAISidebar.projectStore(sample.content);
+      const projects = () => store.items;
+      document.addEventListener('sidebar-projects-changed', event => {
+        store.items = event.detail;
+        const key = Array.from(picked.keys()).find(k => k.startsWith('project:'));
+        if (!key) return;
+        const item = projects().find(p => key === 'project:' + p.id);
+        if (item) picked.set(key, item);
+        else picked.delete(key);
+        render();
+      });
       const project = button('cw-project', '', () => {
         if (popup.matches(':popover-open') && popup.classList.contains('cw-project-menu')) return close();
         close();
@@ -696,36 +689,20 @@
           popup.append(row);
         }
         const create = button('cw-more', '新建项目', () => {
-          const add = document.querySelector('.sidebar [data-project-add]');
-          if (!add) {
-            const input = element('input', 'cw-project-input');
-            input.placeholder = '项目名称，回车创建';
-            input.setAttribute('aria-label', '项目名称');
-            input.maxLength = 50;
-            input.onkeydown = event => {
-              if (event.isComposing || event.key !== 'Enter') return;
-              event.preventDefault();
-              if (!input.value.trim()) return;
-              local.push(input.value.trim());
-              try { sessionStorage.setItem(projectKey, JSON.stringify(local)); } catch {}
-              const item = projects()[0];
-              select('project', item, 'project:' + item.id);
-            };
-            create.replaceWith(input);
-            input.focus();
+          close();
+          const sidebar = document.querySelector('.sidebar[data-sidebar-ready]');
+          if (sidebar) {
+            sidebar.dispatchEvent(new CustomEvent('sidebar-create-project', {
+              detail: item => select('project', item, 'project:' + item.id)
+            }));
             return;
           }
-          close();
-          const sidebar = add.closest('.sidebar');
-          add.click();
-          const input = sidebar.querySelector('.nav-project-name');
-          if (!input) return;
-          const created = () => {
-            const item = projects()[0];
+          window.MoreAISidebar.projectDialog('create', null, (title, description) => {
+            const item = { id: crypto.randomUUID(), title, description };
+            store.items.unshift(item);
+            store.save();
             select('project', item, 'project:' + item.id);
-          };
-          sidebar.addEventListener('sidebar-projects-changed', created, { once: true });
-          input.addEventListener('blur', () => sidebar.removeEventListener('sidebar-projects-changed', created));
+          });
         });
         create.prepend(icon('jia'));
         popup.append(element('hr', 'cw-divider'), create);
@@ -785,10 +762,13 @@
       detail.tools = tools.map(tool => tool.name).filter(name => !disabledTools.has(name));
       detail.connectors = enabled.list();
       detail.files = Array.from(files.values());
+      detail.projectId = Array.from(picked.keys()).find(key => key.startsWith('project:'))?.slice(8);
       detail.resources = Array.from(picked.values());
       detail.message = [...detail.resources.map(r => r.title || r.name), ...files.keys(), detail.value].filter(Boolean).join('\n');
       files.clear();
+      const project = picked.get('project:' + detail.projectId);
       picked.clear();
+      if (project) picked.set('project:' + detail.projectId, project);
       previousMode = null;
       render();
     }, true);
