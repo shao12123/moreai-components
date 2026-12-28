@@ -378,8 +378,6 @@
             return (
               '<mai-feed-item id="' +
               escapeHtml(t.id) +
-              '" title="' +
-              escapeHtml(t.name) +
               '" cover="' +
               escapeHtml(t.cover) +
               '">' +
@@ -397,6 +395,10 @@
             );
           })
           .join("");
+        // 直接设置组件标题，避免原生 title 提示遮挡封面。
+        grid.querySelectorAll("mai-feed-item").forEach(function (card, index) {
+          card.heading = items[index].name;
+        });
       }
     }
 
