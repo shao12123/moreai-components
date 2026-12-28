@@ -617,8 +617,15 @@ html:is(.dark, .theme-dark) .market-scenes::before {
   overflow: auto;
   padding: 0 0 24px;
   border-radius: 16px;
-  background: var(--bg-color-container);
+  background: var(--popover);
   box-shadow: var(--market-skill-dialog-shadow, var(--shadow-3));
+}
+
+html:is(.dark, .theme-dark) .market-dialog-card {
+  --market-surface-soft: var(--muted);
+  --badge-severity-default-bg: var(--muted);
+  --market-library-hover: var(--btn-secondary-hover);
+  --bg-color-secondarycontainer: var(--btn-secondary-bg);
 }
 
 .market-dialog[data-preview-layout="connectors"] .market-dialog-card {
