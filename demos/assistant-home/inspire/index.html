@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="../css/shell.css">
   <link rel="stylesheet" href="ui.css">
-  <link rel="stylesheet" href="inspire.css?v=2026.12.22-73">
+  <link rel="stylesheet" href="inspire.css?v=2026.12.28-1">
   <link rel="stylesheet" href="../css/appearance.css?v=2026.12.25-2">
-  <link rel="stylesheet" href="page.css?v=2026.12.21-37">
+  <link rel="stylesheet" href="page.css?v=2026.12.28-1">
 </head>
 <body data-demo-nav="inspire">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -36,29 +36,39 @@
     <div data-partial="toolbar" data-partial-state="expanded"></div>
     <main class="main main-fill" data-scheme="4">
       <div class="inspire" data-inspire>
-        <div class="inspire-top">
-          <mai-tabs label="PPT演示 收藏">
-            <mai-tab value="ppt" data-inspire-tab="ppt" selected>
-              <mai-icon name="wendang-PPT"></mai-icon>PPT演示
-            </mai-tab>
-            <mai-tab value="favorites" data-inspire-tab="favorites">
-              <mai-icon name="xingxing"></mai-icon>收藏
-            </mai-tab>
-          </mai-tabs>
-          <mai-search data-inspire-search placeholder="搜索模板"></mai-search>
+        <div class="inspire-header" data-inspire-header>
+          <div class="inspire-top">
+            <mai-tabs label="灵感分类" data-inspire-tabs>
+              <mai-tab value="doc" data-inspire-tab="doc" selected>文档写作</mai-tab>
+              <mai-tab value="data" data-inspire-tab="data">数据分析</mai-tab>
+              <mai-tab value="ppt" data-inspire-tab="ppt">PPT 制作</mai-tab>
+              <mai-tab value="design" data-inspire-tab="design">创意设计</mai-tab>
+              <mai-tab value="research" data-inspire-tab="research">深度研究</mai-tab>
+            </mai-tabs>
+            <button type="button" class="inspire-back" data-inspire-back hidden>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12.5 8h-9m0 0 4-4m-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>个人收藏</span>
+            </button>
+            <div class="inspire-tools">
+              <mai-search data-inspire-search placeholder="搜索灵感"></mai-search>
+              <mai-button variant="outline" class="inspire-fav-btn" data-inspire-favorites>
+                <mai-icon name="xingxing"></mai-icon><span>个人收藏</span>
+              </mai-button>
+            </div>
+          </div>
+          <div class="category-scroll">
+            <mai-chips data-inspire-chips data-glass-host role="group" aria-label="灵感类型">
+              <canvas aria-hidden="true"></canvas>
+            </mai-chips>
+          </div>
         </div>
-        <div class="category-scroll">
-          <mai-chips data-inspire-chips data-glass-host role="group" aria-label="模板类型">
-            <canvas aria-hidden="true"></canvas>
-          </mai-chips>
-        </div>
-        <mai-feeds class="inspire-grid" variant="cover" label="模板" data-inspire-grid></mai-feeds>
+        <mai-feeds class="inspire-grid" variant="cover" label="灵感" data-inspire-grid></mai-feeds>
         <div class="inspire-empty" data-inspire-empty hidden>
           <img class="inspire-empty-art" src="assets/favorites-empty.png" alt="" width="128" height="88">
           <p class="inspire-empty-title">暂无收藏</p>
-          <button type="button" class="inspire-empty-hint" data-inspire-browse>去模板库挑选模板，收藏你喜欢的内容</button>
+          <button type="button" class="inspire-empty-hint" data-inspire-browse>去灵感广场挑选灵感，收藏你喜欢的内容</button>
         </div>
-        <p class="inspire-miss" data-inspire-miss hidden>没有找到相关模板</p>
+        <p class="inspire-miss" data-inspire-miss hidden>没有找到相关灵感</p>
 
         <div class="inspire-dialog" data-inspire-dialog hidden>
           <div class="inspire-dialog-card" role="dialog" aria-modal="true" aria-labelledby="inspire-preview-title">
@@ -101,8 +111,8 @@
   <script src="../js/partials.js"></script>
   <script src="mai.iife.js"></script>
   <script src="vendor/category-glass.js?v=2026.12.22-72"></script>
-  <script src="inspire.js?v=2026.12.22-70"></script>
-  <script src="data.js"></script>
+  <script src="inspire.js?v=2026.12.28-1"></script>
+  <script src="data.js?v=2026.12.28-1"></script>
   <script>
     const home = new URL("../index.html", location.href);
     document.addEventListener("moreai-partials-ready", () => {
