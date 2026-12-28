@@ -100,7 +100,7 @@ export class MaiComposer extends MaiElement {
   @property()
   modes = '';
 
-  /** JSON 字符串数组；空则不渲染建议词 */
+  /** JSON 字符串数组；首页内置模式默认显示对应建议词，传 [] 隐藏 */
   @property()
   suggestions = '';
 
@@ -158,8 +158,17 @@ export class MaiComposer extends MaiElement {
     return hit ? this.maiText(hit[1]) : this.speed;
   }
 
+  #preset(): string | undefined {
+    if (this.variant !== 'home' || this.modes.trim()) return;
+    const shown = this.#shownMode();
+    const match = MODE_KEYS.find(([, key]) => this.maiText(key) === shown);
+    return match?.[1].split('.').pop();
+  }
+
   #suggestList(): string[] {
-    return parseJsonList(this.suggestions, []);
+    const preset = this.#preset();
+    const defaults = preset ? this.maiText('composer.examples.' + preset) : '';
+    return parseJsonList(this.suggestions.trim() || defaults, []);
   }
 
   #canSubmit(): boolean {
@@ -168,8 +177,9 @@ export class MaiComposer extends MaiElement {
 
   #placeholder(): string {
     if (this.hasAttribute('placeholder') || this.placeholder.trim()) return this.placeholder;
+    const preset = this.#preset();
     return this.variant === 'home'
-      ? this.maiText('composer.placeholder.home')
+      ? this.maiText('composer.placeholder.' + (preset && preset !== 'assistant' ? preset : 'home'))
       : this.maiText('composer.placeholder.chat');
   }
 

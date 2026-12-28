@@ -1,5 +1,7 @@
 // Page integration only. Files stay in memory and the demos never contact a model.
 (() => {
+  const marketRoot = new URL('../demos/market/', document.currentScript.src);
+  const selector = document.currentScript.dataset.target || 'mai-composer';
   const { experts, skills, connectors } = window.MARKET_DATA;
   const enabled = window.demoConnectors;
   const templates = window.INSPIRE_TEMPLATES;
@@ -22,7 +24,7 @@
   function marketLink(tab, label, glyph) {
     const link = element('a', 'cw-more', label);
     link.prepend(icon(glyph));
-    link.href = '../market/index.html?tab=' + tab;
+    link.href = new URL('index.html?tab=' + tab, marketRoot).href;
     link.target = '_blank';
     link.rel = 'noopener';
     return link;
@@ -56,7 +58,7 @@
     if (item.iconUrl) {
       const avatar = element('img', 'cw-avatar');
       avatar.alt = '';
-      avatar.src = '../market/' + item.iconUrl;
+      avatar.src = new URL(item.iconUrl, marketRoot).href;
       return avatar;
     }
     if (type === 'file') {
@@ -624,7 +626,22 @@
         });
       }, true);
       host.addEventListener('suggest', () => host.updateComplete.then(() => field.focus()));
-      const projects = () => Array.from(document.querySelectorAll('.sidebar [data-project-entry]'), row => ({
+      // The component gallery has no live sidebar. Use the same project fixtures
+      // and session data, without mounting a second navigation tree.
+      const sample = document.createElement('template');
+      if (!document.querySelector('.sidebar [data-project-add]')) {
+        sample.innerHTML = window.MoreAIPartialSources?.toolbar || '';
+      }
+      const defaults = Array.from(sample.content.querySelectorAll('[data-project] .nav-text'), el => el.textContent);
+      const local = [];
+      const projectKey = 'moreai.demo.projects';
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(projectKey));
+        if (Array.isArray(saved)) local.push(...saved.filter(name => typeof name === 'string'));
+      } catch { /* Keep session projects in memory. */ }
+      const projects = () => defaults.length
+        ? [...defaults, ...local].map((title, id) => ({ title, id: String(id) }))
+        : Array.from(document.querySelectorAll('.sidebar [data-project-entry]'), row => ({
         title: row.querySelector('.nav-text').textContent,
         id: new URL(row.nextElementSibling.querySelector('a').href).searchParams.get('project')
       }));
@@ -644,9 +661,26 @@
           popup.append(row);
         }
         const create = button('cw-more', '新建项目', () => {
-          close();
           const add = document.querySelector('.sidebar [data-project-add]');
-          if (!add) return;
+          if (!add) {
+            const input = element('input', 'cw-project-input');
+            input.placeholder = '项目名称，回车创建';
+            input.setAttribute('aria-label', '项目名称');
+            input.maxLength = 50;
+            input.onkeydown = event => {
+              if (event.isComposing || event.key !== 'Enter') return;
+              event.preventDefault();
+              if (!input.value.trim()) return;
+              local.push(input.value.trim());
+              try { sessionStorage.setItem(projectKey, JSON.stringify(local)); } catch {}
+              const item = projects().at(-1);
+              select('project', item, 'project:' + item.id);
+            };
+            create.replaceWith(input);
+            input.focus();
+            return;
+          }
+          close();
           const sidebar = add.closest('.sidebar');
           add.click();
           const input = sidebar.querySelector('.nav-project-name');
@@ -722,5 +756,5 @@
     }, true);
   }
 
-  document.querySelectorAll('mai-composer').forEach(host => host.updateComplete.then(() => attach(host)));
+  document.querySelectorAll(selector).forEach(host => host.updateComplete.then(() => attach(host)));
 })();

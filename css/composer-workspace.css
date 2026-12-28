@@ -6,8 +6,6 @@
 }
 .cw [hidden], .cw-strip:empty, .cw-status:empty { display: none !important; }
 .cw button { cursor: pointer; }
-.cw .home-modes { overflow-x: auto; scrollbar-width: none; padding: 0 8px; gap: 4px; }
-.cw .home-mode { flex: none; white-space: nowrap; padding-inline: 10px; border-radius: 8px; }
 .cw .cw-drag { outline: 2px dashed var(--cw-fg); }
 .cw-strip {
   display: flex;
@@ -34,13 +32,7 @@
 .cw .composer-figma > .cw-strip { padding: 6px 10px 0; gap: 0; flex-wrap: wrap; max-height: 160px; overflow-y: auto; }
 .chat-view .cw .composer-figma { flex-wrap: wrap; }
 .chat-view .cw .composer-figma > .cw-strip { padding: 0 0 6px; }
-.home-stage .cw .home-panel { height: auto; padding: 12px; row-gap: 0; min-height: calc(140px - 60px * var(--compact, 0)); }
-.home-stage .cw .home-field { flex: 1; }
-.home-stage .cw .home-panel .home-field {
-  height: auto;
-  min-height: calc(88px - 60px * var(--compact, 0));
-}
-.home-stage .cw .home-panel textarea, .cw .composer-figma textarea {
+.cw .composer-figma textarea {
   field-sizing: content;
   max-height: 112px;
   overflow-y: auto;
@@ -341,4 +333,14 @@
   .cw .home-tools .cw-bound { max-width: calc(100% - 36px); }
   .cw .home-meta .home-credits { display: none; }
   .cw .composer-plus-menu { width: 126px; padding: 4px; }
+}
+
+.cw-project-input {
+  min-width: 0;
+  min-height: 32px;
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+  border: 1px solid var(--component-border);
+  padding-inline: 8px;
+  border-radius: var(--radius-md);
 }

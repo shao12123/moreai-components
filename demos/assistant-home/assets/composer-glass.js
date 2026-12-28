@@ -1,12 +1,13 @@
 // The scene canvases publish their finished frames before the WebGL buffer is cleared.
 (() => {
   const shell = document.querySelector('.home-composer');
-  const main = document.querySelector('.main');
+  const preview = shell?.closest('[data-composer-preview]');
+  const main = preview || document.querySelector('.main');
   const lens = document.createElement('canvas');
   lens.className = 'composer-lens';
   lens.setAttribute('aria-hidden', 'true');
   const gl = lens.getContext('webgl2', { alpha: true, antialias: false });
-  if (!shell || !gl) return;
+  if (!main || !shell || !gl) return;
   const vertex = `#version 300 es
     out vec2 uv;
     void main(){
@@ -208,7 +209,7 @@
   const backLens=document.createElement('canvas');
   backLens.setAttribute('aria-hidden','true');
   const backCtx=backLens.getContext('2d');
-  back.prepend(backLens);
+  back?.prepend(backLens);
   // file:// images cannot be uploaded directly to WebGL in standard Chrome.
   const wall=main.querySelector('.wall');
   const maps=new Map();
@@ -225,7 +226,7 @@
     maps.set(name,map);
   }
   const covers=document.createElement('canvas'), paint=covers.getContext('2d');
-  const tiles=Array.from(wall.querySelectorAll('.tile img'),img=>({
+  const tiles=Array.from(wall?.querySelectorAll('.tile img') || [],img=>({
     img, map:maps.get(img.getAttribute('src'))
   }));
   function coverTexture(){
@@ -245,13 +246,13 @@
     pending=requestAnimationFrame(()=>{
       pending=0;
       const active=main.querySelector('.home-galaxy:not([hidden])');
-      if(active)render(active);
+      if(active || preview)render(active);
     });
   }
-  wall.addEventListener('wall-pan',()=>{shellView.key=backView.key='';requestLens();});
-  main.querySelector('.home').addEventListener('scroll',requestLens,{passive:true});
+  wall?.addEventListener('wall-pan',()=>{shellView.key=backView.key='';requestLens();});
+  main.querySelector('.home')?.addEventListener('scroll',requestLens,{passive:true});
   function updateCovers(view,box,dark,mix,width,height){
-    const bounds=wall.getBoundingClientRect();
+    const bounds=(wall || main).getBoundingClientRect();
     const key=[box.x,box.y,bounds.y,bounds.width,width,height,dark,devicePixelRatio].join('/');
     if(view.key===key)return false;
     view.key=key;
@@ -283,9 +284,9 @@
   }
   // One scene texture and one drawing buffer for the shell and all visible suggestions.
   function render(source){
-    if(source.hidden||gl.isContextLost())return;
+    if(source?.hidden||gl.isContextLost())return;
     if(pending){cancelAnimationFrame(pending);pending=0;}
-    const b=shell.getBoundingClientRect(), bg=source.getBoundingClientRect();
+    const b=shell.getBoundingClientRect(), bg=(source || main).getBoundingClientRect();
     const pills=Array.from(mount.querySelectorAll('.home-suggest button'),button=>button.getBoundingClientRect())
       .filter(box=>box.width && box.height);
     const bottom=Math.max(b.bottom,...pills.map(box=>box.bottom));
@@ -300,11 +301,13 @@
     }
     ctx.fillStyle=getComputedStyle(main).backgroundColor;
     ctx.fillRect(0,0,crop.width,crop.height);
-    ctx.globalAlpha=Number(getComputedStyle(source).opacity);
-    const sx=source.width/bg.width,sy=source.height/bg.height;
-    ctx.drawImage(source,(b.left-bg.left-pad)*sx,(b.top-bg.top-pad)*sy,
-      crop.width*sx,crop.height*sy,0,0,crop.width,crop.height);
-    ctx.globalAlpha=1;
+    if(source){
+      ctx.globalAlpha=Number(getComputedStyle(source).opacity);
+      const sx=source.width/bg.width,sy=source.height/bg.height;
+      ctx.drawImage(source,(b.left-bg.left-pad)*sx,(b.top-bg.top-pad)*sy,
+        crop.width*sx,crop.height*sy,0,0,crop.width,crop.height);
+      ctx.globalAlpha=1;
+    }
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,crop);
     gl.generateMipmap(gl.TEXTURE_2D);
     const dark=document.documentElement.matches('.dark,.theme-dark');
@@ -316,7 +319,7 @@
     gl.uniform1i(uniform.flow,['1','3','4','5'].includes(main.dataset.scheme));
     // Reuse the same shader and drawing buffer. The return button samples
     // its own patch of the wall and only needs a new frame when that changes.
-    if(!back.hidden){
+    if(back && !back.hidden){
       const box=back.getBoundingClientRect();
       const tw=Math.ceil(box.width)+2*pad, th=Math.ceil(box.height)+2*pad;
       if(box.width && updateCovers(backView,box,dark,mix,tw,th)){
@@ -360,8 +363,16 @@
   }
   lens.addEventListener('webglcontextlost',()=>{
     shell.classList.remove('has-lens');
-    back.classList.remove('has-glass');
+    back?.classList.remove('has-glass');
   });
+  if(preview){
+    // The gallery has a solid backdrop. Repaint only on size, theme or mode changes.
+    new ResizeObserver(requestLens).observe(mount);
+    new MutationObserver(requestLens).observe(document.documentElement,{attributeFilter:['class']});
+    mount.addEventListener('mode-change',requestLens);
+    requestLens();
+    return;
+  }
   window.renderComposerLens=render;
   const layer=main.querySelector('.home-galaxy:not([hidden])');
   if(layer)render(layer);

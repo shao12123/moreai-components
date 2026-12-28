@@ -95,4 +95,29 @@ describe('mai-composer', () => {
     enter({});
     expect(submit).toHaveBeenCalledTimes(1);
   });
+
+  it('首页默认使用工作助手，模式同时更新提示和四个建议', async () => {
+    const el = make({ variant: 'home' });
+    await el.updateComplete;
+    expect(el.querySelector('.home-mode.is-on')?.textContent?.trim()).toBe('工作助手');
+    const buttons = el.querySelectorAll<HTMLButtonElement>('.home-mode');
+    expect(buttons.length).toBe(7);
+    const prompts = new Set<string>();
+    const suggestions = new Set<string>();
+    for (const tab of buttons) {
+      tab.click();
+      await el.updateComplete;
+      prompts.add(el.querySelector('textarea')!.placeholder);
+      const examples = el.querySelectorAll('.home-suggest button');
+      expect(examples.length).toBe(4);
+      suggestions.add(examples[0].textContent!.trim());
+    }
+    expect(prompts.size).toBe(7);
+    expect(suggestions.size).toBe(7);
+    el.suggestions = '[]';
+    el.placeholder = '自定义输入';
+    await el.updateComplete;
+    expect(el.querySelector('.home-suggest')).toBeNull();
+    expect(el.querySelector('textarea')!.placeholder).toBe('自定义输入');
+  });
 });
