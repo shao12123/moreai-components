@@ -18,12 +18,43 @@
   flex-shrink: 0;
   margin: 0 -20px;
   padding: 20px 20px 12px;
-  background: var(--inspire-sticky-bg, var(--bg-color-page));
-  transition: box-shadow 0.16s ease;
+  --edge-depth: 0px;
+  --edge-color: var(--inspire-sticky-bg, var(--bg-color-page));
 }
 
-.inspire-header.is-stuck {
-  box-shadow: 0 1px 0 var(--component-border);
+/* Both blur layers sit behind the controls, with a soft falloff over the cards. */
+.inspire-header::before,
+.inspire-header::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--edge-depth));
+  pointer-events: none;
+  z-index: -1;
+  -webkit-backdrop-filter: blur(var(--edge-blur));
+  backdrop-filter: blur(var(--edge-blur));
+  -webkit-mask-image: var(--edge-mask);
+  mask-image: var(--edge-mask);
+}
+
+.inspire-header::before {
+  --edge-blur: 4px;
+  --edge-mask: linear-gradient(to top, transparent, black 34px);
+}
+
+.inspire-header::after {
+  --edge-blur: 16px;
+  --edge-mask: linear-gradient(to top,
+    transparent 6px, rgb(0 0 0 / 18%) 20px,
+    rgb(0 0 0 / 68%) 40px, rgb(0 0 0 / 94%) 68px, black 96px);
+  background: var(--edge-color);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .inspire-header::before { content: none; }
+  .inspire-header::after {
+    --edge-blur: 0px;
+    --edge-mask: linear-gradient(to top, transparent, black var(--edge-depth));
+  }
 }
 
 .inspire-top {

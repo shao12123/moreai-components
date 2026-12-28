@@ -245,9 +245,14 @@
       }
     }
 
-    function syncStuck() {
+    var edgeDepth = 0;
+    function syncScrollEdge() {
       if (!header) return;
-      header.classList.toggle("is-stuck", root.scrollTop > 0);
+      // Extend the fade only as cards scroll under the header.
+      var depth = Math.min(44, Math.max(0, root.scrollTop));
+      if (depth === edgeDepth) return;
+      edgeDepth = depth;
+      header.style.setProperty("--edge-depth", depth + "px");
     }
 
     var updateCategories = global.createCategorySwitch(chips);
@@ -407,10 +412,10 @@
       syncSearchUi();
       renderChips();
       renderGrid();
-      syncStuck();
+      syncScrollEdge();
     }
 
-    root.addEventListener("scroll", syncStuck, { passive: true });
+    root.addEventListener("scroll", syncScrollEdge, { passive: true });
 
     root.addEventListener("click", function (e) {
       var tab = e.target.closest("[data-inspire-tab]");
