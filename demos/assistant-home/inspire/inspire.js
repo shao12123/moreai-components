@@ -177,7 +177,7 @@
         var cover = event.target;
         if (!cover.matches("[data-flip]")) return;
         var item = byId(cover.dataset.flip);
-        if (!item || tabOf(item) !== "ppt" || !item.previews) return;
+        if (!item || !item.previews) return;
         var slides = item.previews.slice();
         // 示例数据末尾重复封面，循环时直接回到首帧。
         if (slides.length > 1 && slides[slides.length - 1] === slides[0]) slides.pop();

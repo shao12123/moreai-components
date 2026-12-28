@@ -51,7 +51,6 @@
         <span class="face">
           <img src="${item.cover}" alt="" loading="lazy" decoding="async" />
           <span class="caption">
-            <span class="eyebrow">${item.eyebrow}</span>
             <span class="title"></span>
           </span>
         </span>

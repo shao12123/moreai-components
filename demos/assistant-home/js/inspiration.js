@@ -32,7 +32,7 @@
     const shellHeight = shell.offsetHeight;
     const inputBottom = panel.getBoundingClientRect().bottom - dock.getBoundingClientRect().top;
     const bottom = Math.max(0, h - shellHeight - 18);
-    const {start, heading, previewScale, wallStart} = homeLayout(width, h, dock.offsetHeight);
+    const {start, heading, previewScale, wallStart} = homeLayout(width, h, dock.offsetHeight + parseFloat(getComputedStyle(dock).marginTop));
     stage.classList.toggle('over-templates', p > 0);
     home.parentElement.style.setProperty('--scene-opacity', Math.max(0, 1 - p * 1.35));
     stage.style.setProperty('--shell-height', shellHeight + 'px');
