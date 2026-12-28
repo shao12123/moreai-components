@@ -212,6 +212,7 @@
   min-width: 0;
   --bg-color-container: var(--chat-menu-search);
 }
+.cw[variant="home"] mai-search { --bg-color-container: transparent; }
 .cw .cw-connectors {
   display: inline-flex;
   flex: none;
