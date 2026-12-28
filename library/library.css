@@ -141,6 +141,13 @@ body:has(.lib-app) {
   color: var(--text-color-secondary);
 }
 
+body[data-lib-page="sidebar"] .toolbar-preview .app {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.lib-stage[data-toolbar-sample] { background: var(--toolbar-canvas); }
+
 .lib-stage {
   display: flex;
   flex-wrap: wrap;
@@ -233,6 +240,12 @@ body:has(.lib-app) {
   height: 16px;
   border-radius: var(--radius-sm);
   box-shadow: inset 0 0 0 1px var(--component-border);
+}
+
+.lib-swatch:is(.scope-light, .scope-dark) {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
 }
 
 .lib-same {

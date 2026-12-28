@@ -393,9 +393,6 @@ body {
   --chat-composer-plus-foreground: #333333;
   --chat-surface: var(--mono-panel);
   --chat-composer-border: var(--mono-line);
-  --sidebar-foreground: #090b0e;
-  --sidebar-nav-fg: #5e6063;
-  --sidebar-muted-label: #858e9c;
 }
 
 html:is(.dark, .theme-dark) body {
@@ -407,9 +404,6 @@ html:is(.dark, .theme-dark) body {
   --composer-home-suggest-fg: var(--text-color-secondary);
   --composer-home-suggest-hover: var(--text-color-primary);
   --chat-composer-plus-foreground: var(--mono-ink);
-  --sidebar-foreground: var(--mono-ink);
-  --sidebar-nav-fg: #b8bcc4;
-  --sidebar-muted-label: #858e9c;
 }
 
 html:not(.dark, .theme-dark) .app { color: var(--text-color-primary); }

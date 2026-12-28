@@ -99,3 +99,18 @@ html.theme-dark,
 
   --avatar-fallback: var(--color-brand-dark-8);
 }
+
+/* 仅工具栏和它的规格色块保留当前中性色板。 */
+:root, .scope-light {
+  --toolbar-ink: var(--palette-gray-12);
+  --toolbar-canvas: var(--palette-gray-1);
+  --toolbar-divider: var(--palette-gray-3);
+  --color-upgrade-rim: var(--palette-gray-8);
+}
+html.dark, html.theme-dark, .dark, .scope-dark {
+  --toolbar-ink: var(--palette-gray-3);
+  --toolbar-canvas: var(--sidebar);
+  --toolbar-panel: var(--palette-gray-12);
+  --toolbar-divider: var(--palette-gray-10);
+  --toolbar-flyout-bg: var(--palette-gray-14);
+}

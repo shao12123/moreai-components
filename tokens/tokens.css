@@ -146,22 +146,32 @@
      ======================================== */
   --color-white-1: #ffffff;
   --inspire-favorite: #FFC107;
+  --color-selection-neutral: #dde1e9;
 
-  --color-gray-1: #f4f6f8;
-  --color-gray-2: #eceef1;
-  --color-gray-3: #e3e6ea;
+  /* 旧版画廊会重映射灰阶。保留共用的原始色板，避免组件重复定义色值。 */
+  --palette-gray-1: #f4f6f8;
+  --palette-gray-2: #eceef1;
+  --palette-gray-3: #e3e6ea;
+  --palette-gray-8: #6b7078;
+  --palette-gray-10: #3e434a;
+  --palette-gray-12: #1b1e23;
+  --palette-gray-14: #0b0d11;
+
+  --color-gray-1: var(--palette-gray-1);
+  --color-gray-2: var(--palette-gray-2);
+  --color-gray-3: var(--palette-gray-3);
   --color-gray-4: #d5d8dd;
   --color-gray-4-border: #d5d8dd;
   --color-gray-5: #c0c4ca;
   --color-gray-6: #a3a7ae;
   --color-gray-7: #868b93;
-  --color-gray-8: #6b7078;
+  --color-gray-8: var(--palette-gray-8);
   --color-gray-9: #545960;
-  --color-gray-10: #3e434a;
+  --color-gray-10: var(--palette-gray-10);
   --color-gray-11: #2a2e34;
-  --color-gray-12: #1b1e23;
+  --color-gray-12: var(--palette-gray-12);
   --color-gray-13: #12151a;
-  --color-gray-14: #0b0d11;
+  --color-gray-14: var(--palette-gray-14);
   --color-link: var(--color-blue-1);
   --color-link-dark: var(--color-blue-dark-1);
 
@@ -464,6 +474,7 @@
   --ring: var(--color-gray-6);
   --sidebar: var(--color-gray-1);
   --sidebar-canvas: #ffffff;
+  --composer-home-selection-bg: var(--color-selection-neutral);
   --sidebar-foreground: #090b0e;
   --sidebar-accent: var(--color-gray-3);
   --sidebar-accent-active: #e5edff;
@@ -723,7 +734,7 @@ html.theme-dark,
   --composer-home-shell-shadow: 0 10px 10px rgb(40 80 160 / 4%), 0 2px 8px rgb(16 24 40 / 4%);
   --composer-home-mode-fg: rgb(0 0 0 / 60%);
   --composer-home-mode-fg-hover: rgb(0 0 0 / 90%);
-  --composer-home-selection-bg: #dde1e9;
+  --composer-home-selection-bg: var(--color-selection-neutral);
   --composer-home-mode-on-bg: var(--bg-color-secondarycontainer-hover);
   --composer-home-mode-on-shadow: none;
   --composer-home-panel-bg: #fff;
@@ -936,7 +947,7 @@ html.theme-dark,
   --pricing-standard-gradient:
     linear-gradient(123deg, rgb(93 220 255 / 16%) 2%, rgb(93 220 255 / 0%) 41%),
     linear-gradient(90deg, var(--pricing-card-surface) 0%, var(--pricing-card-surface) 100%);
-  --pricing-modal-shadow: 0 32px 80px rgb(15 23 42 / 28%);
+  --pricing-modal-shadow: 0 32px 80px rgb(from var(--color-shadow-slate) r g b / 28%);
 }
 
 html.dark,
@@ -1491,7 +1502,10 @@ html.theme-dark,
   --sidebar-width-collapsed: 64px;
   --sidebar-pad-x: 8px;
   /* 临时语义：侧栏 Pro 卡 / 个人中心升级 CTA（对照现网渐变，登记后可用） */
-  --sidebar-upgrade-glow: linear-gradient(90deg, rgb(94 137 242 / 80%) 0%, rgb(255 102 244 / 80%) 50%, rgb(254 123 2 / 80%) 100%);
+  --color-upgrade-glow: #ff66f4;
+  --color-upgrade-rim: var(--color-gray-8);
+  --color-shadow-slate: var(--color-blue-dark-9);
+  --sidebar-upgrade-glow: linear-gradient(90deg in srgb, rgb(94 137 242 / 80%) 0%, rgb(from var(--color-upgrade-glow) r g b / 80%) 50%, rgb(254 123 2 / 80%) 100%);
   --sidebar-upgrade-card: linear-gradient(106.73deg, var(--color-white-1) 0%, #fef4ff 100%);
   --sidebar-upgrade-ink: #030303;
   --sidebar-plan-cta: linear-gradient(90deg, #ff3c35 0%, #fd4c71 55%, #fb6ab2 100%);
@@ -1582,7 +1596,7 @@ html.theme-dark,
   --rt-plan-1: var(--brand-color);
   --rt-plan-2: var(--color-purple-1);
   --rt-plan-3: var(--color-cyan-1);
-  --avatar-fallback: #dde1e9;
+  --avatar-fallback: var(--color-selection-neutral);
   --avatar-fallback-ink: var(--brand-color);
 }
 
@@ -1645,4 +1659,37 @@ html.theme-dark,
   --feed-cover-surface: rgb(255 255 255 / 5%);
   --feed-cover-shadow: none;
   --feed-cover-title: #ffffff;
+}
+
+/* 工具栏沿用助手首页的中性色，独立于旧版画廊的品牌蓝和灰阶覆盖。 */
+:root, .scope-light {
+  --toolbar-ink: var(--color-gray-12);
+  --toolbar-paper: color-mix(in srgb, var(--color-white-1) 48%, var(--color-blue-12));
+  --toolbar-canvas: var(--color-gray-1);
+  --toolbar-active: var(--composer-home-selection-bg);
+  --toolbar-foreground: var(--sidebar-foreground);
+  --toolbar-nav: var(--sidebar-nav-fg);
+  --toolbar-muted: var(--sidebar-muted-label);
+  --toolbar-panel: var(--color-white-1);
+  --toolbar-divider: var(--color-gray-3);
+  --toolbar-upgrade-shadow: 0 -0.5px 0 rgb(from var(--color-white-1) r g b / 20%),
+    0 0.5px 0 rgb(from var(--color-upgrade-glow) r g b / 32%),
+    0 0 0 0.5px rgb(from var(--color-upgrade-rim) r g b / 40%);
+  --toolbar-flyout-bg: var(--color-white-1);
+  --toolbar-flyout-shadow: 0 8px 24px rgb(from var(--color-shadow-slate) r g b / 12%);
+}
+html.dark, html.theme-dark, .dark, .scope-dark {
+  --toolbar-ink: var(--color-gray-3);
+  --toolbar-flyout-bg: var(--color-gray-14);
+  --toolbar-paper: color-mix(in srgb, var(--toolbar-flyout-bg) 82%, var(--color-black));
+  --toolbar-canvas: var(--sidebar);
+  --toolbar-active: var(--sidebar-accent-active);
+  --toolbar-foreground: var(--toolbar-ink);
+  --toolbar-nav: var(--sidebar-nav-fg);
+  --toolbar-panel: var(--color-gray-12);
+  --toolbar-divider: var(--color-gray-10);
+  --toolbar-raised: color-mix(in srgb, var(--toolbar-ink) 5%, var(--toolbar-panel));
+  --toolbar-upgrade-tint: color-mix(in oklch shorter hue, var(--color-red-1) 55%, var(--color-purple-1));
+  --toolbar-upgrade-end: color-mix(in srgb, var(--toolbar-raised) 89%, var(--toolbar-upgrade-tint));
+  --toolbar-upgrade-shadow: inset 0 0 0 1px rgb(from var(--color-white-1) r g b / 8%), 0 2px 6px rgb(from var(--color-black) r g b / 20%);
 }

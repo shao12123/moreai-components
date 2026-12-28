@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>工具栏 · 组件 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css">
-  <link rel="stylesheet" href="../tokens/tokens-legacy.css">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261228-palette1">
+  <link rel="stylesheet" href="../tokens/tokens-legacy.css?v=20261228-palette1">
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/shell.css?v=20261228-toolbar1">
   <link rel="stylesheet" href="../packages/components/dist/ui.css">
   <link rel="stylesheet" href="../css/preview.css">
-  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="library.css?v=20261228-spec2">
 </head>
 <body data-lib-page="sidebar">
   <header class="kit-bar">
@@ -43,7 +43,7 @@
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">导航项状态</h3>
               <p>默认 / 选中 / 禁用。图标用 <code>.nav-glyph</code>，不要用圆点冒充成品。</p>
-              <div class="lib-stage">
+              <div class="lib-stage" data-toolbar-sample>
                 <div style="width:220px;display:flex;flex-direction:column;gap:4px">
                   <button type="button" class="nav-item"><svg class="nav-glyph nav-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-width="1.75"/></svg><span class="nav-text" data-i18n="" data-i18n-en="Default">默认</span></button>
                   <button type="button" class="nav-item is-active"><svg class="nav-glyph nav-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-width="1.75"/></svg><span class="nav-text" data-i18n="" data-i18n-en="Selected">选中</span></button>
@@ -55,7 +55,7 @@
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">可展开分组</h3>
               <p><code>.nav-group</code> + <code>data-nav-group-toggle</code>；子项 <code>.nav-sub</code> 缩进 34。</p>
-              <div class="lib-stage">
+              <div class="lib-stage" data-toolbar-sample>
                 <div class="nav-group" data-nav-group style="width:220px">
                   <button type="button" class="nav-item" data-nav-group-toggle><svg class="nav-glyph nav-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H5.17L4 17.17V4z" stroke-width="1.75"/></svg><span class="nav-text" data-i18n="" data-i18n-en="Notifications">消息通知</span><svg class="nav-glyph nav-chevron is-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></button>
                   <div class="nav-group-body">
@@ -69,7 +69,7 @@
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">整栏</h3>
               <p><code>&lt;mai-toolbar state="expanded"&gt;</code> 挂载与整页同一份 partial 树。默认展开；可点收起钮或改 <code>state</code> 验收起态。</p>
-              <div class="lib-stage" style="height:520px;border:1px solid var(--component-border);border-radius:12px;overflow:hidden">
+              <div class="lib-stage toolbar-preview" style="height:520px;border:1px solid var(--component-border);border-radius:12px;overflow:hidden">
                 <mai-app-shell>
                   <mai-toolbar state="expanded" aria-label="工具栏标本" data-i18n="" data-i18n-aria-label-en="Toolbar specimen"></mai-toolbar>
                   <main class="main" style="min-height:0;background:var(--bg-color-page)" aria-hidden="true"></main>
@@ -119,8 +119,16 @@
                 <tr data-token="--sidebar-width" data-kind="text"><td><code>--sidebar-width</code></td><td>展开</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--sidebar-width-collapsed" data-kind="text"><td><code>--sidebar-width-collapsed</code></td><td>收起</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--nav-item-height" data-kind="text"><td><code>--nav-item-height</code></td><td>行高 / 收起方钮</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--sidebar-accent-active" data-kind="color"><td><code>--sidebar-accent-active</code></td><td>选中 / 浮层悬停</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>选中文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--toolbar-canvas" data-kind="color"><td><code>--toolbar-canvas</code></td><td>侧栏背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--toolbar-foreground" data-kind="color"><td><code>--toolbar-foreground</code></td><td>组织和账户文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--toolbar-nav" data-kind="color"><td><code>--toolbar-nav</code></td><td>导航文字与图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--toolbar-muted" data-kind="color"><td><code>--toolbar-muted</code></td><td>分组与箭头</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--toolbar-active" data-kind="color"><td><code>--toolbar-active</code></td><td>悬停与选中背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--toolbar-ink" data-kind="color"><td><code>--toolbar-ink</code></td><td>选中文字与空间标识底色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--toolbar-paper" data-kind="color"><td><code>--toolbar-paper</code></td><td>空间标识文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--toolbar-flyout-bg" data-kind="color"><td><code>--toolbar-flyout-bg</code></td><td>收起态浮层背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--toolbar-panel" data-kind="color"><td><code>--toolbar-panel</code></td><td>个人中心浮层</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--toolbar-divider" data-kind="color"><td><code>--toolbar-divider</code></td><td>菜单分隔线</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
               </tbody>
             </table>
           </div>
@@ -132,6 +140,6 @@
   <script src="side-nav.js"></script>
   <script src="../js/partial-sources.js"></script>
   <script src="../packages/components/dist/mai.iife.js"></script>
-  <script src="spec.js"></script>
+  <script src="spec.js?v=20261228-spec2"></script>
 </body>
 </html>

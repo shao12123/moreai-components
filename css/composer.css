@@ -13,9 +13,9 @@ mai-composer[hidden] {
 mai-composer[variant="home"] {
   font-family: "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Source Han Sans SC", sans-serif;
   --mono-ink: var(--color-brand-1);
-  --mono-panel: color-mix(in srgb, var(--color-white-1) 75%, var(--color-brand-12));
+  --mono-panel: var(--toolbar-panel);
+  --mono-line: var(--toolbar-divider);
   --mono-paper: color-mix(in srgb, var(--color-white-1) 48%, var(--color-blue-12));
-  --mono-line: color-mix(in srgb, var(--mono-ink) 12%, color-mix(in srgb, var(--color-brand-11) 24%, var(--mono-panel)));
   --mono-raised: color-mix(in srgb, var(--mono-ink) 5%, var(--mono-panel));
   --composer-send-fill: var(--mono-ink);
   --composer-send-fg: var(--mono-paper);
@@ -25,9 +25,7 @@ mai-composer[variant="home"] {
 }
 :is(.dark, .theme-dark) mai-composer[variant="home"] {
   --mono-ink: var(--color-brand-dark-1);
-  --mono-panel: color-mix(in srgb, var(--color-black) 87%, var(--color-white-1));
   --mono-paper: color-mix(in srgb, var(--color-gray-14) 82%, var(--color-black));
-  --mono-line: color-mix(in srgb, var(--mono-ink) 13%, var(--mono-panel));
   --composer-home-panel-bg: var(--color-gray-14);
   --chat-composer-plus-foreground: var(--mono-ink);
 }

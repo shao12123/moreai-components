@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>颜色与字阶 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261228-palette1">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/preview.css">
 </head>
@@ -270,16 +270,6 @@
             ]
           },
           {
-            title: "侧栏",
-            tokens: [
-              ["侧栏选中", "--sidebar-accent-active"]
-            ],
-            darkTokens: [
-              ["侧栏主色", "--sidebar-primary"],
-              ["侧栏选中", "--sidebar-accent-active"]
-            ]
-          },
-          {
             title: "徽章与图表",
             tokens: [
               ["待办徽章底", "--badge-status-todo-bg"],
@@ -540,23 +530,26 @@
             ]
           },
           {
-            title: "侧栏",
+            title: "工具栏",
             tokens: [
-              ["侧栏底", "--sidebar-canvas"],
-              ["侧栏", "--sidebar"],
-              ["侧栏主色", "--sidebar-primary"],
-              ["侧栏文字", "--sidebar-foreground"],
-              ["导航未选", "--sidebar-nav-fg"],
-              ["导航悬停", "--sidebar-accent"],
-              ["侧栏描边", "--sidebar-border"]
-            ],
-            darkTokens: [
-              ["侧栏底", "--sidebar-canvas"],
-              ["侧栏", "--sidebar"],
-              ["侧栏文字", "--sidebar-foreground"],
-              ["导航未选", "--sidebar-nav-fg"],
-              ["导航悬停", "--sidebar-accent"],
-              ["侧栏描边", "--sidebar-border"]
+              ["侧栏背景", "--toolbar-canvas"],
+              ["组织和账户文字", "--toolbar-foreground"],
+              ["导航文字与图标", "--toolbar-nav"],
+              ["分组与箭头", "--toolbar-muted"],
+              ["悬停与选中背景", "--toolbar-active"],
+              ["选中文字与空间标识底色", "--toolbar-ink"],
+              ["空间标识文字", "--toolbar-paper"],
+              ["收起态浮层背景", "--toolbar-flyout-bg"],
+              ["个人中心浮层", "--toolbar-panel"],
+              ["菜单分隔线", "--toolbar-divider"]
+            ]
+          },
+          {
+            title: "升级卡与浮层投影基色",
+            tokens: [
+              ["升级卡光晕", "--color-upgrade-glow"],
+              ["升级卡边缘", "--color-upgrade-rim"],
+              ["浮层投影", "--color-shadow-slate"]
             ]
           },
           {
