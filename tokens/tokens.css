@@ -722,6 +722,7 @@ html.theme-dark,
   --composer-home-shell-shadow: 0 10px 10px rgb(40 80 160 / 4%), 0 2px 8px rgb(16 24 40 / 4%);
   --composer-home-mode-fg: rgb(0 0 0 / 60%);
   --composer-home-mode-fg-hover: rgb(0 0 0 / 90%);
+  --composer-home-selection-bg: #dde1e9;
   --composer-home-mode-on-bg: var(--bg-color-secondarycontainer-hover);
   --composer-home-mode-on-shadow: none;
   --composer-home-panel-bg: #fff;
@@ -785,6 +786,7 @@ html.theme-dark,
   --composer-home-shell-shadow: none;
   --composer-home-mode-fg: rgb(255 255 255 / 60%);
   --composer-home-mode-fg-hover: #fff;
+  --composer-home-selection-bg: var(--sidebar-accent-active);
   --composer-home-mode-on-bg: #2a2a2a;
   --composer-home-mode-on-shadow: 0 1px 1.5px rgb(0 0 0 / 55%);
   --composer-home-panel-bg: var(--background);

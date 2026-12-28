@@ -614,6 +614,38 @@
     }, true);
 
     if (home) {
+      const headlines = {
+        "工作助手": "**MoreAI，**多一个你",
+        "文档写作": "从一个**想法**，开始**撰写**",
+        "数据分析": "从**数据**中，发现**趋势与线索**",
+        "PPT 制作": "**一句话**，生成**完整**演示",
+        "创意设计": "将**灵感**变成**出彩的设计**",
+        "深度研究": "围绕一个**问题**，梳理**信息与依据**",
+        "定时任务": "**约定**时间，**自动**执行",
+      };
+      const heading = host.closest('.home-stage')?.querySelector('.home-title');
+      function syncHeading() {
+        const tab = host.querySelector('.home-mode.is-on');
+        if (!tab) return;
+        const bar = tab.parentElement;
+        const bounds = bar.getBoundingClientRect();
+        const item = tab.getBoundingClientRect();
+        if (item.left < bounds.left || item.right > bounds.right) {
+          bar.scrollLeft += item.left - bounds.left - (bounds.width - item.width) / 2;
+        }
+        if (!heading || new URLSearchParams(location.search).has('project')) return;
+        const active = tab.textContent.trim();
+        if (heading.dataset.mode === active) return;
+        heading.dataset.mode = active;
+        const headline = headlines[active] || active;
+        heading.replaceChildren(...headline.split('**').map((text, index) =>
+          index % 2 ? element('strong', '', text) : text));
+      }
+      const refreshHeading = () => host.updateComplete.then(syncHeading);
+      host.addEventListener('mode-change', refreshHeading);
+      document.addEventListener('mai-locale', refreshHeading);
+      new ResizeObserver(syncHeading).observe(host.querySelector('.home-modes'));
+      syncHeading();
       const suggestions = host.querySelector('.home-suggest');
       suggestions?.addEventListener('click', event => {
         const target = event.target.closest('button');
@@ -640,7 +672,10 @@
         if (Array.isArray(saved)) local.push(...saved.filter(name => typeof name === 'string'));
       } catch { /* Keep session projects in memory. */ }
       const projects = () => defaults.length
-        ? [...defaults, ...local].map((title, id) => ({ title, id: String(id) }))
+        ? [
+            ...local.map((title, index) => ({ title, id: String(defaults.length + index) })).reverse(),
+            ...defaults.map((title, id) => ({ title, id: String(id) }))
+          ]
         : Array.from(document.querySelectorAll('.sidebar [data-project-entry]'), row => ({
         title: row.querySelector('.nav-text').textContent,
         id: new URL(row.nextElementSibling.querySelector('a').href).searchParams.get('project')
@@ -673,7 +708,7 @@
               if (!input.value.trim()) return;
               local.push(input.value.trim());
               try { sessionStorage.setItem(projectKey, JSON.stringify(local)); } catch {}
-              const item = projects().at(-1);
+              const item = projects()[0];
               select('project', item, 'project:' + item.id);
             };
             create.replaceWith(input);
@@ -720,7 +755,10 @@
       }
       if (params.has('project')) window.addEventListener('load', () => {
         const item = projects().find(p => p.id === params.get('project'));
-        if (item) select('project', item, 'project:' + item.id);
+        if (item) {
+          if (heading) heading.textContent = item.title;
+          select('project', item, 'project:' + item.id);
+        }
       });
     }
 

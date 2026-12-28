@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>对话输入 · 组件 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261228-parity1">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
   <link rel="stylesheet" href="../css/preview.css">
   <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261228-home2">
   <link rel="stylesheet" href="library.css?v=20261228-home1">
-  <link rel="stylesheet" href="../css/composer-workspace.css?v=20261228-home1">
+  <link rel="stylesheet" href="../css/composer-workspace.css?v=20261228-parity1">
 </head>
 <body data-lib-page="composer">
   <header class="kit-bar">
@@ -53,11 +53,12 @@
               <h3 class="text-titleMedium">首页 home</h3>
               <p data-i18n="" data-i18n-en="Switch modes, select a project or attach files. Type / to find skills.">切换模式可更新提示和建议词。可添加附件、选择项目和连接器，输入 / 搜索技能。</p>
               <div class="lib-stage home-stage" data-composer-preview style="flex-direction:column;align-items:stretch;max-width:774px;min-width:0">
+                <div class="home-title" aria-live="polite"></div>
                 <div class="home-composer-mount">
                   <mai-composer id="home-demo" variant="home"></mai-composer>
                 </div>
-                <p class="muted" id="home-log" style="margin:8px 0 0;font-size:12px" data-i18n="" data-i18n-en="Event: —" data-i18n-prefix-en="Event: ">事件：—</p>
               </div>
+              <p class="muted" id="home-log" style="overflow-wrap:anywhere;font-size:12px" data-i18n="" data-i18n-en="Event: —" data-i18n-prefix-en="Event: ">事件：—</p>
             </article>
 
             <article class="lib-feature lib-feature--wide">
@@ -81,7 +82,12 @@
 
 &lt;mai-composer variant="chat" placeholder="有什么想问的"&gt;&lt;/mai-composer&gt;
 
-&lt;mai-composer id="home-demo" variant="home"&gt;&lt;/mai-composer&gt;</code></pre>
+&lt;div class="home-stage"&gt;
+  &lt;div class="home-title" aria-live="polite"&gt;&lt;/div&gt;
+  &lt;div class="home-composer-mount"&gt;
+    &lt;mai-composer id="home-demo" variant="home"&gt;&lt;/mai-composer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
           <p>在本仓库中接入与整页相同的演示工具栏时，在组件后加载以下资源。</p>
           <pre class="lib-code"><code>&lt;link rel="stylesheet" href="css/composer-workspace.css"&gt;
 &lt;script src="js/partial-sources.js"&gt;&lt;/script&gt;
@@ -108,6 +114,7 @@
                 <tr data-token="--chat-composer-radius" data-kind="text"><td><code>--chat-composer-radius</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--chat-surface" data-kind="color"><td><code>--chat-surface</code></td><td>chat 面板底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--chat-figma-send" data-kind="color"><td><code>--chat-figma-send</code></td><td>内页发送</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--composer-home-selection-bg" data-kind="color"><td><code>--composer-home-selection-bg</code></td><td>选中项目和模板分类</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--composer-send-from" data-kind="color"><td><code>--composer-send-from</code></td><td>首页发送渐变起</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--composer-home-shell-bg" data-kind="color"><td><code>--composer-home-shell-bg</code></td><td>首页外壳底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--composer-home-mode-on-bg" data-kind="color"><td><code>--composer-home-mode-on-bg</code></td><td>首页模式选中底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
@@ -152,7 +159,7 @@
   <script src="../js/partial-sources.js"></script>
   <script src="../demos/assistant-home/inspire/data.js"></script>
   <script src="../demos/market/data.js?v=20261228-input5"></script>
-  <script src="../js/composer-workspace.js?v=20261228-home1" data-target="#home-demo"></script>
+  <script src="../js/composer-workspace.js?v=20261228-parity1" data-target="#home-demo"></script>
   <script src="../js/kit.js"></script>
   <script src="../demos/assistant-home/assets/ascii-light.js"></script>
   <script src="../demos/assistant-home/assets/edge-light.js"></script>

@@ -6,7 +6,7 @@
   <script src="assets/appearance.js?v=2026.12.28-15"></script>
   <title>助手首页与灵感发现 · MoreAI</title>
   <link rel="stylesheet" href="shared/moreai-tokens.css">
-  <link rel="stylesheet" href="tokens/tokens.css">
+  <link rel="stylesheet" href="../../tokens/tokens.css?v=20261228-parity1">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="../../css/shell.css?v=20261228-nav2">
   <link rel="stylesheet" href="css/conversation.css">
@@ -14,9 +14,9 @@
   <link rel="stylesheet" href="../../css/composer.css?v=20261228-home2">
   <link rel="stylesheet" href="css/inspiration-wall.css?v=2026.12.28-2">
   <link rel="stylesheet" href="css/appearance.css?v=2026.12.28-14">
-  <link rel="stylesheet" href="page.css?v=20261228-home2">
+  <link rel="stylesheet" href="page.css?v=20261228-parity1">
   <link rel="stylesheet" href="css/chat-view.css?v=20261228-input3">
-  <link rel="stylesheet" href="../../css/composer-workspace.css?v=20261228-home1">
+  <link rel="stylesheet" href="../../css/composer-workspace.css?v=20261228-parity1">
 </head>
 <body data-demo-nav="assistant-home">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -92,38 +92,10 @@
 
   <script>
     (function () {
-      const headlines = {
-        "工作助手": "**MoreAI，**多一个你",
-        "文档写作": "从一个**想法**，开始**撰写**",
-        "数据分析": "从**数据**中，发现**趋势与线索**",
-        "PPT 制作": "**一句话**，生成**完整**演示",
-        "创意设计": "将**灵感**变成**出彩的设计**",
-        "深度研究": "围绕一个**问题**，梳理**信息与依据**",
-        "定时任务": "**约定**时间，**自动**执行",
-      };
       const composer = document.getElementById("home-composer");
-      const heading = document.querySelector(".home-title");
-      const projectPage = new URLSearchParams(location.search).has("project");
-      function syncModeUi(label) {
-        const headline = headlines[label] || headlines["工作助手"];
-        if (!projectPage) {
-          heading.replaceChildren(...headline.split("**").map((text, index) => {
-            if (index % 2 === 0) return text;
-            const accent = document.createElement("strong");
-            accent.textContent = text;
-            return accent;
-          }));
-        }
-      }
-
-      composer.addEventListener("mode-change", (event) => {
-        syncModeUi(event.detail.mode);
-      });
       composer.addEventListener("upgrade", () => {
         location.hash = "pro";
       });
-
-      syncModeUi(composer.mode || "工作助手");
     })();
   </script>
   <script src="js/inspiration-data.js"></script>
@@ -132,6 +104,6 @@
   <script src="assets/cover-luma.js?v=2026.12.28-8"></script>
   <script src="assets/composer-glass.js?v=20261228-home1"></script>
   <script src="../market/data.js?v=20261228-input5"></script>
-  <script src="../../js/composer-workspace.js?v=20261228-home1"></script>
+  <script src="../../js/composer-workspace.js?v=20261228-parity1"></script>
 </body>
 </html>
