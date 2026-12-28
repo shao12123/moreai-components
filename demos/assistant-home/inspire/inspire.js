@@ -204,34 +204,50 @@
     }
 
     var topRow = header && header.querySelector(".inspire-top");
+    var collapseDistance = 0;
+    var anchorY = 0;
+    var edgeDepth = 0;
+
+    function revealHeader() {
+      header.classList.remove("is-condensed");
+      anchorY = Math.max(0, root.scrollTop);
+    }
+
     if (topRow) {
-      // The search and favorites controls wrap to a second line on narrow screens.
+      // On narrow screens the tools wrap. Measure the full distance to the end of the row.
       var headerSize = new ResizeObserver(function () {
+        collapseDistance = topRow.offsetTop + topRow.offsetHeight;
         header.style.setProperty("--inspire-top-height", topRow.offsetHeight + "px");
         root.style.setProperty("--inspire-header-height", header.offsetHeight + "px");
+        syncScrollEdge();
       });
       headerSize.observe(topRow);
       headerSize.observe(header);
+      topRow.addEventListener("focusin", revealHeader);
     }
 
-    var edgeDepth = 0;
-    var previousY = 0;
-    var revealY = 0;
     function syncScrollEdge() {
-      if (!header) return;
-      // Ignore elastic overscroll. Reveal on reversal, with a small buffer before hiding again.
+      if (!topRow || !collapseDistance) return;
       var y = Math.max(0, Math.min(root.scrollTop, root.scrollHeight - root.clientHeight));
-      if (y === 0 || y < previousY) {
-        header.classList.remove("is-condensed");
-        revealY = y;
-      } else if (y - revealY >= 6) {
-        header.classList.add("is-condensed");
+      var depth = Math.min(12, y);
+      if (depth !== edgeDepth) {
+        edgeDepth = depth;
+        header.style.setProperty("--edge-depth", depth + "px");
       }
-      previousY = y;
-      var depth = Math.min(44, y);
-      if (depth === edgeDepth) return;
-      edgeDepth = depth;
-      header.style.setProperty("--edge-depth", depth + "px");
+
+      // Measure intent from the last turning point, so slow scrolling works and jitter is ignored.
+      if (y === 0 || topRow.querySelector("input:focus, :focus-visible")) {
+        revealHeader();
+      } else if (header.classList.contains("is-condensed")) {
+        anchorY = Math.max(anchorY, y);
+        if (anchorY - y >= 8) revealHeader();
+      } else {
+        anchorY = Math.min(anchorY, y);
+        if (y >= collapseDistance && y - anchorY >= 20) {
+          header.classList.add("is-condensed");
+          anchorY = y;
+        }
+      }
     }
 
     var updateCategories = global.createCategorySwitch(chips);
