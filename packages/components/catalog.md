@@ -31,3 +31,14 @@
 | 工具栏 | `mai-toolbar` | 左侧应用工具栏。`state` expanded\|collapsed（反射）。宿主 `display: contents`；DOM 真源 [`partials/toolbar.html`](../../partials/toolbar.html)（经 `window.MoreAIPartialSources` 或 `MoreAIPartials.mountOne`）；交互打包 `js/sidebar.js`。页面另链 `css/shell.css` + 建议 `js/partial-sources.js`（图标）。可内嵌已有 `[data-sidebar]`。 | [library/sidebar.html](../../library/sidebar.html) |
 | 应用壳 | `mai-app-shell` | 两栏外壳：渲染 `.app` 并投影子节点（典型为 `mai-toolbar` + 主区）。宿主 `display: contents`。不含对话分栏 / 顶栏 chrome。主区画布仍由页面 `.main` / `.chat-workspace` 负责。 | [library/shell.html](../../library/shell.html) |
 | 工作台分栏 | `mai-chat-stage` | 对话内页主区分栏（对话列 + 产物列）。对齐 `css/chat-stage.css` + `js/chat-stage.js`（`MoreAIChatStage.mount` / `setOpen`）；`heading` / `panel-title`；`open` + `show()`/`close()`；可取消 `open-change`。默认子节点进对话列，子节点 `slot="panel"` 进产物列。开合入口为 `.chat-open-panel` 与产物列 X / 收起 icon，勿用文字按钮。 | [library/chat-stage.html](../../library/chat-stage.html) |
+
+## 四类卡片内置详情
+
+点击卡片主体默认打开详情；关闭钮、Esc 和遮罩关闭并恢复焦点。选择模式仍只选择，动作按钮不打开详情；连接器状态点打开本卡详情。
+
+- `detail-open` / `detailOpen` 可直接控制开关；`showDetail()` / `closeDetail()` 发可取消的 `detail-open-change`（`{ id, title, open }`）。直接赋值不发事件。
+- `detail-description` 覆盖简介，`detail-version` 显示版本，JS 属性 `detailExamples = ['示例']` 提供示例按钮；异步查询后写回即可。
+- `slot="detail"` 追加正文；`slot="detail-actions"` 替换操作区。关闭时不显示这些内容，重开保留原节点和监听器。
+- 封面内置图片翻页与缩略图；收藏发 `favorite`，使用发 `use`；`downloadable` 显示下载入口并发 `download`，`download-state` 接收 idle / busy / success。
+- 专家发 `chat`；技能按状态发 `install` / `chat`；连接器按状态发 `connect` / `reconnect` / `cancel` / `chat`；示例点击发 `example`（含 `prompt`）。业务请求和业务状态仍由页面负责。
+- 旧页面保留外部详情时，须设置 `detail-disabled` 或取消 `activate`，避免重复打开；新页面不再监听 activate 来拼弹窗。

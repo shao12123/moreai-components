@@ -123,7 +123,7 @@ export class MaiFeedConnector extends MaiFeedCardBase {
   };
 
   #onMainClick = (): void => {
-    this.emit('activate');
+    this.activateDetail();
   };
 
   #onConnect = (): void => {
@@ -147,6 +147,7 @@ export class MaiFeedConnector extends MaiFeedCardBase {
 
   #onStatus = (): void => {
     this.emit('status');
+    if (!this.detailDisabled) this.showDetail();
   };
 
   /** 当前状态点的语义词（前端 connector.status ?? 'saved'；authorizing 单独一档）。 */
@@ -293,6 +294,23 @@ export class MaiFeedConnector extends MaiFeedCardBase {
     </span>`;
   }
 
+  private renderCardDetail() {
+    const pending = this.state === 'connecting' || this.state === 'authorizing';
+    const connected = this.state === 'connected';
+    const failed = this.state === 'failed';
+    const label = pending ? this.#statusText() : connected ? this.maiText('feed.detail.chat')
+      : failed ? this.maiText('feed.connector.reconnect', { title: this.heading }) : this.maiText('feed.connect');
+    return this.renderDetail({
+      description: this.description,
+      content: html`<div class="mai-feed-detail__identity mai-feed-detail__connection">
+        <mai-icon name="lianjie"></mai-icon><span aria-hidden="true">•••</span>${this.renderIcon('lianjie', false)}
+      </div>${this.state !== 'idle' ? html`<p role="status">${this.statusLabel || this.#statusText()}</p>` : nothing}`,
+      actions: html`${this.detailAction(label, connected ? this.#onChat : failed ? this.#onReconnect : this.#onConnect,
+        pending || (connected ? this.chatDisabled : this.disabled || !this.canConnect))}
+        ${pending && this.cancellable ? this.detailAction(this.maiText('feed.connector.cancel', { title: this.heading }), this.#onCancel, false) : nothing}`,
+    });
+  }
+
   protected override render() {
     const title = this.heading;
     return html`
@@ -318,6 +336,7 @@ export class MaiFeedConnector extends MaiFeedCardBase {
         </button>
         ${this.#renderActions()}
       </article>
+      ${this.renderCardDetail()}
     `;
   }
 }

@@ -2,14 +2,15 @@ import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { MaiElement } from '../mai-element';
 import './mai-icon';
+import { MaiDialog } from './mai-dialog';
+import './mai-button';
 
 let feedMenuSeq = 0;
 
 /**
  * 资源流四张卡共用的内部底座（不注册标签，不对外公开）。
  *
- * 它只负责：共享的标题 / 图标 / 更多菜单 / 命名插槽与意图事件。
- * 卡片的展示状态全部由属性驱动，点击只发事件，不改自己的状态。
+ * 共享标题 / 图标 / 菜单 / 详情弹窗。业务状态由页面写回，菜单和详情开合由组件管理。
  */
 export abstract class MaiFeedCardBase extends MaiElement {
   /** 卡片标题（属性名 title，避免和 HTMLElement.title 冲突）。 */
@@ -48,6 +49,27 @@ export abstract class MaiFeedCardBase extends MaiElement {
   @property({ type: Boolean, reflect: true })
   disabled = false;
 
+  /** 点击卡片默认打开内置详情；可受控写入。 */
+  @property({ type: Boolean, reflect: true, attribute: 'detail-open' })
+  detailOpen = false;
+
+  /** 兼容外部详情：关闭内置弹窗，仍发 activate。 */
+  @property({ type: Boolean, attribute: 'detail-disabled' })
+  detailDisabled = false;
+
+  @property({ attribute: 'detail-description' })
+  detailDescription = '';
+
+  @property({ attribute: 'detail-version' })
+  detailVersion = '';
+
+  /** 详情示例，使用 JS 数组传入；点击发 example（prompt）。 */
+  @property({ attribute: false })
+  detailExamples: readonly string[] = [];
+
+  private detailTrigger: HTMLElement | null = null;
+  private detailWasOpen = false;
+
   @state()
   protected iconError = false;
 
@@ -63,15 +85,95 @@ export abstract class MaiFeedCardBase extends MaiElement {
   }
 
   /** 冒泡的意图事件。detail 统一带 id 与 title。 */
-  protected emit(name: string, detail: Record<string, unknown> = {}): void {
-    this.dispatchEvent(
+  protected emit(name: string, detail: Record<string, unknown> = {}): boolean {
+    return this.dispatchEvent(
       new CustomEvent(name, {
         detail: { id: this.id, title: this.heading, ...detail },
         bubbles: true,
         composed: true,
+        cancelable: name === 'activate' || name === 'detail-open-change',
       }),
     );
   }
+
+  protected activateDetail(): void {
+    if (this.emit('activate') && !this.detailDisabled) this.showDetail();
+  }
+
+  showDetail(): void {
+    this.setDetailOpen(true);
+  }
+
+  closeDetail(): void {
+    this.setDetailOpen(false);
+  }
+
+  private setDetailOpen(open: boolean): boolean {
+    if (this.detailOpen === open) return true;
+    if (!this.emit('detail-open-change', { open })) return false;
+    this.detailOpen = open;
+    return true;
+  }
+
+  /** 默认正文与业务动作均由具体卡片提供，页面可以补充正文或替换操作区。 */
+  protected renderDetail(options: {
+    description?: string;
+    media?: TemplateResult | typeof nothing;
+    content?: TemplateResult | typeof nothing;
+    actions?: TemplateResult | typeof nothing;
+  } = {}): TemplateResult | typeof nothing {
+    if (!this.detailOpen) return nothing;
+    const description = this.detailDescription || options.description || '';
+    return html`<mai-dialog
+      class="mai-feed-detail"
+      .heading=${this.heading || this.maiText('feed.untitled')}
+      .locale=${this.locale}
+      .open=${true}
+      size="lg"
+      @open-change=${this.#onDetailOpenChange}
+      @click=${this.#onDetailBackdrop}
+    >
+      <div class="mai-feed-detail__layout">
+        ${options.media}
+        <div class="mai-feed-detail__content">
+        ${options.content}
+        ${description ? html`<p class="mai-feed-detail__description">${description}</p>` : nothing}
+        ${this.notice ? html`<p role="status">${this.notice}</p>` : nothing}
+        ${this.detailVersion ? html`<p class="mai-feed-detail__version">${this.maiText('feed.detail.version')} ${this.detailVersion}</p>` : nothing}
+        ${this.detailExamples.length ? html`<section class="mai-feed-detail__examples">
+          <h3>${this.maiText('feed.detail.examples')}</h3>
+          ${this.detailExamples.map(prompt => html`<button type="button"
+            class="mai-feed-detail__example" ?disabled=${this.disabled}
+            @click=${() => { if (!this.disabled) this.emit('example', { prompt }); }}
+          >${prompt}<mai-icon name="jiantouyoushangxiao"></mai-icon></button>`)}
+        </section>` : nothing}
+        <div data-feed-slot="detail"></div>
+        </div>
+      </div>
+      <div slot="actions" class="mai-feed-detail__actions">
+        ${this.hasSlot('detail-actions') ? html`<div data-feed-slot="detail-actions"></div>` : options.actions}
+      </div>
+    </mai-dialog>`;
+  }
+
+  protected detailAction(label: string, action: () => void, disabled = this.disabled): TemplateResult {
+    return html`<mai-button .disabled=${disabled} @click=${() => { if (!disabled) action(); }}>${label}</mai-button>`;
+  }
+
+  #onDetailOpenChange = (event: CustomEvent<{ open: boolean }>): void => {
+    if (event.target !== this.querySelector('mai-dialog.mai-feed-detail')) return;
+    event.stopPropagation();
+    if (!this.setDetailOpen(event.detail.open)) event.preventDefault();
+  };
+
+  #onDetailBackdrop = (event: MouseEvent): void => {
+    const dialog = this.querySelector<HTMLDialogElement>('mai-dialog.mai-feed-detail > dialog');
+    if (!dialog || event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+      this.closeDetail();
+    }
+  };
 
   protected override createRenderRoot(): HTMLElement | DocumentFragment {
     return this;
@@ -79,6 +181,12 @@ export abstract class MaiFeedCardBase extends MaiElement {
 
   protected override update(changed: PropertyValues<this>): void {
     this.#scanSlots();
+    if (this.detailOpen && !this.detailWasOpen) {
+      this.detailTrigger = this.contains(document.activeElement)
+        ? document.activeElement as HTMLElement
+        : this.querySelector<HTMLElement>('article button');
+      this.closeMenu();
+    }
     if (changed.has('iconSrc')) this.iconError = false;
     if (changed.has('markSrc')) this.markSrcError = false;
     super.update(changed);
@@ -97,6 +205,7 @@ export abstract class MaiFeedCardBase extends MaiElement {
       }
       this.slotNodes[name] ??= [];
       if (!this.slotNodes[name].includes(el)) this.slotNodes[name].push(el);
+      if (name === 'detail' || name === 'detail-actions') el.remove();
     }
   }
 
@@ -108,6 +217,24 @@ export abstract class MaiFeedCardBase extends MaiElement {
         if (node.parentNode !== target) target.append(node);
       }
     }
+    if (!this.detailOpen && this.detailWasOpen && this.detailTrigger?.isConnected) {
+      this.detailTrigger.focus();
+    }
+    this.detailWasOpen = this.detailOpen;
+    const detail = this.querySelector<MaiDialog>('mai-dialog.mai-feed-detail');
+    if (detail) void detail.updateComplete.then(() => {
+      if (!detail.isConnected) return;
+      const dialog = detail.querySelector('dialog');
+      const title = detail.querySelector('h2');
+      if (dialog && title) {
+        title.id = `${this.menuId}-detail-title`;
+        dialog.setAttribute('aria-labelledby', title.id);
+        dialog.oncancel = event => {
+          event.preventDefault();
+          this.closeDetail();
+        };
+      }
+    });
   }
 
   override connectedCallback(): void {
@@ -117,14 +244,17 @@ export abstract class MaiFeedCardBase extends MaiElement {
   }
 
   override disconnectedCallback(): void {
+    this.querySelector<HTMLDialogElement>('mai-dialog.mai-feed-detail > dialog')?.close();
+    this.detailOpen = false;
+    this.detailWasOpen = false;
     document.removeEventListener('pointerdown', this.#onDocPointerDown, true);
     this.removeEventListener('focusout', this.#onFocusOut);
     super.disconnectedCallback();
   }
 
   /** 图标槽：页面 slot="icon" > icon-src 真实图 > mark-src 头像 > mark 字标 > 内置图标。 */
-  protected renderIcon(fallback: string): TemplateResult {
-    if (this.hasSlot('icon')) {
+  protected renderIcon(fallback: string, useSlot = true): TemplateResult {
+    if (useSlot && this.hasSlot('icon')) {
       return html`<span class="mai-feed-icon" data-feed-slot="icon"></span>`;
     }
     const src =
