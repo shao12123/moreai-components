@@ -6,10 +6,14 @@
   min-height: 0;
   height: 100%;
   overflow: auto;
-  scroll-padding-top: var(--inspire-header-height, 0px);
   padding: 0 20px 22px;
   background: transparent;
   font-family: var(--font-inspire);
+}
+
+/* Only cards need focus clearance. The sticky controls are already visible. */
+.inspire-grid :is(button, [tabindex]) {
+  scroll-margin-top: var(--inspire-header-height, 0px);
 }
 
 .inspire-header {
@@ -18,14 +22,18 @@
   z-index: 10;
   flex-shrink: 0;
   margin: 0 -20px;
-  --header-inset: 20px;
-  padding: var(--header-inset) 20px 12px;
+  padding: 20px 20px 12px;
   --edge-color: var(--inspire-sticky-bg, var(--bg-color-page));
 }
 
 /* Keep the sticky anchor and grid fixed in layout. Only the header surface moves. */
 .inspire-header.is-condensed {
-  transform: translateY(calc(0px - var(--header-inset) - var(--inspire-top-height)));
+  transform: translateY(calc(-1 * var(--collapse-distance)));
+}
+
+/* Leave enough scroll range to keep a short filtered list below the pinned tabs. */
+.inspire-header.is-condensed + .inspire-grid {
+  min-height: calc(100% - var(--inspire-header-height) + var(--collapse-distance));
 }
 
 .inspire-header.is-condensed .inspire-top {
@@ -48,7 +56,7 @@
   z-index: -1;
   opacity: 0;
   background: var(--edge-color);
-  box-shadow: inset 0 -1px rgb(from var(--mono-ink) r g b / 11%);
+  box-shadow: inset 0 -1px rgb(from var(--mono-ink) r g b / 5%);
 }
 
 .inspire-header.is-scrolled::before { opacity: 1; }
@@ -184,6 +192,10 @@
   min-width: 0;
 }
 
+[data-inspire-tabs] mai-tab > .mai-tab-btn {
+  font-weight: var(--font-weight-medium);
+}
+
 [data-inspire-tabs] mai-tab:not([selected], .is-on) > .mai-tab-btn:not(:hover, :active) {
   color: var(--text-color-secondary);
 }
@@ -195,8 +207,8 @@
   --pill-fill: rgb(from var(--selected-color) r g b / 78%);
   background: rgb(from var(--track-color) r g b / 64%);
   box-shadow:
-    inset 0 0 0 1px rgb(from var(--mono-ink) r g b / 11%),
-    inset 0 1px rgb(from var(--color-white-1) r g b / 42%),
+    inset 0 0 0 1px rgb(from var(--mono-ink) r g b / 5%),
+    inset 0 1px rgb(from var(--color-white-1) r g b / 18%),
     0 1px 3px rgb(from var(--color-black) r g b / 4%);
 }
 
@@ -206,9 +218,9 @@ html:is(.dark, .theme-dark) .main-fill .inspire mai-chips[data-inspire-chips][da
 
 [data-inspire-chips] [data-glass-highlight] {
   box-shadow:
-    inset 0 0 0 1px rgb(from var(--mono-ink) r g b / 6%),
-    inset 0 1px rgb(from var(--color-white-1) r g b / 26%),
-    0 1px 2px rgb(from var(--color-black) r g b / 9%);
+    inset 0 0 0 1px rgb(from var(--mono-ink) r g b / 3%),
+    inset 0 1px rgb(from var(--color-white-1) r g b / 14%),
+    0 1px 2px rgb(from var(--color-black) r g b / 6%);
 }
 
 @media (prefers-reduced-transparency: reduce) {
