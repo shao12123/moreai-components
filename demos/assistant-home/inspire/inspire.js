@@ -158,6 +158,13 @@
       return t.tab || "ppt";
     }
 
+    function favoriteIcon(template, selected) {
+      if (!selected) return ICON_STAR;
+      return tabOf(template) === "ppt"
+        ? '<mai-icon class="inspire-ppt-favorite" name="xingxingtianchong"></mai-icon>'
+        : ICON_STAR_FILL;
+    }
+
     function isFav(id) {
       return state.favIds.indexOf(id) >= 0;
     }
@@ -263,19 +270,22 @@
     function renderGrid() {
       stopFlip();
       var items = filtered();
-      var favEmpty = state.favoritesOnly && !state.category && !state.query.trim() && items.length === 0;
-      if (empty) empty.hidden = !favEmpty;
-      if (miss) {
-        miss.hidden = favEmpty || items.length > 0;
-        if (!miss.hidden) {
-          miss.textContent =
-            state.favoritesOnly && !state.query.trim()
-              ? "该分类下暂无收藏"
-              : "没有找到相关灵感";
+      var favEmpty = state.favoritesOnly && items.length === 0;
+      if (empty) {
+        empty.hidden = !favEmpty;
+        if (favEmpty) {
+          var searching = !!state.query.trim();
+          empty.querySelector(".inspire-empty-title").textContent = searching
+            ? "没有找到相关灵感"
+            : state.category ? "该分类下暂无收藏" : "暂无收藏";
+          empty.querySelector("[data-inspire-browse]").textContent = searching
+            ? "清空搜索"
+            : "去灵感广场挑选灵感，收藏你喜欢的内容";
         }
       }
+      if (miss) miss.hidden = state.favoritesOnly || items.length > 0;
       if (grid) {
-        grid.hidden = favEmpty || items.length === 0;
+        grid.hidden = items.length === 0;
         grid.classList.toggle("is-fav", state.favoritesOnly);
         grid.setAttribute("label", state.favoritesOnly ? "个人收藏" : "灵感");
         grid.innerHTML = items
@@ -296,7 +306,7 @@
               '" aria-label="' +
               (fav ? "已收藏" : "收藏") +
               '">' +
-              (fav ? ICON_STAR_FILL : ICON_STAR) +
+              favoriteIcon(t, fav) +
               "</button></mai-feed-item>"
             );
           })
@@ -349,7 +359,7 @@
         favBtn.classList.toggle("is-on", fav);
         favBtn.setAttribute("aria-pressed", fav ? "true" : "false");
         favBtn.setAttribute("aria-label", fav ? "已收藏" : "收藏");
-        setProjected(favBtn, fav ? ICON_STAR_FILL : ICON_STAR);
+        setProjected(favBtn, favoriteIcon(t, fav));
       }
       if (dlBtn) {
         dlBtn.classList.toggle("is-busy", state.downloadStatus === "busy");
@@ -442,7 +452,19 @@
         render();
         return;
       }
-      if (e.target.closest("[data-inspire-back], [data-inspire-browse]")) {
+      if (e.target.closest("[data-inspire-browse]")) {
+        if (state.query.trim()) {
+          state.query = "";
+        } else {
+          state.favoritesOnly = false;
+          if (state.category) state.tab = state.category;
+          state.category = "";
+        }
+        root.scrollTop = 0;
+        render();
+        return;
+      }
+      if (e.target.closest("[data-inspire-back]")) {
         state.favoritesOnly = false;
         state.category = communityFilters.category;
         state.query = communityFilters.query;

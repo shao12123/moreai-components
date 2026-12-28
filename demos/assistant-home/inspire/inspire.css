@@ -445,6 +445,11 @@ mai-feed-item:hover .inspire-card-fav,
   display: block;
 }
 
+.inspire-card-fav .inspire-ppt-favorite,
+[data-inspire-fav] .inspire-ppt-favorite {
+  color: var(--inspire-ppt-favorite);
+}
+
 .inspire-miss {
   margin-top: 20px;
   color: var(--text-color-secondary);
