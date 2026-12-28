@@ -45,7 +45,7 @@
   max-height: 112px;
   overflow-y: auto;
 }
-.cw .cw-chip, .cw .cw-project, .cw .cw-row, .cw .cw-tab, .cw .cw-more, .cw .cw-search, .cw-empty {
+.cw .cw-chip, .cw .cw-project, .cw .cw-row, .cw .cw-tab, .cw .cw-more, .cw-empty {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -150,7 +150,7 @@
   .cw .cw-chip .cw-remove { position: static; opacity: 1; }
 }
 .cw .cw-bound .cw-chip:is(:hover, :focus-within), .cw .cw-row:hover, .cw .cw-more:hover,
-.cw-row.is-current, .cw .cw-search { background: var(--cw-hover); }
+.cw-row.is-current { background: var(--cw-hover); }
 .cw .cw-popup, .cw .composer-plus-menu, .cw .composer-plus-sub {
   color: var(--cw-fg);
   background: var(--cw-bg);
@@ -213,9 +213,41 @@
 .cw .composer-plus-sub[data-sub=tools] .cw-more { height: 32px; padding-inline: 4px; }
 .cw .composer-plus-sub[data-sub=connector] { width: min(240px, var(--cw-side)); }
 .cw .composer-plus-sub[data-sub=skill] { max-height: min(405px, 100dvh - 24px); }
-.cw-search-wrap { display: flex; align-items: center; position: relative; min-width: 0; }
-.cw-search-wrap > .cw-icon { position: absolute; left: 8px; color: var(--text-color-secondary); }
-.cw .cw-search-wrap .cw-search { padding-left: 28px; background: var(--chat-menu-search); }
+.cw mai-search { width: 100%; min-width: 0; }
+.cw .cw-connectors {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-color-secondary);
+}
+.cw .cw-connectors:is(:hover, :focus-visible, [aria-expanded=true]) { background: var(--cw-hover); }
+.cw .cw-letter {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  color: var(--color-white-1);
+  font-size: 9px;
+  line-height: 1;
+}
+.cw .cw-connectors > :not(.cw-count) {
+  border-radius: 50%;
+  background-color: var(--color-white-1);
+  box-shadow: 0 0 0 2px var(--chat-surface);
+}
+.cw .cw-connectors > :not(:first-child, .cw-count) { margin-left: -4px; }
+.cw-count { font-size: 13px; margin-left: 4px; line-height: 20px; }
+.cw .cw-popup.cw-connector-menu { width: min(240px, 92vw); }
+.cw .cw-row[data-connector-id] { height: 30px; gap: 8px; }
+.cw .cw-row[data-connector-id] .cw-avatar { border-radius: 4px; }
+.cw .cw-row[data-connector-id] .cw-switch { flex: none; }
 .cw-template-tabs { display: flex; gap: 4px; }
 .cw .cw-template-tabs .cw-tab { flex: 1; width: auto; justify-content: center; }
 .cw .cw-template-tabs .cw-tab[aria-pressed=true] { background: var(--sidebar-accent-active); }
@@ -238,8 +270,8 @@
   background: var(--color-white-1);
   transition: transform 150ms;
 }
-.cw-tool[aria-checked=true] .cw-switch { background: var(--chat-selected); }
-.cw-tool[aria-checked=true] .cw-switch::before { transform: translateX(12px); }
+.cw [role=switch][aria-checked=true] .cw-switch { background: var(--chat-selected); }
+.cw [role=switch][aria-checked=true] .cw-switch::before { transform: translateX(12px); }
 .cw .cw-hint {
   position: fixed;
   margin: 0;
@@ -262,7 +294,7 @@
 .cw-hint pre { max-width: min(340px, 80vw); max-height: 160px; white-space: pre-wrap; overflow-wrap: anywhere; overflow: hidden; margin: 0; }
 .cw-preview { display: block; width: min(280px, 80vw); height: min(180px, 36vh); object-fit: contain; }
 .cw-list { overflow: auto; overscroll-behavior: contain; max-height: 244px; }
-.cw .cw-row, .cw .cw-search { width: 100%; }
+.cw .cw-row { width: 100%; }
 .cw-pinnable { display: flex; }
 .cw .cw-pinnable .cw-row { min-width: 0; flex: 1; }
 .cw-pin { background: transparent; border: 0; color: var(--cw-fg); width: 32px; font-size: 16px; }
@@ -301,7 +333,7 @@
   .cw .home-tools:has(.cw-bound:not(:empty)) .home-credits { display: none; }
 }
 @media (max-width: 480px) {
-  .cw .home-tools:has(.cw-bound:not(:empty)) { flex-wrap: wrap; }
+  .cw .home-tools { flex-wrap: wrap; }
   .cw .home-tools .cw-bound { max-width: calc(100% - 36px); }
   .cw .home-meta .home-credits { display: none; }
   .cw .composer-plus-menu { width: 126px; padding: 4px; }

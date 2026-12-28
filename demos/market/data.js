@@ -1536,6 +1536,7 @@
     connectors: [
       {
         id: "cn-feishu",
+        iconUrl: "assets/connectors/feishu.svg",
         title: "飞书",
         description: "连接飞书，支持云文档、多维表格与消息协作。",
         iconText: "飞",
@@ -1572,6 +1573,7 @@
       },
       {
         id: "cn-mysql",
+        iconUrl: "assets/connectors/mysql.svg",
         title: "MySQL",
         description: "连接 MySQL，支持查询与数据探查。",
         iconText: "M",
@@ -1584,6 +1586,7 @@
       },
       {
         id: "cn-github",
+        iconUrl: "assets/connectors/github.svg",
         title: "GitHub",
         description: "连接 GitHub，支持仓库管理、Issue 跟踪、PR 操作及代码工作流自动化。",
         iconText: "G",
@@ -1692,4 +1695,36 @@
       },
     ],
   };
+  // Shared demo state only. No credentials or account data are used.
+  const key = 'moreai.demo.enabledConnectors';
+  const catalog = global.MARKET_DATA.connectors;
+  function read() {
+    let ids = ['cn-feishu', 'cn-github', 'cn-mysql'];
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (Array.isArray(saved)) ids = saved;
+    } catch { /* Use sample connections when storage is unavailable. */ }
+    return new Set(ids.filter(id => catalog.some(item => item.id === id)));
+  }
+  let enabled = read();
+  function changed() {
+    document.dispatchEvent(new Event('demo-connectors-change'));
+  }
+  global.demoConnectors = {
+    list: () => Array.from(enabled, id => catalog.find(item => item.id === id)),
+    has: id => enabled.has(id),
+    set(id, on) {
+      if (!catalog.some(item => item.id === id)) return;
+      if (on) enabled.add(id);
+      else enabled.delete(id);
+      try { localStorage.setItem(key, JSON.stringify([...enabled])); } catch { /* In memory only. */ }
+      changed();
+    }
+  };
+  global.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      enabled = read();
+      changed();
+    }
+  });
 })(typeof window !== "undefined" ? window : this);

@@ -1,6 +1,7 @@
 // Page integration only. Files stay in memory and the demos never contact a model.
 (() => {
   const { experts, skills, connectors } = window.MARKET_DATA;
+  const enabled = window.demoConnectors;
   const templates = window.INSPIRE_TEMPLATES;
   const labels = { expert: '专家', skill: '技能', connector: '连接器', tools: '工具', kb: '知识库', template: '模板', project: '项目' };
   const modes = { doc: '文档写作', data: '数据分析', ppt: 'PPT 制作', design: '创意设计', research: '深度研究' };
@@ -46,7 +47,13 @@
     return glyph;
   }
   function resourceIcon(type, item) {
-    if (type === 'expert' && item.iconUrl) {
+    if (type === 'connector' && !item.iconUrl) {
+      const mark = element('span', 'cw-letter', item.iconText || item.title[0]);
+      mark.style.background = item.iconColor.replace(')', ', var(--color-blue-1))');
+      mark.setAttribute('aria-hidden', 'true');
+      return mark;
+    }
+    if (item.iconUrl) {
       const avatar = element('img', 'cw-avatar');
       avatar.alt = '';
       avatar.src = '../market/' + item.iconUrl;
@@ -130,7 +137,27 @@
     if (home) field.before(strip);
     else panel.prepend(strip);
     const resources = element('div', 'cw-bound');
-    plus.parentElement.after(resources);
+    const group = button('cw-connectors', '', () => {
+      if (group.getAttribute('aria-expanded') === 'true') return close();
+      close();
+      open('connector', group);
+      group.setAttribute('aria-expanded', 'true');
+    });
+    group.setAttribute('aria-label', '连接器');
+    group.setAttribute('aria-expanded', 'false');
+    plus.parentElement.after(group, resources);
+    function syncConnectors() {
+      const list = enabled.list();
+      group.hidden = !list.length;
+      group.title = list.map(item => item.title).join('、');
+      group.replaceChildren(...list.slice(0, 3).map(item => resourceIcon('connector', item)));
+      if (list.length > 3) group.append(element('span', 'cw-count', '+' + (list.length - 3)));
+      host.querySelectorAll('[data-connector-id]').forEach(row => {
+        row.setAttribute('aria-checked', String(enabled.has(row.dataset.connectorId)));
+      });
+    }
+    document.addEventListener('demo-connectors-change', syncConnectors);
+    syncConnectors();
     const projectName = element('span', 'cw-project-name');
     host.append(upload, status);
     host.classList.add('cw');
@@ -233,7 +260,7 @@
         remove.setAttribute('aria-label', remove.title);
         mark.append(resourceIcon(type, item), remove);
         tag.append(mark, element('span', 'cw-label', label));
-        const target = type === 'expert' || type === 'connector' ? resources : strip;
+        const target = type === 'expert' ? resources : strip;
         if (type === 'expert') target.prepend(tag);
         else target.append(tag);
       }
@@ -308,6 +335,7 @@
     function close() {
       hideHint();
       slash = null;
+      group.setAttribute('aria-expanded', 'false');
       projectName.parentElement?.setAttribute('aria-expanded', 'false');
       if (popup.matches(':popover-open')) popup.hidePopover();
       if (!menu.hidden) plus.click();
@@ -323,7 +351,7 @@
         for (const k of picked.keys()) if (k.startsWith('project:')) picked.delete(k);
       } else if (picked.has(key) && !fromSlash && type !== 'project') removePick(key);
       else {
-        if (type === 'expert' || type === 'connector' || type === 'template' || type === 'project') {
+        if (type === 'expert' || type === 'template' || type === 'project') {
           for (const k of picked.keys()) if (k.startsWith(type + ':')) picked.delete(k);
         }
         picked.set(key, item);
@@ -379,6 +407,16 @@
           const title = item.title || item.name;
           if (![title, item.alias, item.description, item.summary, item.tags].join(' ').toLowerCase().includes(q)) continue;
           const key = type + ':' + (item.id ?? title);
+          if (type === 'connector') {
+            const row = button('cw-row', '', () => enabled.set(item.id, !enabled.has(item.id)));
+            row.dataset.connectorId = item.id;
+            row.setAttribute('role', 'switch');
+            row.setAttribute('aria-checked', String(enabled.has(item.id)));
+            row.title = item.description;
+            row.append(resourceIcon(type, item), element('span', '', title), element('span', 'cw-switch'));
+            list.append(row);
+            continue;
+          }
           const row = button('cw-row', '', () => select(type, item, key));
           row.dataset.cwKey = key;
           row.setAttribute('aria-pressed', String(picked.has(key)));
@@ -389,7 +427,7 @@
             img.src = item.cover;
             row.append(img);
           }
-          if (['expert', 'skill', 'connector'].includes(type)) row.append(resourceIcon(type, item));
+          if (['expert', 'skill'].includes(type)) row.append(resourceIcon(type, item));
           row.append(element('span', '', title));
           row.title = item.description || item.summary || title;
           if (pinned && query === undefined) {
@@ -416,7 +454,7 @@
       }
       box.replaceChildren();
       if (query === undefined) {
-        const input = element('input', 'cw-search');
+        const input = document.createElement('mai-search');
         input.placeholder = type === 'template' ? '搜索灵感' : '搜索' + labels[type];
         if (type === 'template') {
           const tabs = element('div', 'cw-template-tabs');
@@ -439,9 +477,7 @@
           e.preventDefault();
           list.querySelector('button')?.click();
         };
-        const search = element('label', 'cw-search-wrap');
-        search.append(icon('sousuo'), input);
-        box.append(search);
+        box.append(input);
       }
       filter(query || '');
       box.append(list);
@@ -492,14 +528,28 @@
     }
     function open(type, anchor, items = sources[type], query) {
       popup.classList.remove('cw-project-menu');
+      popup.classList.toggle('cw-connector-menu', type === 'connector');
       fill(popup, type, items, query);
       if (!popup.matches(':popover-open')) popup.showPopover();
-      const rect = anchor.getBoundingClientRect();
-      popup.style.left = Math.max(8, Math.min(rect.left, innerWidth - popup.offsetWidth - 8)) + 'px';
-      const above = rect.top > innerHeight - rect.bottom;
-      popup.style.maxHeight = Math.max(100, (above ? rect.top : innerHeight - rect.bottom) - 16) + 'px';
-      popup.style.top = (above ? rect.top - popup.offsetHeight - 6 : rect.bottom + 6) + 'px';
-      popup.querySelector('input')?.focus();
+      const search = popup.querySelector('mai-search');
+      const position = () => {
+        if (!popup.matches(':popover-open') || (search && !popup.contains(search))) return;
+        const rect = anchor.getBoundingClientRect();
+        const above = rect.top > innerHeight - rect.bottom || (type === 'connector' && rect.top >= popup.offsetHeight + 16);
+        const space = above ? rect.top : innerHeight - rect.bottom;
+        popup.style.left = Math.max(8, Math.min(rect.left, innerWidth - popup.offsetWidth - 8)) + 'px';
+        popup.style.maxHeight = Math.max(100, space - 16) + 'px';
+        popup.style.top = (above ? rect.top - popup.offsetHeight - 8 : rect.bottom + 8) + 'px';
+      };
+      if (search) {
+        search.updateComplete.then(() => {
+          position();
+          search.focus({ preventScroll: true });
+        });
+        search.addEventListener('input', position);
+      } else {
+        position();
+      }
     }
     host.addEventListener('plus-select', e => {
       const type = e.detail.key;
@@ -507,6 +557,7 @@
       if (type === 'template' || type === 'kb') open(type, plus);
     });
     document.addEventListener('pointerdown', e => {
+      if (group.contains(e.target) && group.getAttribute('aria-expanded') === 'true') return;
       if (popup.classList.contains('cw-project-menu') && projectName.parentElement?.contains(e.target)) return;
       if (!popup.contains(e.target) && popup.matches(':popover-open')) close();
     });
@@ -516,7 +567,7 @@
       const projectsOpen = popup.classList.contains('cw-project-menu');
       if (e.key === 'Escape') {
         close();
-        (projectsOpen ? projectName.parentElement : field).focus();
+        (projectsOpen ? projectName.parentElement : popup.classList.contains('cw-connector-menu') && !group.hidden ? group : field).focus();
       } else if (projectsOpen && ['ArrowDown', 'ArrowUp'].includes(e.key)) {
         e.preventDefault();
         const options = Array.from(popup.querySelectorAll('button'));
@@ -581,6 +632,7 @@
         if (popup.matches(':popover-open') && popup.classList.contains('cw-project-menu')) return close();
         close();
         popup.replaceChildren();
+        popup.classList.remove('cw-connector-menu');
         popup.classList.add('cw-project-menu');
         const selected = Array.from(picked.keys()).find(key => key.startsWith('project:'));
         for (const item of [null, ...projects()]) {
@@ -659,6 +711,7 @@
       close();
       const detail = e.detail;
       detail.tools = tools.map(tool => tool.name).filter(name => !disabledTools.has(name));
+      detail.connectors = enabled.list();
       detail.files = Array.from(files.values());
       detail.resources = Array.from(picked.values());
       detail.message = [...detail.resources.map(r => r.title || r.name), ...files.keys(), detail.value].filter(Boolean).join('\n');

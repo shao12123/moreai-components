@@ -495,10 +495,13 @@
       syncUrl();
     }
 
-    function addToast(kind) {
+    function addToast(kind, id) {
       if (kind === "experts") toast(root, "召唤仅为示意，不跳转对话");
       else if (kind === "skills") toast(root, "安装仅为示意，不接安装接口");
-      else toast(root, "连接仅为示意，不接授权接口");
+      else if (id) {
+        global.demoConnectors.set(id, true);
+        toast(root, "已添加到演示输入框，未连接真实账号");
+      }
     }
 
     root.addEventListener("click", function (e) {
@@ -547,7 +550,7 @@
       if (add && root.contains(add)) {
         e.preventDefault();
         e.stopPropagation();
-        addToast(add.getAttribute("data-add-kind") || state.tab);
+        addToast(add.getAttribute("data-add-kind") || state.tab, add.getAttribute("data-add"));
         return;
       }
       if (e.target.closest("[data-market-library]")) {
@@ -564,7 +567,8 @@
       }
       var example = e.target.closest("[data-example-prompt]");
       if (example && root.contains(example)) {
-        addToast(state.previewKind || state.tab);
+        if (state.previewKind === "connectors") toast(root, "示例仅供预览，未连接真实账号");
+        else addToast(state.previewKind || state.tab);
         closePreview();
         return;
       }
@@ -578,7 +582,7 @@
         return;
       }
       if (e.target.closest("[data-market-add-preview]") && state.preview) {
-        addToast(state.previewKind || state.tab);
+        addToast(state.previewKind || state.tab, state.preview?.id);
         closePreview();
       }
     });
@@ -592,7 +596,7 @@
     root.addEventListener("action", function (e) {
       var item = e.target && e.target.closest ? e.target.closest("mai-feed-item") : null;
       if (!item || !root.contains(item)) return;
-      addToast(state.tab);
+      addToast(state.tab, item.id);
     });
 
     if (search) {
