@@ -1665,7 +1665,7 @@ html.theme-dark,
 :root, .scope-light {
   --toolbar-ink: var(--color-gray-12);
   --toolbar-paper: var(--color-white-1);
-  --toolbar-canvas: var(--color-gray-1);
+  --toolbar-canvas: var(--color-gray-2);
   --toolbar-active: var(--composer-home-selection-bg);
   --toolbar-foreground: var(--sidebar-foreground);
   --toolbar-nav: var(--sidebar-nav-fg);
@@ -1682,7 +1682,7 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --toolbar-ink: var(--color-gray-3);
   --toolbar-flyout-bg: var(--color-gray-14);
   --toolbar-paper: var(--color-gray-14);
-  --toolbar-canvas: var(--sidebar);
+  --toolbar-canvas: var(--color-gray-14);
   --toolbar-active: var(--sidebar-accent-active);
   --toolbar-foreground: var(--toolbar-ink);
   --toolbar-nav: var(--sidebar-nav-fg);
