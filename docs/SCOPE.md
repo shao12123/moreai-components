@@ -198,6 +198,11 @@
 - 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；操作为本地演示；无 kit-bar。顶栏挂 `mai-tabs`/`mai-tab`/`mai-search`/`mai-chips`/`mai-toast`（纯文字 Tab）；专家类型用无计数文字页签，公开目录使用静态快照，分类和排序用与灵感社区共用的玻璃胶囊；专家 / 技能 / 连接器网格挂 `mai-feeds`（`identity` / `compact`）；弹层主 CTA 挂 `mai-button`；顶栏 specialty 钮仍本地
 - 禁止：改市场卡片的标题字号和 48px 图标尺寸；在卡片里接安装 / 上传 / 导入 / 自定义 MCP / 授权接口；场景轮播、精选条头、预览弹层留整页
 
+### 资源流封面 Feeds
+
+- `mai-feeds variant="cover"` 使用 [封面样式](../css/feed-cover.css)。小尺寸 `sm` 与首页共用内描边及标题渐变，大尺寸 `lg` 为灵感社区默认，支持同份 PPT 的 `previews` 悬停翻页。
+- `slot="fav"` 由页面提供。收藏状态、搜索、详情弹窗由页面管理，个人收藏使用 `.is-fav` 保留卡片下方的标题。见[资源流示例](../library/feeds.html)。
+
 ### 灵感社区 Inspire（成品页）
 
 - 现网：`src/pages/Dashboard/Inspire/index.tsx` + `ppt-templates/*`（预览弹层）

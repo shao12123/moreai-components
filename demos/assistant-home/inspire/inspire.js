@@ -1,7 +1,6 @@
 /* MoreAI inspire community: tabs, filters, favorites, sticky header, preview dialog. */
 (function (global) {
   var STORAGE_KEY = "desktop-inspire-favorites";
-  var AUTOPLAY_MS = 1400;
   var TABS = [
     { id: "doc", label: "文档写作" },
     { id: "data", label: "数据分析" },
@@ -134,8 +133,6 @@
       page: 0,
       downloadStatus: "idle",
     };
-    var flipTimer = 0;
-    var activeTrack = null;
     var downloadTimer = 0;
 
     var header = root.querySelector("[data-inspire-header]");
@@ -164,45 +161,6 @@
 
     function slidesOf(t) {
       return t.previews && t.previews.length ? t.previews : [t.cover];
-    }
-
-    function stopFlip() {
-      clearInterval(flipTimer);
-      if (activeTrack) activeTrack.remove();
-      activeTrack = null;
-    }
-
-    // Lit 在网格写入后异步渲染封面。捕获封面自身的进出事件，避免移到收藏钮时重播。
-    if (grid) {
-      grid.addEventListener("pointerenter", function (event) {
-        var cover = event.target;
-        if (!cover.matches("[data-flip]")) return;
-        var item = byId(cover.dataset.flip);
-        if (!item) return;
-        var slides = slidesOf(item);
-        if (slides.length < 2) return;
-        stopFlip();
-        var track = document.createElement("div");
-        track.className = "inspire-slide-track";
-        track.setAttribute("aria-hidden", "true");
-        slides.forEach(function (src) {
-          var img = new Image();
-          img.alt = "";
-          img.draggable = false;
-          img.src = src;
-          track.appendChild(img);
-        });
-        cover.appendChild(track);
-        activeTrack = track;
-        var page = 0;
-        flipTimer = setInterval(function () {
-          page = (page + 1) % slides.length;
-          track.scrollTo({ left: page * track.clientWidth, behavior: page ? "smooth" : "instant" });
-        }, AUTOPLAY_MS);
-      }, true);
-      grid.addEventListener("pointerleave", function (event) {
-        if (activeTrack && activeTrack.parentNode === event.target) stopFlip();
-      }, true);
     }
 
     function toggleFav(id) {
@@ -261,7 +219,6 @@
     }
 
     function renderGrid() {
-      stopFlip();
       var items = filtered();
       var favEmpty = state.favoritesOnly && items.length === 0;
       if (empty) {
@@ -307,6 +264,7 @@
         // 直接设置组件标题，避免原生 title 提示遮挡封面。
         grid.querySelectorAll("mai-feed-item").forEach(function (card, index) {
           card.heading = items[index].name;
+          card.previews = slidesOf(items[index]);
         });
       }
     }
@@ -367,7 +325,6 @@
     }
 
     function openPreview(id) {
-      stopFlip();
       state.previewId = id;
       state.page = 0;
       state.downloadStatus = "idle";

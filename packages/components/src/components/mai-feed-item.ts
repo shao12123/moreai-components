@@ -21,6 +21,10 @@ export class MaiFeedItem extends MaiElement {
   @property()
   cover = '';
 
+  /** 大尺寸封面悬停预览。数组包含封面和同一份模板的后续内页。 */
+  @property({ type: Array })
+  previews: string[] = [];
+
   @property()
   mark = '';
 
@@ -53,11 +57,48 @@ export class MaiFeedItem extends MaiElement {
   featured = false;
 
   #fav: Element[] = [];
+  #timer?: number;
+  #track?: HTMLElement;
+
+  #startPreview(event: PointerEvent) {
+    if (event.pointerType === 'touch' || this.#track || !Array.isArray(this.previews) || this.previews.length < 2) return;
+    const feed = this.closest('mai-feeds');
+    if (feed?.getAttribute('size') === 'sm') return;
+    const track = document.createElement('div');
+    track.className = 'mai-feed-preview';
+    track.setAttribute('aria-hidden', 'true');
+    for (const src of this.previews) {
+      const img = new Image();
+      img.alt = '';
+      img.draggable = false;
+      img.src = src;
+      track.append(img);
+    }
+    (event.currentTarget as HTMLElement).append(track);
+    this.#track = track;
+    let page = 0;
+    this.#timer = window.setInterval(() => {
+      if (feed?.getAttribute('size') === 'sm') return this.#stopPreview();
+      page = (page + 1) % track.childElementCount;
+      track.scrollTo({
+        left: page * track.clientWidth,
+        behavior: page && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant',
+      });
+    }, 1400);
+  }
+
+  #stopPreview() {
+    if (this.#timer !== undefined) window.clearInterval(this.#timer);
+    this.#timer = undefined;
+    this.#track?.remove();
+    this.#track = undefined;
+  }
 
   override update(changed: PropertyValues<this>): void {
     if (!this.hasUpdated) {
       this.#fav = Array.from(this.querySelectorAll('[slot="fav"]'));
     }
+    if (changed.has('cover') || changed.has('previews')) this.#stopPreview();
     super.update(changed);
   }
 
@@ -126,6 +167,7 @@ export class MaiFeedItem extends MaiElement {
   }
 
   override disconnectedCallback() {
+    this.#stopPreview();
     this.removeEventListener('click', this.#onClick);
     this.removeEventListener('keydown', this.#onKey);
     super.disconnectedCallback();
@@ -172,8 +214,12 @@ export class MaiFeedItem extends MaiElement {
       `;
     }
     return html`
-      <article class="mai-feed-card mai-feed-card--cover">
-        <div class="mai-feed-cover" data-flip=${this.id || nothing} role="button" tabindex="0" aria-label=${this.heading ? `预览 ${this.heading}` : '预览'}>
+      <article class="mai-feed-card mai-feed-card--cover" title="">
+        <div class="mai-feed-cover" data-flip=${this.id || nothing} role="button" tabindex="0"
+          @pointerenter=${this.#startPreview}
+          @pointerleave=${this.#stopPreview}
+          @click=${this.#stopPreview}
+          aria-label=${this.heading ? `预览 ${this.heading}` : '预览'}>
           ${this.cover ? html`<img src=${this.cover} alt="" />` : nothing}
           <span class="mai-feed-fav"></span>
         </div>

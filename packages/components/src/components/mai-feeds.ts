@@ -1,5 +1,7 @@
 export type FeedsVariant = 'cover' | 'identity' | 'compact';
 
+export type CoverSize = 'sm' | 'lg';
+
 const VARIANTS = new Set<FeedsVariant>(['cover', 'identity', 'compact']);
 
 /**
@@ -23,6 +25,15 @@ export class MaiFeeds extends HTMLElement {
 
   set variant(value: string) {
     this.setAttribute('variant', value);
+  }
+
+  /** 封面流：sm 为首页，lg 为灵感社区。 */
+  get size(): CoverSize {
+    return this.getAttribute('size') === 'sm' ? 'sm' : 'lg';
+  }
+
+  set size(value: CoverSize) {
+    this.setAttribute('size', value);
   }
 
   get label() {

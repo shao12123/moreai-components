@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>资源流 · 组件 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261228-feeds1">
   <link rel="stylesheet" href="../tokens/tokens-legacy.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
   <link rel="stylesheet" href="../css/preview.css">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261228-feeds1">
   <link rel="stylesheet" href="library.css">
 </head>
 <body data-lib-page="feeds">
@@ -41,13 +41,17 @@
           <h2 id="feeds-features" class="text-titleLarge lib-section-title">特性演示</h2>
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">cover</h3>
-              <p>封面 + 标题。收藏钮放 <code>slot="fav"</code>。</p>
-              <div class="lib-stage" style="align-items:stretch;width:100%">
-                <mai-feeds id="demo-cover" variant="cover" label="模板">
-                  <mai-feed-item id="tpl-1" title="Real Estate All-Hands Update" cover="../demos/assistant-home/assets/inspire-1.png"></mai-feed-item>
-                  <mai-feed-item id="tpl-2" title="Home Food Café Brand Deck" cover="../demos/assistant-home/assets/inspire-2.png"></mai-feed-item>
-                </mai-feeds>
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="PPT templates · Small · Home">PPT 模板 · 小尺寸 · 首页</h3>
+              <p data-i18n="" data-i18n-en="Hover or focus a cover to reveal the title.">悬停或键盘聚焦时，标题在封面底部浮现。</p>
+              <div class="lib-stage">
+                <mai-feeds id="demo-cover-sm" variant="cover" size="sm" label="首页 PPT 模板"></mai-feeds>
+              </div>
+            </article>
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="PPT templates · Large · Inspiration">PPT 模板 · 大尺寸 · 灵感社区</h3>
+              <p data-i18n="" data-i18n-en="Hover to preview slides from one deck. Toggle the star to try saving a favorite.">悬停时自动翻看同一份 PPT 的内页，移开后恢复封面。点击星标可体验收藏和取消收藏。</p>
+              <div class="lib-stage" style="max-width:860px">
+                <mai-feeds id="demo-cover" variant="cover" size="lg" label="灵感社区 PPT 模板"></mai-feeds>
               </div>
             </article>
             <article class="lib-feature lib-feature--wide">
@@ -76,11 +80,23 @@
 
         <section class="lib-usage" aria-labelledby="feeds-usage">
           <h2 id="feeds-usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;mai-feeds variant="cover" label="模板"&gt;
-  &lt;mai-feed-item id="tpl-1" title="Real Estate" cover="cover.png"&gt;
-    &lt;button slot="fav" type="button" aria-label="收藏"&gt;★&lt;/button&gt;
+          <pre class="lib-code"><code>&lt;mai-feeds variant="cover" size="sm" label="首页模板"&gt;
+  &lt;mai-feed-item id="home-1" cover="cover.png"&gt;&lt;/mai-feed-item&gt;
+&lt;/mai-feeds&gt;
+
+&lt;mai-feeds variant="cover" size="lg" label="灵感社区"&gt;
+  &lt;mai-feed-item id="tpl-1" cover="cover.png"&gt;
+    &lt;button slot="fav" type="button" aria-label="收藏" aria-pressed="false"&gt;
+      &lt;mai-icon name="xingxing"&gt;&lt;/mai-icon&gt;
+    &lt;/button&gt;
   &lt;/mai-feed-item&gt;
 &lt;/mai-feeds&gt;
+&lt;script&gt;
+  document.querySelector('#home-1').heading = 'Real Estate';
+  const deck = document.querySelector('#tpl-1');
+  deck.heading = 'Real Estate';
+  deck.previews = ['cover.png', 'page-2.png', 'page-3.png'];
+&lt;/script&gt;
 
 &lt;mai-feeds variant="identity" label="专家"&gt;
   &lt;mai-feed-item id="web" title="网站开发与部署专家" alias="web-deploy" mark="站" mark-src="../demos/market/assets/experts/expert-35.webp" summary="…" tags="网站开发,部署工具" action-label="召唤"&gt;&lt;/mai-feed-item&gt;
@@ -104,6 +120,7 @@
                 </tr>
               </thead>
               <tbody>
+                <tr data-token="--inspire-favorite" data-kind="color"><td><code>--inspire-favorite</code></td><td>已收藏星标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>封面描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
@@ -124,6 +141,7 @@
               </thead>
               <tbody>
                 <tr><td><code>variant</code></td><td><code>cover | identity | compact</code></td><td><code>cover</code></td><td>网格密度与子卡外观。</td></tr>
+                <tr><td><code>size</code></td><td><code>sm | lg</code></td><td><code>lg</code></td><td>仅影响 cover。首页小卡间距 16px，灵感社区大卡间距 18px。封面比例 16:9，圆角为卡高的 12%。</td></tr>
                 <tr><td><code>label</code></td><td><code>string</code></td><td>—</td><td>网格 <code>aria-label</code>。</td></tr>
               </tbody>
             </table>
@@ -138,6 +156,8 @@
                 <tr><td><code>id</code></td><td><code>string</code></td><td>—</td><td>条目 id，事件 <code>detail.id</code>。</td></tr>
                 <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题。</td></tr>
                 <tr><td><code>cover</code></td><td><code>string</code></td><td>—</td><td>封面图地址，<code>cover</code> 变体。</td></tr>
+                <tr><td><code>previews</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>大尺寸悬停预览，首项为封面，后续为同一份 PPT 的内页。每 1.4 秒翻一页。</td></tr>
+                <tr><td><code>slot="fav"</code></td><td><code>button</code></td><td>—</td><td>业务侧更新图标和 aria-pressed，点击不触发 activate。</td></tr>
                 <tr><td><code>mark</code></td><td><code>string</code></td><td>标题首字</td><td>字标。</td></tr>
                 <tr><td><code>mark-src</code></td><td><code>string</code></td><td>—</td><td><code>identity</code> 头像地址，优先于字标。JS 属性 <code>markSrc</code>。</td></tr>
                 <tr><td><code>mark-color</code></td><td><code>string</code></td><td>—</td><td>字标底色。JS 属性 <code>markColor</code>。</td></tr>
@@ -166,12 +186,51 @@
       </div>
     </main>
   </div>
-  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=20261228-feeds1"></script>
+  <script src="../demos/assistant-home/inspire/data.js"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
   <script>
     var out = document.getElementById("feeds-event");
+    const decks = window.INSPIRE_TEMPLATES.filter(item => item.tab === 'ppt');
+    function favoriteButton(deck) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.slot = 'fav';
+      const icon = document.createElement('mai-icon');
+      button.append(icon);
+      let selected = false;
+      function sync() {
+        const english = window.MoreAI.getLocale() === 'en-US';
+        icon.name = selected ? 'xingxingtianchong' : 'xingxing';
+        button.setAttribute('aria-pressed', String(selected));
+        button.setAttribute('aria-label', english
+          ? (selected ? 'Remove favorite' : 'Favorite') : (selected ? '取消收藏' : '收藏'));
+      }
+      button.addEventListener('click', () => {
+        selected = !selected;
+        sync();
+        out.textContent = button.getAttribute('aria-label') + ' · ' + deck.name;
+      });
+      document.addEventListener('mai-locale', sync);
+      sync();
+      return button;
+    }
+    for (const grid of document.querySelectorAll('mai-feeds[variant="cover"]')) {
+      const small = grid.size === 'sm';
+      for (const deck of decks.slice(0, small ? 4 : 2)) {
+        const card = document.createElement('mai-feed-item');
+        card.id = (small ? 'home-' : '') + deck.id;
+        card.heading = deck.name;
+        card.cover = deck.cover;
+        if (!small) {
+          card.previews = deck.previews;
+          card.append(favoriteButton(deck));
+        }
+        grid.append(card);
+      }
+    }
     document.querySelector(".lib-page").addEventListener("activate", function (e) {
       if (out) out.textContent = "activate " + (e.detail && e.detail.id);
     });

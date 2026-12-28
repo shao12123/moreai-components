@@ -37,6 +37,30 @@ describe('mai-feeds', () => {
     expect(id).toBe('tpl-1');
   });
 
+  it('小尺寸只展示封面，大尺寸悬停预览同一模板，离开和移除后停止', async () => {
+    const feeds = document.createElement('mai-feeds');
+    const item = document.createElement('mai-feed-item');
+    item.cover = 'cover.png';
+    item.previews = [item.cover, 'page2.png', 'page3.png'];
+    feeds.append(item);
+    document.body.append(feeds);
+    await item.updateComplete;
+    expect(feeds.size).toBe('lg');
+    const cover = item.querySelector('.mai-feed-cover')!;
+    const enter = () => cover.dispatchEvent(new PointerEvent('pointerenter'));
+    feeds.size = 'sm';
+    enter();
+    expect(cover.querySelector('.mai-feed-preview')).toBeNull();
+    feeds.size = 'lg';
+    enter();
+    expect(Array.from(cover.querySelectorAll('.mai-feed-preview img'), img => img.getAttribute('src'))).toEqual(item.previews);
+    cover.dispatchEvent(new PointerEvent('pointerleave'));
+    expect(cover.querySelector('.mai-feed-preview')).toBeNull();
+    enter();
+    item.remove();
+    expect(cover.querySelector('.mai-feed-preview')).toBeNull();
+  });
+
   it('identity 优先显示资源头像，清除地址后仍能显示字标', async () => {
     const feeds = document.createElement('mai-feeds');
     feeds.setAttribute('variant', 'identity');

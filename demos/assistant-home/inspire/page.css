@@ -18,7 +18,6 @@
   background: var(--inspire-sticky-bg);
   color: var(--mono-ink);
 }
-html:not(.dark, .theme-dark) .mai-feed-cover { box-shadow: none; }
 @media (max-width: 900px) {
   .inspire-dialog-card { height: min(90dvh, 50vw + 310px); overflow-y: auto; }
   .inspire-stage { min-height: 230px; }

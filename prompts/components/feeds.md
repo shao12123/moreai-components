@@ -12,7 +12,14 @@
 
 ## 我要改成
 
-（写清：variant、条目字段、activate / action）
+写明 variant、封面尺寸、条目字段和 activate / action 的处理方式。
+
+## PPT 模板尺寸
+
+- `<mai-feeds variant="cover" size="sm">` 对应首页小卡，悬停显示标题，间距 16px。
+- `<mai-feeds variant="cover" size="lg">` 对应灵感社区大卡，间距 18px。省略 size 时默认使用大卡。
+- 设置 `item.cover` 和 `item.heading`。大卡可设置 `item.previews = [cover, page2, page3]`，同一份 PPT 每 1.4 秒切一页，移出恢复封面。
+- 两种尺寸均为 16:9，圆角为卡高的 12%，标题 14px。收藏按钮由页面设置 `aria-pressed` 和图标，选中星标使用 `--inspire-favorite`。
 
 ## 硬约束
 

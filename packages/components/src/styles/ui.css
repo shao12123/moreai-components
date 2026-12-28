@@ -1064,15 +1064,6 @@ mai-feeds[hidden] {
   display: none !important;
 }
 
-mai-feeds[variant='cover'] {
-  column-gap: 18px;
-  row-gap: 40px;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(100%, max(284px, calc((100% - 54px) / 4))), 1fr)
-  );
-}
-
 mai-feeds[variant='identity'] {
   column-gap: 16px;
   row-gap: 38px;
@@ -1111,51 +1102,6 @@ mai-feed-item[featured] > .mai-feed-card {
   font: inherit;
   color: inherit;
   text-align: left;
-}
-
-.mai-feed-card--cover {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.mai-feed-cover {
-  position: relative;
-  aspect-ratio: 284 / 160;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--component-border);
-  background: var(--bg-color-secondarycontainer);
-  box-shadow: var(--shadow-1);
-  cursor: pointer;
-}
-
-.mai-feed-cover img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-
-.mai-feed-title {
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  font: inherit;
-  font-size: 14px;
-  line-height: 24px;
-  font-weight: var(--font-weight-medium);
-  color: var(--text-color-primary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  cursor: pointer;
 }
 
 .mai-feed-card--identity,

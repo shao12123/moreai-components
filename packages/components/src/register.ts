@@ -6,6 +6,7 @@
  *   import '@moreai/ui/register';
  */
 import './styles/ui.css';
+import '../../../css/feed-cover.css';
 import '../../../css/ai-face.css';
 import '../../../css/thinking.css';
 import '../../../css/file-card.css';
@@ -72,7 +73,7 @@ export { MaiSearch } from './components/mai-search';
 export { MaiChip } from './components/mai-chip';
 export { MaiChips } from './components/mai-chips';
 export { MaiToast } from './components/mai-toast';
-export { MaiFeeds } from './components/mai-feeds';
+export { MaiFeeds, type CoverSize } from './components/mai-feeds';
 export { MaiFeedItem } from './components/mai-feed-item';
 export { ICON_CATALOG, type IconCatalogItem } from './icons/catalog';
 export { ICON_COUNT, ICON_GLYPHS, ICON_PROJECT_ID } from './icons/glyphs';
