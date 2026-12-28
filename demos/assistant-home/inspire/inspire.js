@@ -131,7 +131,8 @@
       page: 0,
       downloadStatus: "idle",
     };
-    var flipTimers = {};
+    var flipTimer = 0;
+    var activeTrack = null;
     var downloadTimer = 0;
 
     var header = root.querySelector("[data-inspire-header]");
@@ -164,36 +165,45 @@
       return list;
     }
 
-    function stopFlip(id) {
-      if (flipTimers[id]) {
-        clearInterval(flipTimers[id]);
-        delete flipTimers[id];
-      }
+    function stopFlip() {
+      clearInterval(flipTimer);
+      if (activeTrack) activeTrack.remove();
+      activeTrack = null;
     }
 
-    function stopAllFlips() {
-      Object.keys(flipTimers).forEach(stopFlip);
-    }
-
-    function setCoverSlide(cover, slides, index) {
-      var img = cover.querySelector("img");
-      if (!img) return;
-      var safe = ((index % slides.length) + slides.length) % slides.length;
-      cover.dataset.slide = String(safe);
-      img.src = slides[safe];
-    }
-
-    function startFlip(cover) {
-      var id = cover.getAttribute("data-flip");
-      var t = byId(id);
-      if (!t) return;
-      var slides = slidesOf(t);
-      if (slides.length <= 1) return;
-      stopFlip(id);
-      flipTimers[id] = setInterval(function () {
-        var cur = Number(cover.dataset.slide || 0);
-        setCoverSlide(cover, slides, cur + 1);
-      }, AUTOPLAY_MS);
+    // Lit 在网格写入后异步渲染封面。捕获封面自身的进出事件，避免移到收藏钮时重播。
+    if (grid) {
+      grid.addEventListener("pointerenter", function (event) {
+        var cover = event.target;
+        if (!cover.matches("[data-flip]")) return;
+        var item = byId(cover.dataset.flip);
+        if (!item || tabOf(item) !== "ppt" || !item.previews) return;
+        var slides = item.previews.slice();
+        // 示例数据末尾重复封面，循环时直接回到首帧。
+        if (slides.length > 1 && slides[slides.length - 1] === slides[0]) slides.pop();
+        if (slides.length < 2) return;
+        stopFlip();
+        var track = document.createElement("div");
+        track.className = "inspire-slide-track";
+        track.setAttribute("aria-hidden", "true");
+        slides.forEach(function (src) {
+          var img = new Image();
+          img.alt = "";
+          img.draggable = false;
+          img.src = src;
+          track.appendChild(img);
+        });
+        cover.appendChild(track);
+        activeTrack = track;
+        var page = 0;
+        flipTimer = setInterval(function () {
+          page = (page + 1) % slides.length;
+          track.scrollTo({ left: page * track.clientWidth, behavior: page ? "smooth" : "instant" });
+        }, AUTOPLAY_MS);
+      }, true);
+      grid.addEventListener("pointerleave", function (event) {
+        if (activeTrack && activeTrack.parentNode === event.target) stopFlip();
+      }, true);
     }
 
     function toggleFav(id) {
@@ -346,7 +356,7 @@
     }
 
     function renderGrid() {
-      stopAllFlips();
+      stopFlip();
       var items = filtered();
       var favEmpty = state.favoritesOnly && !state.query.trim() && state.favIds.length === 0;
       if (empty) empty.hidden = !favEmpty;
@@ -387,17 +397,6 @@
             );
           })
           .join("");
-        grid.querySelectorAll("[data-flip]").forEach(function (cover) {
-          cover.addEventListener("pointerenter", function () {
-            startFlip(cover);
-          });
-          cover.addEventListener("pointerleave", function () {
-            var id = cover.getAttribute("data-flip");
-            stopFlip(id);
-            var item = byId(id);
-            if (item) setCoverSlide(cover, slidesOf(item), 0);
-          });
-        });
       }
     }
 
@@ -457,6 +456,7 @@
     }
 
     function openPreview(id) {
+      stopFlip();
       state.previewId = id;
       state.page = 0;
       state.downloadStatus = "idle";

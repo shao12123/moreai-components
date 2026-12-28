@@ -450,6 +450,19 @@ mai-feeds.inspire-grid {
   .inspire-grid .mai-feed-title { transition: opacity .2s; }
 }
 
+.inspire-slide-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.inspire-slide-track img {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
 .inspire-card-fav {
   position: absolute;
   top: 7px;
