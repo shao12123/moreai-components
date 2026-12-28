@@ -244,9 +244,7 @@
             return (
               '<mai-feed-cover id="' +
               escapeHtml(t.id) +
-              '" title="' +
-              escapeHtml(t.name) +
-              '" cover="' +
+              '" surface="inspire" cover="' +
               escapeHtml(t.cover) +
               '" favoritable' +
               (fav ? " favorited" : "") +
@@ -256,6 +254,7 @@
           .join("");
         grid.querySelectorAll("mai-feed-cover").forEach(function (card, index) {
           // 用 JS 数组传 slides：data: URI 自带逗号，走属性逗号串会被拆坏。
+          card.heading = items[index].name;
           card.slides = slidesOf(items[index]);
         });
       }

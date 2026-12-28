@@ -8,7 +8,7 @@
   overflow: auto;
   padding: 0 20px 22px;
   background: transparent;
-  font-family: "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+  font-family: var(--font-inspire);
 }
 
 .inspire-header {
@@ -168,6 +168,20 @@
   min-width: 0;
 }
 
+[data-inspire-tabs] mai-tab:not([selected], .is-on) > .mai-tab-btn:not(:hover, :active) {
+  color: var(--text-color-secondary);
+}
+
+.main-fill mai-chips[data-inspire-chips][data-glass-host] {
+  --pill-fill: var(--bg-color-container);
+  background: var(--bg-color-secondarycontainer-hover);
+}
+
+html:is(.dark, .theme-dark) .main-fill mai-chips[data-inspire-chips][data-glass-host] {
+  --pill-fill: var(--component-border);
+  background: var(--bg-color-secondarycontainer);
+}
+
 .inspire-tab {
   display: inline-flex;
   align-items: center;
@@ -177,7 +191,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+  color: var(--text-color-secondary);
   font-size: 16px;
   line-height: 28px;
   font-weight: var(--font-weight-regular);
@@ -336,10 +350,6 @@ html.dark .inspire-chip.is-on:hover,
 html.theme-dark .inspire-chip.is-on:hover {
   background: color-mix(in srgb, var(--color-white-1) 12%, transparent);
   color: var(--color-white-1);
-}
-
-mai-feeds.inspire-grid.is-fav {
-  row-gap: 40px;
 }
 
 mai-feeds.inspire-grid {

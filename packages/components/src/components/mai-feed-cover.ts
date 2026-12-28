@@ -358,7 +358,7 @@ export class MaiFeedCover extends MaiFeedCardBase {
       >
         <div
           class="mai-feed-cover__frame"
-          title=${title}
+          title=${this.surface === 'inspire' ? nothing : title}
           @pointerenter=${this.#beginHover}
           @pointerleave=${this.#endHover}
         >

@@ -1587,6 +1587,56 @@ video.mai-feed-cover__motion.is-playing {
   outline-offset: 2px;
 }
 
+/* 灵感社区大卡与个人收藏共用封面，收藏页在下方保留常显标题。 */
+mai-feeds[preset='cover'][size='lg'] {
+  row-gap: 18px;
+  align-content: start;
+  font-family: var(--font-inspire);
+}
+
+mai-feeds[preset='cover'][size='lg'].is-fav {
+  row-gap: 40px;
+}
+
+mai-feeds[preset='cover'][size='lg'] mai-feed-cover {
+  container-type: inline-size;
+}
+
+mai-feeds[preset='cover'][size='lg'] .mai-feed-cover {
+  position: relative;
+  --cover-radius: 6.75cqw;
+}
+
+mai-feeds[preset='cover'][size='lg'] .mai-feed-cover__frame {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--cover-radius);
+  border-color: var(--feed-inspire-border);
+  background: var(--feed-inspire-surface);
+  box-shadow: none;
+}
+
+:is(.dark, .theme-dark, .scope-dark) mai-feeds[preset='cover'][size='lg'] .mai-feed-cover__frame {
+  box-shadow: var(--shadow-1);
+}
+
+mai-feeds[preset='cover'][size='lg'] .mai-feed-cover__fav {
+  border-radius: 8px;
+}
+
+mai-feeds[preset='cover'][size='lg'].is-fav .mai-feed-cover__title {
+  color: var(--text-color-primary);
+}
+
+mai-feeds[preset='cover'][size='lg']:not(.is-fav) .mai-feed-cover__title {
+  pointer-events: none;
+  --cover-caption: linear-gradient(
+    transparent,
+    rgb(from var(--color-black) r g b / 30%) 30%,
+    rgb(from var(--color-black) r g b / 64%) 65%,
+    rgb(from var(--color-black) r g b / 84%)
+  );
+}
+
 /* —— 封面流尺寸：size="sm" 首页小卡（本地封面卡原为 284:160 大卡） —— */
 mai-feeds[preset='cover'][size='sm'] {
   column-gap: 16px;
@@ -1621,21 +1671,21 @@ mai-feeds[preset='cover'][size='sm'] .mai-feed-cover__frame::after {
     rgb(from var(--color-white-1) r g b / 12%) 0 0 0 0.5px inset;
 }
 
-/* 小卡把标题叠在封面底部：未悬停、未键盘聚焦时隐藏。 */
-mai-feeds[preset='cover'][size='sm'] .mai-feed-cover__title {
+/* 首页小卡及灵感社区大卡把标题叠在封面底部：未悬停、未键盘聚焦时隐藏。 */
+mai-feeds[preset='cover']:is([size='sm'], [size='lg']:not(.is-fav)) .mai-feed-cover__title {
   position: absolute;
   inset: auto 0 0;
   z-index: 2;
   max-height: 100%;
   padding: 18% 6.5% 5.5%;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-  background: linear-gradient(
+  border-bottom-left-radius: var(--cover-radius, 12px);
+  border-bottom-right-radius: var(--cover-radius, 12px);
+  background: var(--cover-caption, linear-gradient(
     transparent,
     rgb(from var(--color-black) r g b / 20%) 30%,
     rgb(from var(--color-black) r g b / 50%) 65%,
     rgb(from var(--color-black) r g b / 72%)
-  );
+  ));
   color: var(--color-white-1);
   font-size: 14px;
   line-height: 1.15;
@@ -1647,7 +1697,7 @@ mai-feeds[preset='cover'][size='sm'] .mai-feed-cover__title {
 }
 
 @media (hover: hover) {
-  mai-feeds[preset='cover'][size='sm']
+  mai-feeds[preset='cover']:is([size='sm'], [size='lg']:not(.is-fav))
     .mai-feed-cover:not(:hover, :has(:focus-visible))
     .mai-feed-cover__title {
     opacity: 0;
@@ -1655,7 +1705,7 @@ mai-feeds[preset='cover'][size='sm'] .mai-feed-cover__title {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  mai-feeds[preset='cover'][size='sm'] .mai-feed-cover__title {
+  mai-feeds[preset='cover']:is([size='sm'], [size='lg']:not(.is-fav)) .mai-feed-cover__title {
     transition: opacity 0.2s;
   }
 }
