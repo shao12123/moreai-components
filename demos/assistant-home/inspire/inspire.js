@@ -195,7 +195,7 @@
       // On narrow screens the tools wrap. Measure the full distance to the end of the row.
       var headerSize = new ResizeObserver(function () {
         collapseDistance = topRow.offsetTop + topRow.offsetHeight;
-        header.style.setProperty("--inspire-top-height", topRow.offsetHeight + "px");
+        root.style.setProperty("--collapse-distance", collapseDistance + "px");
         root.style.setProperty("--inspire-header-height", header.offsetHeight + "px");
         syncScrollEdge();
       });
@@ -356,8 +356,12 @@
       }
       var chip = e.target.closest("[data-cat]");
       if (chip && root.contains(chip)) {
-        state.category = chip.getAttribute("data-cat") || "";
-        root.scrollTop = 0;
+        var category = chip.getAttribute("data-cat") || "";
+        if (category === state.category) return;
+        state.category = category;
+        // A category change resets the cards, not the pinned header.
+        anchorY = header && header.classList.contains("is-condensed") ? collapseDistance : 0;
+        root.scrollTop = anchorY;
         render();
         return;
       }

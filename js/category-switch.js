@@ -8,10 +8,30 @@
 
     if (!chips) return function () {};
 
-    var subtle = chips.hasAttribute("data-inspire-chips");
+    var stationary = chips.hasAttribute("data-inspire-chips");
     var highlight = document.createElement("span");
     highlight.setAttribute("data-glass-highlight", "");
     highlight.setAttribute("aria-hidden", "true");
+    // The spring lens starts on pointerdown, even for a click. In the community
+    // use the CSS glass highlight and let a drag select the chip under release.
+    if (stationary) {
+      chips.addEventListener("pointerdown", function (event) {
+        var selected = event.target.closest("mai-chip[selected]");
+        if (!selected || event.button !== 0 || !event.isPrimary) return;
+        chips.setPointerCapture(event.pointerId);
+        function release(up) {
+          if (up.pointerId !== event.pointerId) return;
+          chips.removeEventListener("pointerup", release);
+          chips.removeEventListener("lostpointercapture", release);
+          if (up.type !== "pointerup" || Math.abs(up.clientX - event.clientX) < 6) return;
+          var target = document.elementFromPoint(up.clientX, up.clientY)?.closest(".mai-chip-btn");
+          if (target && chips.contains(target) && !selected.contains(target)) target.click();
+        }
+        chips.addEventListener("pointerup", release);
+        chips.addEventListener("lostpointercapture", release);
+      });
+    }
+
     // The renderer caches its backdrop colour when it measures the pill.
     new MutationObserver(function () {
       if (lens && chips.getClientRects().length) lens.sync(false);
@@ -72,18 +92,13 @@
         var old = highlight.getBoundingClientRect();
         button.prepend(highlight);
         var animate = !!previous && !groupChanged && !reducedMotion.matches;
-        if (lens === undefined) {
+        if (!stationary && lens === undefined) {
           lens = global.CategoryGlass?.attach(chips.querySelector("canvas")) || null;
         } else if (lens) {
-          // Keep the draggable lens, but skip its elastic travel for community tab clicks.
-          lens.sync(animate && !subtle);
+          lens.sync(animate);
         }
-        if (subtle && animate && old.width) {
-          var offset = old.left - button.getBoundingClientRect().left;
-          highlight.animate([
-            { transform: "translateX(" + Math.sign(offset) * 6 + "px)", opacity: 0.55 },
-            { transform: "translateX(0)", opacity: 1 }
-          ], { duration: 150, easing: "ease-out" });
+        if (stationary && animate) {
+          highlight.animate([{ opacity: 0.75 }, { opacity: 1 }], { duration: 100, easing: "ease-out" });
         } else if (!lens && animate && old.width) {
           var rect = button.getBoundingClientRect();
           highlight.animate(
