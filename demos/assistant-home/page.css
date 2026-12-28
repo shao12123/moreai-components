@@ -88,6 +88,10 @@ html:is(.dark, .theme-dark) .home-shader {
   /* Match homeLayout before the first ResizeObserver callback. */
   --wall-y: max(374px, 100% - clamp(96px, 50vh - 125px, 330px));
 }
+/* Short lists have no expanded view, including keyboard and touch scrolling. */
+.home.short-catalogue { overflow: clip; }
+.home.short-catalogue::after, .home.short-catalogue .home-inspiration::after { content: none; }
+.home.short-catalogue .home-inspiration .shade { display: none; }
 /* Anchor the fade to the sticky viewport, independently of the moving wall. */
 .home-stage::after {
   content: "";

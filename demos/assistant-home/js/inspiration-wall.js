@@ -1,5 +1,6 @@
 (() => {
   const PREVIEW_COLUMNS = 4;
+  const PREVIEW_CAPACITY = PREVIEW_COLUMNS * 2;
   const COLUMN_COUNT = PREVIEW_COLUMNS * 2;
   const ROW_COUNT = 32;
 
@@ -14,12 +15,24 @@
     return v;
   }
 
-  function buildLayout(wallWidth) {
+  function buildLayout(wallWidth, count) {
     const {tileW, tileH, gap} = homeTileMetrics(wallWidth);
     const step = tileW + gap;
     const pitch = tileH + gap;
     const previewWidth = PREVIEW_COLUMNS * step - gap;
     const positions = [];
+
+    // A partial catalogue has no off-screen rows or repeated cards.
+    if (count < PREVIEW_CAPACITY) {
+      for (let i = 0; i < count; i++) {
+        positions.push({
+          itemIndex: i, stagger: 0,
+          x: -previewWidth / 2 + (i % PREVIEW_COLUMNS) * step,
+          y: Math.floor(i / PREVIEW_COLUMNS) * pitch - tileH / 2,
+        });
+      }
+      return { positions, tileW, tileH, previewWidth, step, pitch, periodX: 0, periodY: 0 };
+    }
 
     // Stagger whole rows by half a column. Every slot keeps the same 16:9 size.
     for (let row = 0; row < ROW_COUNT; row++) {
@@ -49,7 +62,7 @@
     btn.innerHTML = `
       <span class="card">
         <span class="face">
-          <img src="${item.cover}" alt="" loading="lazy" decoding="async" />
+          <img alt="" loading="lazy" decoding="async" />
           <span class="caption">
             <span class="title"></span>
           </span>
@@ -58,27 +71,18 @@
       </span>
     `;
 
+    btn.querySelector("img").src = item.cover;
     btn.querySelector(".title").textContent = item.title;
     return btn;
   }
 
-  function initWall(root, items) {
+  function initWall(root) {
     const wall = root.querySelector(".wall");
     const lens = root.querySelector(".lens");
-    if (!wall || !lens || !items.length) return;
+    let layout;
+    let count = 0;
+    let tiles = [];
 
-    let layout = buildLayout(wall.clientWidth || 1092);
-
-    const frag = document.createDocumentFragment();
-    const tiles = [];
-
-    layout.positions.forEach(pos => {
-      const tile = createTile(items[pos.itemIndex % items.length], pos);
-      tiles.push(tile);
-      frag.appendChild(tile);
-    });
-    lens.appendChild(frag);
-    wall.style.setProperty("--w", `${layout.tileW}px`);
     // Keep row zero at the top throughout the entrance. Wrap outside the viewport.
     let wrapCenter, wallHeight;
     function alignRow() {
@@ -88,8 +92,6 @@
       wall.parentElement.style.setProperty("--template-gutter", gutter + "px");
       wall.style.setProperty("--row-height", layout.tileH + "px");
     }
-    alignRow();
-
     let camX = 0;
     let camY = 0;
     let panWeight = 0;
@@ -253,6 +255,7 @@
     );
 
     function pan(dx, dy) {
+      if (count < PREVIEW_CAPACITY) return dy;
       stopInertia();
       if (dy > 0) upwardRows = 0;
       const consumed = Math.max(dy, -(3 - upwardRows) * layout.pitch);
@@ -263,11 +266,26 @@
       return dy - consumed;
     }
 
-    placeTiles();
+    function setItems(items) {
+      stopInertia();
+      dragging = moved = false;
+      vx = vy = camX = camY = upwardRows = panWeight = 0;
+      wall.classList.remove("dragging", "expanded");
+      count = items.length;
+      layout = buildLayout(wall.clientWidth || 1092, count);
+      tiles = layout.positions.map(pos => createTile(items[pos.itemIndex % count], pos));
+      lens.replaceChildren(...tiles);
+      wall.style.setProperty("--w", layout.tileW + "px");
+      alignRow();
+      wall.dispatchEvent(new Event("wall-items"));
+      placeTiles();
+      const rows = Math.ceil(count / PREVIEW_COLUMNS);
+      return { canExpand: count >= PREVIEW_CAPACITY, rows };
+    }
 
     const relayout = () => {
       const previous = layout;
-      layout = buildLayout(wall.clientWidth || layout.tileW / 0.234);
+      layout = buildLayout(wall.clientWidth || layout.tileW / 0.234, count);
       camX *= layout.step / previous.step;
       camY *= layout.pitch / previous.pitch;
       alignRow();
@@ -305,7 +323,7 @@
       }
       placeTiles();
     }
-    return { sync, pan };
+    return { setItems, sync, pan };
   }
 
   window.KreaWall = { initWall };

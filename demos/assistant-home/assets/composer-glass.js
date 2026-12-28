@@ -226,9 +226,14 @@
     maps.set(name,map);
   }
   const covers=document.createElement('canvas'), paint=covers.getContext('2d');
-  const tiles=Array.from(wall?.querySelectorAll('.tile img') || [],img=>({
-    img, map:maps.get(img.getAttribute('src'))
-  }));
+  let tiles = [];
+  function syncTiles() {
+    tiles = Array.from(wall?.querySelectorAll('.tile img') || [], img => ({
+      img, map: maps.get(img.getAttribute('src').replace(/^.*\/assets\//, 'assets/'))
+    }));
+  }
+  syncTiles();
+  wall?.addEventListener('wall-items', syncTiles);
   function coverTexture(){
     const texture=gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D,texture);

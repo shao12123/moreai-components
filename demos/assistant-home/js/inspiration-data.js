@@ -1,12 +1,5 @@
-// Keep the original two rows in their established order.
-const pickerCovers = Array.from(document.querySelectorAll('#picker .home-card img'));
-window.inspirationTemplates = [...pickerCovers.slice(4), ...pickerCovers.slice(0, 4)].map(image => ({
-  title: image.alt,
-  eyebrow: 'PPT 模板',
-  cover: image.getAttribute('src')
-}));
-
-// Extra preview covers for the community catalogue and four sample decks.
+// Keep the working assistant's existing cover order. Other modes use the
+// community catalogue, with short sample responses for data and research.
 const extraCovers = [
   ['Real Estate All-Hands Update', 'estate'],
   ['Home Food Café Brand Deck', 'cafe'],
@@ -25,6 +18,23 @@ const extraCovers = [
   ['City Guide', 'city'],
   ['Annual Review', 'review']
 ];
-for (const [title, file] of extraCovers) {
-  window.inspirationTemplates.push({title, eyebrow: 'PPT 模板', cover: 'assets/previews/' + file + '.svg'});
-}
+
+const assistantCovers = extraCovers.map(([title, file]) => ({
+  title, eyebrow: 'PPT 模板', cover: 'assets/previews/' + file + '.svg'
+}));
+const homeCategories = {
+  '文档写作': ['doc', 8],
+  '数据分析': ['data', 6],
+  'PPT 制作': ['ppt', 12],
+  '创意设计': ['design', 8],
+  '深度研究': ['research', 3]
+};
+
+window.homeTemplatesForMode = function(mode) {
+  if (mode === '定时任务') return [];
+  if (!homeCategories[mode]) return assistantCovers;
+  const [tab, count] = homeCategories[mode];
+  return window.INSPIRE_TEMPLATES.filter(item => item.tab === tab).slice(0, count).map(item => ({
+    title: item.name, eyebrow: mode, cover: item.cover
+  }));
+};
