@@ -883,7 +883,7 @@ html.theme-dark,
   --market-picker-subtitle: #a3a3a3;
   /* Figma 295:31714：专家目录与精选场景。 */
   --market-expert-surface: var(--background);
-  --market-expert-scenes: #e5eaff;
+  --market-expert-scenes: var(--color-blue-11);
   --market-expert-panel-border: var(--border-panel-card);
   --market-expert-scene-border: var(--color-white-1);
   /* Figma 211:11467：专家详情标题、关闭/示例图标与头像描边。 */

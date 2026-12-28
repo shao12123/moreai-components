@@ -1033,7 +1033,6 @@ mai-feeds.market-featured-grid {
 }
 html:is(.dark, .theme-dark) .market-page[data-tab="experts"] {
   --market-picker-tag: var(--market-expert-hover);
-  --market-expert-scenes: var(--market-expert-hover);
 }
 .market-page .market-kind-tabs mai-tab:not([selected]) > .mai-tab-btn:not(:hover) {
   color: var(--market-expert-alias);

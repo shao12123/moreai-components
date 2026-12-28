@@ -27,7 +27,7 @@
 | 页面与卡片 | 页面 `--mono-paper`，卡片和弹窗 `--mono-panel`，描边 `--mono-line`，悬停 `--mono-raised` | 桌面页面内边距 20px，专家与专家团卡片行列间距均为 16px，紧凑卡间距 12px |
 | 顶部导航 | 纯文字，选中项 `--mono-ink`，其余降低对比度 | 字号 16px，间距 20px，搜索和操作按钮高 32px |
 | 分类与排序 | 中性胶囊轨道，选中项独立浮起，文字用 `--mono-ink` | 轨道高 36px，内边距 4px，选项高 28px |
-| 专家场景 | 浅色使用 `featured-backdrop.webp`，深色使用 `--market-expert-scenes` 纯色底，封面保留原色 | 容器圆角 24px，卡片高 200px，封面高 84px |
+| 专家场景 | 共用 `--market-expert-scenes`。浅色用蓝色 11 叠加 `featured-backdrop.webp`，深色用 `--muted`（灰色 11），封面保留原色 | 容器圆角 24px，卡片高 200px，封面高 84px |
 | 专家与专家团 | 使用公开目录头像，悬停或键盘聚焦时卡片使用 `--market-expert-hover`，描边保持不变，右上角显示蓝色渐变召唤按钮 | 头像 48px，卡片最小高度 154px，按钮 42×24px、圆角 8px |
 | 技能与连接器 | 资源字标使用对应的 `--market-mark-*` 原色，卡片和详情弹层保持一致 | 列表字标 48px |
 | 弹窗主操作与辅助信息 | 召唤、安装、连接使用 `--btn-primary-bg` 和 `--btn-primary-fg`，说明和标签用 `--mono-muted` | 卡片标题字号沿用组件库 |
