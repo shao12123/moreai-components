@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>资源流网格 · 组件 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css?v=20261228-feeds1">
-  <link rel="stylesheet" href="../tokens/tokens-legacy.css">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261228-cover3">
+  <link rel="stylesheet" href="../tokens/tokens-legacy.css?v=20261228-cover3">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
   <link rel="stylesheet" href="../css/preview.css">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261228-feeds1">
-  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261228-cover3">
+  <link rel="stylesheet" href="library.css?v=20261228-cover3">
 </head>
 <body data-lib-page="feeds">
   <header class="kit-bar">
@@ -49,8 +49,8 @@
             </article>
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">封面流 · 大尺寸 · 灵感社区（<code>preset="cover" size="lg"</code>）</h3>
-              <p data-i18n-en="Column gap 18, row gap 40, at most 4 columns. Hover a cover to flip through the pages of one deck every 1.4s; click the star to toggle a favorite.">列距 18、行距 40、最多 4 列。悬停时每 1.4 秒自动翻看同一份 PPT 的内页，移开后复位；点击星标可体验收藏和取消收藏（已收藏为金色）。</p>
-              <div class="lib-stage" style="align-items:stretch;width:100%">
+              <p data-i18n-en="16:9 covers, 18px gaps, up to 4 columns. Hover to reveal the title and cycle through the deck every 1.4s.">16:9 封面，横纵间距 18px，最多 4 列。悬停显示标题，每 1.4 秒翻看同一份 PPT 的下一页。移开后回到封面，点击星标可切换收藏状态。</p>
+              <div class="lib-stage lib-inspire-preview" style="align-items:stretch;width:100%">
                 <mai-feeds id="demo-cover" preset="cover" size="lg" label="灵感社区 PPT 模板"></mai-feeds>
               </div>
             </article>
@@ -80,13 +80,13 @@
 
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;mai-feeds preset="cover" label="模板"&gt;
+          <pre class="lib-code"><code>&lt;mai-feeds preset="cover" size="lg" label="模板"&gt;
   &lt;mai-feed-cover
+    surface="inspire"
     id="tpl-1"
     title="Real Estate All-Hands Update"
     cover="cover.png"
     slides="page-2.png,page-3.png"
-    badge="精选"
     favoritable
   &gt;&lt;/mai-feed-cover&gt;
 &lt;/mai-feeds&gt;
@@ -130,7 +130,7 @@
 
         <section class="lib-spec" aria-labelledby="spec">
           <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
-          <p data-i18n-en="Three fixed presets: cover 18 / 40 (max 4 columns), expert 16 / 38 (1 → 2 → 3 columns), compact 12 / 12. Gaps and breakpoints live in the library; pages must not set their own.">三套固定预设：封面 18 / 40（最多 4 列）、专家 16 / 38（1 → 2 → 3 列）、紧凑 12 / 12。间距与断点都在组件库里，页面不再自己写。</p>
+          <p data-i18n-en="Three fixed presets: large cover 18 / 18 (max 4 columns), expert 16 / 38 (1 → 2 → 3 columns), compact 12 / 12. Gaps and breakpoints live in the library; pages must not set their own.">三套固定预设：大封面 18 / 18（最多 4 列）、专家 16 / 38（1 → 2 → 3 列）、紧凑 12 / 12。间距与断点都在组件库里，页面不再自己写。</p>
           <p data-i18n-en="Token table: tokens used by the cards shown on this page.">下表是本页演示的卡片实际用到的 token，默认与深色都从 <code>tokens.css</code> 读取。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
@@ -144,9 +144,11 @@
               </thead>
               <tbody>
                 <tr data-token="--inspire-favorite" data-kind="color"><td><code>--inspire-favorite</code></td><td>已收藏星标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--feed-inspire-surface" data-kind="color"><td><code>--feed-inspire-surface</code></td><td>大卡封面底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--feed-inspire-border" data-kind="color"><td><code>--feed-inspire-border</code></td><td>大卡描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-white-1" data-kind="color"><td><code>--color-white-1</code></td><td>悬停标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-secondarycontainer" data-kind="color"><td><code>--bg-color-secondarycontainer</code></td><td>封面底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>摘要</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>品牌 / 选中</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
@@ -169,7 +171,7 @@
               </thead>
               <tbody>
                 <tr><td><code>preset</code></td><td><code>cover | expert | compact</code></td><td><code>cover</code></td><td>网格预设：列数、列距、行距。只在排版层生效，不改子卡外观。</td></tr>
-                <tr><td><code>size</code></td><td><code>sm | lg</code></td><td><code>lg</code></td><td>仅作用于 <code>preset="cover"</code>：<code>sm</code> 首页小卡（两列、间距 16、无边框加细内描边、标题叠在封面底部，悬停 / 键盘聚焦浮现）；<code>lg</code> 灵感社区大卡（列距 18、行距 40、最多 4 列，标题在封面下方）。</td></tr>
+                <tr><td><code>size</code></td><td><code>sm | lg</code></td><td><code>lg</code></td><td>仅作用于 <code>preset="cover"</code>：<code>sm</code> 首页小卡（两列、间距 16、无边框加细内描边、标题叠在封面底部，悬停 / 键盘聚焦浮现）；<code>lg</code> 灵感社区大卡（横纵间距 18、最多 4 列，悬停或键盘聚焦时标题叠在封面底部）。</td></tr>
                 <tr><td><code>label</code></td><td><code>string</code></td><td>—</td><td>网格 <code>aria-label</code>。</td></tr>
               </tbody>
             </table>
@@ -181,7 +183,7 @@
                 <tr><th scope="col">标签</th><th scope="col">规格</th><th scope="col">独立页面</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>mai-feed-cover</code></td><td>封面流 284:160，圆角 12，标题 14 / 24。</td><td><a href="feed-cover.html">灵感封面卡</a></td></tr>
+                <tr><td><code>mai-feed-cover</code></td><td>灵感社区大卡 16:9，圆角为短边的 12%，标题 14px。</td><td><a href="feed-cover.html">灵感封面卡</a></td></tr>
                 <tr><td><code>mai-feed-expert</code></td><td>identity 规格：48 图标槽，圆角 16；选择器 170px 整卡选择。</td><td><a href="feed-expert.html">专家卡</a></td></tr>
                 <tr><td><code>mai-feed-skill</code></td><td>overlay 规格：48 图标槽（圆角 16），圆角 12，20 内边距。</td><td><a href="feed-skill.html">技能卡</a></td></tr>
                 <tr><td><code>mai-feed-connector</code></td><td>overlay 规格：48 图标槽（圆角 10），圆角 16，20 内边距。</td><td><a href="feed-connector.html">连接器卡</a></td></tr>
@@ -207,7 +209,7 @@
       </div>
     </main>
   </div>
-  <script src="../packages/components/dist/mai.iife.js?v=20261228-feeds1"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=20261228-cover3"></script>
   <script src="../demos/assistant-home/inspire/data.js"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
@@ -229,15 +231,15 @@
         var grid = document.getElementById(entry[0]);
         if (!grid) return;
         var small = entry[1] === "sm";
-        decks.slice(0, small ? 4 : 2).forEach(function (deck) {
+        decks.slice(0, small ? 4 : 8).forEach(function (deck) {
           var card = document.createElement("mai-feed-cover");
           card.id = (small ? "home-" : "") + deck.id;
           card.heading = deck.name;
           card.cover = deck.cover;
           card.surface = "inspire";
           card.favoritable = true;
-          card.favorited = false;
-          if (!small) card.slides = deck.previews.slice(1);
+          card.favorited = !small && Boolean(deck.favorited);
+          if (!small) card.slides = deck.previews?.length ? deck.previews : [deck.cover];
           // 收藏受控：点击只发 favorite，演示页把期望状态写回 favorited。
           card.addEventListener("favorite", function (event) {
             card.favorited = Boolean(event.detail && event.detail.favorited);

@@ -6,9 +6,10 @@
   min-height: 0;
   height: 100%;
   overflow: auto;
+  scroll-padding-top: var(--inspire-header-height, 0px);
   padding: 0 20px 22px;
   background: transparent;
-  font-family: "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+  font-family: var(--font-inspire);
 }
 
 .inspire-header {
@@ -17,43 +18,58 @@
   z-index: 10;
   flex-shrink: 0;
   margin: 0 -20px;
-  padding: 20px 20px 12px;
-  --edge-depth: 0px;
+  --header-inset: 20px;
+  padding: var(--header-inset) 20px 12px;
   --edge-color: var(--inspire-sticky-bg, var(--bg-color-page));
 }
 
-/* Both blur layers sit behind the controls, with a soft falloff over the cards. */
-.inspire-header::before,
-.inspire-header::after {
+/* Keep the sticky anchor and grid fixed in layout. Only the header surface moves. */
+.inspire-header.is-condensed {
+  transform: translateY(calc(0px - var(--header-inset) - var(--inspire-top-height)));
+}
+
+.inspire-header.is-condensed .inspire-top {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inspire-header { transition: transform 220ms cubic-bezier(.22, .8, .25, 1); }
+  .inspire-top { transition: opacity 140ms ease-out 60ms; }
+  .inspire-header.is-condensed .inspire-top { transition: opacity 110ms ease-in; }
+}
+
+/* A separate glass layer lets the tabs filter the surface behind them. */
+.inspire-header::before {
   content: "";
   position: absolute;
-  inset: 0 0 calc(-1 * var(--edge-depth));
+  inset: 0;
   pointer-events: none;
   z-index: -1;
-  -webkit-backdrop-filter: blur(var(--edge-blur));
-  backdrop-filter: blur(var(--edge-blur));
-  -webkit-mask-image: var(--edge-mask);
-  mask-image: var(--edge-mask);
-}
-
-.inspire-header::before {
-  --edge-blur: 4px;
-  --edge-mask: linear-gradient(to top, transparent, black 34px);
-}
-
-.inspire-header::after {
-  --edge-blur: 16px;
-  --edge-mask: linear-gradient(to top,
-    transparent 6px, rgb(0 0 0 / 18%) 20px,
-    rgb(0 0 0 / 68%) 40px, rgb(0 0 0 / 94%) 68px, black 96px);
+  opacity: 0;
   background: var(--edge-color);
+  box-shadow: inset 0 -1px rgb(from var(--mono-ink) r g b / 11%);
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  .inspire-header::before { content: none; }
-  .inspire-header::after {
-    --edge-blur: 0px;
-    --edge-mask: linear-gradient(to top, transparent, black var(--edge-depth));
+.inspire-header.is-scrolled::before { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .inspire-header::before { transition: opacity 120ms ease-out; }
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .inspire-header::before {
+    --glass-tint: var(--color-white-1);
+    background: linear-gradient(to bottom,
+      rgb(from var(--glass-tint) r g b / 96%),
+      rgb(from var(--glass-tint) r g b / 86%) 58%,
+      rgb(from var(--glass-tint) r g b / 67%));
+    -webkit-backdrop-filter: saturate(135%) blur(6px);
+    backdrop-filter: saturate(135%) blur(6px);
+  }
+
+  html:is(.dark, .theme-dark) .inspire-header::before {
+    --glass-tint: var(--bg-color-page);
   }
 }
 
@@ -168,6 +184,47 @@
   min-width: 0;
 }
 
+[data-inspire-tabs] mai-tab:not([selected], .is-on) > .mai-tab-btn:not(:hover, :active) {
+  color: var(--text-color-secondary);
+}
+
+.main-fill .inspire mai-chips[data-inspire-chips][data-glass-host] {
+  --track-color: var(--bg-color-secondarycontainer-hover);
+  --selected-color: var(--bg-color-container);
+  --suggest-filter: saturate(145%) blur(14px);
+  --pill-fill: rgb(from var(--selected-color) r g b / 78%);
+  background: rgb(from var(--track-color) r g b / 64%);
+  box-shadow:
+    inset 0 0 0 1px rgb(from var(--mono-ink) r g b / 11%),
+    inset 0 1px rgb(from var(--color-white-1) r g b / 42%),
+    0 1px 3px rgb(from var(--color-black) r g b / 4%);
+}
+
+html:is(.dark, .theme-dark) .main-fill .inspire mai-chips[data-inspire-chips][data-glass-host] {
+  --selected-color: var(--color-gray-9);
+}
+
+[data-inspire-chips] [data-glass-highlight] {
+  box-shadow:
+    inset 0 0 0 1px rgb(from var(--mono-ink) r g b / 6%),
+    inset 0 1px rgb(from var(--color-white-1) r g b / 26%),
+    0 1px 2px rgb(from var(--color-black) r g b / 9%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .inspire-header::before {
+    background: var(--edge-color);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .main-fill .inspire mai-chips[data-inspire-chips][data-glass-host] {
+    --suggest-filter: none;
+    --pill-fill: var(--selected-color);
+    background: var(--track-color);
+  }
+}
+
 .inspire-tab {
   display: inline-flex;
   align-items: center;
@@ -177,7 +234,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+  color: var(--text-color-secondary);
   font-size: 16px;
   line-height: 28px;
   font-weight: var(--font-weight-regular);
@@ -336,10 +393,6 @@ html.dark .inspire-chip.is-on:hover,
 html.theme-dark .inspire-chip.is-on:hover {
   background: color-mix(in srgb, var(--color-white-1) 12%, transparent);
   color: var(--color-white-1);
-}
-
-mai-feeds.inspire-grid.is-fav {
-  row-gap: 40px;
 }
 
 mai-feeds.inspire-grid {

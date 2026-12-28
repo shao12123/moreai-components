@@ -13,7 +13,7 @@ const PRESETS = new Set<FeedsPreset>(['cover', 'expert', 'compact']);
  *   <mai-feed-cover id="tpl-1" title="…" cover="cover.png"></mai-feed-cover>
  * </mai-feeds>
  *
- * `preset`：`cover` 封面流（列距 18 / 行距 40 / 最多 4 列）·
+ * `preset`：`cover` 封面流（灵感社区大卡间距 18，收藏页行距 40，最多 4 列）·
  * `expert` 专家流（列距 16 / 行距 38 / 断点 1→2→3 列）· `compact` 紧凑流。
  * 列数和间距由库断点决定，页面不再自己写。
  * `size` 只作用于封面流：`sm` 首页小卡（两列、紧凑间距），`lg` 灵感社区大卡（默认）。

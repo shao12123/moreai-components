@@ -177,3 +177,13 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --chart-split-line: #2a2d33;
   --toolbar-paper: color-mix(in srgb, var(--toolbar-flyout-bg) 82%, var(--color-black));
 }
+
+/* 资源流中的灵感社区大卡跟随新版色阶，其他标本继续用旧版。 */
+:root {
+  --feed-inspire-border: var(--palette-gray-4);
+  --feed-inspire-surface: var(--palette-gray-1);
+}
+html.dark, html.theme-dark, .dark, .scope-dark {
+  --feed-inspire-border: var(--palette-gray-10);
+  --feed-inspire-surface: var(--palette-gray-12);
+}

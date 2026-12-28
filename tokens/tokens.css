@@ -152,6 +152,7 @@
   --palette-gray-1: #f4f6f8;
   --palette-gray-2: #eceef1;
   --palette-gray-3: #e3e6ea;
+  --palette-gray-4: #d5d8dd;
   --palette-gray-8: #6b7078;
   --palette-gray-10: #3e434a;
   --palette-gray-12: #1b1e23;
@@ -160,7 +161,7 @@
   --color-gray-1: var(--palette-gray-1);
   --color-gray-2: var(--palette-gray-2);
   --color-gray-3: var(--palette-gray-3);
-  --color-gray-4: #d5d8dd;
+  --color-gray-4: var(--palette-gray-4);
   --color-gray-4-border: var(--color-gray-4);
   --color-gray-5: #c0c4ca;
   --color-gray-6: #a3a7ae;
@@ -1411,6 +1412,7 @@ html.theme-dark,
    Body / Link：EN Regular、CN Regular。
    未写 -cn 时页面默认用 EN 档（与现有 utility class 兼容）。 */
 :root {
+  --font-inspire: "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
   --font-sans: "Inter", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-en: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-cn: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
@@ -1644,6 +1646,8 @@ html.theme-dark,
 
 /* —— 封面卡：对齐前端 PptTemplateCard 的边框 / 底 / 阴影 / 标题色 —— */
 :root {
+  --feed-inspire-border: var(--component-border);
+  --feed-inspire-surface: var(--bg-color-secondarycontainer);
   --feed-cover-border: #e4e4e7;
   --feed-cover-surface: #eeeeee;
   --feed-cover-shadow: 0px 2px 4px 0px rgb(0 0 0 / 5%);
@@ -1655,6 +1659,8 @@ html.dark,
 html.theme-dark,
 .dark,
 .scope-dark {
+  --feed-inspire-border: var(--component-border);
+  --feed-inspire-surface: var(--bg-color-secondarycontainer);
   --feed-cover-border: rgb(255 255 255 / 10%);
   --feed-cover-surface: rgb(255 255 255 / 5%);
   --feed-cover-shadow: none;

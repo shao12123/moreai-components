@@ -203,14 +203,46 @@
       }
     }
 
-    var edgeDepth = 0;
+    var topRow = header && header.querySelector(".inspire-top");
+    var collapseDistance = 0;
+    var anchorY = 0;
+
+    function revealHeader() {
+      header.classList.remove("is-condensed");
+      anchorY = Math.max(0, root.scrollTop);
+    }
+
+    if (topRow) {
+      // On narrow screens the tools wrap. Measure the full distance to the end of the row.
+      var headerSize = new ResizeObserver(function () {
+        collapseDistance = topRow.offsetTop + topRow.offsetHeight;
+        header.style.setProperty("--inspire-top-height", topRow.offsetHeight + "px");
+        root.style.setProperty("--inspire-header-height", header.offsetHeight + "px");
+        syncScrollEdge();
+      });
+      headerSize.observe(topRow);
+      headerSize.observe(header);
+      topRow.addEventListener("focusin", revealHeader);
+    }
+
     function syncScrollEdge() {
-      if (!header) return;
-      // Extend the fade only as cards scroll under the header.
-      var depth = Math.min(44, Math.max(0, root.scrollTop));
-      if (depth === edgeDepth) return;
-      edgeDepth = depth;
-      header.style.setProperty("--edge-depth", depth + "px");
+      if (!topRow || !collapseDistance) return;
+      var y = Math.max(0, Math.min(root.scrollTop, root.scrollHeight - root.clientHeight));
+      header.classList.toggle("is-scrolled", y > 0);
+
+      // Measure intent from the last turning point, so slow scrolling works and jitter is ignored.
+      if (y === 0 || topRow.querySelector("input:focus, :focus-visible")) {
+        revealHeader();
+      } else if (header.classList.contains("is-condensed")) {
+        anchorY = Math.max(anchorY, y);
+        if (anchorY - y >= 8) revealHeader();
+      } else {
+        anchorY = Math.min(anchorY, y);
+        if (y >= collapseDistance && y - anchorY >= 20) {
+          header.classList.add("is-condensed");
+          anchorY = y;
+        }
+      }
     }
 
     var updateCategories = global.createCategorySwitch(chips);
@@ -244,9 +276,7 @@
             return (
               '<mai-feed-cover id="' +
               escapeHtml(t.id) +
-              '" title="' +
-              escapeHtml(t.name) +
-              '" cover="' +
+              '" surface="inspire" cover="' +
               escapeHtml(t.cover) +
               '" favoritable' +
               (fav ? " favorited" : "") +
@@ -256,6 +286,7 @@
           .join("");
         grid.querySelectorAll("mai-feed-cover").forEach(function (card, index) {
           // 用 JS 数组传 slides：data: URI 自带逗号，走属性逗号串会被拆坏。
+          card.heading = items[index].name;
           card.slides = slidesOf(items[index]);
         });
       }

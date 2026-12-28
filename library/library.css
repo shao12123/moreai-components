@@ -379,3 +379,16 @@ body[data-lib-page="composer"] .lib-stage .muted { overflow-wrap: anywhere; }
 html:is(.dark,.theme-dark) body[data-lib-page="composer"] .home-stage {
   background: color-mix(in srgb, var(--color-gray-14) 82%, var(--color-black));
 }
+
+/* 仅大尺寸封面预览使用灵感社区的画布和字族，保留其他标本的旧版主题。 */
+.lib-inspire-preview {
+  --text-color-primary: var(--palette-gray-12);
+  color: var(--text-color-primary);
+  background: var(--palette-gray-1);
+  font-family: var(--font-inspire);
+}
+
+:is(.dark, .theme-dark) .lib-inspire-preview {
+  --text-color-primary: var(--palette-gray-3);
+  background: var(--palette-gray-14);
+}

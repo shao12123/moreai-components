@@ -329,8 +329,10 @@ describe('mai-feed-cover', () => {
   });
 
   it('surface="inspire"：阈值 0.35、不上浮，切换 surface 会重建 observer', async () => {
-    const el = make({ surface: 'inspire' });
+    const el = make({ surface: 'inspire', heading: 'Real Estate' });
     await el.updateComplete;
+    expect(el.querySelector('.mai-feed-cover__frame')?.hasAttribute('title')).toBe(false);
+    expect(el.querySelector('.mai-feed-cover__media')?.getAttribute('aria-label')).toContain('Real Estate');
     expect(activeObserver(el)?.options.threshold).toBe(0.35);
     expect(el.querySelector('article')?.classList.contains('mai-feed-cover--lift')).toBe(false);
     expect(activeObserver(el)?.disconnected).toBe(false);
