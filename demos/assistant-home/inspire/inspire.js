@@ -160,9 +160,7 @@
     }
 
     function slidesOf(t) {
-      var list = t.previews && t.previews.length ? t.previews.slice() : [t.cover];
-      while (list.length < 4) list.push(t.cover);
-      return list;
+      return t.previews && t.previews.length ? t.previews : [t.cover];
     }
 
     function stopFlip() {
@@ -177,10 +175,8 @@
         var cover = event.target;
         if (!cover.matches("[data-flip]")) return;
         var item = byId(cover.dataset.flip);
-        if (!item || !item.previews) return;
-        var slides = item.previews.slice();
-        // 示例数据末尾重复封面，循环时直接回到首帧。
-        if (slides.length > 1 && slides[slides.length - 1] === slides[0]) slides.pop();
+        if (!item) return;
+        var slides = slidesOf(item);
         if (slides.length < 2) return;
         stopFlip();
         var track = document.createElement("div");

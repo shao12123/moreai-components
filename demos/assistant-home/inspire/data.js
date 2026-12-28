@@ -1,15 +1,6 @@
 /* 灵感社区场景数据：按五大一级 Tab 组织，封面复用 assistant-home inspire 图。 */
 (function (global) {
-  var covers = [
-    "../assets/inspire-1.png",
-    "../assets/inspire-2.png",
-    "../assets/inspire-3.png",
-    "../assets/inspire-4.png",
-    "../assets/inspire-5.png",
-    "../assets/inspire-6.png",
-    "../assets/inspire-7.png",
-    "../assets/inspire-8.png",
-  ];
+  var assets = new URL("../assets/", document.currentScript.src);
   // [id, tab, name, category, description]
   var rows = [
     // 文档写作 (20)
@@ -123,18 +114,70 @@
     ["research-20", "research", "B2B 客户流失原因定性定量洞察", "user-insights", "结合访谈与行为日志归纳实施期、使用期与续约期关键断点。"],
   ];
 
+  // 每个示例独立配置封面、配色和两页内容。没有内页时只展示原封面。
+  // [封面文件, 底色, 文字, 第二页标题, 三个要点, 第三页标题, 结论]
+  var decks = {
+    "tpl-1": ["estate","163b52","fff4df","Quarter in review","New listings|Open houses|Signed leases","Next quarter","Focus on waterfront properties."],
+    "tpl-2": ["cafe","f7d877","642819","The café menu","House coffee|Sourdough toast|Seasonal pie","Our signature","Fresh bread from the morning bake."],
+    "tpl-3": ["autumn","8a302b","fff4df","Autumn palette","Burnt orange|Deep claret|Soft ivory","The silhouette","Long coats over fine knits."],
+    "tpl-4": ["mint","b9eed4","124747","Cold drinks","Mint tonic|Lime soda|Iced matcha","House special","Fresh mint, lime and sea salt."],
+    "tpl-5": ["hotel","eee5cc","172e2b","Guest experience","Arrival|The courtyard|Garden suites","A quiet retreat","Every room opens onto a garden."],
+    "tpl-6": ["beauty","f8c8cb","710735","Launch plan","Product trials|Retail partners|Launch events","First collection","Three shades for everyday wear."],
+    "tpl-7": ["market","302982","eefe7e","Channel review","Search|Social media|Partner events","Q4 priority","Convert trial users into customers."],
+    "tpl-8": ["partners","fe723d","182e42","Partner journey","Onboarding|Joint campaigns|Shared revenue","Pilot program","Start with two regional partners."],
+    "tpl-9": ["operations","ecf1f6","113986","Weekly funnel","Visits|Sign-ups|First purchase","Next experiment","Simplify the checkout form."],
+    "tpl-10": ["branding","e2fc39","191919","Visual identity","Wordmark|Type scale|Color system","Design principle","One bold accent per composition."],
+    "tpl-11": ["trends","31211d","fbebe7","Buying signals","Search terms|Product reviews|Repeat orders","Customer insight","Shoppers compare lifetime cost."],
+    "tpl-12": ["outdoor","194b40","ffdf8f","Trip planning","Trail selection|Weather check|Packing list","Offline mode","Save the route before departure."],
+    "tpl-13": ["","10284b","a1ebca","Growth drivers","New accounts|Renewals|Expansion","Use of funds","Build the customer success team."],
+    "tpl-14": ["","193439","e4f5c2","目标完成情况","关键结果|跨团队依赖|进度偏差","下季度行动","每周同步跨部门项目的阻塞点"],
+    "tpl-15": ["","e1e8ff","273d8f","课程大纲","提炼会议要点|整理表格|撰写周报","随堂练习","从会议记录中提取负责人和截止时间"],
+    "tpl-16": ["","ffedcf","6c371f","入职第一周","认识团队|配置工具|熟悉项目","导师见面会","与导师一起确定首月学习目标"],
+    "tpl-17": ["","681e2f","ffdda2","十年历程","初创团队|首款产品|走向海外","致敬同行者","为十年员工颁发纪念奖章"],
+    "tpl-18": ["","f5df82","244843","旅途剪影","山间徒步|营地午餐|海边日落","共同记忆","每个人分享一张最喜欢的旅途照片"],
+    "tpl-19": ["","173850","c2e4fc","转型三阶段","流程梳理|试点验证|全面推广","首个试点","从订单审批开始记录每个环节的耗时"],
+    "tpl-20": ["","f5f1e6","243664","研究框架","研究问题|实验方法|结果分析","讨论与展望","扩大样本范围，验证研究结论"]
+  };
+
+  function deckPages(id, name, deck) {
+    var [file, paper, ink, section, points, focus, takeaway] = deck;
+    function text(x, y, size, value) {
+      var safe = value.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      return '<text x="' + x + '" y="' + y + '" font-size="' + size + '">' + safe + '</text>';
+    }
+    function page(number, content) {
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">' +
+        '<rect width="640" height="360" fill="#' + paper + '"/>' +
+        '<g fill="#' + ink + '" font-family="Arial, PingFang SC, sans-serif">' +
+        text(32, 35, 13, name) + text(562, 35, 13, '0' + number + ' / 03') +
+        '<path d="M32 50H608" stroke="#' + ink + '" opacity=".45"/>' +
+        content + '</g></svg>';
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+    var cover = file ? new URL("previews/" + file + ".svg", assets).href :
+      page(1, '<circle cx="584" cy="318" r="168" opacity=".14"/>' +
+        text(32, 190, 36, name) + text(34, 245, 15, "PRESENTATION   /   " + id.slice(4)));
+    var rows = points.split("|").map(function (point, index) {
+      var y = 170 + index * 48;
+      return text(34, y, 15, "0" + (index + 1)) + text(96, y, 24, point);
+    }).join("");
+    return [cover, page(2, text(32, 112, 38, section) + rows),
+      page(3, '<circle cx="540" cy="82" r="126" opacity=".13"/>' +
+        text(32, 150, 38, focus) + text(32, 210, 23, takeaway))];
+  }
+
   global.INSPIRE_TEMPLATES = rows.map(function (row, i) {
-    var cover = covers[i % covers.length];
-    var next = covers[(i + 1) % covers.length];
-    var third = covers[(i + 2) % covers.length];
+    var deck = decks[row[0]];
+    var pages = deck ? deckPages(row[0], row[2], deck) :
+      [new URL("inspire-" + (i % 8 + 1) + ".png", assets).href];
     return {
       id: row[0],
       tab: row[1],
       name: row[2],
       category: row[3],
       description: row[4],
-      cover: cover,
-      previews: [cover, next, third, cover],
+      cover: pages[0],
+      previews: pages,
     };
   });
 })(typeof window !== "undefined" ? window : this);

@@ -199,7 +199,7 @@
 ### 灵感社区 Inspire（成品页）
 
 - 现网：`src/pages/Dashboard/Inspire/index.tsx` + `ppt-templates/*`（预览弹层）
-- 成品：[`demos/inspire/`](../demos/inspire/) 挂首页灵感社区同一套样式和脚本，见 [`demos/assistant-home/inspire/`](../demos/assistant-home/inspire/)。场景数据仍用 [`demos/inspire/data.js`](../demos/inspire/data.js)
+- 成品：[`demos/inspire/`](../demos/inspire/) 挂首页灵感社区同一套样式和脚本，见 [`demos/assistant-home/inspire/`](../demos/assistant-home/inspire/)。两处共用 [场景数据](../demos/assistant-home/inspire/data.js)
 - 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格（`mai-feeds variant="cover"`，收藏钮 `slot="fav"`）、收藏空态插画、预览弹层（缩略轨 + 侧栏圆形 fav/download 挂 `mai-button` `round` +「使用该模板」挂 `mai-button`）。顶栏 / chip / toast 挂 `mai-tabs`（`mai-icon`）/`mai-search`/`mai-chips`/`mai-toast`
 - 禁止：做成 PPT 编辑器或落地页编辑器；接真实模板下载 / 上架接口
 
