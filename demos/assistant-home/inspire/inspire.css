@@ -445,9 +445,9 @@ mai-feed-item:hover .inspire-card-fav,
   display: block;
 }
 
-.inspire-card-fav .inspire-ppt-favorite,
-[data-inspire-fav] .inspire-ppt-favorite {
-  color: var(--inspire-ppt-favorite);
+.inspire-card-fav[aria-pressed="true"] mai-icon,
+[data-inspire-fav][aria-pressed="true"] mai-icon {
+  color: var(--inspire-favorite);
 }
 
 .inspire-miss {

@@ -158,13 +158,6 @@
       return t.tab || "ppt";
     }
 
-    function favoriteIcon(template, selected) {
-      if (!selected) return ICON_STAR;
-      return tabOf(template) === "ppt"
-        ? '<mai-icon class="inspire-ppt-favorite" name="xingxingtianchong"></mai-icon>'
-        : ICON_STAR_FILL;
-    }
-
     function isFav(id) {
       return state.favIds.indexOf(id) >= 0;
     }
@@ -306,7 +299,7 @@
               '" aria-label="' +
               (fav ? "已收藏" : "收藏") +
               '">' +
-              favoriteIcon(t, fav) +
+              (fav ? ICON_STAR_FILL : ICON_STAR) +
               "</button></mai-feed-item>"
             );
           })
@@ -359,7 +352,7 @@
         favBtn.classList.toggle("is-on", fav);
         favBtn.setAttribute("aria-pressed", fav ? "true" : "false");
         favBtn.setAttribute("aria-label", fav ? "已收藏" : "收藏");
-        setProjected(favBtn, favoriteIcon(t, fav));
+        setProjected(favBtn, fav ? ICON_STAR_FILL : ICON_STAR);
       }
       if (dlBtn) {
         dlBtn.classList.toggle("is-busy", state.downloadStatus === "busy");
