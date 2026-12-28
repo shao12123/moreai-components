@@ -1627,3 +1627,34 @@ html.theme-dark,
   --shadow-outline-popover: 0 2px 10px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.18);
   --outline-flash-color: var(--color-brand-dark-1);
 }
+
+/* 工具栏沿用助手首页的中性色，独立于旧版画廊的品牌蓝和灰阶覆盖。 */
+:root {
+  --toolbar-ink: #1b1e23;
+  --toolbar-paper: color-mix(in srgb, var(--color-white-1) 48%, var(--color-blue-12));
+  --toolbar-canvas: color-mix(in srgb, var(--toolbar-ink) 3%, var(--toolbar-paper));
+  --toolbar-active: #dde1e9;
+  --toolbar-foreground: var(--sidebar-foreground);
+  --toolbar-nav: var(--sidebar-nav-fg);
+  --toolbar-muted: var(--sidebar-muted-label);
+  --toolbar-panel: color-mix(in srgb, var(--color-white-1) 75%, #f4f6f8);
+  --toolbar-divider: color-mix(in srgb, var(--toolbar-ink) 12%, color-mix(in srgb, #eceef1 24%, var(--toolbar-panel)));
+  --toolbar-upgrade-shadow: 0 -0.5px 0 rgb(255 255 255 / 20%), 0 0.5px 0 rgb(255 102 244 / 32%), 0 0 0 0.5px rgb(119 119 113 / 40%);
+  --toolbar-flyout-bg: var(--color-white-1);
+  --toolbar-flyout-shadow: 0 8px 24px rgb(15 23 42 / 12%);
+}
+html.dark, html.theme-dark, .dark, .scope-dark {
+  --toolbar-ink: #e3e6ea;
+  --toolbar-flyout-bg: #0b0d11;
+  --toolbar-paper: color-mix(in srgb, var(--toolbar-flyout-bg) 82%, var(--color-black));
+  --toolbar-canvas: var(--sidebar);
+  --toolbar-active: var(--sidebar-accent-active);
+  --toolbar-foreground: var(--toolbar-ink);
+  --toolbar-nav: var(--sidebar-nav-fg);
+  --toolbar-panel: color-mix(in srgb, var(--color-black) 87%, var(--color-white-1));
+  --toolbar-divider: color-mix(in srgb, var(--toolbar-ink) 13%, var(--toolbar-panel));
+  --toolbar-raised: color-mix(in srgb, var(--toolbar-ink) 5%, var(--toolbar-panel));
+  --toolbar-upgrade-tint: color-mix(in oklch shorter hue, var(--color-red-1) 55%, var(--color-purple-1));
+  --toolbar-upgrade-end: color-mix(in srgb, var(--toolbar-raised) 89%, var(--toolbar-upgrade-tint));
+  --toolbar-upgrade-shadow: inset 0 0 0 1px rgb(from var(--color-white-1) r g b / 8%), 0 2px 6px rgb(from var(--color-black) r g b / 20%);
+}

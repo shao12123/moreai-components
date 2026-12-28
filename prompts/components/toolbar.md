@@ -21,6 +21,8 @@ mai-app-shell
 
 侧栏树仍是 `.sidebar[data-sidebar]`，勿在整页再抄一份。
 
+颜色与助手首页共用 `tokens/tokens.css` 的 `--toolbar-*` 变量。背景为 `--toolbar-canvas`，默认文字为 `--toolbar-nav`，分组为 `--toolbar-muted`，悬停和选中使用 `--toolbar-active` 与 `--toolbar-ink`。独立导航示例的容器添加 `data-toolbar-sample`。
+
 展开宽 210px，收起宽 64px。一级菜单行高 34px、间距 4px，二级菜单左缩进 34px、间距 2px。任务、消息通知、应用与资源分组展开。项目列表和最近对话之间留 8px。日历位于底部账户旁。
 
 ## 我要改成
