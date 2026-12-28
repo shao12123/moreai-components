@@ -8,12 +8,24 @@
     expert: experts, skill: skills, connector: connectors, template: templates,
     kb: [{ title: '产品资料（示例）' }, { title: '项目文档（示例）' }]
   };
-  const pinKey = 'moreai.demo.pinnedSkills';
-  const pinned = new Set();
-  try {
-    const ids = JSON.parse(localStorage.getItem(pinKey) || '[]');
-    for (const skill of skills) if (ids.includes(skill.id)) pinned.add(skill.id);
-  } catch { /* Private browsing can disable storage. */ }
+  const pinKeys = { skill: 'moreai.demo.pinnedSkills', expert: 'moreai.demo.pinnedExperts' };
+  const pins = {};
+  for (const [type, key] of Object.entries(pinKeys)) {
+    pins[type] = new Set();
+    try {
+      const ids = JSON.parse(localStorage.getItem(key) || '[]');
+      for (const item of sources[type]) if (ids.includes(item.id)) pins[type].add(item.id);
+    } catch { /* Private browsing can disable storage. */ }
+  }
+
+  function marketLink(tab, label, glyph) {
+    const link = element('a', 'cw-more', label);
+    link.prepend(icon(glyph));
+    link.href = '../market/index.html?tab=' + tab;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    return link;
+  }
 
   function element(tag, cls, text) {
     const node = document.createElement(tag);
@@ -81,7 +93,7 @@
       row.append(tool.name, element('span', 'cw-switch'));
       return row;
     });
-    box.replaceChildren(...rows);
+    box.replaceChildren(...rows, element('hr', 'cw-divider'), marketLink('connectors', '连接器', 'lianjie'));
   }
 
   function confirmAction(heading, description, cancelLabel, confirmLabel, action) {
@@ -101,8 +113,11 @@
     const field = host.querySelector('textarea');
     const send = host.querySelector('.home-send,.composer-send');
     const plus = host.querySelector('.composer-plus');
-    plus.title = '可添加文件、专家、技能、连接器';
+    plus.title = home ? '可添加文件、专家、技能、连接器' : '可添加文件、模板、专家、技能、连接器';
     const menu = host.querySelector('.composer-plus-menu');
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a.cw-more')) close();
+    });
     const panel = host.querySelector('.home-panel,form');
     const strip = element('div', 'cw-strip');
     const status = element('div', 'cw-status');
@@ -321,15 +336,46 @@
       render();
       field.focus({ preventScroll: true });
     }
+    // Demo imports remain local and never run a skill or unpack a ZIP.
+    const skillFile = element('input', '');
+    skillFile.type = 'file';
+    skillFile.accept = '.md,.zip';
+    skillFile.hidden = true;
+    skillFile.onchange = async () => {
+      const file = skillFile.files[0];
+      skillFile.value = '';
+      if (!file) return;
+      const zip = /\.zip$/i.test(file.name);
+      if (!zip && !/^skill\.md$/i.test(file.name)) return notify('请选择 SKILL.md 或 ZIP 文件');
+      if (!file.size || file.size > (zip ? 20 : 1) * 1024 ** 2) return notify('文件不能为空，SKILL.md 最大 1 MiB，ZIP 最大 20 MiB');
+      try {
+        const text = zip ? '' : await file.text();
+        const title = text.match(/^name:\s*([^\r\n]+)/m)?.[1]?.trim() || text.match(/^# +(.+)/m)?.[1] || file.name;
+        const skill = { id: 'local-' + title, title, description: '本地技能预览', file };
+        const index = skills.findIndex(item => item.id === skill.id);
+        if (index === -1) skills.unshift(skill);
+        else skills[index] = skill;
+        document.dispatchEvent(new Event('composer-skill-change'));
+        notify('已添加到本页技能列表，仅供预览');
+      } catch { notify('无法读取技能文件'); }
+    };
     function fill(box, type, items, query) {
+      const pinned = pins[type];
+      let favoritesOnly = false;
+      let favorites;
+      if (type === 'template') {
+        try { favorites = JSON.parse(localStorage.getItem('desktop-inspire-favorites')); } catch {}
+        if (!Array.isArray(favorites)) favorites = templates.filter(item => item.favorited).map(item => item.id);
+      }
       const list = element('div', 'cw-list');
       function filter(value) {
         list.replaceChildren();
         const q = value.trim().toLowerCase();
-        const ordered = type === 'skill'
+        const ordered = pinned
           ? [...items].sort((a, b) => Number(pinned.has(b.id)) - Number(pinned.has(a.id)))
           : items;
         for (const item of ordered) {
+          if (favoritesOnly && !favorites.includes(item.id)) continue;
           const title = item.title || item.name;
           if (![title, item.alias, item.description, item.summary, item.tags].join(' ').toLowerCase().includes(q)) continue;
           const key = type + ':' + (item.id ?? title);
@@ -346,49 +392,72 @@
           if (['expert', 'skill', 'connector'].includes(type)) row.append(resourceIcon(type, item));
           row.append(element('span', '', title));
           row.title = item.description || item.summary || title;
-          if (type === 'skill' && query === undefined) {
-            const line = element('div', 'cw-skill');
+          if (pinned && query === undefined) {
+            const line = element('div', 'cw-pinnable');
             const active = pinned.has(item.id);
-            const pin = button('cw-pin', '', () => {
+            const pin = button('cw-pin', '', event => {
+              event.stopPropagation();
               if (active) pinned.delete(item.id);
               else pinned.add(item.id);
-              try { localStorage.setItem(pinKey, JSON.stringify([...pinned])); } catch { /* In-memory only. */ }
-              document.dispatchEvent(new Event('composer-pins-change'));
+              try { localStorage.setItem(pinKeys[type], JSON.stringify([...pinned])); } catch { /* In-memory only. */ }
+              document.dispatchEvent(new Event('composer-' + type + '-change'));
             });
             pin.append(icon(active ? 'quxiaozhiding' : 'zhiding'));
             pin.setAttribute('aria-pressed', String(active));
-            pin.title = active ? '取消置顶' : '置顶技能';
+            pin.title = active ? '取消置顶' : '置顶';
             pin.setAttribute('aria-label', pin.title + title);
             line.append(row, pin);
             list.append(line);
           } else list.append(row);
         }
-        if (!list.childElementCount) list.append(element('div', 'cw-empty', '暂无匹配的' + labels[type]));
+        if (!list.childElementCount) list.append(element('div', 'cw-empty',
+          favoritesOnly && !favorites.length ? '暂无收藏' : '未找到相关内容'));
         list.scrollTop = 0;
       }
       box.replaceChildren();
       if (query === undefined) {
         const input = element('input', 'cw-search');
-        input.placeholder = '搜索' + labels[type];
+        input.placeholder = type === 'template' ? '搜索灵感' : '搜索' + labels[type];
+        if (type === 'template') {
+          const tabs = element('div', 'cw-template-tabs');
+          for (const label of ['模板', '收藏']) {
+            const tab = button('cw-tab', label, () => {
+              favoritesOnly = label === '收藏';
+              for (const child of tabs.children) child.setAttribute('aria-pressed', String(child === tab));
+              filter(input.value);
+            });
+            tab.setAttribute('aria-pressed', String(label === '模板'));
+            tabs.append(tab);
+          }
+          box.append(tabs);
+        }
         input.setAttribute('aria-label', input.placeholder);
         input.oninput = () => filter(input.value);
-        if (type === 'skill') document.addEventListener('composer-pins-change', input.oninput);
+        if (pinned) document.addEventListener('composer-' + type + '-change', input.oninput);
         input.onkeydown = e => {
           if (e.isComposing || e.key !== 'Enter') return;
           e.preventDefault();
           list.querySelector('button')?.click();
         };
-        box.append(input);
+        const search = element('label', 'cw-search-wrap');
+        search.append(icon('sousuo'), input);
+        box.append(search);
       }
       filter(query || '');
       box.append(list);
       const tab = { expert: 'experts', skill: 'skills', connector: 'connectors' }[type];
       if (tab && query === undefined) {
-        const link = element('a', 'cw-more', '管理' + labels[type] + ' ↗');
-        link.href = '../market/index.html?tab=' + tab;
-        link.target = '_blank';
-        link.rel = 'noopener';
-        box.append(link);
+        box.append(element('hr', 'cw-divider'));
+        if (type === 'skill') {
+          const add = button('cw-more', '从本地添加技能', () => {
+            close();
+            skillFile.click();
+          });
+          add.prepend(icon('shangchuan1'));
+          box.append(add);
+        }
+        const label = type === 'expert' ? '召唤更多专家' : '管理' + labels[type];
+        box.append(marketLink(tab, label, type === 'skill' ? 'shezhi1' : 'jiantouyoushangxiao'));
       }
     }
     // The glass shell and chat dock create stacking contexts. Keep the whole
@@ -403,7 +472,7 @@
       menu.showPopover();
       const anchor = plus.getBoundingClientRect();
       const width = menu.offsetWidth;
-      const side = Math.min(300, innerWidth - width - 16);
+      const side = Math.min(320, innerWidth - width - 16);
       const bottom = Math.max(menu.offsetHeight + 8, Math.min(innerHeight - 8, anchor.top - 8));
       menu.style.left = Math.max(8, Math.min(anchor.left, innerWidth - width - side - 8)) + 'px';
       menu.style.top = bottom - menu.offsetHeight + 'px';
@@ -419,8 +488,7 @@
         const top = trigger.getBoundingClientRect().top;
         sub.style.top = Math.max(12, Math.min(top, innerHeight - sub.offsetHeight - 12)) - bounds.top - 1 + 'px';
       };
-      new MutationObserver(() => { if (!sub.hidden) align(); })
-        .observe(sub, { attributes: true, attributeFilter: ['hidden'] });
+      new ResizeObserver(() => { if (!sub.hidden) align(); }).observe(sub);
     }
     function open(type, anchor, items = sources[type], query) {
       popup.classList.remove('cw-project-menu');
