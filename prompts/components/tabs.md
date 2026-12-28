@@ -8,7 +8,7 @@
 
 ## 落点
 
-灵感 / 市场**浏览顶栏**、专家类型 `appearance="line"`、排序 / Pricing 月年 `appearance="segmented"`。不要另开 segmented 标签或下划线大 Tab。
+灵感社区、市场和专家类型使用默认文字顶栏。未选中为 400 字重和 60% 主文字色，选中为 500 字重。月年切换用 `appearance="segmented"`。不要另开 segmented 标签或下划线大 Tab。
 
 ## 我要改成
 

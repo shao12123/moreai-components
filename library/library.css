@@ -392,3 +392,10 @@ html:is(.dark,.theme-dark) body[data-lib-page="composer"] .home-stage {
   --text-color-primary: var(--palette-gray-3);
   background: var(--palette-gray-14);
 }
+
+body[data-lib-page="tabs"] .lib-stage {
+  background: var(--bg-color-page);
+  font-family: var(--font-inspire);
+  overflow-x: auto;
+}
+body[data-lib-page="tabs"] .lib-feature { min-width: 0; }

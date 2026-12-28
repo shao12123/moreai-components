@@ -51,7 +51,7 @@
 
 ### 顶栏 Tab Tabs
 
-- 现网：灵感 / 市场浏览顶栏；专家类型 line；专家排序 / Pricing 月年 segmented（均同源 Tabs）
+- 现网：灵感社区、市场和专家类型使用默认文字顶栏。未选中为 400 字重和 60% 主文字色，悬停为完整主文字色，选中为 500 字重。
 - 库：`mai-tabs`（`label`、`dense`、`appearance`：default / line / segmented）+ `mai-tab`（`value` / `selected` / `disabled`）；预览 [`library/tabs.html`](../library/tabs.html)
 - 状态：默认、悬停、选中、禁用；紧凑 `dense`；line 文案行；segmented 灰底白滑块
 - 禁止：下划线指示条、数量徽标、竖排；另开独立「segmented」标签；整页再抄一份 Tab 样式

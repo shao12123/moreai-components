@@ -717,7 +717,7 @@ mai-tabs {
 mai-tabs > .mai-tabs__list {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: var(--space-5);
   min-width: 0;
   height: 28px;
 }
@@ -726,24 +726,9 @@ mai-tabs[dense] > .mai-tabs__list {
   gap: 4px;
 }
 
-/* line：专家 / 专家团等纯文案行 */
+/* line 只调整间距，文字状态由普通顶栏统一控制。 */
 mai-tabs[appearance='line'] > .mai-tabs__list {
   gap: 24px;
-  height: 28px;
-}
-
-mai-tabs[appearance='line'] mai-tab > .mai-tab-btn {
-  padding: 0;
-  font-size: var(--text-body-large-size, 16px);
-  line-height: 28px;
-  font-weight: var(--font-weight-regular);
-  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
-}
-
-mai-tabs[appearance='line'] mai-tab[selected] > .mai-tab-btn,
-mai-tabs[appearance='line'] mai-tab.is-on > .mai-tab-btn {
-  font-weight: var(--font-weight-semibold);
-  color: var(--text-color-primary);
 }
 
 /* segmented：推荐排序 / 月年切换 */
@@ -796,9 +781,9 @@ mai-tab > .mai-tab-btn {
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+  color: var(--tab-color-inactive);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--text-body-large-size);
   line-height: 1;
   font-weight: var(--font-weight-regular);
   white-space: nowrap;
@@ -836,11 +821,6 @@ mai-tab[selected] > .mai-tab-btn,
 mai-tab.is-on > .mai-tab-btn {
   color: var(--text-color-primary);
   font-weight: var(--font-weight-medium);
-}
-
-mai-tabs[dense] mai-tab[selected] > .mai-tab-btn,
-mai-tabs[dense] mai-tab.is-on > .mai-tab-btn {
-  font-weight: var(--font-weight-semibold);
 }
 
 mai-tab > .mai-tab-btn:disabled {
