@@ -79,9 +79,11 @@
     else el.innerHTML = html;
   }
 
-  function loadFavIds() {
+  function loadFavIds(templates) {
     try {
-      var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === null) return templates.filter(t => t.favorited).map(t => t.id);
+      var raw = JSON.parse(saved);
       return Array.isArray(raw) ? raw.map(String) : [];
     } catch (e) {
       return [];
@@ -121,12 +123,13 @@
     var defaultTab = (defaultTabEl && defaultTabEl.getAttribute("data-inspire-tab")) || "doc";
     if (!CATEGORIES_BY_TAB[defaultTab]) defaultTab = "doc";
 
+    var communityFilters = { category: "", query: "" };
     var state = {
       tab: defaultTab,
       favoritesOnly: false,
       category: "",
       query: "",
-      favIds: loadFavIds(),
+      favIds: loadFavIds(templates),
       previewId: null,
       page: 0,
       downloadStatus: "idle",
@@ -368,6 +371,7 @@
       if (grid) {
         grid.hidden = favEmpty || items.length === 0;
         grid.classList.toggle("is-fav", state.favoritesOnly);
+        grid.setAttribute("label", state.favoritesOnly ? "个人收藏" : "灵感");
         grid.innerHTML = items
           .map(function (t) {
             var fav = isFav(t.id);
@@ -524,15 +528,18 @@
         return;
       }
       if (e.target.closest("[data-inspire-favorites]")) {
+        communityFilters = { category: state.category, query: state.query };
         state.favoritesOnly = true;
         state.category = "";
+        state.query = "";
         root.scrollTop = 0;
         render();
         return;
       }
-      if (e.target.closest("[data-inspire-back]")) {
+      if (e.target.closest("[data-inspire-back], [data-inspire-browse]")) {
         state.favoritesOnly = false;
-        state.category = "";
+        state.category = communityFilters.category;
+        state.query = communityFilters.query;
         root.scrollTop = 0;
         render();
         return;
@@ -549,14 +556,6 @@
         e.preventDefault();
         e.stopPropagation();
         toggleFav(fav.getAttribute("data-fav"));
-        return;
-      }
-      var browse = e.target.closest("[data-inspire-browse]");
-      if (browse) {
-        state.favoritesOnly = false;
-        state.category = "";
-        root.scrollTop = 0;
-        render();
         return;
       }
       if (e.target.closest("[data-inspire-close]") || e.target === dialog) {

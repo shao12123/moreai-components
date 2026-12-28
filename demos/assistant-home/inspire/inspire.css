@@ -404,8 +404,8 @@ mai-feeds.inspire-grid {
   );
 }
 
-.inspire-grid.is-fav {
-  margin-top: 6px;
+mai-feeds.inspire-grid.is-fav {
+  row-gap: 40px;
 }
 
 /* Match the home wall's 12% short-side radius and hover caption. */
@@ -422,7 +422,7 @@ mai-feeds.inspire-grid {
   border-radius: inherit;
 }
 
-.inspire-grid .mai-feed-title {
+.inspire-grid:not(.is-fav) .mai-feed-title {
   pointer-events: none;
   position: absolute;
   inset: auto 0 0;
@@ -441,13 +441,13 @@ mai-feeds.inspire-grid {
 }
 
 @media (hover: hover) {
-  .inspire-grid .mai-feed-card--cover:not(:hover, :has(:focus-visible)) .mai-feed-title {
+  .inspire-grid:not(.is-fav) .mai-feed-card--cover:not(:hover, :has(:focus-visible)) .mai-feed-title {
     opacity: 0;
   }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .inspire-grid .mai-feed-title { transition: opacity .2s; }
+  .inspire-grid:not(.is-fav) .mai-feed-title { transition: opacity .2s; }
 }
 
 .inspire-slide-track {
@@ -485,8 +485,7 @@ mai-feeds.inspire-grid {
 
 mai-feed-item:hover .inspire-card-fav,
 .inspire-card-fav:focus-visible,
-.inspire-card-fav.is-on,
-.inspire-card-fav[aria-pressed="true"] {
+.inspire-grid:not(.is-fav) .inspire-card-fav[aria-pressed="true"] {
   opacity: 1;
 }
 

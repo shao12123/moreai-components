@@ -183,6 +183,8 @@
         text(32, 150, 38, focus) + summary)];
   }
 
+  // 仅在浏览器尚无收藏记录时使用，覆盖五类筛选。
+  var sampleFavorites = new Set(["doc-1", "doc-2", "data-7", "tpl-1", "design-1", "design-2", "research-7", "research-8"]);
   global.INSPIRE_TEMPLATES = rows.map(function (row, i) {
     var deck = decks[row[0]];
     var index = i % palettes.length;
@@ -195,6 +197,7 @@
     return {
       id: row[0],
       tab: row[1],
+      favorited: sampleFavorites.has(row[0]),
       name: row[2],
       category: row[3],
       description: row[4],
