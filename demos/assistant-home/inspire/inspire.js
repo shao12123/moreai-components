@@ -206,7 +206,6 @@
     var topRow = header && header.querySelector(".inspire-top");
     var collapseDistance = 0;
     var anchorY = 0;
-    var edgeDepth = 0;
 
     function revealHeader() {
       header.classList.remove("is-condensed");
@@ -229,11 +228,7 @@
     function syncScrollEdge() {
       if (!topRow || !collapseDistance) return;
       var y = Math.max(0, Math.min(root.scrollTop, root.scrollHeight - root.clientHeight));
-      var depth = Math.min(12, y);
-      if (depth !== edgeDepth) {
-        edgeDepth = depth;
-        header.style.setProperty("--edge-depth", depth + "px");
-      }
+      header.classList.toggle("is-scrolled", y > 0);
 
       // Measure intent from the last turning point, so slow scrolling works and jitter is ignored.
       if (y === 0 || topRow.querySelector("input:focus, :focus-visible")) {

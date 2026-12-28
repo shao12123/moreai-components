@@ -8,6 +8,7 @@
 
     if (!chips) return function () {};
 
+    var subtle = chips.hasAttribute("data-inspire-chips");
     var highlight = document.createElement("span");
     highlight.setAttribute("data-glass-highlight", "");
     highlight.setAttribute("aria-hidden", "true");
@@ -74,9 +75,16 @@
         if (lens === undefined) {
           lens = global.CategoryGlass?.attach(chips.querySelector("canvas")) || null;
         } else if (lens) {
-          lens.sync(animate);
+          // Keep the draggable lens, but skip its elastic travel for community tab clicks.
+          lens.sync(animate && !subtle);
         }
-        if (!lens && animate && old.width) {
+        if (subtle && animate && old.width) {
+          var offset = old.left - button.getBoundingClientRect().left;
+          highlight.animate([
+            { transform: "translateX(" + Math.sign(offset) * 6 + "px)", opacity: 0.55 },
+            { transform: "translateX(0)", opacity: 1 }
+          ], { duration: 150, easing: "ease-out" });
+        } else if (!lens && animate && old.width) {
           var rect = button.getBoundingClientRect();
           highlight.animate(
             [
