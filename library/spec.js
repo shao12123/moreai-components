@@ -1,17 +1,18 @@
 /* 规格表：从 tokens.css 读默认值和深色值。页面若加载了画廊旧色，规格跟着同一份覆盖。深色与默认相同则写「默认」。 */
 (function () {
-  var usesLegacy = !!document.querySelector('link[href*="tokens-legacy.css"]');
-  var legacyLink = usesLegacy
-    ? "<link rel='stylesheet' href='../tokens/tokens-legacy.css'>"
-    : "";
-  var lightSrc =
-    "<!DOCTYPE html><html><head><link rel='stylesheet' href='../tokens/tokens.css'>" +
-    legacyLink +
-    "</head><body><div id='p'></div></body></html>";
-  var darkSrc =
-    "<!DOCTYPE html><html class='dark theme-dark'><head><link rel='stylesheet' href='../tokens/tokens.css'>" +
-    legacyLink +
-    "</head><body><div id='p'></div></body></html>";
+  // Reuse the preview's exact token URLs, including its cache version and
+  // optional legacy overrides. An unversioned stylesheet can be a stale copy.
+  var links = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .filter(function (link) {
+      return /\/tokens\/tokens(?:-legacy)?\.css$/.test(new URL(link.href).pathname);
+    })
+    .map(function (link) { return link.outerHTML; })
+    .join("");
+
+  function probePage(dark) {
+    return '<!DOCTYPE html><html class="' + (dark ? 'dark theme-dark' : '') + '"><head>' +
+      links + '</head><body><div id="p"></div></body></html>';
+  }
 
   var NAME_HINTS = {
     "--err-card": "错误卡底",
@@ -51,9 +52,8 @@
 
   function read(doc, token, kind) {
     if (!doc) return "";
-    if (kind !== "color") {
-      return getComputedStyle(doc.documentElement).getPropertyValue(token).trim();
-    }
+    var raw = getComputedStyle(doc.documentElement).getPropertyValue(token).trim();
+    if (!raw || kind !== "color") return raw;
     var probe = doc.getElementById("p");
     probe.style.backgroundColor = "var(" + token + ")";
     return getComputedStyle(probe).backgroundColor;
@@ -92,6 +92,10 @@
   function paint(cell, value, kind, isDefault) {
     if (!cell) return;
     cell.replaceChildren();
+    if (!value) {
+      cell.textContent = "—";
+      return;
+    }
     if (isDefault) {
       var sameLabel = document.createElement("span");
       sameLabel.className = "lib-same";
@@ -104,13 +108,19 @@
     if (kind === "color" && value) {
       var swatch = document.createElement("i");
       swatch.className = "lib-swatch";
-      swatch.style.background = value;
+      var token = cell.closest("[data-token]").dataset.token;
+      if (token.startsWith("--toolbar-")) {
+        swatch.classList.add("scope-" + cell.dataset.value);
+        swatch.style.backgroundColor = "var(" + token + ")";
+      } else {
+        swatch.style.background = value;
+      }
       wrap.appendChild(swatch);
     }
     var text = document.createElement("span");
-    text.textContent = kind === "color" ? formatColor(value) : value || "—";
     wrap.appendChild(text);
     cell.appendChild(wrap);
+    text.textContent = kind === "color" ? formatColor(getComputedStyle(swatch).backgroundColor) : value;
   }
 
   function buildSpecTables() {
@@ -158,7 +168,7 @@
   function start() {
     buildSpecTables();
     if (!document.querySelector("[data-token]")) return;
-    Promise.all([frame(lightSrc), frame(darkSrc)]).then(function (docs) {
+    Promise.all([frame(probePage(false)), frame(probePage(true))]).then(function (docs) {
       fill(docs[0], docs[1]);
     });
   }
