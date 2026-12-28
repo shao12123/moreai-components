@@ -101,17 +101,12 @@
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :is(.inspire-header, .market-filters)::before {
-    --glass-tint: var(--color-white-1);
     background: linear-gradient(to bottom,
-      rgb(from var(--glass-tint) r g b / 96%),
-      rgb(from var(--glass-tint) r g b / 86%) 58%,
-      rgb(from var(--glass-tint) r g b / 67%));
+      rgb(from var(--edge-color) r g b / 96%),
+      rgb(from var(--edge-color) r g b / 86%) 58%,
+      rgb(from var(--edge-color) r g b / 67%));
     -webkit-backdrop-filter: saturate(135%) blur(6px);
     backdrop-filter: saturate(135%) blur(6px);
-  }
-
-  html:is(.dark, .theme-dark) :is(.inspire-header, .market-filters)::before {
-    --glass-tint: var(--bg-color-page);
   }
 }
 
