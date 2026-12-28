@@ -3,20 +3,22 @@
 ## 取码
 
 - 仓库：https://github.com/shao12123/moreai-components
-- 组件：`mai-feeds` + `mai-feed-item`（`packages/components`）
+- 组件：`mai-feeds` + `mai-feed-cover` / `mai-feed-expert` / `mai-feed-skill` / `mai-feed-connector`（`packages/components`）
 - 预览：https://shao12123.github.io/moreai-components/library/feeds.html
 
 ## 落点
 
-灵感封面流、市场专家卡、技能/连接器短卡。搜索、空态、预览弹层、套餐卡留在页面。
+灵感封面流用 `mai-feed-cover`（cover 规格），市场专家卡用 `mai-feed-expert`（identity 规格），技能与连接器用 `mai-feed-skill` / `mai-feed-connector`（compact 规格）。搜索、空态、权限、菜单内容、弹窗、埋点留在页面。
 
 ## 我要改成
 
-（写清：variant、条目字段、activate / action）
+（写清：用哪张卡、展示状态、字段、事件、插槽）
 
 ## 硬约束
 
-1. 用 `mai-feeds` / `mai-feed-item`，`variant` 只取 `cover` / `identity` / `compact`。
-2. 颜色只写 `var(--…)`。字标底色可用条目上的 `mark-color`。
-3. 收藏钮放 `slot="fav"`，不要做进公共状态。
-4. 不要把三套卡片收成无变体的一张卡，也不要扩 `mai-card`。
+1. 用 `mai-feeds` 的 `preset="cover" | "expert" | "compact"` 排版；不要自己写列数 / 列距 / 行距，也不要给卡片加外观控制属性。
+2. 四张公开卡：`mai-feed-cover`、`mai-feed-expert`、`mai-feed-skill`、`mai-feed-connector`。所有卡片只接展示状态、发意图事件；不要用旧 `mai-feed-item` 加 `variant` 的写法，也不要把卡片收成一张通用卡。
+3. 颜色只写 `var(--…)`，尺寸和字阶取库 tokens；要改视觉效果请在 `packages/components` 里给语义化 token / 状态样式，不要在页面用 `className` / px 覆盖。
+4. 图标、操作扩展用插槽：专家 / 技能 / 连接器支持 `slot="icon"`、`slot="menu"`（封面卡无插槽，收藏用 `favoritable` / `favorited`）。菜单项带 `data-action`，组件发 `menu-select`。
+5. 状态全部受控：点击只发意图事件（`install` / `cancel` / `toggle` / `pin` / `select` / `connect` / `reconnect` / `status` / `favorite` 等），由页面写回属性。
+6. 不扩 `mai-card`。

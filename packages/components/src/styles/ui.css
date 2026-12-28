@@ -1064,7 +1064,7 @@ mai-feeds[hidden] {
   display: none !important;
 }
 
-mai-feeds[variant='cover'] {
+mai-feeds[preset='cover'] {
   column-gap: 18px;
   row-gap: 40px;
   grid-template-columns: repeat(
@@ -1073,65 +1073,322 @@ mai-feeds[variant='cover'] {
   );
 }
 
-mai-feeds[variant='identity'] {
+mai-feeds[preset='expert'] {
   column-gap: 16px;
   row-gap: 38px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
 }
 
-mai-feeds[variant='compact'] {
+@media (min-width: 640px) and (max-width: 1279px) {
+  mai-feeds[preset='expert'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  mai-feeds[preset='expert'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+mai-feeds[preset='compact'] {
   column-gap: 12px;
   row-gap: 12px;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
 }
 
-@media (min-width: 1280px) {
-  mai-feeds[variant='identity'] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 640px) and (max-width: 1279px) {
-  mai-feeds[variant='identity'] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-mai-feed-item {
+/* 四张公开卡共用的内部底座（mai-feed-card） */
+mai-feed-cover,
+mai-feed-expert,
+mai-feed-skill,
+mai-feed-connector {
   display: block;
   min-width: 0;
 }
 
-mai-feed-item[featured] > .mai-feed-card {
-  box-shadow: var(--market-skill-featured-shadow, var(--shadow-1));
+mai-feed-cover[hidden],
+mai-feed-expert[hidden],
+mai-feed-skill[hidden],
+mai-feed-connector[hidden] {
+  display: none !important;
 }
 
 .mai-feed-card {
+  position: relative;
+  box-sizing: border-box;
   min-width: 0;
   font: inherit;
-  color: inherit;
+  color: var(--text-color-primary);
   text-align: left;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
-.mai-feed-card--cover {
+.mai-feed-card *,
+.mai-feed-card *::before,
+.mai-feed-card *::after {
+  box-sizing: border-box;
+}
+
+.mai-feed-card button {
+  font: inherit;
+  color: inherit;
+}
+
+.mai-feed-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* —— 共享：图标槽 48px / 圆角 16（compact 12），放真实品牌图或回退字标 —— */
+.mai-feed-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--brand-soft);
+  color: var(--brand-color);
+  font-size: var(--text-title-medium-size);
+  line-height: 1;
+  font-weight: var(--font-weight-semibold);
+}
+
+.mai-feed-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mai-feed-icon--glyph mai-icon {
+  font-size: 24px;
+}
+
+.mai-feed-skill .mai-feed-icon,
+.mai-feed-connector .mai-feed-icon {
+  border-radius: 12px;
+}
+
+/* —— 共享：状态提示（替代描述的一行文案，悬停看全文） —— */
+.mai-feed-notice {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-body-small-size);
+  line-height: 20px;
+  color: var(--text-color-secondary);
+}
+
+mai-feed-expert[error] .mai-feed-notice,
+mai-feed-skill[error] .mai-feed-notice,
+mai-feed-connector[error] .mai-feed-notice {
+  color: var(--error-color);
+}
+
+/* —— 共享：28px 圆角 8 的动作按钮 —— */
+.mai-feed-actionbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  height: 28px;
+  min-width: 28px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-color-secondary);
+  font: inherit;
+  font-size: var(--text-body-small-size);
+  line-height: 20px;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.mai-feed-actionbtn:hover:not(:disabled) {
+  background: var(--bg-color-secondarycontainer-hover);
+  color: var(--text-color-primary);
+}
+
+.mai-feed-actionbtn:active:not(:disabled) {
+  background: var(--bg-color-secondarycontainer-active);
+}
+
+.mai-feed-actionbtn:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.mai-feed-actionbtn:disabled {
+  color: var(--text-color-disabled);
+  cursor: not-allowed;
+}
+
+.mai-feed-actionbtn--text {
+  gap: var(--space-1);
+  min-width: auto;
+  padding: 0 8px;
+}
+
+.mai-feed-actionbtn mai-icon {
+  font-size: 16px;
+}
+
+@keyframes mai-feed-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mai-feed-card .is-spinning {
+  animation: mai-feed-spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mai-feed-card .is-spinning {
+    animation: none;
+  }
+}
+
+/* —— 共享：更多菜单（位置随卡片右上角动作区） —— */
+.mai-feed-menu-anchor {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.mai-feed-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
+  box-sizing: border-box;
+  min-width: 156px;
+  max-width: 280px;
+  padding: 4px;
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-md);
+  background: var(--bg-color-container);
+  box-shadow: var(--shadow-2);
 }
 
-.mai-feed-cover {
-  position: relative;
-  aspect-ratio: 284 / 160;
+.mai-feed-menu[hidden] {
+  display: none !important;
+}
+
+.mai-feed-menu > button,
+.mai-feed-menu > a,
+.mai-feed-menu > [role='menuitem'] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
   width: 100%;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--component-border);
-  background: var(--bg-color-secondarycontainer);
-  box-shadow: var(--shadow-1);
+  min-height: 32px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-color-primary);
+  font: inherit;
+  font-size: var(--text-body-medium-size);
+  line-height: 22px;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.mai-feed-cover img {
+.mai-feed-menu > button:hover:not(:disabled),
+.mai-feed-menu > a:hover,
+.mai-feed-menu > [role='menuitem']:hover {
+  background: var(--bg-color-secondarycontainer);
+}
+
+.mai-feed-menu > button:focus-visible,
+.mai-feed-menu > a:focus-visible,
+.mai-feed-menu > [role='menuitem']:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: -1px;
+}
+
+.mai-feed-menu > button:disabled,
+.mai-feed-menu > [role='menuitem'][aria-disabled='true'] {
+  color: var(--text-color-disabled);
+  cursor: not-allowed;
+}
+
+.mai-feed-menu > button[data-danger] {
+  color: var(--error-color);
+}
+
+.mai-feed-menu > button mai-icon {
+  font-size: 16px;
+}
+
+/* —— 封面卡：284:160 / 圆角 12 / 标题 14-24 —— */
+.mai-feed-cover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mai-feed-cover__frame {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 284 / 160;
+  overflow: hidden;
+  border: 1px solid var(--component-border);
+  border-radius: 12px;
+  background: var(--bg-color-secondarycontainer);
+  box-shadow: var(--shadow-1);
+}
+
+.mai-feed-cover__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mai-feed-cover__media:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.mai-feed-cover__img,
+.mai-feed-cover__motion {
   display: block;
   width: 100%;
   height: 100%;
@@ -1139,221 +1396,642 @@ mai-feed-item[featured] > .mai-feed-card {
   pointer-events: none;
 }
 
-.mai-feed-title {
+.mai-feed-cover__fallback {
+  display: -webkit-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--space-5);
+  overflow: hidden;
+  color: var(--text-color-secondary);
+  font-size: var(--text-title-small-size);
+  line-height: 24px;
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  align-content: center;
+}
+
+.mai-feed-cover__badge {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  display: inline-block;
+  max-width: calc(100% - 56px);
+  height: 24px;
+  padding: 0 var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+  line-height: 24px;
+  font-size: var(--text-body-small-size);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  box-shadow: var(--shadow-1);
+  pointer-events: none;
+}
+
+.mai-feed-cover__fav {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-color-container);
+  color: var(--text-color-secondary);
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.mai-feed-cover__fav:hover:not(:disabled) {
+  background: var(--bg-color-container-hover);
+  color: var(--text-color-primary);
+}
+
+.mai-feed-cover__fav:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.mai-feed-cover__fav[aria-pressed='true'] {
+  color: var(--brand-color);
+}
+
+.mai-feed-cover__fav:disabled {
+  color: var(--text-color-disabled);
+  cursor: not-allowed;
+}
+
+.mai-feed-cover__fav mai-icon {
+  font-size: 16px;
+}
+
+.mai-feed-cover__dots {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-color-container);
+  transform: translateX(-50%);
+  box-shadow: var(--shadow-1);
+  pointer-events: none;
+}
+
+.mai-feed-cover__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-color-tertiary);
+  opacity: 0.5;
+}
+
+.mai-feed-cover__dot.is-on {
+  background: var(--text-color-primary);
+  opacity: 1;
+}
+
+.mai-feed-cover__title {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   margin: 0;
   padding: 0;
   border: 0;
+  border-radius: var(--radius-sm);
   background: transparent;
-  text-align: left;
+  color: var(--text-color-primary);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-title-small-size);
   line-height: 24px;
   font-weight: var(--font-weight-medium);
-  color: var(--text-color-primary);
+  text-align: left;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
   cursor: pointer;
 }
 
-.mai-feed-card--identity,
-.mai-feed-card--compact {
-  position: relative;
+.mai-feed-cover__title:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* —— 专家卡：identity 规格（20 内边距 / 圆角 16 / 图 48 / 摘要 2 行 / tag 单行） —— */
+.mai-feed-expert {
   display: flex;
-  border: 1px solid var(--market-skill-border, var(--component-border));
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 20px;
+  border: 1px solid var(--component-border);
+  border-radius: 16px;
   background: var(--bg-color-container);
-  color: var(--market-skill-foreground, var(--text-color-primary));
   cursor: pointer;
 }
 
-.mai-feed-card--identity:hover,
-.mai-feed-card--compact:hover {
-  background: var(--market-library-hover, var(--bg-color-container-hover));
+.mai-feed-expert:hover {
+  background: var(--bg-color-container-hover);
 }
 
-.mai-feed-card--identity {
+mai-feed-expert[selected] .mai-feed-expert {
+  border-color: var(--brand-color);
+  background: var(--brand-soft);
+}
+
+.mai-feed-expert__main {
+  display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-height: 154px;
-  padding: 20px;
-  border-radius: 16px;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
 }
 
-.mai-feed-card--compact {
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 16px;
-  border-radius: 12px;
+.mai-feed-expert__main:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 4px;
 }
 
-.mai-feed-top {
+.mai-feed-expert__top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-width: 0;
 }
 
-.mai-feed-mark {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  flex: none;
-  border-radius: 16px;
-  background: var(--brand-soft);
-  color: var(--brand-color);
-  font-size: 16px;
-  font-weight: var(--font-weight-semibold);
-  overflow: hidden;
-}
-
-.mai-feed-card--compact .mai-feed-mark {
-  border-radius: 12px;
-}
-
-.mai-feed-text {
-  min-width: 0;
+.mai-feed-expert__id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   flex: 1;
+  min-width: 0;
 }
 
-.mai-feed-card--identity .mai-feed-text {
-  padding-right: 52px;
-}
-
-.mai-feed-card--compact .mai-feed-text {
-  padding-right: 28px;
-}
-
-.mai-feed-text strong {
+.mai-feed-expert__title {
   display: block;
+  padding-right: calc(var(--mai-feed-actions-width, 0px) + 8px);
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 16px;
+  color: var(--text-color-primary);
+  font-size: var(--text-title-medium-size);
   line-height: 22px;
   font-weight: var(--font-weight-semibold);
-  color: var(--market-skill-heading, var(--text-color-primary));
-}
-
-.mai-feed-card--compact .mai-feed-text strong {
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.mai-feed-alias {
-  display: block;
-  margin-top: 2px;
-  height: 16px;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--market-picker-subtitle, var(--text-color-secondary));
-  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+mai-feed-expert[mode='picker'] .mai-feed-expert__title {
+  padding-right: 26px;
+}
+
+.mai-feed-expert__alias {
+  display: block;
+  overflow: hidden;
+  color: var(--text-color-secondary);
+  font-size: var(--text-body-small-size);
   line-height: 16px;
   font-weight: var(--font-weight-regular);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.mai-feed-summary,
-.mai-feed-desc {
-  margin: 0;
+.mai-feed-expert__summary {
+  display: -webkit-box;
+  min-height: 32px;
   overflow: hidden;
-  color: var(--market-connector-muted, var(--text-color-secondary));
-  font-size: 12px;
+  color: var(--text-color-secondary);
+  font-size: var(--text-body-small-size);
   line-height: 16px;
-}
-
-.mai-feed-summary {
-  display: -webkit-box;
-  height: 32px;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
 
-.mai-feed-desc {
-  display: -webkit-box;
-  margin-top: 4px;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-height: 18px;
-  max-height: 36px;
+.mai-feed-expert__tagswrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 24px;
 }
 
-.mai-feed-tags {
+.mai-feed-expert__tags {
   display: flex;
   flex-wrap: nowrap;
   gap: 6px;
+  width: 100%;
   height: 24px;
   overflow: hidden;
 }
 
-.mai-feed-tags mai-tag {
-  max-width: 100%;
+.mai-feed-expert__tags mai-tag {
   flex: none;
+  max-width: 100%;
 }
 
-.mai-feed-action {
+.mai-feed-expert__tagmeasure {
   position: absolute;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  font: inherit;
-  cursor: pointer;
-}
-
-.mai-feed-card--identity .mai-feed-action {
-  top: 20px;
-  right: 20px;
-  height: 24px;
-  min-width: 42px;
-  padding: 0 8px;
-  border: 1px solid var(--color-brand-6, var(--brand-color));
-  border-radius: 8px;
-  background-image: var(--market-skill-brand-gradient, none);
-  background-color: var(--brand-color);
-  color: var(--btn-primary-fg);
-  font-size: 12px;
-  line-height: 20px;
-  font-weight: var(--font-weight-medium);
-  opacity: 0;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
   pointer-events: none;
 }
 
-.mai-feed-card--identity:hover .mai-feed-action,
-.mai-feed-card--identity:focus-within .mai-feed-action {
+.mai-feed-expert__tagmeasure mai-tag {
+  flex: none;
+}
+
+.mai-feed-expert__actions {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.mai-feed-expert:hover .mai-feed-expert__actions,
+.mai-feed-expert:focus-within .mai-feed-expert__actions,
+mai-feed-expert[menu-open] .mai-feed-expert__actions {
   opacity: 1;
   pointer-events: auto;
 }
 
-.mai-feed-action--icon {
-  top: 12px;
-  right: 12px;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--market-connector-muted, var(--text-color-secondary));
-}
-
-.mai-feed-action--icon:hover {
-  background: var(--market-surface-soft, var(--bg-color-secondarycontainer));
-  color: var(--text-color-primary);
-}
-
-.mai-feed-action--icon svg {
-  width: 16px;
-  height: 16px;
-}
-
 @media (hover: none) {
-  .mai-feed-card--identity .mai-feed-action {
+  .mai-feed-expert__actions {
     opacity: 1;
     pointer-events: auto;
   }
+}
+
+.mai-feed-expert__chat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  height: 28px;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--brand-color);
+  color: var(--btn-primary-fg);
+  font: inherit;
+  font-size: var(--text-body-small-size);
+  line-height: 20px;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.mai-feed-expert__chat:hover:not(:disabled) {
+  background: var(--brand-color-hover);
+}
+
+.mai-feed-expert__chat:active:not(:disabled) {
+  background: var(--brand-color-active);
+}
+
+.mai-feed-expert__chat:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.mai-feed-expert__chat:disabled {
+  background: var(--brand-color-disabled);
+  cursor: not-allowed;
+}
+
+.mai-feed-expert__selected {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--brand-color);
+  color: var(--btn-primary-fg);
+  pointer-events: none;
+}
+
+.mai-feed-expert__selected mai-icon {
+  font-size: 12px;
+}
+
+/* —— 技能卡 / 连接器卡：compact 规格（16 内边距 / 圆角 12 / 图 48 圆角 12） —— */
+.mai-feed-skill,
+.mai-feed-connector {
+  display: block;
+  padding: var(--space-4);
+  border: 1px solid var(--component-border);
+  border-radius: 12px;
+  background: var(--bg-color-container);
+}
+
+.mai-feed-skill:hover,
+.mai-feed-connector:hover {
+  background: var(--bg-color-container-hover);
+}
+
+mai-feed-skill[state='disabled'] > .mai-feed-card {
+  opacity: 0.5;
+}
+
+.mai-feed-skill__main,
+.mai-feed-connector__main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mai-feed-skill__main:focus-visible,
+.mai-feed-connector__main:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.mai-feed-skill__main:disabled,
+.mai-feed-connector__main:disabled {
+  cursor: default;
+}
+
+mai-feed-skill[disabled] .mai-feed-skill__title,
+mai-feed-connector[disabled] .mai-feed-connector__title {
+  color: var(--text-color-disabled);
+}
+
+.mai-feed-skill__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: 1px solid var(--component-border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-color-container);
+  color: transparent;
+}
+
+.mai-feed-skill__check mai-icon {
+  font-size: 12px;
+}
+
+.mai-feed-skill__check.is-checked {
+  border-color: var(--brand-color);
+  background: var(--brand-color);
+  color: var(--btn-primary-fg);
+}
+
+.mai-feed-skill__id,
+.mai-feed-connector__id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mai-feed-skill__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding-right: calc(var(--mai-feed-skill-actions-width, 0px) + 8px);
+  overflow: hidden;
+  color: var(--text-color-primary);
+  font-size: var(--text-title-small-size);
+  line-height: 20px;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.mai-feed-skill__nametext {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mai-feed-skill__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success-color);
+}
+
+.mai-feed-skill__desc,
+.mai-feed-connector__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-color-secondary);
+  font-size: var(--text-body-small-size);
+  line-height: 20px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mai-feed-connector__title {
+  display: block;
+  min-width: 0;
+  padding-right: calc(var(--mai-feed-connector-actions-width, 0px) + 8px);
+  overflow: hidden;
+  color: var(--text-color-primary);
+  font-size: var(--text-title-small-size);
+  line-height: 20px;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mai-feed-skill__actions,
+.mai-feed-connector__actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.mai-feed-skill__pin {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.mai-feed-skill:hover .mai-feed-skill__pin,
+.mai-feed-skill:focus-within .mai-feed-skill__pin,
+.mai-feed-skill[menu-open] .mai-feed-skill__pin,
+.mai-feed-skill__pin.is-pinned {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .mai-feed-skill__pin {
+    opacity: 1;
+  }
+}
+
+.mai-feed-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 33px;
+  height: 20px;
+  margin: 0 2px 0 4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--bg-color-secondarycontainer-active);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.mai-feed-switch[aria-checked='true'] {
+  background: var(--brand-color);
+}
+
+.mai-feed-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-color-container);
+  box-shadow: var(--shadow-1);
+  transition: transform 0.15s ease;
+}
+
+.mai-feed-switch[aria-checked='true'] .mai-feed-switch__thumb {
+  transform: translateX(13px);
+}
+
+.mai-feed-switch:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.mai-feed-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* —— 连接器卡状态点 / 授权中 —— */
+.mai-feed-statusdot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-color-tertiary);
+}
+
+.mai-feed-statusdot.is-on {
+  background: var(--success-color);
+}
+
+.mai-feed-statusdot.is-pending {
+  background: var(--warning-color);
+}
+
+.mai-feed-connector__status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  height: 28px;
+  min-width: 28px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-color-secondary);
+  font: inherit;
+  font-size: var(--text-body-small-size);
+  line-height: 20px;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.mai-feed-connector__status:hover:not(:disabled) {
+  background: var(--bg-color-secondarycontainer-hover);
+  color: var(--text-color-primary);
+}
+
+.mai-feed-connector__status:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.mai-feed-connector__status:disabled {
+  color: var(--text-color-disabled);
+  cursor: not-allowed;
+}
+
+.mai-feed-connector__status--label {
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.mai-feed-connector__connecting,
+.mai-feed-skill__installing {
+  cursor: pointer;
 }
 
 /* —— 图片宫格 —— */

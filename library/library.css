@@ -347,3 +347,10 @@ body:has(.lib-app) {
     grid-column: auto;
   }
 }
+
+/* 用法代码块下方的复制按钮（library/copy-usage.js）。 */
+.lib-usage-copy {
+  display: flex;
+  justify-content: flex-end;
+  margin: var(--space-2) 0 0;
+}

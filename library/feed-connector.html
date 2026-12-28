@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>连接器卡 · 组件 · MOREAI</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens-legacy.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body data-lib-page="feed-connector">
+  <header class="kit-bar">
+    <nav aria-label="站点">
+      <a href="../index.html">整页</a>
+      <a href="../catalog/components.html" aria-current="page">组件</a>
+      <a href="../catalog/rules.html">规范</a>
+      <a href="../catalog/tokens.html">颜色与字阶</a>
+    </nav>
+    <div class="kit-actions">
+      <span>v0.2.2</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <div class="lib-app">
+    <nav class="lib-side" data-lib-side aria-label="组件演示"></nav>
+    <main class="lib-main">
+      <div class="lib-page">
+        <header class="lib-head">
+          <div>
+            <p class="lib-kicker">基础 · Feed · Connector</p>
+            <h1 class="text-headlineSmall">连接器卡</h1>
+          </div>
+          <p class="lib-lead" data-i18n-en="&lt;code&gt;mai-feed-connector&lt;/code&gt; (compact spec). States: not connected / connecting (cancellable) / authorizing / connected (status dot + chat) / failed (reconnect). Unavailable and errors use a single-line notice that shows the full text on hover."><code>mai-feed-connector</code>（compact 规格）。状态：未连接 / 连接中（可取消）/ 授权中 / 已连接（状态点 + 聊天）/ 失败（重连）；不可用与错误用单行提示，悬停看全文。</p>
+        </header>
+
+        <section aria-labelledby="connector-features">
+          <h2 id="connector-features" class="text-titleLarge lib-section-title">特性演示</h2>
+          <div class="lib-features">
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">未连接 · 连接中 · 授权中 · 已连接 · 失败</h3>
+              <p data-i18n-en="Try it: connect → connecting (click again to cancel); the failed card reconnects; the connected card has a status dot (opens details), chat and the page menu.">可试：未连接点连接 → 连接中（再点取消）；失败卡点重连；已连接卡有状态点（看详情）、聊天与页面给的更多菜单。</p>
+              <div class="lib-stage" style="align-items:stretch;width:100%">
+                <mai-feeds preset="compact" label="连接器状态演示" style="width:100%">
+                  <mai-feed-connector
+                    id="conn-idle"
+                    state="idle"
+                    title="飞书云文档"
+                    description="读写云文档与表格。"
+                  ></mai-feed-connector>
+                  <mai-feed-connector
+                    id="conn-connecting"
+                    state="connecting"
+                    title="GitHub"
+                    description="连接中，可以取消。"
+                  ></mai-feed-connector>
+                  <mai-feed-connector
+                    id="conn-authorizing"
+                    state="authorizing"
+                    title="Notion"
+                    description="正在等待浏览器授权。"
+                  ></mai-feed-connector>
+                  <mai-feed-connector
+                    id="conn-connected"
+                    state="connected"
+                    title="Slack"
+                    description="已连接，点状态点看详情。"
+                    status-label="Slack 已连接"
+                  >
+                    <button slot="menu" type="button" data-action="edit">编辑</button>
+                    <button slot="menu" type="button" data-action="remove">移除</button>
+                  </mai-feed-connector>
+                  <mai-feed-connector
+                    id="conn-failed"
+                    state="failed"
+                    title="数据库"
+                    description="连接失败，点刷新图标重连。"
+                  ></mai-feed-connector>
+                </mai-feeds>
+              </div>
+              <p class="lib-hint" data-i18n-en="The status dot's screen-reader label comes from &lt;code&gt;status-label&lt;/code&gt;, falling back to the built-in wording.">状态点的读屏文案来自 <code>status-label</code>，不写用内置词条。</p>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">不可用 / 错误提示</h3>
+              <p data-i18n-en="&lt;code&gt;notice&lt;/code&gt; replaces the description with one line; hover shows the full text in the tooltip. Add &lt;code&gt;error&lt;/code&gt; for error colour. Error + reconnect or unavailable + notice are both page decisions."><code>notice</code> 用单行文案替代描述，悬停看全文；加 <code>error</code> 切到错误语义。错误 + 重连、不可用 + 提示由页面决定。</p>
+              <div class="lib-stage" style="align-items:stretch;width:100%">
+                <mai-feeds preset="compact" label="提示演示" style="width:100%">
+                  <mai-feed-connector
+                    id="conn-error"
+                    state="failed"
+                    title="数据库"
+                    error
+                    notice="授权已过期，请在设置里重新授权后重连。"
+                  ></mai-feed-connector>
+                  <mai-feed-connector
+                    id="conn-unavailable"
+                    state="idle"
+                    title="内部知识库"
+                    notice="该连接器暂不可用，需要管理员开启内网访问权限后才能使用。"
+                    disabled
+                  ></mai-feed-connector>
+                </mai-feeds>
+              </div>
+            </article>
+
+            <p class="lib-note" aria-live="polite">最近一次：<strong id="connector-event" data-i18n-en="(no interaction yet)">（尚未交互）</strong></p>
+          </div>
+        </section>
+
+        <section class="lib-usage" aria-labelledby="usage">
+          <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
+          <pre class="lib-code"><code>&lt;mai-feeds preset="compact"&gt;
+  &lt;mai-feed-connector
+    id="conn-slack"
+    state="connected"
+    title="Slack"
+    description="已连接。"
+    status-label="Slack 已连接"
+  &gt;
+    &lt;button slot="menu" type="button" data-action="remove"&gt;移除&lt;/button&gt;
+  &lt;/mai-feed-connector&gt;
+
+  &lt;mai-feed-connector
+    state="failed"
+    title="数据库"
+    error
+    notice="授权已过期，请重新授权后重连。"
+  &gt;&lt;/mai-feed-connector&gt;
+&lt;/mai-feeds&gt;</code></pre>
+          <p class="lib-usage-copy"><button type="button" class="btn btn-outline btn-sm" data-copy-usage>复制用法</button></p>
+        </section>
+
+        <section class="lib-spec" aria-labelledby="spec">
+          <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
+          <p data-i18n-en="Compact spec: 16 padding, radius 12, 48px icon (radius 12), title 14 / 20, two-line description, 28px radius-8 action buttons. Status dots (pending / connected), error notice, cancel-while-connecting and reconnect visuals are library-owned.">compact 规格：16 内边距、圆角 12、48px 图标（圆角 12）、标题 14 / 20、描述两行、28px 圆角 8 动作按钮。状态点（进行中 / 已连接）、错误提示、连接中取消与重连视觉都由库内定义。</p>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr><th scope="col">token</th><th scope="col">名称</th><th scope="col">默认值</th><th scope="col">深色值</th></tr>
+              </thead>
+              <tbody>
+                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-container-hover" data-kind="color"><td><code>--bg-color-container-hover</code></td><td>悬停卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer-hover" data-kind="color"><td><code>--bg-color-secondarycontainer-hover</code></td><td>次要容器悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer-active" data-kind="color"><td><code>--bg-color-secondarycontainer-active</code></td><td>次要容器按下底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>主要文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>次要文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-tertiary" data-kind="color"><td><code>--text-color-tertiary</code></td><td>三级文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-disabled" data-kind="color"><td><code>--text-color-disabled</code></td><td>禁用文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>品牌 / 选中</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--btn-primary-fg" data-kind="color"><td><code>--btn-primary-fg</code></td><td>按钮前景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--success-color" data-kind="color"><td><code>--success-color</code></td><td>成功 / 已连接</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--warning-color" data-kind="color"><td><code>--warning-color</code></td><td>警告 / 进行中</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--error-color" data-kind="color"><td><code>--error-color</code></td><td>错误提示</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--ring" data-kind="color"><td><code>--ring</code></td><td>焦点环</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>胶囊圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-sm" data-kind="text"><td><code>--radius-sm</code></td><td>小圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--shadow-1" data-kind="text"><td><code>--shadow-1</code></td><td>阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-3" data-kind="text"><td><code>--space-3</code></td><td>间距 12</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-4" data-kind="text"><td><code>--space-4</code></td><td>间距 16</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--font-weight-medium" data-kind="text"><td><code>--font-weight-medium</code></td><td>中等字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--font-weight-semibold" data-kind="text"><td><code>--font-weight-semibold</code></td><td>半粗字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-body-small-size" data-kind="text"><td><code>--text-body-small-size</code></td><td>小正文字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-title-small-size" data-kind="text"><td><code>--text-title-small-size</code></td><td>标题小号字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="lib-api" aria-labelledby="api">
+          <h2 id="api" class="text-titleLarge lib-section-title">参数与事件</h2>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr><th scope="col">属性</th><th scope="col">类型</th><th scope="col">默认值</th><th scope="col">说明</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>state</code></td><td><code>idle | connecting | authorizing | connected | failed</code></td><td><code>idle</code></td><td>展示状态；非法值回退 <code>idle</code>。连接中可取消，失败可重连，已连接显示状态点。</td></tr>
+                <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题。</td></tr>
+                <tr><td><code>description</code></td><td><code>string</code></td><td>—</td><td>两行描述。</td></tr>
+                <tr><td><code>status-label</code></td><td><code>string</code></td><td>内置词条</td><td>已连接状态点的读屏 / 悬停文案。</td></tr>
+                <tr><td><code>icon-src</code></td><td><code>string</code></td><td>—</td><td>真实品牌图；失败回退 <code>mark</code>，再回退内置图标。</td></tr>
+                <tr><td><code>mark</code></td><td><code>string</code></td><td>—</td><td>无图时的字标。</td></tr>
+                <tr><td><code>notice</code></td><td><code>string</code></td><td>—</td><td>状态提示，替代描述的单行文案；悬停看全文。</td></tr>
+                <tr><td><code>error</code></td><td><code>boolean</code></td><td><code>false</code></td><td>提示为错误语义。</td></tr>
+                <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>整体不可交互（例如不可用）。</td></tr>
+                <tr><td><code>menu-open</code></td><td><code>boolean</code></td><td><code>false</code></td><td>更多菜单开合。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="text-titleMedium">插槽</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr><th scope="col">插槽</th><th scope="col">说明</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>slot="icon"</code></td><td>自定义图标槽，优先于 <code>icon-src</code> / <code>mark</code>。</td></tr>
+                <tr><td><code>slot="menu"</code></td><td>更多菜单项（<code>button</code> / <code>a[href]</code> / <code>[role=menuitem]</code>），<code>data-action</code> 随 <code>menu-select</code> 发出。菜单内容、权限、授权弹窗、埋点归页面。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="text-titleMedium">事件</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr><th scope="col">事件</th><th scope="col">detail</th><th scope="col">说明</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>activate</code></td><td><code>{ id, title }</code></td><td>点整卡预览。</td></tr>
+                <tr><td><code>connect</code></td><td><code>{ id, title }</code></td><td>未连接时点连接。</td></tr>
+                <tr><td><code>cancel</code></td><td><code>{ id, title }</code></td><td>连接中时点按钮取消。</td></tr>
+                <tr><td><code>chat</code></td><td><code>{ id, title }</code></td><td>已连接时点聊天。</td></tr>
+                <tr><td><code>reconnect</code></td><td><code>{ id, title }</code></td><td>失败时点重连。</td></tr>
+                <tr><td><code>status</code></td><td><code>{ id, title }</code></td><td>点已连接状态点 / 授权中标签，看详情。</td></tr>
+                <tr><td><code>menu-select</code></td><td><code>{ id, title, action }</code></td><td>点菜单项。</td></tr>
+                <tr><td><code>menu-open</code></td><td><code>{ id, title, open }</code></td><td>更多菜单开合。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../js/kit.js"></script>
+  <script src="side-nav.js"></script>
+  <script src="spec.js"></script>
+  <script src="copy-usage.js"></script>
+  <script>
+    (function () {
+      var out = document.getElementById("connector-event");
+      var page = document.querySelector(".lib-page");
+      page.addEventListener("connect", function (event) {
+        var card = event.target;
+        if (card && card.tagName && card.tagName.toLowerCase() === "mai-feed-connector") card.state = "connecting";
+      });
+      page.addEventListener("reconnect", function (event) {
+        var card = event.target;
+        if (card && card.tagName && card.tagName.toLowerCase() === "mai-feed-connector") card.state = "connecting";
+      });
+      page.addEventListener("cancel", function (event) {
+        var card = event.target;
+        if (card && card.tagName && card.tagName.toLowerCase() === "mai-feed-connector") card.state = "idle";
+      });
+      ["activate", "chat", "status", "menu-select", "menu-open"].forEach(function (name) {
+        page.addEventListener(name, function (event) {
+          var detail = event.detail || {};
+          if (out) out.textContent = name + " " + detail.id + (name === "menu-select" ? " · " + detail.action : "");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

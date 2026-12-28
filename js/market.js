@@ -247,7 +247,7 @@
         ICON_SHUFFLE +
         "换一批</button></div>" +
         (items.length
-          ? '<mai-feeds class="market-featured-grid" variant="compact" label="精选技能">' +
+          ? '<mai-feeds class="market-featured-grid" preset="compact" label="精选技能">' +
             items
               .map(function (item) {
                 return cardHtml(item, "skills", true);
@@ -331,30 +331,32 @@
 
     function cardHtml(item, tab, featuredCard) {
       var tags = (item.tags || []).slice(0, 3).join(",");
-      var actionLabel =
-        tab === "experts" ? "召唤" : (tab === "skills" ? "安装 " : "连接 ") + (item.title || "");
       var desc = item.description || item.summary || "";
-      return (
-        '<mai-feed-item id="' +
+      var base =
+        ' id="' +
         escapeHtml(item.id) +
         '" title="' +
         escapeHtml(item.title || "") +
         '" mark="' +
         escapeHtml(item.iconText || (item.title || "").slice(0, 1)) +
-        '"' +
-        (item.iconColor ? ' mark-color="' + escapeHtml(item.iconColor) + '"' : "") +
-        (item.alias ? ' alias="' + escapeHtml(item.alias) + '"' : "") +
-        (tab === "experts" && (item.summary || item.description)
-          ? ' summary="' + escapeHtml(item.summary || item.description || "") + '"'
-          : "") +
-        (tab !== "experts" && desc ? ' description="' + escapeHtml(desc) + '"' : "") +
-        (tab === "experts" && tags ? ' tags="' + escapeHtml(tags) + '"' : "") +
-        ' action-label="' +
-        escapeHtml(actionLabel) +
-        '"' +
-        (featuredCard ? " featured" : "") +
-        "></mai-feed-item>"
-      );
+        '"';
+      if (tab === "experts") {
+        return (
+          "<mai-feed-expert" +
+          base +
+          (item.alias ? ' alias="' + escapeHtml(item.alias) + '"' : "") +
+          (item.summary || item.description
+            ? ' summary="' + escapeHtml(item.summary || item.description || "") + '"'
+            : "") +
+          (tags ? ' tags="' + escapeHtml(tags) + '"' : "") +
+          "></mai-feed-expert>"
+        );
+      }
+      var extra = desc ? ' description="' + escapeHtml(desc) + '"' : "";
+      if (tab === "skills") {
+        return "<mai-feed-skill" + base + ' state="available"' + extra + "></mai-feed-skill>";
+      }
+      return "<mai-feed-connector" + base + ' state="idle"' + extra + "></mai-feed-connector>";
     }
 
     function renderGrid() {
@@ -365,7 +367,7 @@
       }
       if (!grid) return;
       grid.hidden = items.length === 0;
-      grid.variant = state.tab === "experts" ? "identity" : "compact";
+      grid.preset = state.tab === "experts" ? "expert" : "compact";
       grid.innerHTML = items
         .map(function (item) {
           return cardHtml(item, state.tab, false);
@@ -610,15 +612,17 @@
     });
 
     root.addEventListener("activate", function (e) {
-      var item = e.target && e.target.closest ? e.target.closest("mai-feed-item") : null;
+      var item = e.target && e.target.closest ? e.target.closest("mai-feed-expert, mai-feed-skill, mai-feed-connector") : null;
       if (!item || !root.contains(item)) return;
       openPreview(item.id, state.tab);
     });
 
-    root.addEventListener("action", function (e) {
-      var item = e.target && e.target.closest ? e.target.closest("mai-feed-item") : null;
-      if (!item || !root.contains(item)) return;
-      addToast(state.tab);
+    ["chat", "install", "connect"].forEach(function (name) {
+      root.addEventListener(name, function (e) {
+        var item = e.target && e.target.closest ? e.target.closest("mai-feed-expert, mai-feed-skill, mai-feed-connector") : null;
+        if (!item || !root.contains(item)) return;
+        addToast(state.tab);
+      });
     });
 
     if (search) {

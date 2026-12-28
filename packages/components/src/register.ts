@@ -34,7 +34,10 @@ import './components/mai-search';
 import './components/mai-chips';
 import './components/mai-toast';
 import './components/mai-feeds';
-import './components/mai-feed-item';
+import './components/mai-feed-cover';
+import './components/mai-feed-expert';
+import './components/mai-feed-skill';
+import './components/mai-feed-connector';
 
 export { MaiButton, type ButtonSize, type ButtonType, type ButtonVariant } from './components/mai-button';
 export { MaiTag, type TagVariant } from './components/mai-tag';
@@ -72,8 +75,11 @@ export { MaiSearch } from './components/mai-search';
 export { MaiChip } from './components/mai-chip';
 export { MaiChips } from './components/mai-chips';
 export { MaiToast } from './components/mai-toast';
-export { MaiFeeds } from './components/mai-feeds';
-export { MaiFeedItem } from './components/mai-feed-item';
+export { MaiFeeds, type FeedsPreset } from './components/mai-feeds';
+export { MaiFeedCover } from './components/mai-feed-cover';
+export { MaiFeedExpert } from './components/mai-feed-expert';
+export { MaiFeedSkill, type FeedSkillState } from './components/mai-feed-skill';
+export { MaiFeedConnector, type FeedConnectorState } from './components/mai-feed-connector';
 export { ICON_CATALOG, type IconCatalogItem } from './icons/catalog';
 export { ICON_COUNT, ICON_GLYPHS, ICON_PROJECT_ID } from './icons/glyphs';
 export {

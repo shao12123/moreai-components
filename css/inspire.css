@@ -206,16 +206,7 @@ html.theme-dark .inspire-chip.is-on:hover {
 }
 
 .inspire-grid {
-  display: grid;
-  width: 100%;
-  min-width: 0;
   margin-top: 16px;
-  column-gap: 18px;
-  row-gap: 40px;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(100%, max(284px, calc((100% - 54px) / 4))), 1fr)
-  );
 }
 
 .inspire-grid.is-fav {
@@ -254,41 +245,6 @@ html.theme-dark .inspire-card-cover {
   height: 100%;
   object-fit: cover;
   pointer-events: none;
-}
-
-.inspire-card-fav {
-  position: absolute;
-  top: 7px;
-  right: 9px;
-  z-index: 2;
-  width: 30px;
-  height: 30px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 1px solid color-mix(in srgb, #fff 30%, transparent);
-  border-radius: 8px;
-  background: color-mix(in srgb, #000 30%, transparent);
-  color: #fff;
-  opacity: 0;
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-}
-
-mai-feed-item:hover .inspire-card-fav,
-.inspire-card-fav:focus-visible,
-.inspire-card-fav.is-on,
-.inspire-card-fav[aria-pressed="true"] {
-  opacity: 1;
-}
-
-.inspire-card-fav svg,
-.inspire-card-fav mai-icon {
-  width: 14px;
-  height: 14px;
-  font-size: 14px;
-  display: block;
 }
 
 .inspire-card-title {

@@ -1,7 +1,6 @@
 /* MoreAI inspire community: tabs, filters, favorites, preview dialog. */
 (function (global) {
   var STORAGE_KEY = "desktop-inspire-favorites";
-  var AUTOPLAY_MS = 1400;
   var CATEGORIES = [
     { id: "", label: "全部" },
     { id: "funding-proposal", label: "融资与提案" },
@@ -72,7 +71,6 @@
       page: 0,
       downloadStatus: "idle",
     };
-    var flipTimers = {};
     var downloadTimer = 0;
 
     var grid = root.querySelector("[data-inspire-grid]");
@@ -95,38 +93,6 @@
       var list = t.previews && t.previews.length ? t.previews.slice() : [t.cover];
       while (list.length < 4) list.push(t.cover);
       return list;
-    }
-
-    function stopFlip(id) {
-      if (flipTimers[id]) {
-        clearInterval(flipTimers[id]);
-        delete flipTimers[id];
-      }
-    }
-
-    function stopAllFlips() {
-      Object.keys(flipTimers).forEach(stopFlip);
-    }
-
-    function setCoverSlide(cover, slides, index) {
-      var img = cover.querySelector("img");
-      if (!img) return;
-      var safe = ((index % slides.length) + slides.length) % slides.length;
-      cover.dataset.slide = String(safe);
-      img.src = slides[safe];
-    }
-
-    function startFlip(cover) {
-      var id = cover.getAttribute("data-flip");
-      var t = byId(id);
-      if (!t) return;
-      var slides = slidesOf(t);
-      if (slides.length <= 1) return;
-      stopFlip(id);
-      flipTimers[id] = setInterval(function () {
-        var cur = Number(cover.dataset.slide || 0);
-        setCoverSlide(cover, slides, cur + 1);
-      }, AUTOPLAY_MS);
     }
 
     function toggleFav(id) {
@@ -226,7 +192,6 @@
     }
 
     function renderGrid() {
-      stopAllFlips();
       var items = filtered();
       var favEmpty = state.favoritesOnly && !state.query.trim() && items.length === 0;
       if (empty) empty.hidden = !favEmpty;
@@ -238,38 +203,20 @@
           .map(function (t) {
             var fav = isFav(t.id);
             return (
-              '<mai-feed-item id="' +
+              '<mai-feed-cover id="' +
               escapeHtml(t.id) +
               '" title="' +
               escapeHtml(t.name) +
               '" cover="' +
               escapeHtml(t.cover) +
-              '">' +
-              '<button slot="fav" type="button" class="inspire-card-fav' +
-              (fav ? " is-on" : "") +
-              '" data-fav="' +
-              escapeHtml(t.id) +
-              '" aria-pressed="' +
-              (fav ? "true" : "false") +
-              '" aria-label="' +
-              (fav ? "已收藏" : "收藏") +
-              '">' +
-              (fav ? ICON_STAR_FILL : ICON_STAR) +
-              "</button></mai-feed-item>"
+              '" slides="' +
+              escapeHtml(slidesOf(t).join(",")) +
+              '" favoritable' +
+              (fav ? " favorited" : "") +
+              "></mai-feed-cover>"
             );
           })
           .join("");
-        grid.querySelectorAll("[data-flip]").forEach(function (cover) {
-          cover.addEventListener("pointerenter", function () {
-            startFlip(cover);
-          });
-          cover.addEventListener("pointerleave", function () {
-            var id = cover.getAttribute("data-flip");
-            stopFlip(id);
-            var item = byId(id);
-            if (item) setCoverSlide(cover, slidesOf(item), 0);
-          });
-        });
       }
     }
 
@@ -437,8 +384,14 @@
       }
     });
 
+    root.addEventListener("favorite", function (e) {
+      var item = e.target && e.target.closest ? e.target.closest("mai-feed-cover") : null;
+      if (!item || !root.contains(item)) return;
+      toggleFav(item.id);
+    });
+
     root.addEventListener("activate", function (e) {
-      var item = e.target && e.target.closest ? e.target.closest("mai-feed-item") : null;
+      var item = e.target && e.target.closest ? e.target.closest("mai-feed-cover") : null;
       if (!item || !root.contains(item)) return;
       openPreview(item.id);
     });

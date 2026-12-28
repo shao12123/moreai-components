@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>资源流 · 组件 · MOREAI</title>
+  <title>资源流网格 · 组件 · MOREAI</title>
   <link rel="stylesheet" href="../tokens/tokens.css">
   <link rel="stylesheet" href="../tokens/tokens-legacy.css">
   <link rel="stylesheet" href="../css/base.css">
@@ -32,67 +32,83 @@
         <header class="lib-head">
           <div>
             <p class="lib-kicker">基础 · Feeds</p>
-            <h1 class="text-headlineSmall">资源流</h1>
+            <h1 class="text-headlineSmall">资源流网格</h1>
           </div>
-          <p class="lib-lead"><code>mai-feeds</code> + <code>mai-feed-item</code>。同一套流，三种外观：<code>cover</code> 灵感封面、<code>identity</code> 专家卡、<code>compact</code> 技能短卡。点卡片看 <code>activate</code>，点动作看 <code>action</code>。</p>
+          <p class="lib-lead" data-i18n-en="&lt;code&gt;mai-feeds&lt;/code&gt; only lays out its children. Pick one of three presets with &lt;code&gt;preset&lt;/code&gt; and put the four public cards inside: &lt;code&gt;mai-feed-cover&lt;/code&gt;, &lt;code&gt;mai-feed-expert&lt;/code&gt;, &lt;code&gt;mai-feed-skill&lt;/code&gt;, &lt;code&gt;mai-feed-connector&lt;/code&gt;. No appearance variant is switched by the grid."><code>mai-feeds</code> 只负责排版。用 <code>preset</code> 选三套网格之一，子元素是四张公开卡：<code>mai-feed-cover</code>、<code>mai-feed-expert</code>、<code>mai-feed-skill</code>、<code>mai-feed-connector</code>；网格不再按卡片外观切换样式。</p>
         </header>
 
         <section aria-labelledby="feeds-features">
           <h2 id="feeds-features" class="text-titleLarge lib-section-title">特性演示</h2>
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">cover</h3>
-              <p>封面 + 标题。收藏钮放 <code>slot="fav"</code>。</p>
+              <h3 class="text-titleMedium">封面流 · <code>preset="cover"</code></h3>
+              <p data-i18n-en="Column gap 18, row gap 40, at most 4 columns; columns narrow by available width.">列距 18、行距 40、最多 4 列，按可用宽度收列。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
-                <mai-feeds id="demo-cover" variant="cover" label="模板">
-                  <mai-feed-item id="tpl-1" title="Real Estate All-Hands Update" cover="../demos/assistant-home/assets/inspire-1.png"></mai-feed-item>
-                  <mai-feed-item id="tpl-2" title="Home Food Café Brand Deck" cover="../demos/assistant-home/assets/inspire-2.png"></mai-feed-item>
+                <mai-feeds id="demo-cover" preset="cover" label="模板">
+                  <mai-feed-cover title="Real Estate All-Hands Update" cover="../demos/assistant-home/assets/inspire-1.png"></mai-feed-cover>
+                  <mai-feed-cover title="Home Food Café Brand Deck" cover="../demos/assistant-home/assets/inspire-2.png"></mai-feed-cover>
                 </mai-feeds>
               </div>
             </article>
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">identity</h3>
-              <p>字标、别名、摘要、标签。悬停出「召唤」。</p>
+              <h3 class="text-titleMedium">专家流 · <code>preset="expert"</code></h3>
+              <p data-i18n-en="Column gap 16, row gap 38; 1 → 2 → 3 columns at the library breakpoints (640 / 1280).">列距 16、行距 38；按库断点在 640 / 1280 处 1 → 2 → 3 列。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
-                <mai-feeds id="demo-identity" variant="identity" label="专家">
-                  <mai-feed-item id="web" title="网站开发与部署专家" alias="web-deploy" mark="站" mark-color="#3B82F6" summary="覆盖站点搭建、部署流水线与上线检查。" tags="网站开发,部署工具,工程化" action-label="召唤"></mai-feed-item>
-                  <mai-feed-item id="stock" title="股票研究专家" alias="stock-research" mark="股" mark-color="#10B981" summary="梳理基本面、估值与催化因素。" tags="股票研究,基本面,估值" action-label="召唤"></mai-feed-item>
+                <mai-feeds id="demo-expert" preset="expert" label="专家">
+                  <mai-feed-expert title="网站开发与部署专家" alias="web-deploy" summary="覆盖站点搭建、部署流水线与上线检查，缩短从代码到发布的路径。" tags="网站开发,部署工具,工程化" mark="站"></mai-feed-expert>
+                  <mai-feed-expert title="股票研究专家" alias="stock-research" summary="梳理基本面、估值与催化因素。" tags="股票研究,估值,财报" mark="股"></mai-feed-expert>
                 </mai-feeds>
               </div>
             </article>
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">compact</h3>
-              <p>横排短卡，右侧「+」。</p>
+              <h3 class="text-titleMedium">紧凑流 · <code>preset="compact"</code></h3>
+              <p data-i18n-en="Column gap 12, row gap 12; fills columns from a 280px minimum.">列距 12、行距 12，最小 280px 自动填充。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
-                <mai-feeds id="demo-compact" variant="compact" label="技能">
-                  <mai-feed-item id="weekly" title="周报助手" mark="周" mark-color="#F59E0B" description="整理本周进展、风险与下周计划。" action-label="安装 周报助手"></mai-feed-item>
-                  <mai-feed-item id="copy" title="品牌文案专家" mark="品" mark-color="#EC4899" description="按品牌语气写标题与落地页文案。" action-label="安装 品牌文案专家"></mai-feed-item>
+                <mai-feeds id="demo-compact" preset="compact" label="技能与连接器">
+                  <mai-feed-skill title="测试用例生成专家" description="根据需求与接口说明批量生成可执行测试用例。" mark="测"></mai-feed-skill>
+                  <mai-feed-connector title="飞书" description="连接飞书，支持云文档、多维表格与消息协作。" mark="飞"></mai-feed-connector>
                 </mai-feeds>
               </div>
             </article>
+            <p class="lib-note" aria-live="polite">最近一次：<strong id="feeds-event" data-i18n-en="(no interaction yet)">（尚未交互）</strong></p>
           </div>
-          <p class="lib-note">最近一次 <strong id="feeds-event">（尚未点击）</strong></p>
         </section>
 
-        <section class="lib-usage" aria-labelledby="feeds-usage">
-          <h2 id="feeds-usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;mai-feeds variant="cover" label="模板"&gt;
-  &lt;mai-feed-item id="tpl-1" title="Real Estate" cover="cover.png"&gt;
-    &lt;button slot="fav" type="button" aria-label="收藏"&gt;★&lt;/button&gt;
-  &lt;/mai-feed-item&gt;
+        <section class="lib-usage" aria-labelledby="usage">
+          <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
+          <pre class="lib-code"><code>&lt;mai-feeds preset="cover" label="模板"&gt;
+  &lt;mai-feed-cover
+    id="tpl-1"
+    title="Real Estate All-Hands Update"
+    cover="cover.png"
+    slides="page-2.png,page-3.png"
+    badge="精选"
+    favoritable
+  &gt;&lt;/mai-feed-cover&gt;
 &lt;/mai-feeds&gt;
 
-&lt;mai-feeds variant="identity" label="专家"&gt;
-  &lt;mai-feed-item id="web" title="网站开发与部署专家" alias="web-deploy" mark="站" mark-color="#3B82F6" summary="…" tags="网站开发,部署工具" action-label="召唤"&gt;&lt;/mai-feed-item&gt;
+&lt;mai-feeds preset="expert" label="专家"&gt;
+  &lt;mai-feed-expert
+    id="ex-web"
+    title="网站开发与部署专家"
+    alias="web-deploy"
+    summary="覆盖站点搭建、部署流水线与上线检查。"
+    tags="网站开发,部署工具,工程化"
+    icon-src="brand.svg"
+  &gt;&lt;/mai-feed-expert&gt;
 &lt;/mai-feeds&gt;
 
-&lt;mai-feeds variant="compact" label="技能"&gt;
-  &lt;mai-feed-item id="weekly" title="周报助手" mark="周" description="整理本周进展。" action-label="安装 周报助手"&gt;&lt;/mai-feed-item&gt;
+&lt;mai-feeds preset="compact" label="技能与连接器"&gt;
+  &lt;mai-feed-skill id="sk-test" title="测试用例生成专家" description="…" state="available"&gt;&lt;/mai-feed-skill&gt;
+  &lt;mai-feed-connector id="cn-feishu" title="飞书" description="…" state="idle"&gt;&lt;/mai-feed-connector&gt;
 &lt;/mai-feeds&gt;</code></pre>
+          <p class="lib-usage-copy"><button type="button" class="btn btn-outline btn-sm" data-copy-usage>复制用法</button></p>
         </section>
 
-        <section class="lib-spec" aria-labelledby="feeds-spec">
-          <h2 id="feeds-spec" class="text-titleLarge lib-section-title">规格</h2>
+        <section class="lib-spec" aria-labelledby="spec">
+          <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
+          <p data-i18n-en="Three fixed presets: cover 18 / 40 (max 4 columns), expert 16 / 38 (1 → 2 → 3 columns), compact 12 / 12. Gaps and breakpoints live in the library; pages must not set their own.">三套固定预设：封面 18 / 40（最多 4 列）、专家 16 / 38（1 → 2 → 3 列）、紧凑 12 / 12。间距与断点都在组件库里，页面不再自己写。</p>
+          <p data-i18n-en="Token table: tokens used by the cards shown on this page.">下表是本页演示的卡片实际用到的 token，默认与深色都从 <code>tokens.css</code> 读取。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
@@ -104,11 +120,16 @@
                 </tr>
               </thead>
               <tbody>
-                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>封面描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer" data-kind="color"><td><code>--bg-color-secondarycontainer</code></td><td>封面底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>字标 / 召唤</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--shadow-1" data-kind="text"><td><code>--shadow-1</code></td><td>封面阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>摘要</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>品牌 / 选中</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-soft" data-kind="color"><td><code>--brand-soft</code></td><td>选中底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--shadow-1" data-kind="text"><td><code>--shadow-1</code></td><td>阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>间距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
               </tbody>
             </table>
           </div>
@@ -123,41 +144,37 @@
                 <tr><th scope="col">属性</th><th scope="col">类型</th><th scope="col">默认值</th><th scope="col">说明</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>variant</code></td><td><code>cover | identity | compact</code></td><td><code>cover</code></td><td>网格密度与子卡外观。</td></tr>
+                <tr><td><code>preset</code></td><td><code>cover | expert | compact</code></td><td><code>cover</code></td><td>网格预设：列数、列距、行距。只在排版层生效，不改子卡外观。</td></tr>
                 <tr><td><code>label</code></td><td><code>string</code></td><td>—</td><td>网格 <code>aria-label</code>。</td></tr>
               </tbody>
             </table>
           </div>
-          <h3 class="text-titleMedium">mai-feed-item</h3>
+          <h3 class="text-titleMedium">子卡</h3>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
-                <tr><th scope="col">属性</th><th scope="col">类型</th><th scope="col">默认值</th><th scope="col">说明</th></tr>
+                <tr><th scope="col">标签</th><th scope="col">规格</th><th scope="col">独立页面</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>id</code></td><td><code>string</code></td><td>—</td><td>条目 id，事件 <code>detail.id</code>。</td></tr>
-                <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题。</td></tr>
-                <tr><td><code>cover</code></td><td><code>string</code></td><td>—</td><td>封面图地址，<code>cover</code> 变体。</td></tr>
-                <tr><td><code>mark</code></td><td><code>string</code></td><td>标题首字</td><td>字标。</td></tr>
-                <tr><td><code>mark-color</code></td><td><code>string</code></td><td>—</td><td>字标底色。JS 属性 <code>markColor</code>。</td></tr>
-                <tr><td><code>alias</code></td><td><code>string</code></td><td>—</td><td>副标题，<code>identity</code>。</td></tr>
-                <tr><td><code>summary</code></td><td><code>string</code></td><td>—</td><td>两行摘要，<code>identity</code>。</td></tr>
-                <tr><td><code>description</code></td><td><code>string</code></td><td>—</td><td>短描述，<code>compact</code>。</td></tr>
-                <tr><td><code>tags</code></td><td><code>string</code></td><td>—</td><td>逗号分隔，最多 3 个 <code>mai-tag</code>。</td></tr>
-                <tr><td><code>action-label</code></td><td><code>string</code></td><td>—</td><td><code>identity</code> 按钮文案；<code>compact</code> 为「+」的无障碍名。</td></tr>
-                <tr><td><code>featured</code></td><td><code>boolean</code></td><td><code>false</code></td><td>精选阴影。</td></tr>
+                <tr><td><code>mai-feed-cover</code></td><td>封面流 284:160，圆角 12，标题 14 / 24。</td><td><a href="feed-cover.html">灵感封面卡</a></td></tr>
+                <tr><td><code>mai-feed-expert</code></td><td>identity 规格：48 图标槽，圆角 16。</td><td><a href="feed-expert.html">专家卡</a></td></tr>
+                <tr><td><code>mai-feed-skill</code></td><td>compact 规格：48 图标槽，圆角 12，16 内边距。</td><td><a href="feed-skill.html">技能卡</a></td></tr>
+                <tr><td><code>mai-feed-connector</code></td><td>compact 规格。</td><td><a href="feed-connector.html">连接器卡</a></td></tr>
               </tbody>
             </table>
           </div>
           <h3 class="text-titleMedium">事件</h3>
+          <p>网格自身不发事件；子卡的事件都冒泡，<code>detail</code> 统一带 <code>id</code> 与 <code>title</code>。在 <code>mai-feeds</code> 上监听即可收到。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
                 <tr><th scope="col">事件</th><th scope="col">detail</th><th scope="col">说明</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>activate</code></td><td><code>{ id }</code></td><td>点卡片（不含收藏槽、动作钮）。</td></tr>
-                <tr><td><code>action</code></td><td><code>{ id }</code></td><td>点召唤或「+」。不冒泡成 <code>activate</code>。</td></tr>
+                <tr><td><code>activate</code></td><td><code>{ id, title }</code></td><td>预览 / 打开卡片。</td></tr>
+                <tr><td><code>favorite</code></td><td><code>{ id, title, favorited }</code></td><td>封面卡收藏意图，写回 <code>favorited</code>。</td></tr>
+                <tr><td><code>menu-select</code></td><td><code>{ id, title, action }</code></td><td>菜单项 <code>data-action</code>。</td></tr>
+                <tr><td><code>menu-open</code></td><td><code>{ id, title, open }</code></td><td>更多菜单开合。</td></tr>
               </tbody>
             </table>
           </div>
@@ -169,14 +186,17 @@
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
+  <script src="copy-usage.js"></script>
   <script>
-    var out = document.getElementById("feeds-event");
-    document.querySelector(".lib-page").addEventListener("activate", function (e) {
-      if (out) out.textContent = "activate " + (e.detail && e.detail.id);
-    });
-    document.querySelector(".lib-page").addEventListener("action", function (e) {
-      if (out) out.textContent = "action " + (e.detail && e.detail.id);
-    });
+    (function () {
+      var out = document.getElementById("feeds-event");
+      var page = document.querySelector(".lib-page");
+      ["activate", "favorite", "menu-select", "menu-open"].forEach(function (name) {
+        page.addEventListener(name, function (event) {
+          if (out) out.textContent = name + " " + (event.detail && event.detail.id);
+        });
+      });
+    })();
   </script>
 </body>
 </html>

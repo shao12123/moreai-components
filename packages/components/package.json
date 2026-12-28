@@ -110,9 +110,21 @@
       "types": "./dist/types/components/mai-feeds.d.ts",
       "default": "./dist/mai-feeds.js"
     },
-    "./mai-feed-item": {
-      "types": "./dist/types/components/mai-feed-item.d.ts",
-      "default": "./dist/mai-feed-item.js"
+    "./mai-feed-cover": {
+      "types": "./dist/types/components/mai-feed-cover.d.ts",
+      "default": "./dist/mai-feed-cover.js"
+    },
+    "./mai-feed-expert": {
+      "types": "./dist/types/components/mai-feed-expert.d.ts",
+      "default": "./dist/mai-feed-expert.js"
+    },
+    "./mai-feed-skill": {
+      "types": "./dist/types/components/mai-feed-skill.d.ts",
+      "default": "./dist/mai-feed-skill.js"
+    },
+    "./mai-feed-connector": {
+      "types": "./dist/types/components/mai-feed-connector.d.ts",
+      "default": "./dist/mai-feed-connector.js"
     },
     "./iife": "./dist/mai.iife.js",
     "./ui.css": "./dist/ui.css",
