@@ -66,6 +66,26 @@
               </div>
             </article>
 
+            <article class="lib-feature lib-feature--wide" id="video-autoplay">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="3-second video · autoplay">3 秒视频 · 自动播放</h3>
+              <p data-i18n="" data-i18n-en="A real 3-second silent MP4. It starts playing and loops when the card enters the viewport; scroll it out of view to pause. No click or hover is needed.">一段真实的 3 秒静音 MP4。卡片进入视口后自动循环播放，滚出视口后暂停，无需点击或悬停。</p>
+              <div class="lib-stage" style="align-items:stretch;width:100%">
+                <mai-feeds preset="cover" label="3 秒视频自动播放" style="max-width:360px"
+                  data-i18n="" data-i18n-label-en="3-second video autoplay">
+                  <mai-feed-cover
+                    id="cover-video-autoplay"
+                    title="3 秒视频自动播放"
+                    cover="../assets/feed-cover-motion/cover.jpg"
+                    motion-src="../assets/feed-cover-motion/autoplay-3s.mp4"
+                    motion="view"
+                    surface="inspire"
+                    data-i18n=""
+                    data-i18n-title-en="3-second video autoplay"
+                  ></mai-feed-cover>
+                </mai-feeds>
+              </div>
+            </article>
+
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">视口自动播放 / 自动探测 / 显式动效 / surface</h3>
               <p data-i18n="" data-i18n-en="Default &lt;code&gt;motion=&quot;view&quot;&lt;/code&gt;: play when the card enters the viewport, pause when it leaves. Without &lt;code&gt;motion-src&lt;/code&gt;, &lt;code&gt;motion-auto&lt;/code&gt; probes the sibling &lt;code&gt;.mp4&lt;/code&gt; / &lt;code&gt;.gif&lt;/code&gt; of the cover file. This demo toggles &lt;code&gt;surface&lt;/code&gt; on every card below: Chat observes 0.55 and lifts PPT / document / data cards on hover; Inspire observes 0.35 and never lifts (default is Chat). The hover-only card needs a pointer over it.">默认 <code>motion="view"</code>：进入视口播放、离开暂停。没有 <code>motion-src</code> 时，<code>motion-auto</code> 会探测封面旁的同名 <code>.mp4</code> / <code>.gif</code>。下面的开关会切换所有卡片的 <code>surface</code>：Chat 阈值 0.55、PPT / 文档 / 数据卡悬停上浮；Inspire 阈值 0.35、从不上浮（默认 Chat）。最后的卡片只在悬停时播放。</p>
@@ -148,6 +168,15 @@
   cover="cover.png"
   slides="page-2.png,page-3.png"
   favoritable
+  surface="inspire"
+&gt;&lt;/mai-feed-cover&gt;
+
+&lt;!-- 3 秒静音视频：进入视口自动循环播放，离开暂停 --&gt;
+&lt;mai-feed-cover
+  title="3 秒视频自动播放"
+  cover="../assets/feed-cover-motion/cover.jpg"
+  motion-src="../assets/feed-cover-motion/autoplay-3s.mp4"
+  motion="view"
   surface="inspire"
 &gt;&lt;/mai-feed-cover&gt;
 

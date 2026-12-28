@@ -19,6 +19,7 @@
 - 封面流尺寸写在网格上：`<mai-feeds preset="cover" size="sm">` 是首页小卡（两列、间距 16px，无边框 + 细内描边，标题叠在封面底部，悬停 / 键盘聚焦浮现）；`size="lg"`（默认）是灵感社区大卡，标题在封面下方。
 - 卡片用 `title`（JS 属性 `heading`）和 `cover`；多图用 `slides="page-2.png,page-3.png"`，首图由 `cover` 给出，悬停每 1.4 秒横滑一页、离开复位、无圆点。JS 也可直接给 `card.slides = ['page-2.png', 'page-3.png']`；`data:` URI 自带逗号，必须用数组传。
 - 收藏用 `favoritable` + `favorited`（受控）：组件发 `favorite`（`detail.favorited` 为期望状态），页面写回 `favorited`。已收藏星标使用 `--inspire-favorite` 金色。
+- 视频自动播放示例见封面卡展示页「3 秒视频 · 自动播放」：`motion-src` 指向 MP4，`motion="view"` 进入视口后静音循环播放、离开暂停；案例使用仓库自带的 3 秒素材。
 
 ## 硬约束
 
