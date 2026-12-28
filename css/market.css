@@ -146,11 +146,25 @@
   padding: 20px 17px 19px 23px;
   overflow: hidden;
   border-radius: 24px;
-  background: var(--market-expert-scenes) url("../demos/market/assets/scenes/featured-backdrop.webp") right top / calc(100% - 3px) 100% no-repeat;
+  position: relative;
+  isolation: isolate;
+  background: var(--market-expert-scenes);
 }
 
-html:is(.dark, .theme-dark) .market-scenes {
-  background-image: none;
+/* 只转换场景底图的明暗，保留原始色相与卡片内容。 */
+.market-scenes::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 3px;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../demos/market/assets/scenes/featured-backdrop.webp") center / 100% 100% no-repeat;
+}
+
+html:is(.dark, .theme-dark) .market-scenes::before {
+  left: 0;
+  filter: invert(1) hue-rotate(180deg) saturate(1.35);
+  opacity: .65;
 }
 
 .market-scenes[hidden] {
