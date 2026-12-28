@@ -35,16 +35,10 @@ type PlusGlobal = {
   ) => PlusApi | null;
 };
 
-function parseJsonList(raw: string, fallback: string[]): string[] {
-  const text = raw.trim();
-  if (!text) return fallback.slice();
-  try {
-    const parsed = JSON.parse(text) as unknown;
-    if (!Array.isArray(parsed)) return fallback.slice();
-    return parsed.map((item) => String(item)).filter(Boolean);
-  } catch {
-    return fallback.slice();
-  }
+/** 列表 property 只接受字符串数组；未传或不是数组时返回 null，由调用方回退内置默认。 */
+function customList(value: unknown): string[] | null {
+  if (!Array.isArray(value)) return null;
+  return value.filter((item): item is string => typeof item === 'string' && item.length > 0);
 }
 
 const PLUS_ICON = html`<mai-icon name="jia" size="sm"></mai-icon>`;
@@ -62,6 +56,15 @@ const ZAP_ICON = html`<mai-icon name="shandian" size="sm"></mai-icon>`;
  *
  * <mai-composer variant="home" credits-text="还剩 90 积分"></mai-composer>
  * <mai-composer variant="chat" placeholder="有什么想问的"></mai-composer>
+ *
+ * 列表参数通过 JS property 传字符串数组，不接受 HTML attribute 的 JSON 字符串：
+ *
+ * ```js
+ * const composer = document.querySelector('mai-composer');
+ * composer.modes = ['工作助手', '文档写作'];
+ * composer.speeds = ['快速', '深度'];
+ * composer.suggestions = ['帮我写一份方案']; // [] 隐藏建议词
+ * ```
  *
  * 事件：`submit` / `input` / `change` / `mode-change` / `speed-change` / `plus-select` /
  * `credits-dismiss` / `upgrade` / `suggest`。
@@ -96,17 +99,17 @@ export class MaiComposer extends MaiElement {
   @property({ type: Boolean, attribute: 'credits-hidden', reflect: true })
   creditsHidden = false;
 
-  /** JSON 字符串数组，如 `["工作助手","文档写作"]` */
-  @property()
-  modes = '';
+  /** 模式 Tab 列表；不传（undefined）时用内置七种模式，传 `[]` 隐藏全部模式 Tab */
+  @property({ attribute: false })
+  modes?: string[];
 
-  /** JSON 字符串数组；首页内置模式默认显示对应建议词，传 [] 隐藏 */
-  @property()
-  suggestions = '';
+  /** 建议词列表；不传（undefined）时按当前模式用内置建议词，传 `[]` 隐藏 */
+  @property({ attribute: false })
+  suggestions?: string[];
 
-  /** JSON 字符串数组，默认快速 / 深度 */
-  @property()
-  speeds = '';
+  /** 速度列表；不传（undefined）时用内置快速 / 深度 */
+  @property({ attribute: false })
+  speeds?: string[];
 
   @state()
   private _speedOpen = false;
@@ -134,18 +137,16 @@ export class MaiComposer extends MaiElement {
   }
 
   #modeList(): string[] {
-    if (this.modes.trim()) return parseJsonList(this.modes, this.#builtinModes());
-    return this.#builtinModes();
+    return customList(this.modes) ?? this.#builtinModes();
   }
 
   #speedList(): string[] {
-    if (this.speeds.trim()) return parseJsonList(this.speeds, this.#builtinSpeeds());
-    return this.#builtinSpeeds();
+    return customList(this.speeds) ?? this.#builtinSpeeds();
   }
 
   /** 默认模式不在当前语言列表里时，只用于高亮，不写回属性。 */
   #shownMode(): string {
-    if (this.modes.trim()) return this.mode;
+    if (customList(this.modes) !== null) return this.mode;
     const legacy: Record<string, string> = { '制作 PPT': 'PPT 制作', 创作文档: '文档写作', 分析数据: '数据分析' };
     const hit = MODE_KEYS.find(([raw]) => raw === (legacy[this.mode] ?? this.mode));
     return hit ? this.maiText(hit[1]) : this.mode;
@@ -153,22 +154,23 @@ export class MaiComposer extends MaiElement {
 
   /** 默认速度不在当前语言列表里时，只用于高亮和按钮文案，不写回属性。 */
   #shownSpeed(): string {
-    if (this.speeds.trim()) return this.speed;
+    if (customList(this.speeds) !== null) return this.speed;
     const hit = SPEED_KEYS.find(([raw]) => raw === this.speed);
     return hit ? this.maiText(hit[1]) : this.speed;
   }
 
   #preset(): string | undefined {
-    if (this.variant !== 'home' || this.modes.trim()) return;
+    if (this.variant !== 'home' || customList(this.modes) !== null) return;
     const shown = this.#shownMode();
     const match = MODE_KEYS.find(([, key]) => this.maiText(key) === shown);
     return match?.[1].split('.').pop();
   }
 
   #suggestList(): string[] {
+    const custom = customList(this.suggestions);
+    if (custom !== null) return custom;
     const preset = this.#preset();
-    const defaults = preset ? this.maiText('composer.examples.' + preset) : '';
-    return parseJsonList(this.suggestions.trim() || defaults, []);
+    return preset ? this.maiList('composer.examples.' + preset) : [];
   }
 
   #canSubmit(): boolean {

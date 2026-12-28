@@ -74,7 +74,7 @@
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
           <p>设置 <code>has-attachments</code> 后可只发附件，附件由宿主页面管理。Enter 发送，Shift + Enter 换行，输入法选词时不会发送。</p>
-          <p>首页默认显示工作助手。传入 <code>suggestions='[]'</code> 可隐藏建议词。示例通过 <code>js/composer-workspace.js</code> 接入项目、附件和资源菜单，发送后在下方显示事件。</p>
+          <p>首页默认显示工作助手。<code>modes</code>、<code>speeds</code>、<code>suggestions</code> 只通过 JS property 传字符串数组，不在 HTML attribute 里写 JSON 字符串；省略时用内置默认，给 <code>suggestions</code> 传 <code>[]</code> 可隐藏建议词。示例通过 <code>js/composer-workspace.js</code> 接入项目、附件和资源菜单，发送后在下方显示事件。</p>
           <p><a href="../demos/assistant-home/index.html">助手首页</a> 和 <a href="../demos/conversation-detail/index.html">对话内页</a> 演示文件粘贴、拖放、资源选择、斜杠搜索和停止生成。文件仅保存在当前页面内存中。</p>
           <pre class="lib-code"><code>&lt;link rel="stylesheet" href="tokens/tokens.css"&gt;
 &lt;link rel="stylesheet" href="packages/components/dist/ui.css"&gt;
@@ -88,6 +88,14 @@
     &lt;mai-composer id="home-demo" variant="home"&gt;&lt;/mai-composer&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+          <pre class="lib-code"><code>&lt;mai-composer id="custom" variant="home"&gt;&lt;/mai-composer&gt;
+
+&lt;script&gt;
+  const composer = document.getElementById("custom");
+  composer.modes = ["工作助手", "文档写作"];
+  composer.speeds = ["快速", "深度"];
+  composer.suggestions = ["帮我写一份方案", "总结要点"]; // [] 隐藏建议词
+&lt;/script&gt;</code></pre>
           <p>在本仓库中接入与整页相同的演示工具栏时，在组件后加载以下资源。</p>
           <pre class="lib-code"><code>&lt;link rel="stylesheet" href="css/composer-workspace.css"&gt;
 &lt;script src="js/partial-sources.js"&gt;&lt;/script&gt;
@@ -140,7 +148,7 @@
               <tbody>
                 <tr><td>variant</td><td>home | chat</td><td>chat</td><td>首页或对话页</td></tr>
                 <tr><td>mode / speed</td><td>string</td><td>工作助手 / 快速</td><td>当前模式与速度</td></tr>
-                <tr><td>modes / speeds / suggestions</td><td>JSON string[]</td><td>内置列表</td><td>自定义模式、速度和建议词</td></tr>
+                <tr><td>modes / speeds / suggestions</td><td>string[]（JS property 传数组）</td><td>内置列表</td><td>自定义模式、速度和建议词。<code>el.suggestions = ["帮我写一份方案"]</code> 这样用 JS property 赋值，不从 HTML attribute 解析 JSON 字符串；省略用内置默认，<code>el.suggestions = []</code> 隐藏建议词。</td></tr>
                 <tr><td>placeholder / value</td><td>string</td><td>随模式变化 / 空</td><td>提示文案与输入内容</td></tr>
                 <tr><td>credits-text / credits-hidden</td><td>string / boolean</td><td>还剩 90 积分 / false</td><td>积分提示与可见性</td></tr>
                 <tr><td>disabled / has-attachments</td><td>boolean</td><td>false</td><td>禁用输入或允许仅附件发送</td></tr>
