@@ -55,7 +55,7 @@
               <p>字标、别名、摘要、标签。悬停出「召唤」。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds id="demo-identity" variant="identity" label="专家">
-                  <mai-feed-item id="web" title="网站开发与部署专家" alias="web-deploy" mark="站" mark-color="#3B82F6" summary="覆盖站点搭建、部署流水线与上线检查。" tags="网站开发,部署工具,工程化" action-label="召唤"></mai-feed-item>
+                  <mai-feed-item id="web" title="网站开发与部署专家" alias="web-deploy" mark="站" mark-src="../demos/market/assets/experts/expert-35.webp" summary="覆盖站点搭建、部署流水线与上线检查。" tags="网站开发,部署工具,工程化" action-label="召唤"></mai-feed-item>
                   <mai-feed-item id="stock" title="股票研究专家" alias="stock-research" mark="股" mark-color="#10B981" summary="梳理基本面、估值与催化因素。" tags="股票研究,基本面,估值" action-label="召唤"></mai-feed-item>
                 </mai-feeds>
               </div>
@@ -83,7 +83,7 @@
 &lt;/mai-feeds&gt;
 
 &lt;mai-feeds variant="identity" label="专家"&gt;
-  &lt;mai-feed-item id="web" title="网站开发与部署专家" alias="web-deploy" mark="站" mark-color="#3B82F6" summary="…" tags="网站开发,部署工具" action-label="召唤"&gt;&lt;/mai-feed-item&gt;
+  &lt;mai-feed-item id="web" title="网站开发与部署专家" alias="web-deploy" mark="站" mark-src="../demos/market/assets/experts/expert-35.webp" summary="…" tags="网站开发,部署工具" action-label="召唤"&gt;&lt;/mai-feed-item&gt;
 &lt;/mai-feeds&gt;
 
 &lt;mai-feeds variant="compact" label="技能"&gt;
@@ -139,6 +139,7 @@
                 <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题。</td></tr>
                 <tr><td><code>cover</code></td><td><code>string</code></td><td>—</td><td>封面图地址，<code>cover</code> 变体。</td></tr>
                 <tr><td><code>mark</code></td><td><code>string</code></td><td>标题首字</td><td>字标。</td></tr>
+                <tr><td><code>mark-src</code></td><td><code>string</code></td><td>—</td><td><code>identity</code> 头像地址，优先于字标。JS 属性 <code>markSrc</code>。</td></tr>
                 <tr><td><code>mark-color</code></td><td><code>string</code></td><td>—</td><td>字标底色。JS 属性 <code>markColor</code>。</td></tr>
                 <tr><td><code>alias</code></td><td><code>string</code></td><td>—</td><td>副标题，<code>identity</code>。</td></tr>
                 <tr><td><code>summary</code></td><td><code>string</code></td><td>—</td><td>两行摘要，<code>identity</code>。</td></tr>

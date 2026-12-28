@@ -1210,6 +1210,12 @@ mai-feed-item[featured] > .mai-feed-card {
   overflow: hidden;
 }
 
+.mai-feed-mark > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .mai-feed-card--compact .mai-feed-mark {
   border-radius: 12px;
 }

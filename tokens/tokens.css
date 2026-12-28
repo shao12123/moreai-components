@@ -803,19 +803,6 @@ html.theme-dark,
 /* 市场复用 Chat 中性底色；文字与背景混成实色，保留暗色对比度。 */
 :root {
   /* 市场资源标识沿用各自的原色，深浅色主题共用。 */
-  --market-mark-ex-web: #3b82f6;
-  --market-mark-ex-stock: #10b981;
-  --market-mark-ex-wen: #8b5cf6;
-  --market-mark-ex-weekly: #f59e0b;
-  --market-mark-ex-competitor: #ef4444;
-  --market-mark-ex-meeting: #06b6d4;
-  --market-mark-ex-brand: #ec4899;
-  --market-mark-ex-poster: #f97316;
-  --market-mark-ex-cross: #6366f1;
-  --market-mark-ex-proposal: #0ea5e9;
-  --market-mark-ex-study: #14b8a6;
-  --market-mark-ex-team-growth: #22c55e;
-  --market-mark-ex-team-content: #a855f7;
   --market-mark-sk-test: #16a34a;
   --market-mark-sk-word: #2b579a;
   --market-mark-sk-deai: #92400e;
@@ -877,6 +864,13 @@ html.theme-dark,
   --market-import-safe-surface: #f4fff3;
   --market-import-toast-shadow: var(--shadow-3);
   --market-library-hover: #f3f3f3;
+  --market-expert-card: var(--color-white-1);
+  --market-expert-hover: var(--market-library-hover);
+  --market-expert-border: #e3e4e7;
+  --market-expert-title: var(--market-skill-foreground);
+  --market-expert-summary: #5e6063;
+  --market-expert-alias: var(--market-picker-subtitle);
+  --market-expert-action: linear-gradient(to bottom, #4a85ff, #3370ff);
   --market-connector-dots: #c3c7cf;
   --market-connector-passed: #119405;
   --market-connector-pending: #ed6f21;
@@ -975,6 +969,12 @@ html.theme-dark,
   --market-import-safe-border: var(--success-color);
   --market-import-safe-surface: color-mix(in srgb, var(--success-color) 10%, var(--background));
   --market-library-hover: var(--muted);
+  --market-expert-card: #191a1d;
+  --market-expert-hover: #292b2e;
+  --market-expert-border: var(--border);
+  --market-expert-title: var(--foreground);
+  --market-expert-summary: var(--muted-foreground);
+  --market-expert-alias: var(--muted-foreground);
   --market-library-disabled: var(--border);
   --market-picker-selected: var(--muted);
   --market-picker-tag: var(--muted);

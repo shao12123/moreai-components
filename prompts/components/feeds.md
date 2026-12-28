@@ -17,6 +17,6 @@
 ## 硬约束
 
 1. 用 `mai-feeds` / `mai-feed-item`，`variant` 只取 `cover` / `identity` / `compact`。
-2. 颜色只写 `var(--…)`。字标底色可用条目上的 `mark-color`。
+2. 颜色只写 `var(--…)`。专家卡头像使用 `mark-src`，没有图片时用 `mark` 和 `mark-color`。
 3. 收藏钮放 `slot="fav"`，不要做进公共状态。
 4. 不要把三套卡片收成无变体的一张卡，也不要扩 `mai-card`。

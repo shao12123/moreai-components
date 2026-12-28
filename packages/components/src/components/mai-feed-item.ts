@@ -24,6 +24,10 @@ export class MaiFeedItem extends MaiElement {
   @property()
   mark = '';
 
+  /** identity 卡片的头像地址，未提供时使用字标。 */
+  @property({ attribute: 'mark-src' })
+  markSrc = '';
+
   /** 字标底色；不设则走品牌浅底 */
   @property({ attribute: 'mark-color' })
   markColor = '';
@@ -136,16 +140,18 @@ export class MaiFeedItem extends MaiElement {
       return html`
         <article class="mai-feed-card mai-feed-card--identity" tabindex="0">
           <div class="mai-feed-top">
-            <span class="mai-feed-mark" style=${markStyle || nothing}>${mark}</span>
+            <span class="mai-feed-mark" style=${markStyle || nothing}>
+              ${this.markSrc ? html`<img src=${this.markSrc} alt="" decoding="async" />` : mark}
+            </span>
             <span class="mai-feed-text">
-              <strong>${this.heading}</strong>
-              ${this.alias ? html`<span class="mai-feed-alias">${this.alias}</span>` : nothing}
+              <strong title=${this.heading}>${this.heading}</strong>
+              ${this.alias ? html`<span class="mai-feed-alias" title=${this.alias}>${this.alias}</span>` : nothing}
             </span>
             ${this.actionLabel
               ? html`<button type="button" class="mai-feed-action">${this.actionLabel}</button>`
               : nothing}
           </div>
-          ${this.summary ? html`<p class="mai-feed-summary">${this.summary}</p>` : nothing}
+          ${this.summary ? html`<p class="mai-feed-summary" title=${this.summary}>${this.summary}</p>` : nothing}
           ${tags.length
             ? html`<div class="mai-feed-tags">${tags.map((tag) => html`<mai-tag title=${tag}>${tag}</mai-tag>`)}</div>`
             : nothing}

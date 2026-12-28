@@ -354,7 +354,7 @@ mai-feeds.market-grid {
 .market-card-icon img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .market-card-text {
@@ -1016,14 +1016,71 @@ mai-feeds.market-featured-grid {
   font-weight: var(--font-weight-semibold);
 }
 
-.market-page .mai-feed-card--identity .mai-feed-action {
-  border-color: transparent;
-  background: var(--btn-primary-bg);
+/* 公开专家目录：保留市场的中性外壳，卡片状态与线上目录一致。 */
+.market-page[data-tab="experts"] {
+  --market-skill-border: var(--market-expert-border);
+  --market-skill-heading: var(--market-expert-title);
+  --market-connector-muted: var(--market-expert-summary);
+  --market-picker-subtitle: var(--market-expert-alias);
+  --market-library-hover: var(--market-expert-hover);
 }
-.market-page .mai-feed-card--identity .mai-feed-action:hover { background: var(--btn-primary-hover); }
-.market-page .mai-feed-card:focus-within,
-.market-page .mai-feed-card:hover { border-color: var(--mono-muted); }
-.market-page .mai-feed-card { height: 100%; transition: background-color .15s, border-color .15s; }
+html:is(.dark, .theme-dark) .market-page[data-tab="experts"] {
+  --market-picker-tag: var(--market-expert-hover);
+}
+.market-page[data-tab="experts"] .market-grid { row-gap: 38px; }
+.market-page .market-kind-tabs mai-tab:not([selected]) > .mai-tab-btn:not(:hover) {
+  color: var(--market-expert-alias);
+}
+.market-results {
+  margin: 0 0 12px;
+  color: var(--mono-muted);
+  font-size: 14px;
+}
+.market-page .mai-feed-card--identity {
+  gap: 12px;
+  justify-content: center;
+  background: var(--market-expert-card);
+}
+.market-page .mai-feed-card--identity:is(:hover, :focus-within) {
+  background: var(--market-expert-hover);
+}
+.market-page .mai-feed-card--identity .mai-feed-text {
+  min-height: 40px;
+  padding-right: 0;
+}
+.market-page .mai-feed-card--identity .mai-feed-text strong { padding-right: 50px; }
+.market-page .mai-feed-summary {
+  display: block;
+  height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.market-page .mai-feed-tags {
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+.market-page[data-tab="experts"] mai-tag > .mai-tag {
+  height: 24px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--market-picker-tag);
+  color: var(--market-picker-tag-text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.market-page .mai-feed-card--identity .mai-feed-action {
+  border-color: var(--color-blue-6);
+  background-image: var(--market-expert-action);
+  color: var(--color-white-1);
+  line-height: 22px;
+  transition: filter .15s ease;
+}
+.market-page .mai-feed-card--identity .mai-feed-action:hover { filter: brightness(1.05); }
+.market-page .mai-feed-card--identity .mai-feed-action:active { filter: brightness(.95); }
+.market-page .mai-feed-card--compact:is(:focus-within, :hover) { border-color: var(--mono-muted); }
+.market-page .mai-feed-card--compact { transition: background-color .15s, border-color .15s; }
+.market-page .mai-feed-card { height: 100%; }
 .market-page :is(.mai-feed-mark, .market-card-icon) {
   background: var(--mono-raised);
   color: var(--mono-ink);

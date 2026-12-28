@@ -1,7 +1,7 @@
 /* MoreAI market browse: experts / skills / connectors. No install APIs. */
 (function (global) {
   var SORTS = [
-    { id: "comprehensive", label: "推荐" },
+    { id: "comprehensive", label: "综合" },
     { id: "hot", label: "最热" },
     { id: "latest", label: "最新" },
   ];
@@ -56,9 +56,9 @@
     var params = new URLSearchParams(location.search);
     var state = {
       tab: params.get("tab") || "experts",
-      query: "",
-      kind: "expert",
-      sort: "comprehensive",
+      query: params.get("search") || "",
+      kind: params.get("kind") === "team" ? "team" : "expert",
+      sort: { expert: "comprehensive", team: "comprehensive" },
       category: "",
       skillCategory: "",
       featuredSeed: 0,
@@ -75,6 +75,7 @@
     var categories = root.querySelector("[data-market-categories]");
     var updateCategories = global.createCategorySwitch(categories);
     var updateSort = global.createCategorySwitch(root.querySelector(".market-sort"), "sort");
+    var results = root.querySelector("[data-expert-search-results]");
     var empty = root.querySelector("[data-market-empty]");
     var dialog = root.querySelector("[data-market-dialog]");
     var dialogCard = root.querySelector("[data-market-dialog-card]");
@@ -100,18 +101,16 @@
       var items = bag().filter(function (item) {
         if (state.tab === "experts") {
           if (state.kind && item.kind && item.kind !== state.kind) return false;
-          if (state.category && item.category && item.category !== state.category) return false;
+          if (state.category && !item.categories.includes(state.category)) return false;
         }
         if (state.tab === "skills" && state.skillCategory && item.category && item.category !== state.skillCategory) {
           return false;
         }
         return matchesQuery(item, q);
       });
-      if (state.tab === "experts" && state.sort === "latest") items = items.slice().reverse();
-      if (state.tab === "experts" && state.sort === "hot") {
-        items = items.slice().sort(function (a, b) {
-          return (b.hot || 0) - (a.hot || 0);
-        });
+      // The catalog snapshot uses the same rank for 综合 and 最热.
+      if (state.tab === "experts" && state.sort[state.kind] === "latest") {
+        items.sort(function (a, b) { return a.latest - b.latest; });
       }
       return items;
     }
@@ -134,8 +133,11 @@
 
     function emptyCopy() {
       var q = state.query.trim();
+      if (state.tab === "experts") {
+        var kind = state.kind === "team" ? "专家团" : "专家";
+        return q ? "未找到匹配的" + kind + "，换个关键词试试" : "暂无" + kind;
+      }
       if (q) return "未找到相关内容";
-      if (state.tab === "experts") return state.kind === "team" ? "暂无专家团" : "暂无专家";
       if (state.tab === "skills") return "暂无技能";
       return "暂无连接器";
     }
@@ -143,7 +145,7 @@
     function iconHtml(item, sizeClass) {
       var cls = "market-card-icon" + (sizeClass ? " " + sizeClass : "");
       if (item.iconUrl) {
-        return '<span class="' + cls + '"><img src="' + escapeHtml(item.iconUrl) + '" alt=""></span>';
+        return '<span class="' + cls + '"><img src="' + escapeHtml(assetUrl(item.iconUrl)) + '" alt=""></span>';
       }
       return (
         '<span class="' +
@@ -270,22 +272,8 @@
       if (!toolbar) return;
       toolbar.hidden = state.tab !== "experts";
       if (state.tab !== "experts") return;
-      var kinds = toolbar.querySelector(".market-kind-tabs");
-      if (!kinds) {
-        var counts = { expert: 0, team: 0 };
-        (data.experts || []).forEach(function (item) {
-          counts[item.kind === "team" ? "team" : "expert"] += 1;
-        });
-        kinds = document.createElement("mai-tabs");
-        kinds.className = "market-kind-tabs";
-        kinds.setAttribute("label", "专家类型");
-        kinds.innerHTML =
-          '<mai-tab value="expert" data-kind="expert">专家（' + counts.expert + '）</mai-tab>' +
-          '<mai-tab value="team" data-kind="team">专家团（' + counts.team + '）</mai-tab>';
-        toolbar.prepend(kinds);
-      }
-      kinds.select(state.kind);
-      updateSort("sort", SORTS, state.sort);
+      toolbar.querySelector(".market-kind-tabs").select(state.kind);
+      updateSort("sort", SORTS, state.sort[state.kind]);
     }
 
     function renderCategories() {
@@ -312,6 +300,7 @@
         '" mark="' +
         escapeHtml(item.iconText || (item.title || "").slice(0, 1)) +
         '"' +
+        (item.iconUrl ? ' mark-src="' + escapeHtml(assetUrl(item.iconUrl)) + '"' : "") +
         (item.iconColor ? ' mark-color="' + escapeHtml(item.iconColor) + '"' : "") +
         (item.alias ? ' alias="' + escapeHtml(item.alias) + '"' : "") +
         (tab === "experts" && (item.summary || item.description)
@@ -329,6 +318,10 @@
 
     function renderGrid() {
       var items = list();
+      var keyword = state.query.trim();
+      results.hidden = state.tab !== "experts" || !keyword;
+      results.textContent = results.hidden ? "" : '搜索 "' + keyword + '" 找到 ' + items.length +
+        (state.kind === "team" ? " 个专家团" : " 位专家");
       if (empty) {
         empty.hidden = items.length > 0;
         empty.textContent = emptyCopy();
@@ -414,7 +407,7 @@
           : "";
 
       var exampleLabel =
-        kind === "experts" ? (item.kind === "team" ? "专家团帮你做" : "专家帮你做") : "试试这样用";
+        kind === "experts" ? (item.kind === "team" ? "团队帮你做" : "专家帮你做") : "试试这样用";
 
       dialogCard.innerHTML =
         '<button type="button" class="market-dialog-close" data-market-close aria-label="关闭">' +
@@ -458,6 +451,7 @@
         else btn.setAttribute("aria-selected", on ? "true" : "false");
       });
       if (search) {
+        if (search.value !== state.query) search.value = state.query;
         search.placeholder = searchPlaceholder();
         if (search.setAttribute) search.setAttribute("aria-label", search.placeholder);
       }
@@ -482,6 +476,10 @@
       try {
         var url = new URL(location.href);
         url.searchParams.set("tab", state.tab);
+        if (state.tab === "experts" && state.kind === "team") url.searchParams.set("kind", "team");
+        else url.searchParams.delete("kind");
+        if (state.query) url.searchParams.set("search", state.query);
+        else url.searchParams.delete("search");
         history.replaceState(null, "", url);
       } catch (e) {}
     }
@@ -506,7 +504,9 @@
     root.addEventListener("click", function (e) {
       var tab = e.target.closest("[data-market-tab]");
       if (tab && root.contains(tab)) {
+        if (state.tab === tab.getAttribute("data-market-tab")) return;
         state.tab = tab.getAttribute("data-market-tab");
+        state.query = "";
         root.querySelector("[data-market-scroll]").scrollTop = 0;
         state.category = "";
         state.skillCategory = "";
@@ -524,14 +524,17 @@
       }
       var sort = e.target.closest("[data-sort]");
       if (sort && root.contains(sort)) {
-        state.sort = sort.getAttribute("data-sort");
+        state.sort[state.kind] = sort.getAttribute("data-sort");
         render();
         return;
       }
       var cat = e.target.closest("[data-cat]");
       if (cat && root.contains(cat)) {
         if (state.tab === "skills") state.skillCategory = cat.getAttribute("data-cat") || "";
-        else state.category = cat.getAttribute("data-cat") || "";
+        else {
+          state.category = cat.getAttribute("data-cat") || "";
+          root.querySelector("[data-market-scroll]").scrollTop = 0;
+        }
         render();
         return;
       }
@@ -595,6 +598,8 @@
     if (search) {
       search.addEventListener("input", function () {
         state.query = search.value || "";
+        if (state.query.trim()) state.category = "";
+        root.querySelector("[data-market-scroll]").scrollTop = 0;
         render();
       });
     }

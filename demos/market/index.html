@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../assistant-home/assets/appearance.js?v=20261228-switch"></script>
+  <script src="../assistant-home/assets/appearance.js?v=20261228-experts"></script>
   <title>专家·技能·连接器 · MOREAI</title>
-  <link rel="stylesheet" href="../../tokens/tokens.css?v=20261228-switch">
+  <link rel="stylesheet" href="../../tokens/tokens.css?v=20261228-experts">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/category-switch.css?v=20261228-1">
   <link rel="stylesheet" href="../../css/shell.css?v=20261228-nav1">
-  <link rel="stylesheet" href="../../packages/components/dist/ui.css">
-  <link rel="stylesheet" href="../assistant-home/css/appearance.css?v=20261228-switch">
-  <link rel="stylesheet" href="../../css/market.css?v=20261228-switch">
-  <link rel="stylesheet" href="page.css?v=20261228-switch">
+  <link rel="stylesheet" href="../../packages/components/dist/ui.css?v=20261228-experts">
+  <link rel="stylesheet" href="../assistant-home/css/appearance.css?v=20261228-experts">
+  <link rel="stylesheet" href="../../css/market.css?v=20261228-experts">
+  <link rel="stylesheet" href="page.css?v=20261228-experts">
 </head>
 <body data-demo-nav="market">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -66,6 +66,10 @@
           <div class="market-catalog" data-expert-catalog-surface>
             <div class="market-recommend" data-market-recommend hidden></div>
             <div class="market-toolbar" data-expert-toolbar>
+              <mai-tabs class="market-kind-tabs" label="专家类型" appearance="line">
+                <mai-tab value="expert" data-kind="expert" selected>专家</mai-tab>
+                <mai-tab value="team" data-kind="team">专家团</mai-tab>
+              </mai-tabs>
               <div class="category-scroll market-sort-scroll">
                 <mai-chips class="market-sort" data-glass-host role="group" aria-label="专家排序">
                   <canvas aria-hidden="true"></canvas>
@@ -77,6 +81,7 @@
                 <canvas aria-hidden="true"></canvas>
               </mai-chips>
             </div>
+            <p class="market-results" data-expert-search-results aria-live="polite" hidden></p>
             <mai-feeds class="market-grid" variant="identity" label="资源" data-market-grid data-market-experts></mai-feeds>
             <p class="market-empty" data-market-empty hidden>暂无专家</p>
           </div>
@@ -91,11 +96,11 @@
   </mai-app-shell>
 
   <script src="../../js/partial-sources.js?v=20261228-nav1"></script>
-  <script src="../../packages/components/dist/mai.iife.js?v=20261228-nav1"></script>
+  <script src="../../packages/components/dist/mai.iife.js?v=20261228-experts"></script>
   <script src="../assistant-home/inspire/vendor/category-glass.js?v=2026.12.22-72"></script>
   <script src="../../js/category-switch.js?v=20261228-1"></script>
-  <script src="../../js/market.js?v=20261228-switch"></script>
-  <script src="data.js?v=20261228-switch"></script>
+  <script src="../../js/market.js?v=20261228-experts"></script>
+  <script src="data.js?v=20261228-experts"></script>
   <script>
     MoreAIMarket.mount(document.querySelector("[data-market]"), window.MARKET_DATA);
   </script>

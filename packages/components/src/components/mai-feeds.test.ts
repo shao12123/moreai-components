@@ -37,6 +37,21 @@ describe('mai-feeds', () => {
     expect(id).toBe('tpl-1');
   });
 
+  it('identity 优先显示资源头像，清除地址后仍能显示字标', async () => {
+    const feeds = document.createElement('mai-feeds');
+    feeds.setAttribute('variant', 'identity');
+    feeds.innerHTML = '<mai-feed-item mark="站" mark-src="expert.webp" summary="网站部署"></mai-feed-item>';
+    document.body.append(feeds);
+    const item = feeds.querySelector('mai-feed-item') as MaiFeedItem;
+    await item.updateComplete;
+    expect(item.querySelector('.mai-feed-mark img')?.getAttribute('src')).toBe('expert.webp');
+    expect(item.querySelector('.mai-feed-summary')?.getAttribute('title')).toBe('网站部署');
+    item.markSrc = '';
+    await item.updateComplete;
+    expect(item.querySelector('.mai-feed-mark img')).toBeNull();
+    expect(item.querySelector('.mai-feed-mark')?.textContent?.trim()).toBe('站');
+  });
+
   it('identity 渲染标签与召唤，动作不触发 activate', async () => {
     const feeds = document.createElement('mai-feeds');
     feeds.setAttribute('variant', 'identity');
