@@ -129,7 +129,7 @@ window.createChatView = function(main,home,composer) {
   });
   back.addEventListener('click',()=>history.back());
   document.addEventListener('click',event=>{
-    if(main.hasAttribute('data-chat-open') && event.target.closest('.sidebar .nav-item.is-active'))history.back();
+    if(main.hasAttribute('data-chat-open') && event.target.closest('.sidebar [data-nav-id="assistant-home"]'))history.back();
   });
 
   function prepare(detail) {

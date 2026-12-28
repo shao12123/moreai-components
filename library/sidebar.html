@@ -59,8 +59,8 @@
                 <div class="nav-group" data-nav-group style="width:220px">
                   <button type="button" class="nav-item" data-nav-group-toggle><svg class="nav-glyph nav-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H5.17L4 17.17V4z" stroke-width="1.75"/></svg><span class="nav-text" data-i18n="" data-i18n-en="Notifications">消息通知</span><svg class="nav-glyph nav-chevron is-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></button>
                   <div class="nav-group-body">
-                    <button type="button" class="nav-item nav-sub is-active"><span class="nav-text" data-i18n="" data-i18n-en="Unread messages">未读消息</span></button>
-                    <button type="button" class="nav-item nav-sub"><span class="nav-text" data-i18n="" data-i18n-en="System notices">系统通知</span></button>
+                    <button type="button" class="nav-item nav-sub is-active"><span class="nav-text" data-i18n="" data-i18n-en="AI messages">AI 消息</span></button>
+                    <button type="button" class="nav-item nav-sub"><span class="nav-text" data-i18n="" data-i18n-en="IM messages">IM 消息</span></button>
                   </div>
                 </div>
               </div>
@@ -95,7 +95,7 @@
 .app &gt; .sidebar[data-sidebar]
   nav
     .sidebar-nav-primary  → .nav-item | .nav-group
-    .sidebar-nav-secondary → .nav-collapsed-only + history/projects
+    .sidebar-nav-secondary → .nav-collapsed-only + projects/recent
 .sidebar.is-collapsed
 .nav-collapsed-only[data-collapsed-flyout] ↔ .nav-group[data-flyout-source]
 .sidebar-flyout</code></pre>

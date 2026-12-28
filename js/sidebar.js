@@ -22,13 +22,20 @@
         collapsed ? maiText("sidebar.expand", "展开侧栏", sidebar) : maiText("sidebar.org", "组织", sidebar),
       );
     }
+    sidebar.querySelectorAll(".sidebar-nav-primary > .nav-item, .nav-parent-main").forEach(function (item) {
+      var label = item.querySelector(".nav-text")?.textContent.trim();
+      if (!label) return;
+      item.setAttribute("aria-label", label);
+      if (collapsed) item.title = label;
+      else item.removeAttribute("title");
+    });
     var collapse = sidebar.querySelector("[data-sidebar-collapse]");
     if (collapse) collapse.setAttribute("aria-label", maiText("sidebar.collapse", "收起侧栏", sidebar));
     var nav = sidebar.querySelector("nav");
     if (nav) nav.setAttribute("aria-label", maiText("sidebar.nav", "主导航", sidebar));
     var history = sidebar.querySelector('[data-collapsed-flyout="history"]');
     if (history) {
-      var historyLabel = maiText("sidebar.history", "对话历史", sidebar);
+      var historyLabel = maiText("sidebar.recent", "最近", sidebar);
       history.setAttribute("aria-label", historyLabel);
       if (history.hasAttribute("title")) history.setAttribute("title", historyLabel);
     }
@@ -49,6 +56,8 @@
     if (!sidebar) return;
     sidebar.classList.toggle("is-collapsed", collapsed);
     sidebar.setAttribute("data-state", collapsed ? "collapsed" : "expanded");
+    var host = sidebar.closest("mai-toolbar");
+    if (host && host.state !== sidebar.dataset.state) host.state = sidebar.dataset.state;
     if (!collapsed) sidebar.classList.remove("is-hover");
     var expand = sidebar.querySelector("[data-sidebar-expand]");
     var collapse = sidebar.querySelector("[data-sidebar-collapse]");
@@ -146,7 +155,7 @@
     }, HOVER_CLOSE_MS);
   }
 
-  function buildFlyoutPanel(sidebar, sourceKey, trigger) {
+  function buildFlyoutPanel(sidebar, sourceKey) {
     var source = sidebar.querySelector('[data-flyout-source="' + sourceKey + '"]');
     var panel = document.createElement("div");
     panel.className = "sidebar-flyout";
@@ -155,7 +164,7 @@
     var list = document.createElement("ul");
     list.className = "sidebar-flyout-list";
     if (source) {
-      source.querySelectorAll(".nav-item.nav-sub").forEach(function (item) {
+      source.querySelectorAll("[data-project], [data-nav-id]").forEach(function (item) {
         var li = document.createElement("li");
         var btn = document.createElement("button");
         btn.type = "button";
@@ -163,12 +172,14 @@
         btn.setAttribute("role", "menuitem");
         btn.textContent = (item.querySelector(".nav-text") || item).textContent.trim();
         btn.addEventListener("click", function () {
-          source.querySelectorAll(".nav-item.nav-sub").forEach(function (el) {
-            el.classList.toggle("is-active", el === item);
-          });
-          list.querySelectorAll(".sidebar-flyout-item").forEach(function (el) {
-            el.classList.toggle("is-on", el === btn);
-          });
+          if (item.hasAttribute("data-project")) {
+            setCollapsed(sidebar, false);
+            setGroupOpen(source, true);
+            if (item.getAttribute("aria-expanded") !== "true") item.click();
+            item.focus();
+          } else {
+            item.click();
+          }
           closeAllFlyouts();
         });
         li.appendChild(btn);
@@ -195,24 +206,279 @@
     triggers.forEach(function (trigger) {
       var id = trigger.getAttribute("data-collapsed-flyout");
       if (!id) return;
-      var panel = buildFlyoutPanel(sidebar, id, trigger);
+      var panel;
+      function getPanel() {
+        if (panel) return panel;
+        panel = buildFlyoutPanel(sidebar, id);
+        panel.addEventListener("pointerenter", clearFlyoutTimers);
+        panel.addEventListener("pointerleave", requestCloseFlyout);
+        return panel;
+      }
+      trigger.addEventListener("click", function () {
+        if (!sidebar.classList.contains("is-collapsed")) return;
+        openFlyout(id, trigger, getPanel());
+        panel.querySelector("button")?.focus();
+      });
+      sidebar.addEventListener("sidebar-" + id + "-changed", function () {
+        if (panel) {
+          panel.remove();
+          panel = null;
+        }
+      });
       trigger.setAttribute("aria-haspopup", "menu");
       trigger.setAttribute("aria-expanded", "false");
 
       trigger.addEventListener("pointerenter", function () {
-        if (!sidebar.classList.contains("is-collapsed")) return;
-        requestOpenFlyout(id, trigger, panel);
+        if (sidebar.classList.contains("is-collapsed")) requestOpenFlyout(id, trigger, getPanel());
       });
       trigger.addEventListener("pointerleave", requestCloseFlyout);
-      panel.addEventListener("pointerenter", clearFlyoutTimers);
-      panel.addEventListener("pointerleave", requestCloseFlyout);
     });
   }
 
-  function initCollapsedTooltips(sidebar) {
-    sidebar.querySelectorAll("nav .nav-item:not(.nav-collapsed-only)").forEach(function (item) {
-      var label = (item.querySelector(".nav-text") || item).textContent.trim();
-      if (label && !item.getAttribute("title")) item.setAttribute("title", label);
+  function setGroupOpen(group, open) {
+    group.classList.toggle("is-closed", !open);
+    group.querySelectorAll("[data-nav-group-toggle]").forEach(function (toggle) {
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    var chevron = group.querySelector(".nav-chevron");
+    if (chevron) chevron.classList.toggle("is-open", open);
+  }
+
+  function initNavigation(sidebar) {
+    var current = document.body.dataset.demoNav;
+    var home = sidebar.querySelector('[data-nav-id="assistant-home"]');
+    if (!home) return;
+    var notice = document.createElement("div");
+    notice.className = "sidebar-notice";
+    notice.setAttribute("role", "status");
+    notice.hidden = true;
+    sidebar.append(notice);
+    var timer;
+    function notify(text) {
+      clearTimeout(timer);
+      notice.textContent = text;
+      notice.hidden = false;
+      timer = setTimeout(function () { notice.hidden = true; }, 2000);
+    }
+    function select(item) {
+      sidebar.querySelectorAll("nav .is-active, [aria-current=page]").forEach(function (other) {
+        other.classList.remove("is-active");
+        other.removeAttribute("aria-current");
+      });
+      if (!item) return;
+      item.classList.add("is-active");
+      item.setAttribute("aria-current", "page");
+      var group = item.closest("[data-nav-group]");
+      if (group) setGroupOpen(group, true);
+    }
+    var links = Array.from(sidebar.querySelectorAll("[data-nav-id]"));
+    if (current) select(links.find(function (el) { return el.dataset.navId === current; }));
+    sidebar.addEventListener("click", function (e) {
+      var target = e.target.closest("a, button");
+      if (!target) return;
+      var id = target.dataset.navDefault;
+      if (id) {
+        sidebar.querySelector('[data-nav-id="' + id + '"]').click();
+      } else if (target.hasAttribute("data-demo-action")) {
+        select(target);
+        notify((target.getAttribute("aria-label") || target.textContent.trim()) + " · 请在 MoreAI 客户端中使用");
+      } else if (target.hasAttribute("data-nav-settings") && current !== "settings") {
+        location.assign(target.dataset.destination);
+      } else if (target.hasAttribute("data-pricing-buy")) {
+        closeUserMenus(sidebar);
+        notify("购买积分 · 请在 MoreAI 客户端中使用");
+      } else if (target.hasAttribute("data-pricing-open") && current !== "pricing") {
+        location.assign(sidebar.querySelector(".home-upgrade").dataset.destination);
+      } else if (target === home && current === "assistant-home" && !new URLSearchParams(location.search).has("project") && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        select(home);
+        if (!document.querySelector("[data-chat-open]")) document.querySelector(".home")?.scrollTo({top: 0});
+      }
+    });
+    initProjects(sidebar, home, notify);
+    initRecent(sidebar, notify);
+  }
+
+  function initRecent(sidebar, notify) {
+    var section = sidebar.querySelector('[data-flyout-source="history"]');
+    if (!section?.querySelector("[data-recent-count]")) return;
+    var key = "moreai.demo.recent";
+    var edits = {};
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(key) || "{}");
+      if (saved && typeof saved === "object") edits = saved;
+    } catch (_) {}
+    var list = section.querySelector(".nav-group-body");
+    var count = section.querySelector("[data-recent-count]");
+    var menu = document.createElement("div");
+    menu.className = "sidebar-recent-menu";
+    menu.setAttribute("popover", "auto");
+    var active;
+    function sync() {
+      var size = list.querySelectorAll("a").length;
+      count.textContent = "最近(" + size + ")";
+      if (!size) list.textContent = "暂无对话";
+      sidebar.dispatchEvent(new Event("sidebar-history-changed"));
+    }
+    function save(value) {
+      var link = active.querySelector("a");
+      edits[link.dataset.navId] = value;
+      if (value === null) active.remove();
+      else {
+        link.querySelector(".nav-text").textContent = value;
+        active.querySelector("button").setAttribute("aria-label", value + " 更多操作");
+      }
+      try { sessionStorage.setItem(key, JSON.stringify(edits)); } catch (_) {}
+      sync();
+    }
+    function action(label, run) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "user-menu-sub-item";
+      button.textContent = label;
+      button.addEventListener("click", function () {
+        menu.hidePopover();
+        run(active.querySelector("a"));
+      });
+      menu.append(button);
+    }
+    action("重命名", function (link) {
+      var input = document.createElement("input");
+      input.className = "nav-project-name";
+      input.maxLength = 60;
+      input.setAttribute("aria-label", "对话名称");
+      input.value = link.textContent.trim();
+      var row = active;
+      row.hidden = true;
+      row.before(input);
+      input.addEventListener("blur", function () { input.remove(); row.hidden = false; });
+      input.addEventListener("keydown", function (event) {
+        if (event.isComposing) return;
+        if (event.key === "Enter" && input.value.trim()) save(input.value.trim());
+        if (event.key === "Escape" || event.key === "Enter") input.blur();
+      });
+      input.select();
+      input.focus();
+    });
+    action("分享", async function (link) {
+      try {
+        await navigator.clipboard.writeText(link.href);
+        notify("已复制演示链接");
+      } catch (_) { notify("请右键复制对话链接"); }
+    });
+    action("查看用量", function () { notify("演示对话暂无用量数据"); });
+    action("删除", function () {
+      if (window.confirm("从当前标签页的最近对话中移除这条记录？")) save(null);
+    });
+    section.append(menu);
+    list.querySelectorAll("a").forEach(function (link) {
+      var title = edits[link.dataset.navId];
+      if (title === null) return link.remove();
+      if (typeof title === "string") link.querySelector(".nav-text").textContent = title;
+      var row = document.createElement("div");
+      row.className = "nav-recent-entry";
+      var more = document.createElement("button");
+      more.type = "button";
+      more.className = "nav-add";
+      more.setAttribute("aria-label", link.textContent.trim() + " 更多操作");
+      more.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><circle cx="2" cy="7" r="1"/><circle cx="7" cy="7" r="1"/><circle cx="12" cy="7" r="1"/></svg>';
+      more.addEventListener("click", function () {
+        active = row;
+        var box = more.getBoundingClientRect();
+        menu.showPopover();
+        menu.style.left = Math.min(box.right + 4, innerWidth - menu.offsetWidth - 8) + "px";
+        menu.style.top = Math.min(box.top, innerHeight - menu.offsetHeight - 8) + "px";
+      });
+      link.before(row);
+      row.append(link, more);
+    });
+    sync();
+  }
+
+  function initProjects(sidebar, home, notify) {
+    var group = sidebar.querySelector('[data-flyout-source="projects"]');
+    if (!group) return;
+    var list = group.querySelector(".nav-group-body");
+    var add = group.querySelector("[data-project-add]");
+    var sample = list.querySelector("[data-project]");
+    if (!add || !sample) return;
+    // Keep preview projects local to this browser tab.
+    var key = "moreai.demo.projects";
+    var names = [];
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(key) || "[]");
+      if (Array.isArray(saved)) names = saved.filter(function (name) { return typeof name === "string"; });
+    } catch (_) {}
+    function mountProject(button, index) {
+      var name = button.querySelector(".nav-text").textContent;
+      button.title = name;
+      var row = document.createElement("div");
+      row.dataset.projectEntry = "";
+      var chats = document.createElement("div");
+      chats.dataset.projectChats = "";
+      chats.hidden = true;
+      var link = document.createElement("a");
+      var destination = new URL(home.href);
+      destination.searchParams.set("project", String(index));
+      link.href = destination.href;
+      link.className = "nav-item nav-sub";
+      link.textContent = "新建对话";
+      chats.append(link);
+      var start = add.cloneNode(true);
+      start.removeAttribute("data-project-add");
+      start.title = "新建对话";
+      start.setAttribute("aria-label", name + " · 新建对话");
+      start.addEventListener("click", function () { link.click(); });
+      button.before(row);
+      row.append(button, start);
+      row.after(chats);
+      if (document.body.dataset.demoNav === "assistant-home" &&
+          new URLSearchParams(location.search).get("project") === String(index)) {
+        button.classList.add("is-active");
+        chats.hidden = false;
+        var heading = document.querySelector(".home-title");
+        if (heading) heading.textContent = name;
+      }
+      button.setAttribute("aria-expanded", String(!chats.hidden));
+      button.addEventListener("click", function () {
+        chats.hidden = !chats.hidden;
+        button.setAttribute("aria-expanded", String(!chats.hidden));
+      });
+    }
+    function insert(name) {
+      var button = sample.cloneNode(true);
+      button.querySelector(".nav-text").textContent = name;
+      list.prepend(button);
+      mountProject(button, list.querySelectorAll("[data-project]").length - 1);
+      group.querySelector("[data-project-count]").textContent = "项目列表(" + list.querySelectorAll("[data-project]").length + ")";
+    }
+    list.querySelectorAll("[data-project]").forEach(mountProject);
+    names.forEach(insert);
+    add.addEventListener("click", function () {
+      setGroupOpen(group, true);
+      var existing = list.querySelector("input");
+      if (existing) return existing.focus();
+      var input = document.createElement("input");
+      input.className = "nav-project-name";
+      input.placeholder = "项目名称，回车创建";
+      input.setAttribute("aria-label", "项目名称");
+      input.maxLength = 50;
+      list.prepend(input);
+      input.focus();
+      input.addEventListener("blur", function () { input.remove(); });
+      input.addEventListener("keydown", function (e) {
+        if (e.isComposing) return;
+        if (e.key === "Escape") return add.focus();
+        var name = input.value.trim();
+        if (e.key !== "Enter" || !name) return;
+        e.preventDefault();
+        insert(name);
+        sidebar.dispatchEvent(new Event("sidebar-projects-changed"));
+        names.push(name);
+        try { sessionStorage.setItem(key, JSON.stringify(names)); } catch (_) {}
+        add.focus();
+        notify("已创建演示项目");
+      });
     });
   }
 
@@ -255,17 +521,7 @@
     }
 
     bindNavGroups(sidebar);
-
-    sidebar.querySelectorAll("nav .nav-item:not(.nav-collapsed-only)").forEach(function (item) {
-      item.addEventListener("click", function () {
-        sidebar.querySelectorAll("nav .nav-item.is-active").forEach(function (el) {
-          el.classList.remove("is-active");
-        });
-        item.classList.add("is-active");
-      });
-    });
-
-    initCollapsedTooltips(sidebar);
+    initNavigation(sidebar);
     initCollapsedFlyouts(sidebar);
 
     var userWrap = sidebar.querySelector("[data-user-menu]");
@@ -324,13 +580,18 @@
   function bindNavGroups(root) {
     (root || document).querySelectorAll("[data-nav-group]").forEach(function (group) {
       if (group.dataset.navGroupReady === "1") return;
-      var toggle = group.querySelector("[data-nav-group-toggle]");
-      if (!toggle) return;
+      var toggles = group.querySelectorAll("[data-nav-group-toggle]");
+      if (!toggles.length) return;
       group.dataset.navGroupReady = "1";
-      toggle.addEventListener("click", function () {
-        group.classList.toggle("is-closed");
-        var chevron = toggle.querySelector(".nav-chevron");
-        if (chevron) chevron.classList.toggle("is-open", !group.classList.contains("is-closed"));
+      setGroupOpen(group, !group.classList.contains("is-closed"));
+      toggles.forEach(function (toggle) {
+        toggle.addEventListener("click", function () {
+          if (group.dataset.section === "apps" && group.closest(".is-collapsed")) {
+            group.querySelector('[data-nav-id="inspire"]').click();
+            return;
+          }
+          setGroupOpen(group, group.classList.contains("is-closed"));
+        });
       });
     });
   }

@@ -50,7 +50,7 @@
       'click',
       (event) => {
         const b = event.target.closest('button');
-        if (!b) return;
+        if (!b || b.closest('nav') || b.matches('[data-demo-action],[data-pricing-open],[data-pricing-buy]')) return;
         const label = b.textContent.trim();
         if (label === 'Chat') {
           location.href = '../assistant-home/index.html';

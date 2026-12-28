@@ -94,7 +94,8 @@
 
 ### 工具栏 Toolbar（原导航项 + 左侧工具栏）
 
-- 现网：`sidebar-nav.tsx`、`sidebar.tsx` / `sidebar-toggle.tsx` / `sidebar-user.tsx`（展开 210；收起 64；收起方钮 34×34；子项 `pl-[34px]`）
+- 现网：`sidebar-nav.tsx`、`sidebar.tsx` / `sidebar-toggle.tsx` / `sidebar-user.tsx`（展开 210；收起 64；行高 34；主项间距 4；子项间距 2，左缩进 34；分区间距 8）
+- 顺序：Chat、仪表盘、任务、消息通知、云文档、应用与资源。项目列表在最近对话之前。日历在账户旁，收起时在头像上方。
 - 库：`mai-toolbar`（`state` expanded\|collapsed）。宿主 `display: contents`；DOM 真源仍是 [`partials/toolbar.html`](../partials/toolbar.html)（经 `MoreAIPartialSources` / 可选 `MoreAIPartials.mountOne`）；交互由组件打包 [`js/sidebar.js`](../js/sidebar.js)。页面另链 `css/shell.css` + 建议 [`js/partial-sources.js`](../js/partial-sources.js)（`file://` 与图标）；静态 `data-partial="toolbar"` 仅作过渡。
 - 库预览：[`library/sidebar.html`](../library/sidebar.html)；集成标本：[`demos/conversation-detail/index.html`](../demos/conversation-detail/index.html)、[`demos/assistant-home/index.html`](../demos/assistant-home/index.html)
 - 结构源：改 partial 后跑 `python3 scripts/sync-partial-sources.py`。禁止在整页/「整栏」再手写一份侧栏树。

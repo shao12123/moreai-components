@@ -8,12 +8,12 @@
   <link rel="stylesheet" href="../../tokens/tokens-legacy.css">
   <link rel="stylesheet" href="../../tokens/tokens-legacy-pages.css">
   <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/shell.css">
+  <link rel="stylesheet" href="../../css/shell.css?v=20261228-nav1">
   <link rel="stylesheet" href="../../css/settings.css">
   <link rel="stylesheet" href="../../css/preview.css">
   <link rel="stylesheet" href="../../packages/components/dist/ui.css">
 </head>
-<body>
+<body data-demo-nav="settings-model">
   <header class="kit-bar">
     <nav aria-label="组件库">
       <a href="../../index.html">目录</a>
@@ -30,21 +30,7 @@
     </div>
   </header>
   <div class="app">
-    <aside class="sidebar">
-      <div class="sidebar-org">
-        <span class="sidebar-mark" aria-hidden="true">M</span>
-        <strong>MOREAI</strong>
-      </div>
-      <nav aria-label="主导航">
-        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i>对话</button>
-        <button type="button" class="nav-item is-active"><i class="nav-dot" aria-hidden="true"></i>概览</button>
-        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i>市场</button>
-      </nav>
-      <div class="sidebar-user">
-        <mai-avatar kind="user">我</mai-avatar>
-        <span><b class="text-titleSmall">当前用户</b><small>个人空间</small></span>
-      </div>
-    </aside>
+    <mai-toolbar state="expanded"></mai-toolbar>
     <main class="main">
       <div class="settings">
         <header class="settings-head">
@@ -105,7 +91,8 @@
     <mai-input label="名称" placeholder="例如：供应商默认"></mai-input>
     <mai-input label="地址" placeholder="https://"></mai-input>
   </mai-dialog>
-  <script src="../../packages/components/dist/mai.iife.js"></script>
+  <script src="../../js/partial-sources.js?v=20261228-nav1"></script>
+  <script src="../../packages/components/dist/mai.iife.js?v=20261228-nav1"></script>
   <script src="../../js/kit.js"></script>
 </body>
 </html>
