@@ -12,7 +12,7 @@ body {
   --brand-color: var(--mono-ink);
   --popover: var(--mono-panel);
   --popover-foreground: var(--mono-ink);
-  --sidebar-canvas: var(--color-gray-2);
+  --sidebar-canvas: var(--mono-side);
   --sidebar-gradient: none;
   --sidebar-foreground: var(--mono-ink);
   --sidebar-nav-fg: color-mix(in srgb, var(--mono-ink) 84%, var(--mono-side));

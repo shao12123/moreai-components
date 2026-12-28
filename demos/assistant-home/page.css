@@ -672,6 +672,40 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
   color: var(--composer-home-suggest-hover);
 }
 
+/* Keep the optical rim separate from backdrop diffusion and tint. */
+.home-stage .home-composer,
+.home-stage .home-return:not([hidden]) {
+  --glass-blur: calc(var(--glass-level, .2) * 12px);
+  --glass-tint: max(0%, (var(--glass-level, .2) - .2) * 50%);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  background-color: color-mix(in srgb, var(--mono-panel) var(--glass-tint), transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .home-stage .home-composer,
+  .home-stage .home-return:not([hidden]) {
+    --glass-blur: 0px;
+    --glass-tint: 95%;
+  }
+}
+
+.glass-control {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 6px 8px 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--mono-line);
+  font-size: 12px;
+  color: var(--mono-muted);
+}
+.glass-control span:first-child, .glass-control input { grid-column: 1 / -1; }
+.glass-control span:first-child { font-size: 14px; color: var(--mono-ink); }
+.glass-control span:last-child { text-align: right; }
+.glass-control input { width: 100%; margin: 0; cursor: pointer; }
+
+.user-menu-sub:has(.glass-control),
 [data-background-menu] .user-menu-sub {
   top: auto;
   bottom: -6px;
