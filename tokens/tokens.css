@@ -152,6 +152,8 @@
   --palette-gray-1: #f4f6f8;
   --palette-gray-2: #eceef1;
   --palette-gray-3: #e3e6ea;
+  --palette-gray-8: #6b7078;
+  --palette-gray-10: #3e434a;
   --palette-gray-12: #1b1e23;
   --palette-gray-14: #0b0d11;
 
@@ -163,9 +165,9 @@
   --color-gray-5: #c0c4ca;
   --color-gray-6: #a3a7ae;
   --color-gray-7: #868b93;
-  --color-gray-8: #6b7078;
+  --color-gray-8: var(--palette-gray-8);
   --color-gray-9: #545960;
-  --color-gray-10: #3e434a;
+  --color-gray-10: var(--palette-gray-10);
   --color-gray-11: #2a2e34;
   --color-gray-12: var(--palette-gray-12);
   --color-gray-13: #12151a;
@@ -1501,8 +1503,8 @@ html.theme-dark,
   --sidebar-pad-x: 8px;
   /* 临时语义：侧栏 Pro 卡 / 个人中心升级 CTA（对照现网渐变，登记后可用） */
   --color-upgrade-glow: #ff66f4;
-  --color-upgrade-rim: #777771;
-  --color-shadow-slate: #0f172a;
+  --color-upgrade-rim: var(--color-gray-8);
+  --color-shadow-slate: var(--color-blue-dark-9);
   --sidebar-upgrade-glow: linear-gradient(90deg in srgb, rgb(94 137 242 / 80%) 0%, rgb(from var(--color-upgrade-glow) r g b / 80%) 50%, rgb(254 123 2 / 80%) 100%);
   --sidebar-upgrade-card: linear-gradient(106.73deg, var(--color-white-1) 0%, #fef4ff 100%);
   --sidebar-upgrade-ink: #030303;
@@ -1644,15 +1646,13 @@ html.theme-dark,
 :root, .scope-light {
   --toolbar-ink: var(--color-gray-12);
   --toolbar-paper: color-mix(in srgb, var(--color-white-1) 48%, var(--color-blue-12));
-  --toolbar-canvas: color-mix(in srgb, var(--toolbar-ink) 3%, var(--toolbar-paper));
+  --toolbar-canvas: var(--color-gray-1);
   --toolbar-active: var(--composer-home-selection-bg);
   --toolbar-foreground: var(--sidebar-foreground);
   --toolbar-nav: var(--sidebar-nav-fg);
   --toolbar-muted: var(--sidebar-muted-label);
-  --toolbar-panel-base: var(--color-gray-1);
-  --toolbar-divider-base: var(--color-gray-2);
-  --toolbar-panel: color-mix(in srgb, var(--color-white-1) 75%, var(--toolbar-panel-base));
-  --toolbar-divider: color-mix(in srgb, var(--toolbar-ink) 12%, color-mix(in srgb, var(--toolbar-divider-base) 24%, var(--toolbar-panel)));
+  --toolbar-panel: var(--color-white-1);
+  --toolbar-divider: var(--color-gray-3);
   --toolbar-upgrade-shadow: 0 -0.5px 0 rgb(from var(--color-white-1) r g b / 20%),
     0 0.5px 0 rgb(from var(--color-upgrade-glow) r g b / 32%),
     0 0 0 0.5px rgb(from var(--color-upgrade-rim) r g b / 40%);
@@ -1667,8 +1667,8 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --toolbar-active: var(--sidebar-accent-active);
   --toolbar-foreground: var(--toolbar-ink);
   --toolbar-nav: var(--sidebar-nav-fg);
-  --toolbar-panel: color-mix(in srgb, var(--color-black) 87%, var(--color-white-1));
-  --toolbar-divider: color-mix(in srgb, var(--toolbar-ink) 13%, var(--toolbar-panel));
+  --toolbar-panel: var(--color-gray-12);
+  --toolbar-divider: var(--color-gray-10);
   --toolbar-raised: color-mix(in srgb, var(--toolbar-ink) 5%, var(--toolbar-panel));
   --toolbar-upgrade-tint: color-mix(in oklch shorter hue, var(--color-red-1) 55%, var(--color-purple-1));
   --toolbar-upgrade-end: color-mix(in srgb, var(--toolbar-raised) 89%, var(--toolbar-upgrade-tint));
