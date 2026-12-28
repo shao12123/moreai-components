@@ -108,7 +108,8 @@
 }
 
 .inspire-tools mai-search {
-  width: min(200px, 100%);
+  width: 200px;
+  max-width: 100%;
 }
 
 .inspire-fav-btn {

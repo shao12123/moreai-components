@@ -52,7 +52,10 @@
   min-width: 0;
 }
 
-.market-tools mai-search { width: min(200px, 100%); }
+.market-tools mai-search {
+  width: 200px;
+  max-width: 100%;
+}
 
 /* Use the library's blue primary palette only for market actions. */
 .market-page mai-button[variant="primary"] {
