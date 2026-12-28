@@ -1,7 +1,7 @@
 /* MoreAI market browse: experts / skills / connectors. No install APIs. */
 (function (global) {
   var SORTS = [
-    { id: "comprehensive", label: "推荐" },
+    { id: "comprehensive", label: "综合" },
     { id: "hot", label: "最热" },
     { id: "latest", label: "最新" },
   ];
@@ -20,7 +20,7 @@
   var ICON_SHUFFLE =
     '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12.5 3.5H10l-2.2 3M3.5 3.5h2.2L8 6.8m0 2.4 2.2 3.1H12.5M3.5 12.5h2.2L8 9.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 3.5 14 5l-1.5 1.5M12.5 10.5 14 12l-1.5 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ICON_AGENT =
-    '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#3370FF"/><path d="M24 12c6.6 0 12 5.4 12 12v2.2c0 1.2-.7 2.3-1.8 2.8L30 31.2v2.3c0 1.1-.9 2-2 2h-8c-1.1 0-2-.9-2-2v-2.3l-4.2-2.2c-1.1-.5-1.8-1.6-1.8-2.8V24c0-6.6 5.4-12 12-12Z" fill="#fff" opacity=".92"/><circle cx="19.5" cy="23.5" r="2" fill="#3370FF"/><circle cx="28.5" cy="23.5" r="2" fill="#3370FF"/></svg>';
+    '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--mono-ink)"/><path d="M24 12c6.6 0 12 5.4 12 12v2.2c0 1.2-.7 2.3-1.8 2.8L30 31.2v2.3c0 1.1-.9 2-2 2h-8c-1.1 0-2-.9-2-2v-2.3l-4.2-2.2c-1.1-.5-1.8-1.6-1.8-2.8V24c0-6.6 5.4-12 12-12Z" fill="var(--mono-paper)" opacity=".92"/><circle cx="19.5" cy="23.5" r="2" fill="var(--mono-ink)"/><circle cx="28.5" cy="23.5" r="2" fill="var(--mono-ink)"/></svg>';
 
   function toast(root, text) {
     var el = root.querySelector("mai-toast[data-market-toast], [data-market-toast]");
@@ -56,9 +56,9 @@
     var params = new URLSearchParams(location.search);
     var state = {
       tab: params.get("tab") || "experts",
-      query: "",
-      kind: "expert",
-      sort: "comprehensive",
+      query: params.get("search") || "",
+      kind: params.get("kind") === "team" ? "team" : "expert",
+      sort: { expert: "comprehensive", team: "comprehensive" },
       category: "",
       skillCategory: "",
       featuredSeed: 0,
@@ -73,6 +73,9 @@
     var recommend = root.querySelector("[data-market-recommend]");
     var toolbar = root.querySelector("[data-expert-toolbar]");
     var categories = root.querySelector("[data-market-categories]");
+    var updateCategories = global.createCategorySwitch(categories);
+    var updateSort = global.createCategorySwitch(root.querySelector(".market-sort"), "sort");
+    var results = root.querySelector("[data-expert-search-results]");
     var empty = root.querySelector("[data-market-empty]");
     var dialog = root.querySelector("[data-market-dialog]");
     var dialogCard = root.querySelector("[data-market-dialog-card]");
@@ -98,18 +101,16 @@
       var items = bag().filter(function (item) {
         if (state.tab === "experts") {
           if (state.kind && item.kind && item.kind !== state.kind) return false;
-          if (state.category && item.category && item.category !== state.category) return false;
+          if (state.category && !item.categories.includes(state.category)) return false;
         }
         if (state.tab === "skills" && state.skillCategory && item.category && item.category !== state.skillCategory) {
           return false;
         }
         return matchesQuery(item, q);
       });
-      if (state.tab === "experts" && state.sort === "latest") items = items.slice().reverse();
-      if (state.tab === "experts" && state.sort === "hot") {
-        items = items.slice().sort(function (a, b) {
-          return (b.hot || 0) - (a.hot || 0);
-        });
+      // The catalog snapshot uses the same rank for 综合 and 最热.
+      if (state.tab === "experts" && state.sort[state.kind] === "latest") {
+        items.sort(function (a, b) { return a.latest - b.latest; });
       }
       return items;
     }
@@ -132,23 +133,25 @@
 
     function emptyCopy() {
       var q = state.query.trim();
+      if (state.tab === "experts") {
+        var kind = state.kind === "team" ? "专家团" : "专家";
+        return q ? "未找到匹配的" + kind + "，换个关键词试试" : "暂无" + kind;
+      }
       if (q) return "未找到相关内容";
-      if (state.tab === "experts") return state.kind === "team" ? "暂无专家团" : "暂无专家";
       if (state.tab === "skills") return "暂无技能";
       return "暂无连接器";
     }
 
     function iconHtml(item, sizeClass) {
-      var style = item.iconColor ? ' style="background:' + escapeHtml(item.iconColor) + ';color:#fff"' : "";
       var cls = "market-card-icon" + (sizeClass ? " " + sizeClass : "");
       if (item.iconUrl) {
-        return '<span class="' + cls + '"><img src="' + escapeHtml(item.iconUrl) + '" alt=""></span>';
+        return '<span class="' + cls + '"><img src="' + escapeHtml(assetUrl(item.iconUrl)) + '" alt=""></span>';
       }
       return (
         '<span class="' +
         cls +
         '"' +
-        style +
+        (item.iconColor ? ' style="background:' + escapeHtml(item.iconColor) + ';color:var(--color-white-1)"' : "") +
         ">" +
         escapeHtml(item.iconText || (item.title || "").slice(0, 1)) +
         "</span>"
@@ -269,98 +272,69 @@
       if (!toolbar) return;
       toolbar.hidden = state.tab !== "experts";
       if (state.tab !== "experts") return;
-      var counts = { expert: 0, team: 0 };
-      (data.experts || []).forEach(function (item) {
-        if (item.kind === "team") counts.team += 1;
-        else counts.expert += 1;
-      });
-      toolbar.innerHTML =
-        '<mai-tabs class="market-kind-tabs" appearance="line" label="专家类型">' +
-        '<mai-tab value="expert" data-kind="expert"' +
-        (state.kind === "expert" ? " selected" : "") +
-        ">专家（" +
-        counts.expert +
-        "）</mai-tab>" +
-        '<mai-tab value="team" data-kind="team"' +
-        (state.kind === "team" ? " selected" : "") +
-        ">专家团（" +
-        counts.team +
-        "）</mai-tab></mai-tabs>" +
-        '<mai-tabs class="market-sort" appearance="segmented" label="专家排序">' +
-        SORTS.map(function (s) {
-          return (
-            '<mai-tab value="' +
-            s.id +
-            '" data-sort="' +
-            s.id +
-            '"' +
-            (state.sort === s.id ? " selected" : "") +
-            ">" +
-            s.label +
-            "</mai-tab>"
-          );
-        }).join("") +
-        "</mai-tabs>";
+      toolbar.querySelector(".market-kind-tabs").select(state.kind);
+      updateSort("sort", SORTS, state.sort[state.kind]);
     }
 
     function renderCategories() {
       if (!categories) return;
       var show =
         (state.tab === "experts" || state.tab === "skills") && !state.query.trim();
-      categories.hidden = !show;
+      categories.parentElement.hidden = !show;
       if (!show) return;
-      var cats =
-        state.tab === "skills"
-          ? data.skillCategories || [{ id: "", label: "全部" }]
-          : data.categories || [{ id: "", label: "全部" }];
-      var current = state.tab === "skills" ? state.skillCategory : state.category;
-      categories.innerHTML = cats
-        .map(function (c) {
-          return (
-            "<mai-chip data-cat=\"" +
-            escapeHtml(c.id) +
-            "\"" +
-            (current === c.id ? " selected" : "") +
-            ">" +
-            escapeHtml(c.label) +
-            "</mai-chip>"
-          );
-        })
-        .join("");
+      var skills = state.tab === "skills";
+      var options = (skills ? data.skillCategories : data.categories) || [{ id: "", label: "全部" }];
+      updateCategories(state.tab, options, skills ? state.skillCategory : state.category);
     }
 
     function cardHtml(item, tab, featuredCard) {
       var tags = (item.tags || []).slice(0, 3).join(",");
       var desc = item.description || item.summary || "";
       var base =
-        ' id="' +
-        escapeHtml(item.id) +
-        '" title="' +
-        escapeHtml(item.title || "") +
-        '" mark="' +
-        escapeHtml(item.iconText || (item.title || "").slice(0, 1)) +
-        '"';
+        ' id="' + escapeHtml(item.id) +
+        '" title="' + escapeHtml(item.title || "") +
+        '" mark="' + escapeHtml(item.iconText || (item.title || "").slice(0, 1)) + '"' +
+        (item.iconUrl ? ' mark-src="' + escapeHtml(assetUrl(item.iconUrl)) + '"' : "") +
+        (item.iconColor ? ' mark-color="' + escapeHtml(item.iconColor) + '"' : "");
+
       if (tab === "experts") {
         return (
           "<mai-feed-expert" +
           base +
           (item.alias ? ' alias="' + escapeHtml(item.alias) + '"' : "") +
-          (item.summary || item.description
-            ? ' summary="' + escapeHtml(item.summary || item.description || "") + '"'
+          ((item.summary || desc)
+            ? ' summary="' + escapeHtml(item.summary || desc) + '"'
             : "") +
           (tags ? ' tags="' + escapeHtml(tags) + '"' : "") +
+          ' chat-label="召唤"' +
           "></mai-feed-expert>"
         );
       }
       var extra = desc ? ' description="' + escapeHtml(desc) + '"' : "";
       if (tab === "skills") {
-        return "<mai-feed-skill" + base + ' state="available"' + extra + "></mai-feed-skill>";
+        return (
+          "<mai-feed-skill" +
+          base +
+          ' state="available"' +
+          extra +
+          "></mai-feed-skill>"
+        );
       }
-      return "<mai-feed-connector" + base + ' state="idle"' + extra + "></mai-feed-connector>";
+      return (
+        "<mai-feed-connector" +
+        base +
+        ' state="idle"' +
+        extra +
+        "></mai-feed-connector>"
+      );
     }
 
     function renderGrid() {
       var items = list();
+      var keyword = state.query.trim();
+      results.hidden = state.tab !== "experts" || !keyword;
+      results.textContent = results.hidden ? "" : '搜索 "' + keyword + '" 找到 ' + items.length +
+        (state.kind === "team" ? " 个专家团" : " 位专家");
       if (empty) {
         empty.hidden = items.length > 0;
         empty.textContent = emptyCopy();
@@ -446,7 +420,7 @@
           : "";
 
       var exampleLabel =
-        kind === "experts" ? (item.kind === "team" ? "专家团帮你做" : "专家帮你做") : "试试这样用";
+        kind === "experts" ? (item.kind === "team" ? "团队帮你做" : "专家帮你做") : "试试这样用";
 
       dialogCard.innerHTML =
         '<button type="button" class="market-dialog-close" data-market-close aria-label="关闭">' +
@@ -490,6 +464,7 @@
         else btn.setAttribute("aria-selected", on ? "true" : "false");
       });
       if (search) {
+        if (search.value !== state.query) search.value = state.query;
         search.placeholder = searchPlaceholder();
         if (search.setAttribute) search.setAttribute("aria-label", search.placeholder);
       }
@@ -514,6 +489,10 @@
       try {
         var url = new URL(location.href);
         url.searchParams.set("tab", state.tab);
+        if (state.tab === "experts" && state.kind === "team") url.searchParams.set("kind", "team");
+        else url.searchParams.delete("kind");
+        if (state.query) url.searchParams.set("search", state.query);
+        else url.searchParams.delete("search");
         history.replaceState(null, "", url);
       } catch (e) {}
     }
@@ -529,16 +508,22 @@
       syncUrl();
     }
 
-    function addToast(kind) {
+    function addToast(kind, id) {
       if (kind === "experts") toast(root, "召唤仅为示意，不跳转对话");
       else if (kind === "skills") toast(root, "安装仅为示意，不接安装接口");
-      else toast(root, "连接仅为示意，不接授权接口");
+      else if (id) {
+        global.demoConnectors.set(id, true);
+        toast(root, "已添加到演示输入框，未连接真实账号");
+      }
     }
 
     root.addEventListener("click", function (e) {
       var tab = e.target.closest("[data-market-tab]");
       if (tab && root.contains(tab)) {
+        if (state.tab === tab.getAttribute("data-market-tab")) return;
         state.tab = tab.getAttribute("data-market-tab");
+        state.query = "";
+        root.querySelector("[data-market-scroll]").scrollTop = 0;
         state.category = "";
         state.skillCategory = "";
         state.kind = "expert";
@@ -555,14 +540,17 @@
       }
       var sort = e.target.closest("[data-sort]");
       if (sort && root.contains(sort)) {
-        state.sort = sort.getAttribute("data-sort");
+        state.sort[state.kind] = sort.getAttribute("data-sort");
         render();
         return;
       }
       var cat = e.target.closest("[data-cat]");
       if (cat && root.contains(cat)) {
         if (state.tab === "skills") state.skillCategory = cat.getAttribute("data-cat") || "";
-        else state.category = cat.getAttribute("data-cat") || "";
+        else {
+          state.category = cat.getAttribute("data-cat") || "";
+          root.querySelector("[data-market-scroll]").scrollTop = 0;
+        }
         render();
         return;
       }
@@ -575,7 +563,7 @@
       if (add && root.contains(add)) {
         e.preventDefault();
         e.stopPropagation();
-        addToast(add.getAttribute("data-add-kind") || state.tab);
+        addToast(add.getAttribute("data-add-kind") || state.tab, add.getAttribute("data-add"));
         return;
       }
       if (e.target.closest("[data-market-library]")) {
@@ -592,7 +580,8 @@
       }
       var example = e.target.closest("[data-example-prompt]");
       if (example && root.contains(example)) {
-        addToast(state.previewKind || state.tab);
+        if (state.previewKind === "connectors") toast(root, "示例仅供预览，未连接真实账号");
+        else addToast(state.previewKind || state.tab);
         closePreview();
         return;
       }
@@ -606,28 +595,34 @@
         return;
       }
       if (e.target.closest("[data-market-add-preview]") && state.preview) {
-        addToast(state.previewKind || state.tab);
+        addToast(state.previewKind || state.tab, state.preview?.id);
         closePreview();
       }
     });
 
     root.addEventListener("activate", function (e) {
-      var item = e.target && e.target.closest ? e.target.closest("mai-feed-expert, mai-feed-skill, mai-feed-connector") : null;
+      var item = e.target && e.target.closest
+        ? e.target.closest("mai-feed-expert, mai-feed-skill, mai-feed-connector")
+        : null;
       if (!item || !root.contains(item)) return;
       openPreview(item.id, state.tab);
     });
 
     ["chat", "install", "connect"].forEach(function (name) {
       root.addEventListener(name, function (e) {
-        var item = e.target && e.target.closest ? e.target.closest("mai-feed-expert, mai-feed-skill, mai-feed-connector") : null;
+        var item = e.target && e.target.closest
+          ? e.target.closest("mai-feed-expert, mai-feed-skill, mai-feed-connector")
+          : null;
         if (!item || !root.contains(item)) return;
-        addToast(state.tab);
+        addToast(state.tab, item.id);
       });
     });
 
     if (search) {
       search.addEventListener("input", function () {
         state.query = search.value || "";
+        if (state.query.trim()) state.category = "";
+        root.querySelector("[data-market-scroll]").scrollTop = 0;
         render();
       });
     }

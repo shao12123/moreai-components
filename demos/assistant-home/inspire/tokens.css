@@ -325,8 +325,8 @@
   --chart-4: var(--color-green-1);
   --chart-5: var(--color-orange-3);
   --sidebar: var(--color-gray-1);
-  /* Figma 助理chat 侧边栏 53:4259 白底 + 53:4260 渐变叠层 */
-  --sidebar-canvas: #ffffff;
+  /* 侧栏底跟灰阶 gray-2；渐变叠层仍用下面的 sidebar-gradient。 */
+  --sidebar-canvas: var(--color-gray-2);
   --sidebar-gradient: linear-gradient(
     180deg,
     rgba(248, 250, 255, 0.8) 0%,
@@ -336,13 +336,13 @@
   );
   /* 滚动吸顶/吸底实色：与渐变中段叠在白底上的观感一致 */
   --sidebar-mask: #eef5ff;
-  --sidebar-foreground: var(--color-gray-14);
+  --sidebar-foreground: #090b0e;
   --sidebar-primary: var(--color-gray-12);
   --sidebar-primary-foreground: var(--color-gray-1);
   --sidebar-accent: var(--color-gray-3);
   --sidebar-accent-active: #dde1e9;
   --sidebar-accent-foreground: var(--color-gray-12);
-  --sidebar-nav-fg: var(--color-gray-9);
+  --sidebar-nav-fg: #5e6063;
   --sidebar-border: var(--color-gray-4-border);
   --sidebar-ring: var(--color-gray-6);
 
@@ -394,7 +394,7 @@
      背景色（Background Colors）
      使用场景：页面背景、容器背景、层级区分等
      ---------------------------------------- */
-  --bg-color-page: var(--color-gray-2);
+  --bg-color-page: var(--color-gray-1);
   --bg-color-container: var(--color-white-1);
   --bg-color-container-hover: var(--color-gray-1);
   --bg-color-container-active: var(--color-gray-3);
@@ -414,9 +414,9 @@
      LightningCSS 会编译成 @supports + #0009 一类 fallback，
      且半透明黑在暗色 UI 上会叠成近黑（全项目 text-muted-foreground 重灾）。
      ---------------------------------------- */
-  --text-color-primary: var(--color-black);
+  --text-color-primary: var(--color-gray-12);
   --text-color-secondary: #66686c;
-  --text-color-tertiary: #8b8e93;
+  --text-color-tertiary: #98a2b3;
   --text-color-fourth: #b0b3b8;
   --text-color-placeholder: #8b8e93;
   --text-color-disabled: #b0b3b8;
@@ -473,16 +473,16 @@ html.theme-dark,
   --chart-3: var(--color-orange-3);
   --chart-4: var(--color-purple-dark-1);
   --chart-5: var(--color-red-dark-1);
-  --sidebar: var(--color-gray-14);
+  --sidebar: #171717;
   --sidebar-canvas: var(--sidebar);
   --sidebar-gradient: none;
   --sidebar-mask: var(--sidebar);
-  --sidebar-foreground: var(--color-white-1);
+  --sidebar-foreground: var(--color-gray-3);
   --sidebar-primary: var(--color-brand-dark-1);
   --sidebar-primary-foreground: var(--color-brand-dark-12);
   --sidebar-accent: var(--color-gray-12);
   --sidebar-accent-active: #2a2a2a;
-  --sidebar-accent-foreground: var(--color-white-1);
+  --sidebar-accent-foreground: var(--color-gray-3);
   /* 侧栏未选中项：实色浅灰 */
   --sidebar-nav-fg: #b8bcc4;
   --sidebar-border: #2a2d33;
@@ -531,8 +531,8 @@ html.theme-dark,
   /* ----------------------------------------
      背景色（Background Colors）- Dark 模式
      ---------------------------------------- */
-  --bg-color-page: var(--color-gray-14);
-  --bg-color-container: var(--color-gray-13);
+  --bg-color-page: #171717;
+  --bg-color-container: var(--color-gray-14);
   --bg-color-container-hover: var(--color-gray-12);
   --bg-color-container-active: var(--color-gray-11);
   --bg-color-secondarycontainer: var(--color-gray-12);
@@ -544,15 +544,15 @@ html.theme-dark,
      规范：10% 白 (#FFFFFF1A)，不用浅灰
      ---------------------------------------- */
   --component-stroke: #2a2d33;
-  --component-border: #2a2d33;
+  --component-border: #34383f;
 
   /* ----------------------------------------
      文字颜色 - Dark 模式
      与 foreground / muted-foreground 对齐，避免 text-text-* 在 Electron 暗色下掉成近黑。
      ---------------------------------------- */
-  --text-color-primary: var(--foreground);
+  --text-color-primary: var(--color-gray-3);
   --text-color-secondary: var(--muted-foreground);
-  --text-color-tertiary: var(--muted-foreground);
+  --text-color-tertiary: var(--color-gray-6);
   --text-color-fourth: var(--muted-foreground);
   --text-color-placeholder: var(--muted-foreground);
   --text-color-disabled: var(--muted-foreground);
@@ -581,6 +581,7 @@ html.theme-dark,
   --chat-surface: #ffffff;
   --chat-foreground: #1a1a1a;
   --chat-muted: #8c8c8c;
+  --chat-user-msg-bg: #eef2ff;
   --chat-selected: #00bfa5;
   --chat-control-foreground: #5e5e5e;
   --chat-composer-border: #e6e6e6;
@@ -636,19 +637,21 @@ html.theme-dark,
   /* Figma 584:29924 发送圆钮：竖向品牌渐变 + brand6 顶沿描边。 */
   --composer-send-from: var(--color-gray-12);
   --composer-send-to: var(--color-gray-12);
-  --composer-send-fg: var(--color-white-1);
+  --composer-send-fg: var(--color-gray-1);
   --composer-send-fill: linear-gradient(180deg, var(--composer-send-from) 0%, var(--composer-send-to) 100%);
   --composer-send-rim: linear-gradient(180deg, var(--color-gray-10) 0%, color-mix(in srgb, var(--color-gray-10) 0%, transparent) 100%);
   --composer-send-hover-overlay: color-mix(in srgb, var(--color-white-1) 12%, transparent);
   /* 助理首页 composer 外壳（Figma ∩ AssistantPptLanding） */
   --composer-home-shell-border: rgb(16 24 40 / 5%);
-  --composer-home-shell-bg: color-mix(in srgb, var(--color-brand-1) 4%, transparent);
+  --composer-home-shell-bg: var(--bg-color-container);
   --composer-home-shell-shadow: 0 10px 10px rgb(40 80 160 / 4%), 0 2px 8px rgb(16 24 40 / 4%);
   --composer-home-mode-fg: rgb(0 0 0 / 60%);
   --composer-home-mode-fg-hover: rgb(0 0 0 / 90%);
-  --composer-home-mode-on-bg: #fff;
-  --composer-home-mode-on-shadow: 0 1px 1.5px rgb(0 26 72 / 12%);
+  --composer-home-mode-on-bg: var(--bg-color-secondarycontainer-hover);
+  --composer-home-mode-on-shadow: none;
   --composer-home-panel-bg: #fff;
+  --composer-home-panel-rim: color-mix(in srgb, var(--color-black) 8%, transparent);
+  --composer-home-panel-rim-focus: color-mix(in srgb, var(--color-black) 18%, transparent);
   --composer-home-field-fg: #111;
   --composer-home-placeholder: rgb(0 0 0 / 30%);
   --composer-home-icon-hover: rgb(0 0 0 / 6%);
@@ -688,6 +691,8 @@ html.theme-dark,
   --chat-surface: var(--card);
   --chat-foreground: var(--foreground);
   --chat-muted: var(--text-color-secondary);
+  /* 深色用户气泡。 */
+  --chat-user-msg-bg: #2a2a2a;
   --chat-selected: var(--color-green-dark-1);
   --chat-control-foreground: var(--text-color-secondary);
   --chat-composer-border: var(--border);
@@ -706,9 +711,11 @@ html.theme-dark,
   --composer-home-shell-shadow: none;
   --composer-home-mode-fg: rgb(255 255 255 / 60%);
   --composer-home-mode-fg-hover: #fff;
-  --composer-home-mode-on-bg: var(--color-gray-11);
+  --composer-home-mode-on-bg: #2a2a2a;
   --composer-home-mode-on-shadow: 0 1px 1.5px rgb(0 0 0 / 55%);
   --composer-home-panel-bg: var(--background);
+  --composer-home-panel-rim: color-mix(in srgb, var(--color-white-1) 7%, transparent);
+  --composer-home-panel-rim-focus: color-mix(in srgb, var(--color-white-1) 16%, transparent);
   --composer-home-field-fg: #fff;
   --composer-home-placeholder: rgb(255 255 255 / 35%);
   --composer-home-icon-hover: rgb(255 255 255 / 8%);
@@ -1480,7 +1487,7 @@ html.theme-dark,
   --btn-primary-disabled-fg: var(--color-gray-8);
   --composer-send-from: var(--color-gray-3);
   --composer-send-to: var(--color-gray-3);
-  --composer-send-fg: var(--color-gray-12);
+  --composer-send-fg: var(--color-gray-14);
   --composer-send-rim: linear-gradient(180deg, var(--color-gray-5) 0%, color-mix(in srgb, var(--color-gray-5) 0%, transparent) 100%);
   --composer-send-hover-overlay: color-mix(in srgb, var(--color-gray-12) 12%, transparent);
   --chat-figma-send: var(--color-gray-3);

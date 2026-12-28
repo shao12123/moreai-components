@@ -139,4 +139,29 @@ describe('mai-feed-expert', () => {
     expect(el.menuOpen).toBe(false);
     expect(opens).toEqual([true, false]);
   });
+
+  it('mark-src 头像优先于字标，清掉地址后回退字标', async () => {
+    const el = make({ mark: '站', markSrc: 'expert.webp', summary: '网站部署' });
+    await el.updateComplete;
+    expect(el.querySelector('.mai-feed-icon img')?.getAttribute('src')).toBe('expert.webp');
+    expect(el.querySelector('.mai-feed-expert__summary')?.getAttribute('title')).toBe('网站部署');
+    el.markSrc = '';
+    await el.updateComplete;
+    expect(el.querySelector('.mai-feed-icon img')).toBeNull();
+    expect(el.querySelector('.mai-feed-icon--mark')?.textContent?.trim()).toBe('站');
+  });
+
+  it('icon-src 优先于 mark-src；mark-color 写到字标底色', async () => {
+    const el = make({ mark: '站', markSrc: 'expert.webp', iconSrc: 'brand.svg', markColor: '#0a59f7' });
+    await el.updateComplete;
+    expect(el.querySelector('.mai-feed-icon img')?.getAttribute('src')).toBe('brand.svg');
+    el.iconSrc = '';
+    await el.updateComplete;
+    expect(el.querySelector('.mai-feed-icon img')?.getAttribute('src')).toBe('expert.webp');
+    el.markSrc = '';
+    await el.updateComplete;
+    const mark = el.querySelector<HTMLElement>('.mai-feed-icon--mark');
+    expect(mark?.textContent?.trim()).toBe('站');
+    expect(mark?.getAttribute('style')?.replace(/\s/g, '')).toContain('background-color:#0a59f7');
+  });
 });

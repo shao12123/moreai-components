@@ -1,21 +1,37 @@
-/* 技能市场 — 对齐 Dashboard/Market（experts 主态）；整页成品 demos/market */
+/* 专家、技能与连接器共用首页中性色，作用域限于市场整页。 */
 
 .market-page {
+  --market-connector-border: var(--mono-line);
+  --market-connector-foreground: var(--mono-ink);
+  --market-connector-muted: var(--mono-muted);
+  --market-skill-border: var(--mono-line);
+  --market-skill-heading: var(--mono-ink);
+  --market-skill-foreground: var(--mono-ink);
+  --market-skill-muted: var(--mono-muted);
+  --market-skill-description: var(--mono-muted);
+  --market-skill-example-text: var(--mono-ink);
+  --market-skill-brand-gradient: none;
+  --market-skill-featured-shadow: var(--mono-shadow);
+  --market-skill-dialog-shadow: var(--shadow-3);
+  --market-picker-subtitle: var(--mono-muted);
+  --market-picker-selected: var(--mono-raised);
+  --market-text-tertiary: var(--mono-muted);
+  --market-library-hover: var(--mono-raised);
+  --market-surface-soft: var(--mono-raised);
+  --market-expert-detail-heading: var(--mono-ink);
+  --market-expert-detail-icon-border: var(--mono-line);
+  --market-dialog-close-icon: var(--mono-muted);
+  --badge-severity-default-bg: var(--mono-raised);
+  --badge-severity-default-fg: var(--mono-muted);
+  --brand-soft: var(--mono-raised);
   display: flex;
   flex-direction: column;
   min-height: 0;
   height: 100%;
   overflow: hidden;
-  background: var(--market-expert-surface);
+  background: var(--mono-paper);
+  color: var(--mono-ink);
   font-family: "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
-}
-
-.market-page[data-tab="skills"] {
-  background: var(--market-skill-surface);
-}
-
-.market-page[data-tab="connectors"] {
-  background: var(--background);
 }
 
 .market-header {
@@ -25,52 +41,7 @@
   justify-content: space-between;
   gap: 12px;
   flex-shrink: 0;
-  min-height: 68px;
-  padding: 16px 18px;
-}
-
-.market-tabs {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  height: 28px;
-}
-
-.market-tab {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  height: 28px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--market-connector-muted);
-  font: inherit;
-  font-size: 16px;
-  line-height: 28px;
-  font-weight: var(--font-weight-regular);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.market-tab:hover {
-  color: var(--market-connector-foreground);
-}
-
-.market-tab.is-on {
-  color: var(--market-connector-foreground);
-  font-weight: var(--font-weight-semibold);
-}
-
-.market-tab svg,
-.market-tab-ico {
-  width: 22px;
-  height: 22px;
-  flex: none;
-  fill: currentColor;
+  padding: 20px 20px 18px;
 }
 
 .market-tools {
@@ -82,52 +53,14 @@
   min-width: 0;
 }
 
-.market-search {
-  position: relative;
-  width: 236px;
-  flex: none;
-}
-
-.market-search svg,
-.market-search-ico {
-  position: absolute;
-  left: 7px;
-  top: 50%;
-  width: 14px;
-  height: 14px;
-  transform: translateY(-50%);
-  color: var(--market-connector-muted);
-  fill: currentColor;
-  pointer-events: none;
-}
-
-.market-search input {
-  width: 100%;
-  height: 34px;
-  padding: 0 10px 0 33px;
-  border: 1px solid var(--market-connector-border);
-  border-radius: 8px;
-  background: var(--bg-color-container);
-  color: var(--text-color-primary);
-  font: inherit;
-  font-size: 14px;
-}
-
-.market-search input::placeholder {
-  color: var(--market-connector-muted);
-}
-
-.market-search input:focus {
-  outline: none;
-  border-color: var(--brand-color);
-}
+.market-tools mai-search { width: min(200px, 100%); }
 
 .market-library-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 36px;
+  height: 32px;
   min-width: 104px;
   padding: 0 12px;
   border: 1px solid var(--market-connector-border);
@@ -173,13 +106,13 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  height: 36px;
+  height: 32px;
   min-width: 100px;
-  padding: 7px 12px;
-  border: 1px solid var(--color-brand-6);
+  padding: 0 12px;
+  border: 1px solid transparent;
   border-radius: 8px;
-  background-image: var(--market-skill-brand-gradient);
-  color: #fff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
   font: inherit;
   font-size: 14px;
   line-height: 22px;
@@ -193,36 +126,45 @@
 }
 
 .market-create-btn:hover {
-  filter: brightness(1.05);
+  background: var(--btn-primary-hover);
 }
 
 .market-scroll {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 20px 18px 24px;
+  padding: 0 20px 24px;
   display: flex;
   flex-direction: column;
 }
 
 /* 专家场景区 */
 .market-scenes {
-  position: relative;
   flex: none;
+  min-width: 0;
   margin-bottom: 20px;
   padding: 20px 17px 19px 23px;
   overflow: hidden;
   border-radius: 24px;
-  background-color: var(--market-expert-scenes);
-  background-image: url("../demos/market/assets/scenes/featured-backdrop.webp");
-  background-size: calc(100% - 3px) 100%;
-  background-position: right top;
-  background-repeat: no-repeat;
+  position: relative;
+  isolation: isolate;
+  background: var(--market-expert-scenes);
 }
 
-html.dark .market-scenes,
-html.theme-dark .market-scenes {
-  background-image: none;
+/* 只转换场景底图的明暗，保留原始色相与卡片内容。 */
+.market-scenes::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 3px;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../demos/market/assets/scenes/featured-backdrop.webp") center / 100% 100% no-repeat;
+}
+
+html:is(.dark, .theme-dark) .market-scenes::before {
+  left: 0;
+  filter: invert(1) hue-rotate(180deg) saturate(1.35);
+  opacity: .65;
 }
 
 .market-scenes[hidden] {
@@ -237,6 +179,7 @@ html.theme-dark .market-scenes {
   border-radius: 16px;
   scrollbar-width: none;
   scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
 }
 
 .market-scenes-track::-webkit-scrollbar {
@@ -244,7 +187,8 @@ html.theme-dark .market-scenes {
 }
 
 .market-scene-card {
-  flex: 1 0 274px;
+  flex: 1 0 min(100%, 232px);
+  scroll-snap-align: start;
   max-width: 100%;
   height: 200px;
   overflow: hidden;
@@ -276,7 +220,7 @@ html.theme-dark .market-scenes {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--text-color-primary);
+  color: var(--color-gray-12);
   font-size: 18px;
   line-height: 26px;
   font-weight: var(--font-weight-semibold);
@@ -331,24 +275,11 @@ html.theme-dark .market-scenes {
   color: var(--market-text-tertiary);
 }
 
-/* 目录白卡片 */
 .market-catalog {
   display: flex;
-  flex: 1;
+  flex: none;
   flex-direction: column;
-  min-height: 0;
-  padding: 20px;
-  border-radius: 24px;
-  background: var(--bg-color-container);
-  box-shadow: var(--shadow-1), inset 0 0 0 1px var(--market-expert-panel-border);
-}
-
-.market-page[data-tab="skills"] .market-catalog,
-.market-page[data-tab="connectors"] .market-catalog {
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  min-width: 0;
 }
 
 .market-toolbar {
@@ -361,66 +292,19 @@ html.theme-dark .market-scenes {
   flex-shrink: 0;
 }
 
-.market-toolbar[hidden],
-.market-categories[hidden] {
+.market-toolbar[hidden] {
   display: none !important;
 }
 
-mai-tabs.market-kind-tabs {
-  flex: none;
+.market-category-scroll {
+  margin-top: -12px;
+  margin-bottom: 4px;
 }
-
-mai-tabs.market-kind-tabs mai-tab > .mai-tab-btn {
-  color: var(--market-connector-muted);
+.market-sort-scroll {
+  margin: -12px;
+  padding: 12px;
 }
-
-mai-tabs.market-kind-tabs mai-tab[selected] > .mai-tab-btn,
-mai-tabs.market-kind-tabs mai-tab.is-on > .mai-tab-btn {
-  color: var(--market-connector-foreground);
-}
-
-mai-tabs.market-sort {
-  flex: none;
-}
-
-mai-tabs.market-sort > .mai-tabs__list {
-  background: var(--market-picker-selected);
-}
-
-mai-tabs.market-sort mai-tab > .mai-tab-btn {
-  color: var(--market-text-tertiary);
-  font-size: 12px;
-  line-height: 22px;
-}
-
-.market-categories {
-  margin-bottom: 16px;
-}
-
-.market-chip {
-  flex: none;
-  height: 30px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--market-connector-muted);
-  font: inherit;
-  font-size: 13px;
-  line-height: 20px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.market-chip:hover {
-  background: var(--market-surface-soft);
-}
-
-.market-chip.is-on {
-  background: var(--market-picker-selected);
-  color: var(--text-color-primary);
-  font-weight: var(--font-weight-medium);
-}
+.market-sort .mai-chip-btn { font-size: var(--text-body-small-size); }
 
 /* 专家 identity 卡 */
 .market-card {
@@ -468,7 +352,7 @@ mai-tabs.market-sort mai-tab > .mai-tab-btn {
 .market-card-icon img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .market-card-text {
@@ -542,10 +426,10 @@ mai-tabs.market-sort mai-tab > .mai-tab-btn {
   height: 24px;
   min-width: 42px;
   padding: 0 8px;
-  border: 1px solid var(--color-brand-6);
+  border: 1px solid transparent;
   border-radius: 8px;
-  background-image: var(--market-skill-brand-gradient);
-  color: #fff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
   font: inherit;
   font-size: 12px;
   line-height: 20px;
@@ -722,7 +606,7 @@ mai-tabs.market-sort mai-tab > .mai-tab-btn {
 }
 
 .market-card--featured {
-  box-shadow: var(--market-skill-featured-shadow, 0 8px 24px rgba(15, 23, 42, 0.06));
+  box-shadow: var(--mono-shadow);
 }
 
 .market-catalog.is-skills .market-toolbar {
@@ -749,7 +633,7 @@ mai-tabs.market-sort mai-tab > .mai-tab-btn {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 36px;
+  height: 32px;
   width: 132px;
   min-width: 132px;
   padding: 0 12px;
@@ -785,13 +669,18 @@ mai-tabs.market-sort mai-tab > .mai-tab-btn {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(0, 0, 0, 0.5);
+  background: color-mix(in srgb, var(--color-black) 50%, transparent);
 }
 
 .market-dialog[hidden] {
   display: none !important;
 }
 
+.market-page .market-card-icon {
+  background: var(--mono-raised);
+  color: var(--mono-ink);
+  font-weight: var(--font-weight-semibold);
+}
 .market-dialog-card {
   position: relative;
   width: min(628px, calc(100vw - 32px));
@@ -1122,4 +1011,46 @@ mai-tabs.market-sort mai-tab > .mai-tab-btn {
   background: var(--brand-soft);
   color: var(--brand-color);
   font-weight: var(--font-weight-semibold);
+}
+
+/* 公开专家目录：保留市场的中性外壳，卡片状态与线上目录一致。 */
+.market-page[data-tab="experts"] {
+  --market-skill-border: var(--market-expert-border);
+  --market-skill-heading: var(--market-expert-title);
+  --market-connector-muted: var(--market-expert-summary);
+  --market-picker-subtitle: var(--market-expert-alias);
+  --market-library-hover: var(--market-expert-hover);
+}
+html:is(.dark, .theme-dark) .market-page[data-tab="experts"] {
+  --market-picker-tag: var(--market-expert-hover);
+}
+.market-page .market-kind-tabs mai-tab:not([selected]) > .mai-tab-btn:not(:hover) {
+  color: var(--market-expert-alias);
+}
+.market-results {
+  margin: 0 0 12px;
+  color: var(--mono-muted);
+  font-size: 14px;
+}
+.market-dialog-card { border: 1px solid var(--mono-line); }
+.market-page .market-tools button { font-weight: var(--font-weight-regular); white-space: nowrap; }
+.market-page .market-tools button:active { background: var(--btn-outline-active-bg); }
+.market-page .market-tools .market-create-btn:active { background: var(--btn-primary-active); }
+
+@media (max-width: 900px) {
+  .market-tools { width: 100%; gap: 8px; }
+  .market-tools mai-search { flex: 1; min-width: 0; }
+}
+@media (max-width: 540px) {
+  .market-header { padding: 16px; }
+  .market-scroll { padding-inline: 16px; }
+  .market-tools button { min-width: 0; padding-inline: 8px; }
+  .market-page[data-tab="skills"] .market-library-btn { min-width: 0; }
+  .market-toolbar { gap: 8px; }
+  .market-sort .mai-chip-btn { padding-inline: 8px; }
+  .market-category-scroll { margin-inline: -16px; max-width: calc(100% + 32px); padding-inline: 12px; }
+  .market-dialog-head { padding-left: 16px; gap: 10px; }
+  .market-dialog-head h2 { flex-wrap: wrap; }
+  .market-dialog-title-alias { font-size: 14px; }
+  .market-dialog-title-alias span[aria-hidden] { display: none; }
 }

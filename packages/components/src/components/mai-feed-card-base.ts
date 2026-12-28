@@ -16,13 +16,21 @@ export abstract class MaiFeedCardBase extends MaiElement {
   @property({ attribute: 'title' })
   heading = '';
 
-  /** 真实品牌图地址；没有时回退到 mark 字标，再回退到内置图标。 */
+  /** 真实品牌图地址；没有时依次回退到 mark-src 头像、mark 字标、内置图标。 */
   @property({ attribute: 'icon-src' })
   iconSrc = '';
 
   /** 无图时的首字 / 字标。 */
   @property()
   mark = '';
+
+  /** 字标头像地址（如市场专家头像），优先于字标、次于 icon-src。 */
+  @property({ attribute: 'mark-src' })
+  markSrc = '';
+
+  /** 字标底色，仅影响 mark 字标。 */
+  @property({ attribute: 'mark-color' })
+  markColor = '';
 
   /** 更多菜单开关，由组件反映到属性上，页面也可受控写入。 */
   @property({ type: Boolean, reflect: true, attribute: 'menu-open' })
@@ -42,6 +50,9 @@ export abstract class MaiFeedCardBase extends MaiElement {
 
   @state()
   protected iconError = false;
+
+  @state()
+  protected markSrcError = false;
 
   private slotNodes: Record<string, Node[]> = {};
   private readonly menuId = `mai-feed-menu-${++feedMenuSeq}`;
@@ -69,6 +80,7 @@ export abstract class MaiFeedCardBase extends MaiElement {
   protected override update(changed: PropertyValues<this>): void {
     this.#scanSlots();
     if (changed.has('iconSrc')) this.iconError = false;
+    if (changed.has('markSrc')) this.markSrcError = false;
     super.update(changed);
   }
 
@@ -110,18 +122,28 @@ export abstract class MaiFeedCardBase extends MaiElement {
     super.disconnectedCallback();
   }
 
-  /** 图标槽：页面 slot="icon" > icon-src 真实图 > mark 字标 > 内置图标。 */
+  /** 图标槽：页面 slot="icon" > icon-src 真实图 > mark-src 头像 > mark 字标 > 内置图标。 */
   protected renderIcon(fallback: string): TemplateResult {
     if (this.hasSlot('icon')) {
       return html`<span class="mai-feed-icon" data-feed-slot="icon"></span>`;
     }
-    if (this.iconSrc && !this.iconError) {
+    const src =
+      this.iconSrc && !this.iconError
+        ? this.iconSrc
+        : this.markSrc && !this.markSrcError
+          ? this.markSrc
+          : '';
+    if (src) {
       return html`<span class="mai-feed-icon"
-        ><img src=${this.iconSrc} alt="" @error=${this.#onIconError}
+        ><img src=${src} alt="" @error=${this.#onIconError}
       /></span>`;
     }
     if (this.mark) {
-      return html`<span class="mai-feed-icon mai-feed-icon--mark">${this.mark}</span>`;
+      return html`<span
+        class="mai-feed-icon mai-feed-icon--mark"
+        style=${this.markColor ? `background-color:${this.markColor}` : ''}
+        >${this.mark}</span
+      >`;
     }
     return html`<span class="mai-feed-icon mai-feed-icon--glyph" aria-hidden="true"
       ><mai-icon name=${fallback}></mai-icon
@@ -167,7 +189,8 @@ export abstract class MaiFeedCardBase extends MaiElement {
   }
 
   #onIconError = (): void => {
-    this.iconError = true;
+    if (this.iconSrc && !this.iconError) this.iconError = true;
+    else this.markSrcError = true;
   };
 
   private menuItems(): HTMLElement[] {

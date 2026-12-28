@@ -184,7 +184,9 @@
                 <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题。</td></tr>
                 <tr><td><code>description</code></td><td><code>string</code></td><td>—</td><td>两行描述。</td></tr>
                 <tr><td><code>status-label</code></td><td><code>string</code></td><td>内置词条</td><td>已连接状态点的读屏 / 悬停文案。</td></tr>
-                <tr><td><code>icon-src</code></td><td><code>string</code></td><td>—</td><td>真实品牌图；失败回退 <code>mark</code>，再回退内置图标。</td></tr>
+                <tr><td><code>icon-src</code></td><td><code>string</code></td><td>—</td><td>真实品牌图；失败或无图时依次回退 <code>mark-src</code>、<code>mark</code>，再回退内置图标。</td></tr>
+                <tr><td><code>mark-src</code></td><td><code>string</code></td><td>—</td><td>字标头像地址，优先于字标、次于 <code>icon-src</code>。JS 属性 <code>markSrc</code>。</td></tr>
+                <tr><td><code>mark-color</code></td><td><code>string</code></td><td>—</td><td>字标底色，仅影响 <code>mark</code> 字标。JS 属性 <code>markColor</code>。</td></tr>
                 <tr><td><code>mark</code></td><td><code>string</code></td><td>—</td><td>无图时的字标。</td></tr>
                 <tr><td><code>notice</code></td><td><code>string</code></td><td>—</td><td>状态提示，替代描述的单行文案；悬停看全文。</td></tr>
                 <tr><td><code>error</code></td><td><code>boolean</code></td><td><code>false</code></td><td>提示为错误语义。</td></tr>
@@ -200,7 +202,7 @@
                 <tr><th scope="col">插槽</th><th scope="col">说明</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>slot="icon"</code></td><td>自定义图标槽，优先于 <code>icon-src</code> / <code>mark</code>。</td></tr>
+                <tr><td><code>slot="icon"</code></td><td>自定义图标槽，优先于 <code>icon-src</code> / <code>mark-src</code> / <code>mark</code>。</td></tr>
                 <tr><td><code>slot="menu"</code></td><td>更多菜单项（<code>button</code> / <code>a[href]</code> / <code>[role=menuitem]</code>），<code>data-action</code> 随 <code>menu-select</code> 发出。菜单内容、权限、授权弹窗、埋点归页面。</td></tr>
               </tbody>
             </table>

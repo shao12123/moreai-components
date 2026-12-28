@@ -97,7 +97,7 @@
 
   composer.addEventListener('submit', event => {
     const button=composer.querySelector('.home-send');
-    if (entering || !chat.hidden || !event.detail?.value?.trim() || !button || button.disabled) return;
+    if (entering || !chat.hidden || !event.detail?.message || !button || button.disabled) return;
     const box=button.getBoundingClientRect(), bounds=main.getBoundingClientRect();
     const x0=box.left-bounds.left+box.width/2, y0=box.top-bounds.top+box.height/2;
     const w=main.clientWidth, h=main.clientHeight;

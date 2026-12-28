@@ -21,8 +21,6 @@
     uniform vec2 size;
     uniform float radius, dark, pad, wallMix;
     uniform vec2 origin, extent;
-    uniform vec4 panelBox;
-    uniform float panelRadius;
     uniform bool pill, galaxy, flow, returnButton;
     out vec4 color;
     void main(){
@@ -93,13 +91,17 @@
                     + vec3(1.,.37,.1)*exp(-pow(abs(d-3.1)/1.05,2.));
         dispersion += mix(-.22,.29,dark)*weight*light*fringe;
       }
-      // The return button already blurs the wall via CSS. Give its entire
-      // face one opacity and limit the optical accents to the narrow rim.
+      // Separate the thin contour from the refracted detail. Flat areas inside
+      // the contour must not receive a white or dark wash.
+      float contour = 1. - smoothstep(.55, 2.1, d);
+      float spectrum = max(abs(dispersion.r-dispersion.g),
+                           max(abs(dispersion.g-dispersion.b),abs(dispersion.b-dispersion.r)));
+      float refractedAlpha = min(.6, 1.6*spectrum) * (1.-smoothstep(2., 7., d));
       if (returnButton) {
-        float alpha = mix(.60,.55,dark)*coverage;
         float rim = 1.-smoothstep(.25,1.6,d);
+        float alpha = coverage * max(.82*contour, refractedAlpha);
         vec3 surface = base + dispersion + vec3(mix(.04,.09,dark)*rim);
-        color = vec4(surface*alpha,alpha);
+        color = vec4(clamp(surface,0.,1.)*alpha,alpha);
         return;
       }
       if (galaxy && !pill) {
@@ -113,20 +115,6 @@
         field = neutral + polarity * (stars + .21*haze*(1.-bevel));
         outside = neutral + polarity * max((outside-nearby)*polarity-.009,0.);
         frost = neutral;
-      }
-      // Keep the same input glass throughout scrolling. Sample the softened
-      // cover luminance through it instead of opening an extra alpha channel.
-      float panel = 0.;
-      if (!pill && panelRadius > 0. && wallMix > 0.) {
-        vec2 qPanel = abs(uv*size-panelBox.xy)-panelBox.zw+panelRadius;
-        float dist = length(max(qPanel,0.))+min(max(qPanel.x,qPanel.y),0.)-panelRadius;
-        panel = 1.-smoothstep(-.5,.5,dist);
-        float cover = textureLod(covers,coord,4.).r;
-        float shade = (cover - (1.-dark)) * wallMix * panel;
-        // Light mode uses the same transmission for the scene and the wall.
-        float coverSignal = shade * mix(1., .42, dark);
-        field += vec3(coverSignal);
-        frost += vec3(coverSignal);
       }
       vec3 transmission = mix(frost,field,.6+.4*bevel);
       // Suppress broad haze, not the moving detail. Ease into the curved edge.
@@ -142,9 +130,8 @@
         color = vec4((surface+dispersion)*alpha,alpha);
         return;
       }
-      // Expose the CSS-filtered DOM backdrop through the premultiplied lens.
       if (!pill) {
-          coverage *= 1. - wallMix * (1.-panel) * (mix(.31,.36,dark) + .19*bevel);
+        coverage *= max(contour, refractedAlpha);
         float highlight = pow(abs(dot(n,normalize(vec2(.72,.95)))),4.);
         dispersion += vec3(mix(-.13,.36,dark) * wallMix * (.42+.58*highlight)
                            * (1.-smoothstep(.25,1.6,d)));
@@ -205,7 +192,7 @@
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
-  const uniform = Object.fromEntries(['size','radius','panelBox','panelRadius','dark','pad','wallMix','origin','extent','pill','galaxy','flow','returnButton']
+  const uniform = Object.fromEntries(['size','radius','dark','pad','wallMix','origin','extent','pill','galaxy','flow','returnButton']
     .map(name => [name,gl.getUniformLocation(program,name)]));
   const crop = document.createElement('canvas');
   const ctx = crop.getContext('2d',{alpha:false});
@@ -329,7 +316,6 @@
     gl.uniform1i(uniform.flow,['1','3','4','5'].includes(main.dataset.scheme));
     // Reuse the same shader and drawing buffer. The return button samples
     // its own patch of the wall and only needs a new frame when that changes.
-    gl.uniform1f(uniform.panelRadius,0);
     if(!back.hidden){
       const box=back.getBoundingClientRect();
       const tw=Math.ceil(box.width)+2*pad, th=Math.ceil(box.height)+2*pad;
@@ -367,13 +353,6 @@
       gl.uniform1f(uniform.radius,radius);
       gl.uniform1i(uniform.pill,pill);
       gl.drawArrays(gl.TRIANGLES,0,3);
-    }
-    const panel=mix && shell.querySelector('.home-panel');
-    if(panel){
-      const box=panel.getBoundingClientRect();
-      gl.uniform4f(uniform.panelBox,box.left-b.left+box.width/2,box.top-b.top+box.height/2,
-        box.width/2,box.height/2);
-      gl.uniform1f(uniform.panelRadius,parseFloat(getComputedStyle(panel).borderTopLeftRadius)||0);
     }
     drawLens(b,parseFloat(getComputedStyle(shell).borderTopLeftRadius),false);
     for(const box of pills)drawLens(box,box.height/2,true);

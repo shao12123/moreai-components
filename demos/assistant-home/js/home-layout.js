@@ -28,9 +28,7 @@ window.homeLayout = function(width, height, dockHeight) {
   // A shorter viewport exposes fewer rows without shrinking the four columns.
   const fullPreviewHeight = 330;
   const previewScale = Math.min(.94-.22*ease((width-520)/1060), fullPreviewHeight/twoRows);
-  // Keep the preview stable when the landscape toolbar or suggestions collapse.
-  const short = viewportHeight <= 370 || (window.innerWidth <= 800 && viewportHeight <= 510);
-  const previewHeight = short ? 60 : clamp(viewportHeight*.5-125, 96, fullPreviewHeight);
-  const wallStart = Math.max(height-previewHeight, start+dockHeight+headingSpace+12);
+  // Anchor two scaled rows to the viewport bottom, leaving at least 40px after suggestions.
+  const wallStart = Math.max(start + dockHeight + 40, height - twoRows * previewScale);
   return {start, heading: Math.round(heading), previewScale, wallStart, headingSpace, compact};
 };

@@ -6,7 +6,7 @@
   <title>应用壳 · MOREAI</title>
   <link rel="stylesheet" href="../tokens/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/shell.css?v=20261228-nav1">
   <link rel="stylesheet" href="../css/preview.css">
   <style>
     /* 本页示意：主区画布双态。不进共享 shell.css。 */
@@ -132,92 +132,7 @@
     </div>
   </header>
   <div class="app">
-    <aside class="sidebar" data-sidebar data-state="expanded">
-      <div class="sidebar-org">
-        <button type="button" class="sidebar-org-main" aria-label="组织">
-          <span class="sidebar-mark" aria-hidden="true">M</span>
-          <strong class="sidebar-org-name">MOREAI</strong>
-        </button>
-        <button type="button" class="sidebar-toggle" data-sidebar-collapse aria-label="收起侧栏">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
-        </button>
-        <button type="button" class="sidebar-expand" data-sidebar-expand aria-label="展开侧栏" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M14 10l3 2-3 2"/></svg>
-        </button>
-      </div>
-      <nav aria-label="主导航">
-        <button type="button" class="nav-item is-active"><i class="nav-dot" aria-hidden="true"></i><span class="nav-text">对话</span></button>
-        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i><span class="nav-text">概览</span></button>
-        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i><span class="nav-text">我的任务</span></button>
-        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i><span class="nav-text">定时任务</span></button>
-        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i><span class="nav-text">会议</span></button>
-        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i><span class="nav-text">日历</span></button>
-        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i><span class="nav-text">云文档</span></button>
-        <button type="button" class="nav-item"><i class="nav-dot" aria-hidden="true"></i><span class="nav-text">市场</span></button>
-        <button type="button" class="nav-item nav-collapsed-only" data-collapsed-flyout="history" aria-label="对话历史"><i class="nav-dot" aria-hidden="true"></i></button>
-        <button type="button" class="nav-item nav-collapsed-only" data-collapsed-flyout="projects" aria-label="项目列表"><i class="nav-dot" aria-hidden="true"></i></button>
-        <div class="nav-group" data-nav-group data-flyout-source="history">
-          <button type="button" class="nav-label" data-nav-group-toggle>对话历史(1)<svg class="nav-glyph nav-chevron is-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></button>
-          <div class="nav-group-body">
-            <button type="button" class="nav-item nav-sub"><span class="nav-text">历史消息 1</span></button>
-          </div>
-        </div>
-        <div class="nav-group" data-nav-group data-flyout-source="projects">
-          <button type="button" class="nav-label" data-nav-group-toggle>项目列表(1)<svg class="nav-glyph nav-chevron is-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></button>
-          <div class="nav-group-body">
-            <button type="button" class="nav-item nav-sub"><span class="nav-text">示例项目</span></button>
-          </div>
-        </div>
-      </nav>
-      <div class="sidebar-user" data-user-menu>
-        <button type="button" class="sidebar-user-trigger" data-user-menu-trigger aria-expanded="false" aria-haspopup="menu">
-          <span class="sidebar-user-avatar" aria-hidden="true"><img class="is-light" src="../assets/sidebar-user-avatar-icon.svg" alt="" width="14" height="14"><img class="is-dark" src="../assets/sidebar-user-avatar-icon-dark.svg" alt="" width="14" height="14"></span>
-          <span class="sidebar-user-meta"><b class="text-titleSmall">当前用户</b><small>个人空间</small></span>
-          <svg class="sidebar-user-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
-        </button>
-        <div class="user-menu" role="menu" aria-label="个人中心">
-          <div class="user-menu-head">
-            <span class="sidebar-user-avatar is-menu" aria-hidden="true"><img class="is-light" src="../assets/sidebar-user-avatar-icon.svg" alt="" width="16" height="16"><img class="is-dark" src="../assets/sidebar-user-avatar-icon-dark.svg" alt="" width="16" height="16"></span>
-            <span class="user-menu-name">当前用户</span>
-          </div>
-          <div class="user-menu-plan">
-            <div class="user-menu-stats">
-              <div class="user-menu-stat"><span>套餐</span><strong>体验版</strong></div>
-              <div class="user-menu-stat"><span>积分余额</span><strong>90</strong></div>
-            </div>
-            <div class="user-menu-actions">
-              <button type="button" class="user-menu-cta is-upgrade">升级套餐</button>
-              <button type="button" class="user-menu-cta is-buy">购买积分</button>
-            </div>
-          </div>
-          <div class="user-menu-list">
-            <button type="button" class="user-menu-item" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg><span>系统设置</span></button>
-            <button type="button" class="user-menu-item" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/></svg><span>AI 日志</span></button>
-            <div class="user-menu-item" data-user-submenu role="menuitem" tabindex="0" aria-haspopup="menu">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>
-              <span>语言切换</span>
-              <span class="user-menu-item-meta"><span data-menu-label>简体中文</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-              <div class="user-menu-sub" role="menu">
-                <button type="button" class="user-menu-sub-item is-on" data-menu-value="简体中文">简体中文<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
-                <button type="button" class="user-menu-sub-item" data-menu-value="English">English</button>
-              </div>
-            </div>
-            <div class="user-menu-item" data-user-submenu role="menuitem" tabindex="0" aria-haspopup="menu">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg>
-              <span>外观模式</span>
-              <span class="user-menu-item-meta"><span data-menu-label>浅色模式</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-              <div class="user-menu-sub" role="menu">
-                <button type="button" class="user-menu-sub-item is-on" data-menu-value="浅色模式">浅色模式<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></button>
-                <button type="button" class="user-menu-sub-item" data-menu-value="深色模式">深色模式</button>
-                <button type="button" class="user-menu-sub-item" data-menu-value="跟随系统">跟随系统</button>
-              </div>
-            </div>
-            <div class="user-menu-divider" aria-hidden="true"></div>
-            <button type="button" class="user-menu-item" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>退出</span></button>
-          </div>
-        </div>
-      </div>
-    </aside>
+    <div data-partial="toolbar" data-partial-state="expanded"></div>
     <div class="shell-demo-workspace" data-canvas="workbench" data-shell-canvas>
       <div class="shell-demo-pane">
         <div class="shell-demo-toolbar">
@@ -241,7 +156,6 @@
     </div>
   </div>
   <script src="../js/kit.js"></script>
-  <script src="../js/sidebar.js"></script>
   <script>
     (function () {
       var root = document.querySelector("[data-shell-canvas]");
@@ -263,5 +177,8 @@
       });
     })();
   </script>
+  <script src="../js/partial-sources.js?v=20261228-nav1"></script>
+  <script src="../js/partials.js"></script>
+  <script src="../js/sidebar.js?v=20261228-nav1"></script>
 </body>
 </html>

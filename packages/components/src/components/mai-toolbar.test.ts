@@ -1,4 +1,6 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+/// <reference types="vite/client" />
+import toolbar from '../../../../partials/toolbar.html?raw';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { MaiToolbar } from './mai-toolbar';
 
 const MIN_TOOLBAR = `<aside class="sidebar" data-sidebar data-state="expanded">
@@ -75,5 +77,50 @@ describe('mai-toolbar', () => {
 
     const sidebar = el.querySelector<HTMLElement>('[data-sidebar]');
     expect(sidebar?.classList.contains('is-collapsed')).toBe(true);
+  });
+});
+
+describe('整页共用侧栏', () => {
+  afterEach(() => {
+    delete document.body.dataset.demoNav;
+    document.body.innerHTML = '';
+    sessionStorage.removeItem('moreai.demo.projects');
+  });
+
+  async function mount() {
+    window.MoreAIPartialSources = { toolbar };
+    document.body.dataset.demoNav = 'market';
+    const el = document.createElement('mai-toolbar') as MaiToolbar;
+    document.body.append(el);
+    await el.updateComplete;
+    return el;
+  }
+
+  it('按当前页面展开应用分组，箭头开合不切换选中项', async () => {
+    const el = await mount();
+    const group = el.querySelector<HTMLElement>('[data-section="apps"]')!;
+    const arrow = group.querySelector<HTMLButtonElement>('.nav-disclosure')!;
+    expect(el.querySelectorAll('.sidebar-nav-primary > *')).toHaveLength(6);
+    expect(arrow.getAttribute('aria-expanded')).toBe('true');
+    arrow.click();
+    expect(group.classList.contains('is-closed')).toBe(true);
+    expect(el.querySelector('[aria-current="page"]')?.getAttribute('data-nav-id')).toBe('market');
+    group.querySelector<HTMLButtonElement>('.nav-parent-main')!.click();
+    expect(arrow.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('任务文字打开默认子项，收起侧栏后项目可在浮层访问', async () => {
+    const el = await mount();
+    el.querySelector<HTMLButtonElement>('[data-nav-default="my-tasks"]')!.click();
+    expect(el.querySelector('[aria-current="page"]')?.getAttribute('data-nav-id')).toBe('my-tasks');
+    el.querySelector<HTMLButtonElement>('[data-project-add]')!.click();
+    const input = el.querySelector<HTMLInputElement>('.nav-project-name')!;
+    input.value = '新增项目';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    el.querySelector<HTMLButtonElement>('[data-sidebar-collapse]')!.click();
+    expect(el.state).toBe('collapsed');
+    el.querySelector<HTMLButtonElement>('[data-collapsed-flyout="projects"]')!.click();
+    expect(document.querySelector('.sidebar-flyout.is-open button')?.textContent).toBe('新增项目');
+    expect(el.querySelector('.sidebar-user .nav-calendar')).toBeTruthy();
   });
 });

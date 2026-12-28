@@ -32,7 +32,7 @@
     const shellHeight = shell.offsetHeight;
     const inputBottom = panel.getBoundingClientRect().bottom - dock.getBoundingClientRect().top;
     const bottom = Math.max(0, h - shellHeight - 18);
-    const {start, heading, previewScale, wallStart, headingSpace} = homeLayout(width, h, dock.offsetHeight);
+    const {start, heading, previewScale, wallStart} = homeLayout(width, h, dock.offsetHeight + parseFloat(getComputedStyle(dock).marginTop));
     stage.classList.toggle('over-templates', p > 0);
     home.parentElement.style.setProperty('--scene-opacity', Math.max(0, 1 - p * 1.35));
     stage.style.setProperty('--shell-height', shellHeight + 'px');
@@ -60,9 +60,6 @@
       overlapping = meetsInput;
       home.dispatchEvent(new CustomEvent('cards-over-input', {detail: overlapping}));
     }
-    // Fade the section heading inside the top shade.
-    const headingY = wallY - headingSpace;
-    stage.style.setProperty('--section-opacity', Math.min(1, Math.max(0, headingY / 64)));
     const topShade = Math.max(0, 1 - wallY / 112);
     stage.style.setProperty('--top-shade', topShade);
     stage.style.setProperty('--shade-height', Math.max(0, shellHeight - 6) + 'px');

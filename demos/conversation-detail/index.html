@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>对话内页 · MOREAI</title>
   <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../tokens/tokens-legacy.css">
+  <link rel="stylesheet" href="../../tokens/tokens-legacy-pages.css">
   <link rel="stylesheet" href="../../css/base.css">
-  <link rel="stylesheet" href="../../css/shell.css">
+  <link rel="stylesheet" href="../../css/shell.css?v=20261228-nav2">
   <link rel="stylesheet" href="../../css/conversation.css">
   <link rel="stylesheet" href="../../css/composer.css">
   <link rel="stylesheet" href="../../css/ai-face.css">
@@ -15,8 +17,9 @@
   <link rel="stylesheet" href="../../css/chat-stage.css">
   <link rel="stylesheet" href="../../packages/components/dist/ui.css">
   <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="../../css/composer-workspace.css?v=20261228-input6">
 </head>
-<body>
+<body data-demo-nav="conversation-detail">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
 <symbol id="icon-AIzhushou" viewBox="0 0 1024 1024"><path d="M512 149.333333a42.666667 42.666667 0 1 1 0 85.333334H128V853.333333h768v-353.322666a42.666667 42.666667 0 1 1 85.333333 0V853.333333a85.333333 85.333333 0 0 1-85.333333 85.333334H128a85.333333 85.333333 0 0 1-85.333333-85.333334V234.666667a85.333333 85.333333 0 0 1 85.333333-85.333334h384z m145.664 289.834667a42.666667 42.666667 0 1 1 60.330667 60.330667l-60.330667 60.330666 60.330667 60.330667a42.666667 42.666667 0 0 1-60.330667 60.373333l-90.496-90.538666a42.666667 42.666667 0 0 1 0-60.330667l90.496-90.496zM341.333333 426.666667a42.666667 42.666667 0 0 1 42.666667 42.666666v170.666667a42.666667 42.666667 0 0 1-85.333333 0v-170.666667a42.666667 42.666667 0 0 1 42.666666-42.666666z m462.421334-368.853334c5.290667-20.181333 34.133333-20.181333 39.466666 0v0.085334c10.325333 39.722667 27.776 71.594667 52.309334 96.213333 24.448 24.490667 56.448 41.941333 96.213333 52.309333 20.224 5.290667 20.224 34.133333 0 39.466667-39.765333 10.325333-71.722667 27.776-96.213333 52.309333-24.448 24.490667-41.984 56.448-52.309334 96.213334-5.333333 20.224-34.133333 20.224-39.466666 0-10.368-39.765333-27.818667-71.722667-52.394667-96.213334-24.448-24.448-56.405333-41.984-96.213333-52.309333-20.181333-5.333333-20.181333-34.133333 0-39.466667 39.808-10.368 71.765333-27.818667 96.213333-52.394666 24.490667-24.448 42.026667-56.405333 52.394667-96.213334z"></path></symbol>
 <symbol id="icon-gaishu" viewBox="0 0 1024 1024"><path d="M384 490.666667a85.333333 85.333333 0 0 1 85.333333 85.333333V853.333333a85.333333 85.333333 0 0 1-85.333333 85.333334H170.666667a85.333333 85.333333 0 0 1-85.333334-85.333334v-277.333333a85.333333 85.333333 0 0 1 85.333334-85.333333h213.333333z m469.333333 128a85.333333 85.333333 0 0 1 85.333334 85.333333V853.333333a85.333333 85.333333 0 0 1-85.333334 85.333334h-213.333333a85.333333 85.333333 0 0 1-85.333333-85.333334v-149.333333a85.333333 85.333333 0 0 1 85.333333-85.333333h213.333333zM170.666667 853.333333h213.333333v-277.333333H170.666667V853.333333z m469.333333 0h213.333333v-149.333333h-213.333333V853.333333z m213.333333-768a85.333333 85.333333 0 0 1 85.333334 85.333334v277.333333a85.333333 85.333333 0 0 1-85.333334 85.333333h-213.333333a85.333333 85.333333 0 0 1-85.333333-85.333333V170.666667a85.333333 85.333333 0 0 1 85.333333-85.333334h213.333333z m-213.333333 362.666667h213.333333V170.666667h-213.333333v277.333333zM384 85.333333a85.333333 85.333333 0 0 1 85.333333 85.333334v149.333333a85.333333 85.333333 0 0 1-85.333333 85.333333H170.666667a85.333333 85.333333 0 0 1-85.333334-85.333333V170.666667a85.333333 85.333333 0 0 1 85.333334-85.333334h213.333333zM170.666667 320h213.333333V170.666667H170.666667v149.333333z"></path></symbol>
@@ -156,7 +159,7 @@
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.00308 3.33301C8.37113 3.33318 8.66909 3.63191 8.66909 4V10.3877L11.5285 7.52832C11.7888 7.26802 12.2115 7.26799 12.4718 7.52832C12.7321 7.78866 12.7321 8.21135 12.4718 8.47168L8.47183 12.4717C8.2115 12.732 7.78882 12.732 7.52847 12.4717L3.52847 8.47168C3.26812 8.21133 3.26812 7.78867 3.52847 7.52832C3.78882 7.26802 4.2115 7.26799 4.47183 7.52832L7.33609 10.3926V4C7.33609 3.63181 7.63489 3.33301 8.00308 3.33301Z" fill="currentColor"/></svg>
           </button>
           <div class="composer-wrap">
-            <mai-composer id="chat-composer" variant="chat" placeholder="Ask me anything" data-composer></mai-composer>
+            <mai-composer id="chat-composer" variant="chat" placeholder="有什么想问的" data-composer></mai-composer>
           </div>
         </div>
       </section>
@@ -200,8 +203,8 @@
     </div>
     </div>
   </mai-app-shell>
-  <script src="../../js/partial-sources.js"></script>
-  <script src="../../packages/components/dist/mai.iife.js"></script>
+  <script src="../../js/partial-sources.js?v=20261228-nav1"></script>
+  <script src="../../packages/components/dist/mai.iife.js?v=20261228-input4"></script>
   <script src="../../js/ai-face.js"></script>
   <script src="../../js/thinking.js"></script>
   <script src="../../js/chat-stage.js"></script>
@@ -396,12 +399,11 @@
         }
       });
 
-      var composer = document.getElementById("chat-composer") || document.querySelector("[data-composer]");
-      if (!composer) return;
-      composer.addEventListener("submit", function () {
-        composer.value = "";
-      });
     })();
   </script>
+  <script src="../assistant-home/inspire/data.js"></script>
+  <script src="../market/data.js?v=20261228-input5"></script>
+  <script src="../../js/composer-workspace.js?v=20261228-input5"></script>
+  <script src="../../js/composer-demo-chat.js"></script>
 </body>
 </html>

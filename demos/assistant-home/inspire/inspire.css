@@ -6,9 +6,55 @@
   min-height: 0;
   height: 100%;
   overflow: auto;
-  padding: 20px 20px 22px;
+  padding: 0 20px 22px;
   background: transparent;
   font-family: "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+}
+
+.inspire-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+  margin: 0 -20px;
+  padding: 20px 20px 12px;
+  --edge-depth: 0px;
+  --edge-color: var(--inspire-sticky-bg, var(--bg-color-page));
+}
+
+/* Both blur layers sit behind the controls, with a soft falloff over the cards. */
+.inspire-header::before,
+.inspire-header::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--edge-depth));
+  pointer-events: none;
+  z-index: -1;
+  -webkit-backdrop-filter: blur(var(--edge-blur));
+  backdrop-filter: blur(var(--edge-blur));
+  -webkit-mask-image: var(--edge-mask);
+  mask-image: var(--edge-mask);
+}
+
+.inspire-header::before {
+  --edge-blur: 4px;
+  --edge-mask: linear-gradient(to top, transparent, black 34px);
+}
+
+.inspire-header::after {
+  --edge-blur: 16px;
+  --edge-mask: linear-gradient(to top,
+    transparent 6px, rgb(0 0 0 / 18%) 20px,
+    rgb(0 0 0 / 68%) 40px, rgb(0 0 0 / 94%) 68px, black 96px);
+  background: var(--edge-color);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .inspire-header::before { content: none; }
+  .inspire-header::after {
+    --edge-blur: 0px;
+    --edge-mask: linear-gradient(to top, transparent, black var(--edge-depth));
+  }
 }
 
 .inspire-top {
@@ -16,7 +62,103 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  min-height: 32px;
   flex-shrink: 0;
+}
+
+.inspire-top mai-tabs {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.inspire-top mai-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.inspire-top mai-tabs[hidden],
+.inspire-back[hidden],
+.inspire-fav-btn[hidden] {
+  display: none !important;
+}
+
+.inspire-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-color-primary);
+  font: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.inspire-back:hover {
+  opacity: 0.72;
+}
+
+.inspire-back svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.inspire-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.inspire-tools mai-search {
+  width: min(200px, 100%);
+}
+
+.inspire-fav-btn {
+  flex: none;
+}
+
+.inspire-fav-btn > .mai-btn-outline {
+  height: var(--field-height, 32px);
+  padding: 0 12px;
+  border-color: var(--component-border);
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+  font-size: var(--text-body-medium-size, 14px);
+  line-height: var(--text-body-medium-line, 22px);
+  font-weight: var(--font-weight-regular);
+}
+
+.inspire-fav-btn > .mai-btn-outline:hover:not(:disabled) {
+  border-color: var(--btn-outline-hover-border);
+  background: var(--bg-color-container-hover);
+  color: var(--text-color-primary);
+}
+
+.inspire-fav-btn > .mai-btn-outline:active:not(:disabled) {
+  border-color: var(--btn-outline-hover-border);
+  background: var(--btn-outline-active-bg);
+  color: var(--text-color-primary);
+}
+
+.inspire-fav-btn .mai-btn__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inspire-fav-btn mai-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  flex: none;
 }
 
 .inspire-tabs {
@@ -140,89 +282,6 @@ html.theme-dark .inspire-search-clear {
   color: #8b909a;
 }
 
-/* Leave room for the expanded lens and its shadow outside the 36px track. */
-.category-scroll {
-  align-self: flex-start;
-  flex: none;
-  max-width: calc(100% + 40px);
-  --lens-bleed: 12px;
-  padding: var(--lens-bleed) 16px;
-  margin: 4px -20px calc(-1 * var(--lens-bleed));
-  scrollbar-width: none;
-  overflow: auto hidden;
-}
-.category-scroll::-webkit-scrollbar {display: none;}
-.category-scroll[hidden] {display: none;}
-.inspire mai-chips[data-inspire-chips] {
-  --pill-fill: #fff;
-  position: relative;
-  isolation: isolate;
-  width: max-content;
-  padding: 4px;
-  overflow: visible;
-  border-radius: 999px;
-  background: rgb(0 0 0 / 5%);
-  box-shadow: inset 0 0 0 1px var(--suggest-edge);
-  -webkit-backdrop-filter: var(--suggest-filter);
-  backdrop-filter: var(--suggest-filter);
-  user-select: none;
-  -webkit-user-select: none;
-}
-html:is(.dark,.theme-dark) .inspire mai-chips[data-inspire-chips] {
-  --pill-fill: #434343;
-  background: rgb(255 255 255 / 11%);
-}
-[data-inspire-chips] > canvas {
-  position: absolute;
-  pointer-events: none;
-  z-index: 30;
-  width: 0;
-  height: 0;
-  max-width: none;
-}
-.inspire mai-chips[data-inspire-chips] .mai-chip-btn {
-  position: relative;
-  background: transparent;
-  border-radius: 999px;
-  color: var(--mono-muted);
-  font-weight: 500;
-  transition: none;
-}
-.inspire mai-chips[data-inspire-chips]:not([data-glass-traveling]) mai-chip[selected] .mai-chip-btn,
-.inspire mai-chips[data-inspire-chips]:not([data-glass-moving]) .mai-chip-btn:hover {
-  color: var(--mono-ink);
-}
-[data-inspire-chips] .mai-chip__content {position: relative;}
-/* Drag from the selected tab; a swipe elsewhere scrolls an overflowing row. */
-[data-inspire-chips] mai-chip[selected] {touch-action: pan-y;}
-[data-inspire-chips] [data-glass-highlight] {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--pill-fill);
-  pointer-events: none;
-}
-/* Keep the original highlight on the actual lens while WebGL owns the pill. */
-[data-inspire-chips][data-glass-moving]::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: 31;
-  left: var(--lens-x);
-  top: var(--lens-y);
-  width: var(--lens-w);
-  height: var(--lens-h);
-  border-radius: 999px;
-}
-[data-inspire-chips][data-glass-moving]::after,
-[data-inspire-chips] [data-glass-highlight] {
-  box-shadow: 0 1px 3px rgb(0 0 0 / 12%), inset 0 1px 0 rgb(255 255 255 / 14%);
-}
-[data-inspire-chips][data-glass-moving] [data-glass-highlight] {opacity: 0;}
-@media (forced-colors: active) {
-  .inspire mai-chip[selected] .mai-chip-btn {outline: 2px solid Highlight;}
-}
-
 .inspire-chips::-webkit-scrollbar {
   display: none;
 }
@@ -279,8 +338,8 @@ html.theme-dark .inspire-chip.is-on:hover {
   color: #fff;
 }
 
-.inspire-grid.is-fav {
-  margin-top: 20px;
+mai-feeds.inspire-grid.is-fav {
+  row-gap: 40px;
 }
 
 .inspire-miss {
@@ -298,6 +357,7 @@ html.theme-dark .inspire-chip.is-on:hover {
 }
 
 .inspire-empty {
+  --empty-ink: var(--color-black);
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -306,6 +366,10 @@ html.theme-dark .inspire-chip.is-on:hover {
   min-height: 0;
   padding: 40px 20px;
   text-align: center;
+}
+
+html:is(.dark, .theme-dark) .inspire-empty {
+  --empty-ink: var(--color-white-1);
 }
 
 .inspire-empty-art {
@@ -317,7 +381,7 @@ html.theme-dark .inspire-chip.is-on:hover {
 
 .inspire-empty-title {
   margin: 16px 0 0;
-  color: var(--mono-ink);
+  color: color-mix(in srgb, var(--empty-ink) 60%, transparent);
   font-size: 20px;
   line-height: 28px;
   font-weight: var(--font-weight-semibold);
@@ -328,7 +392,7 @@ html.theme-dark .inspire-chip.is-on:hover {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--mono-muted);
+  color: color-mix(in srgb, var(--empty-ink) 40%, transparent);
   font: inherit;
   font-size: 14px;
   line-height: 22px;
@@ -337,7 +401,7 @@ html.theme-dark .inspire-chip.is-on:hover {
 }
 
 .inspire-empty-hint:hover {
-  color: var(--mono-ink);
+  color: color-mix(in srgb, var(--empty-ink) 60%, transparent);
 }
 
 .inspire-toast {

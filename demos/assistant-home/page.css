@@ -13,7 +13,7 @@
   background: var(--mono-paper);
 }
 
-html:is(.dark, .theme-dark) .main {
+html:is(.dark, .theme-dark) .main[data-scheme="2"] {
   --home-night: color-mix(in srgb, var(--color-black) 94%, var(--color-white-1));
   background: var(--home-night);
 }
@@ -98,9 +98,9 @@ html:is(.dark, .theme-dark) .home-shader {
   z-index: 1;
   opacity: var(--top-shade, 0);
   background: linear-gradient(to bottom,
-    rgb(var(--shade-tone) / .98),
-    rgb(var(--shade-tone) / .80) 30%,
-    rgb(var(--shade-tone) / .34) 70%,
+    rgb(var(--shade-tone) / .76),
+    rgb(var(--shade-tone) / .58) 30%,
+    rgb(var(--shade-tone) / .22) 70%,
     rgb(var(--shade-tone) / 0));
 }
 .home-intro {
@@ -133,29 +133,6 @@ html:is(.dark, .theme-dark) .home-shader {
   inset: 0;
   transform: translateY(var(--wall-y));
 }
-.home-inspiration .home-section {
-  position: absolute;
-  bottom: 100%;
-  left: var(--preview-gutter);
-  margin: 0 0 12px;
-  opacity: var(--section-opacity, 1);
-}
-.home-community {
-  position: absolute;
-  right: var(--preview-gutter);
-  bottom: calc(100% + 12px);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  line-height: 36px;
-  color: var(--text-color-secondary);
-  text-decoration: none;
-  font-size: 14px;
-  opacity: var(--section-opacity, 1);
-}
-.home-community:hover, .home-community:focus-visible { color: var(--text-color-primary); }
-html:is(.dark, .theme-dark) .home-community:hover,
-html:is(.dark, .theme-dark) .home-community:focus-visible { color: var(--mono-ink); }
 .home-inspiration .wall:not(.expanded) { touch-action: pan-y; cursor: auto; }
 .home-inspiration .wall.expanded { touch-action: pinch-zoom; }
 .home-inspiration .wall { transform-origin: 50% 0; }
@@ -194,12 +171,11 @@ html:is(.dark,.theme-dark) .home-stage { --shade-tone: 0 0 0; }
   height: 38px;
   border-radius: 99px;
   border: 1px solid rgb(from var(--mono-ink) r g b / 14%);
-  background: rgb(from var(--mono-panel) r g b / 75%);
-  backdrop-filter: blur(16px);
+  background: transparent;
   color: var(--mono-ink);
   cursor: pointer;
 }
-/* Keep the optical rim visible while lifting the button face on hover. */
+/* Highlight the rim without tinting the center. */
 .home-return::after {
   content: "";
   position: absolute;
@@ -207,7 +183,6 @@ html:is(.dark,.theme-dark) .home-stage { --shade-tone: 0 0 0; }
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: rgb(from var(--mono-ink) r g b / 15%);
   box-shadow: inset 0 0 0 1px rgb(from var(--mono-ink) r g b / 32%);
   opacity: 0;
   transition: opacity 150ms ease;
@@ -228,9 +203,7 @@ html:is(.dark,.theme-dark) .home-stage { --shade-tone: 0 0 0; }
   display: none;
 }
 .home-return.has-glass:not([hidden]) {
-  background: transparent;
   border-color: transparent;
-  backdrop-filter: blur(15px) saturate(125%);
   box-shadow: 0 3px 12px rgb(0 0 0 / 12%);
 }
 .home-return.has-glass > canvas { display: block; }
@@ -245,9 +218,27 @@ html:is(.dark,.theme-dark) .home-stage { --shade-tone: 0 0 0; }
   text-align: center;
 }
 
-html.dark .home-title,
-html.theme-dark .home-title {
-  color: var(--color-white-1);
+.home-title:has(strong) {
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.home-title strong {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-blue-1);
+  text-shadow: none;
+}
+@supports (background-clip: text) {
+  .home-title strong {
+    background: linear-gradient(to left, var(--color-blue-1), var(--color-blue-4));
+    background-clip: text;
+    color: transparent;
+  }
+  html:is(.dark, .theme-dark) .home-title strong {
+    background-image: linear-gradient(to left, var(--color-blue-dark-1), var(--color-blue-6));
+  }
+}
+@media (forced-colors: active) {
+  .home-title strong { color: CanvasText; }
 }
 
 /* 输入框样式见 css/composer.css + mai-composer；本页只留挂载与模板 chip */
@@ -374,19 +365,6 @@ html:not(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-panel:focus-
   color: var(--chat-composer-plus-foreground);
 }
 
-.home-section {
-  margin: 0 0 24px;
-  color: var(--text-color-primary);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 36px;
-}
-
-html.dark .home-section,
-html.theme-dark .home-section {
-  color: var(--mono-ink);
-}
-
 .home-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -483,11 +461,11 @@ html.theme-dark .home-section {
 }
 
 body {
-  --composer-home-shell-bg: var(--mono-raised);
+  --composer-home-shell-bg: transparent;
   --composer-home-shell-border: var(--mono-line);
   --composer-home-shell-shadow: var(--mono-shadow);
   --composer-home-panel-bg: #fff;
-  --composer-home-mode-on-bg: var(--bg-color-container-active);
+  --composer-home-mode-on-bg: var(--bg-color-secondarycontainer-hover);
   --composer-home-mode-on-shadow: var(--mono-depth);
   --composer-home-mode-fg: rgb(0 0 0 / 60%);
   --composer-home-mode-fg-hover: rgb(0 0 0 / 90%);
@@ -496,7 +474,6 @@ body {
   --composer-home-suggest-hover: var(--text-color-primary);
   --composer-send-fill: var(--mono-ink);
   --chat-composer-plus-foreground: #333333;
-  --chat-file-ppt-foreground: var(--text-color-primary);
   --chat-surface: var(--mono-panel);
   --chat-composer-border: var(--mono-line);
   --sidebar-foreground: #090b0e;
@@ -506,14 +483,13 @@ body {
 
 html:is(.dark, .theme-dark) body {
   --composer-home-panel-bg: var(--background);
-  --composer-home-mode-on-bg: #292b2e;
+  --composer-home-mode-on-bg: #2a2a2a;
   --composer-home-mode-fg: rgb(255 255 255 / 60%);
   --composer-home-mode-fg-hover: var(--mono-ink);
   --composer-home-placeholder: rgb(255 255 255 / 35%);
   --composer-home-suggest-fg: var(--text-color-secondary);
   --composer-home-suggest-hover: var(--text-color-primary);
   --chat-composer-plus-foreground: var(--mono-ink);
-  --chat-file-ppt-foreground: var(--mono-ink);
   --sidebar-foreground: var(--mono-ink);
   --sidebar-nav-fg: #b8bcc4;
   --sidebar-muted-label: #858e9c;
@@ -526,8 +502,7 @@ html:is(.dark, .theme-dark) .home-dialog { color: var(--mono-ink); }
 .home-dialog-card { background: var(--bg-color-container); }
 .home-card img { border-color: var(--mono-line); }
 .home-chip img,
-.home-plus, .home-speed, .home-suggest mai-icon,
-.composer-plus-menu {
+.home-speed, .home-suggest mai-icon {
   filter: grayscale(1);
 }
 
@@ -540,7 +515,7 @@ html:is(.dark, .theme-dark) .home-dialog { color: var(--mono-ink); }
   --glass-soft-shadow: transparent;
   --composer-home-shell-border: var(--glass-clear);
   --composer-home-shell-shadow: 0 8px 24px -8px var(--glass-soft-shadow);
-  --composer-home-mode-on-bg: var(--bg-color-container-active);
+  --composer-home-mode-on-bg: var(--bg-color-secondarycontainer-hover);
   --composer-home-mode-on-shadow: none;
 }
 
@@ -549,7 +524,7 @@ html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-composer {
   --glass-sheen: rgb(from var(--color-white-1) r g b / 7%);
   --glass-soft-shadow: rgb(from var(--color-black) r g b / 24%);
   --composer-home-panel-bg: var(--background);
-  --composer-home-mode-on-bg: #292b2e;
+  --composer-home-mode-on-bg: #2a2a2a;
 }
 
 :where(.main[data-scheme]) .home .home-mode.is-on {
@@ -585,19 +560,6 @@ html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-mode.is-on {
     box-shadow: inset 0 0 0 var(--home-rim-width) rgb(255 255 255 / 16%);
   }
 
-  :where(.main[data-scheme]) .home .home-composer::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    z-index: -1;
-    border-radius: var(--chat-composer-radius);
-    background: #fff;
-    pointer-events: none;
-  }
-
-  html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-composer::before {
-    background: var(--background);
-  }
   html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-composer::after { content: none; }
 
   :where(.main[data-scheme]) .home .home-composer::after {
@@ -647,7 +609,7 @@ html.dark .home-galaxy { --galaxy-fade: rgb(from var(--color-white-1) r g b / 0%
 html:not(.dark, .theme-dark) .main {
   --galaxy-text-shadow: 0 0 2px var(--mono-paper), 0 0 5px var(--mono-paper), 0 0 8px var(--mono-paper);
 }
-.main[data-scheme] :is(.home-title, .home-section) {
+.main[data-scheme] .home-title {
   text-shadow: var(--galaxy-text-shadow, none);
 }
 
@@ -703,13 +665,11 @@ html:not(.dark, .theme-dark) .main {
   mask-image: linear-gradient(black 0 var(--shell-height), rgb(0 0 0 / var(--suggest-opacity, 1)) var(--shell-height));
 }
 .home .home-composer.has-lens { position: relative; isolation: isolate; }
-/* Sample the live template wall behind the canvas as the scene fades. */
+/* Keep mode labels legible over the moving templates without tinting the shell. */
 .home-stage.over-templates .home-composer {
-  -webkit-backdrop-filter: blur(min(15px, 45px * var(--progress))) saturate(125%);
-  backdrop-filter: blur(min(15px, 45px * var(--progress))) saturate(125%);
+  --composer-home-mode-fg: var(--mono-ink);
 }
 .home .has-lens > .composer-lens { display: block; }
-.home .home-composer.has-lens::before,
 .home .home-composer.has-lens::after { content: none; }
 
 /* The shared lens canvas draws each capsule beneath the clickable text. */
@@ -730,6 +690,24 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
 .home .home-composer-mount:has(.has-lens) .home-suggest button:is(:hover, :focus-visible) {
   background-color: rgb(from var(--mono-ink) r g b / 9%);
   color: var(--composer-home-suggest-hover);
+}
+
+/* Keep the optical rim separate from backdrop diffusion and tint. */
+.home-stage .home-composer,
+.home-stage .home-return:not([hidden]) {
+  --glass-blur: 5.4px;
+  --glass-tint: 12.5%;
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  background-color: color-mix(in srgb, var(--mono-panel) var(--glass-tint), transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .home-stage .home-composer,
+  .home-stage .home-return:not([hidden]) {
+    --glass-blur: 0px;
+    --glass-tint: 95%;
+  }
 }
 
 [data-background-menu] .user-menu-sub {
@@ -772,7 +750,7 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
 }
 
 @media (max-width: 400px) {
-  .home-stage .home-title {font-size: clamp(21px, 6.6vw, 26px);}
+  .home-stage .home-title {font-size: clamp(18px, 6vw, 26px);}
   .home .home-composer-mount .home-suggest {gap: 8px 4px;}
   .home .home-composer-mount .home-suggest button {padding-inline: 6px;}
 }
@@ -820,8 +798,6 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
 }
 @media (max-height: 440px) {
   .home-stage { --wall-y: max(310px, 100% - 96px); }
-  .home-inspiration .home-section { line-height: 24px; margin-bottom: 8px; }
-  .home-inspiration .home-community { line-height: 24px; bottom: calc(100% + 8px); }
 }
 @media (max-height: 370px), (max-width: 800px) and (max-height: 440px) {
   .home .home-stage .home-suggest { display: none; }
@@ -836,8 +812,4 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
 /* 色彩规范落点。主色、纸色和未登记描边保持原样。积分胶囊跟组件库 token。 */
 .home-suggest {
   --suggest-text: var(--composer-home-suggest-fg);
-}
-
-html:is(.dark, .theme-dark) .main[data-scheme]:not([data-scheme="2"]) {
-  background: var(--bg-color-page);
 }

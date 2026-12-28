@@ -1,7 +1,8 @@
-/* 首页和灵感社区共用的中性色。升级入口继续使用组件库的渐变。 */
+/* 首页、灵感社区与资源市场共用的中性色。升级入口继续使用组件库的渐变。 */
 body {
   --mono-ink: var(--color-brand-1);
-  --mono-paper: var(--color-brand-12);
+  /* 参考页使用浅蓝纸面。这里的品牌色已改为灰阶，直接取规范中的蓝色 12。 */
+  --mono-paper: color-mix(in srgb, var(--color-white-1) 48%, var(--color-blue-12));
   --mono-panel: color-mix(in srgb, var(--color-white-1) 75%, var(--color-brand-12));
   --mono-side: color-mix(in srgb, var(--mono-ink) 3%, var(--mono-paper));
   --mono-raised: color-mix(in srgb, var(--mono-ink) 5%, var(--mono-panel));
@@ -17,7 +18,7 @@ body {
   --sidebar-foreground: var(--mono-ink);
   --sidebar-nav-fg: color-mix(in srgb, var(--mono-ink) 84%, var(--mono-side));
   --sidebar-muted-label: var(--mono-muted);
-  --sidebar-accent-active: color-mix(in srgb, var(--mono-ink) 9%, var(--mono-side));
+  --sidebar-accent-active: #dde1e9;
   --sidebar-border: var(--mono-line);
   --avatar-fallback: var(--sidebar-accent-active);
   accent-color: var(--mono-ink);
@@ -26,7 +27,7 @@ body {
 html:not(.dark, .theme-dark) body {
   --mono-muted: color-mix(in srgb, var(--mono-ink) 68%, color-mix(in srgb, var(--color-brand-3) 16%, var(--mono-panel)));
   --mono-line: color-mix(in srgb, var(--mono-ink) 12%, color-mix(in srgb, var(--color-brand-11) 24%, var(--mono-panel)));
-  --sidebar-accent-active: color-mix(in srgb, var(--mono-ink) 8%, color-mix(in srgb, var(--color-brand-11) 28%, var(--mono-side)));
+  --sidebar-accent-active: #dde1e9;
   --mono-shadow: 0 2px 10px rgb(from var(--mono-ink) r g b / 6%);
   --mono-depth: 0 1px 2px rgb(from var(--mono-ink) r g b / 10%);
   --foreground: var(--mono-ink);
@@ -38,9 +39,11 @@ html:not(.dark, .theme-dark) body {
 
 html:is(.dark, .theme-dark) body {
   --mono-ink: var(--color-brand-dark-1);
-  --mono-paper: var(--color-brand-dark-12);
+  --mono-paper: color-mix(in srgb, var(--color-gray-14) 82%, var(--color-black));
   --mono-panel: color-mix(in srgb, var(--color-black) 87%, var(--color-white-1));
   --mono-side: color-mix(in srgb, var(--color-black) 91%, var(--color-white-1));
+  --sidebar-canvas: var(--sidebar);
+  --sidebar-accent-active: #2a2a2a;
 }
 
 .app { color: var(--mono-ink); }
@@ -68,13 +71,8 @@ html:is(.dark, .theme-dark) .sidebar .home-upgrade-glow {
   opacity: .35;
 }
 
-/* ASCII 方案的深色背景。 */
-html:is(.dark, .theme-dark) .main[data-scheme]:not([data-scheme="2"]) {
-  background: #050505;
-}
-
 /* Shared glass for home suggestions and template filters. */
-:is(.home-suggest, [data-inspire-chips]) {
+:is(.home-suggest, [data-glass-host]) {
   --suggest-filter: blur(8px);
   --suggest-glass: rgb(from var(--mono-raised) r g b / 74%);
   --suggest-hover: rgb(from var(--mono-line) r g b / 86%);
@@ -82,7 +80,29 @@ html:is(.dark, .theme-dark) .main[data-scheme]:not([data-scheme="2"]) {
   --suggest-text: color-mix(in srgb, var(--mono-ink) 82%, var(--mono-panel));
 }
 
-html:is(.dark, .theme-dark) :is(.home-suggest, [data-inspire-chips]) {
+html:is(.dark, .theme-dark) :is(.home-suggest, [data-glass-host]) {
   --suggest-glass: rgb(from var(--mono-raised) r g b / 72%);
   --suggest-edge: rgb(from var(--mono-ink) r g b / 9%);
+}
+
+/* 资源页的控件在同一深浅色表面上渲染。 */
+.main-fill {
+  --text-color-primary: var(--mono-ink);
+  --text-color-secondary: var(--mono-muted);
+  --text-color-placeholder: var(--mono-muted);
+  --component-border: var(--mono-line);
+  --bg-color-container: var(--mono-panel);
+  --bg-color-container-hover: var(--mono-raised);
+  --bg-color-secondarycontainer: var(--mono-raised);
+  --bg-color-secondarycontainer-active: var(--sidebar-accent-active);
+  --btn-primary-bg: var(--mono-ink);
+  --btn-primary-fg: var(--mono-paper);
+  --btn-primary-hover: color-mix(in srgb, var(--mono-ink) 88%, var(--mono-panel));
+  --btn-primary-active: var(--mono-muted);
+  --btn-outline-border: var(--mono-line);
+  --btn-outline-fg: var(--mono-ink);
+  --btn-outline-hover-border: var(--mono-muted);
+  --btn-outline-hover-bg: var(--mono-raised);
+  --btn-outline-active-bg: var(--sidebar-accent-active);
+  --ring: var(--mono-ink);
 }

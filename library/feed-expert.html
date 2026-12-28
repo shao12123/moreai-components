@@ -63,6 +63,8 @@
                     summary="把本周纪要整理成周报。来源为目录且已添加时，读屏会播报「已添加」。"
                     tags="办公,周报"
                     mark="周"
+                    mark-src="../demos/market/assets/experts/expert-35.webp"
+                    mark-color="#10B981"
                     source="catalog"
                     added
                   ></mai-feed-expert>
@@ -187,7 +189,9 @@
                 <tr><td><code>alias</code></td><td><code>string</code></td><td>—</td><td>别名 / 英文名。</td></tr>
                 <tr><td><code>summary</code></td><td><code>string</code></td><td>—</td><td>两行摘要。</td></tr>
                 <tr><td><code>tags</code></td><td><code>string</code></td><td>—</td><td>逗号分隔，最多 3 个 <code>mai-tag</code>，按可用宽度逐级隐藏。</td></tr>
-                <tr><td><code>icon-src</code></td><td><code>string</code></td><td>—</td><td>真实品牌图；失败或无图时回退 <code>mark</code>，再回退内置图标。</td></tr>
+                <tr><td><code>icon-src</code></td><td><code>string</code></td><td>—</td><td>真实品牌图；失败或无图时依次回退 <code>mark-src</code>、<code>mark</code>，再回退内置图标。</td></tr>
+                <tr><td><code>mark-src</code></td><td><code>string</code></td><td>—</td><td>字标头像地址（如市场专家头像），优先于字标、次于 <code>icon-src</code>。JS 属性 <code>markSrc</code>。</td></tr>
+                <tr><td><code>mark-color</code></td><td><code>string</code></td><td>—</td><td>字标底色，仅影响 <code>mark</code> 字标。JS 属性 <code>markColor</code>。</td></tr>
                 <tr><td><code>mark</code></td><td><code>string</code></td><td>—</td><td>无图时的字标。</td></tr>
                 <tr><td><code>source</code></td><td><code>catalog | personal</code></td><td><code>catalog</code></td><td>只有 <code>catalog</code> 且 <code>added</code> 时读屏播报「已添加」；<code>personal</code> 的菜单由页面给。</td></tr>
                 <tr><td><code>added</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否已添加（来源相关读屏状态）。</td></tr>
@@ -208,7 +212,7 @@
                 <tr><th scope="col">插槽</th><th scope="col">说明</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>slot="icon"</code></td><td>自定义图标槽，优先于 <code>icon-src</code> / <code>mark</code>。</td></tr>
+                <tr><td><code>slot="icon"</code></td><td>自定义图标槽，优先于 <code>icon-src</code> / <code>mark-src</code> / <code>mark</code>。</td></tr>
                 <tr><td><code>slot="menu"</code></td><td>更多菜单项（<code>button</code> / <code>a[href]</code> / <code>[role=menuitem]</code>），<code>data-action</code> 随 <code>menu-select</code> 发出。菜单内容、权限归页面。</td></tr>
               </tbody>
             </table>

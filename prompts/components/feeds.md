@@ -17,8 +17,8 @@
 ## 硬约束
 
 1. 用 `mai-feeds` 的 `preset="cover" | "expert" | "compact"` 排版；不要自己写列数 / 列距 / 行距，也不要给卡片加外观控制属性。
-2. 四张公开卡：`mai-feed-cover`、`mai-feed-expert`、`mai-feed-skill`、`mai-feed-connector`。所有卡片只接展示状态、发意图事件；不要用旧 `mai-feed-item` 加 `variant` 的写法，也不要把卡片收成一张通用卡。
-3. 颜色只写 `var(--…)`，尺寸和字阶取库 tokens；要改视觉效果请在 `packages/components` 里给语义化 token / 状态样式，不要在页面用 `className` / px 覆盖。
+2. 四张公开卡：`mai-feed-cover`、`mai-feed-expert`、`mai-feed-skill`、`mai-feed-connector`。所有卡片只接展示状态、发意图事件；不要再用旧通用卡加 `variant` 的写法，也不要把卡片收成一张通用卡。
+3. 专家卡头像可用 `mark-src`（优先于 `mark`），没有图片时用 `mark` 和 `mark-color`。颜色只写 `var(--…)`，尺寸和字阶取库 tokens；要改视觉效果请在 `packages/components` 里给语义化 token / 状态样式，不要在页面用 `className` / px 覆盖。
 4. 图标、操作扩展用插槽：专家 / 技能 / 连接器支持 `slot="icon"`、`slot="menu"`（封面卡无插槽，收藏用 `favoritable` / `favorited`）。菜单项带 `data-action`，组件发 `menu-select`。
 5. 状态全部受控：点击只发意图事件（`install` / `cancel` / `toggle` / `pin` / `select` / `connect` / `reconnect` / `status` / `favorite` 等），由页面写回属性。
 6. 不扩 `mai-card`。

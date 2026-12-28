@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="assets/appearance.js"></script>
+  <script src="assets/appearance.js?v=2026.12.28-15"></script>
   <title>助手首页与灵感发现 · MoreAI</title>
   <link rel="stylesheet" href="shared/moreai-tokens.css">
   <link rel="stylesheet" href="tokens/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="../../css/shell.css?v=20261228-nav2">
   <link rel="stylesheet" href="css/conversation.css">
   <link rel="stylesheet" href="css/composer.css">
   <link rel="stylesheet" href="packages/components/dist/ui.css">
-  <link rel="stylesheet" href="css/inspiration-wall.css?v=2026.12.22-26">
-  <link rel="stylesheet" href="css/appearance.css?v=2026.12.22-7">
-  <link rel="stylesheet" href="page.css?v=2026.12.24-48">
-  <link rel="stylesheet" href="css/chat-view.css?v=2026.12.22-68">
+  <link rel="stylesheet" href="css/inspiration-wall.css?v=2026.12.28-2">
+  <link rel="stylesheet" href="css/appearance.css?v=2026.12.28-14">
+  <link rel="stylesheet" href="page.css?v=20261228-heading1">
+  <link rel="stylesheet" href="css/chat-view.css?v=20261228-input3">
+  <link rel="stylesheet" href="../../css/composer-workspace.css?v=20261228-input6">
 </head>
-<body>
+<body data-demo-nav="assistant-home">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
 <symbol id="icon-AIzhushou" viewBox="0 0 1024 1024"><path d="M512 149.333333a42.666667 42.666667 0 1 1 0 85.333334H128V853.333333h768v-353.322666a42.666667 42.666667 0 1 1 85.333333 0V853.333333a85.333333 85.333333 0 0 1-85.333333 85.333334H128a85.333333 85.333333 0 0 1-85.333333-85.333334V234.666667a85.333333 85.333333 0 0 1 85.333333-85.333334h384z m145.664 289.834667a42.666667 42.666667 0 1 1 60.330667 60.330667l-60.330667 60.330666 60.330667 60.330667a42.666667 42.666667 0 0 1-60.330667 60.373333l-90.496-90.538666a42.666667 42.666667 0 0 1 0-60.330667l90.496-90.496zM341.333333 426.666667a42.666667 42.666667 0 0 1 42.666667 42.666666v170.666667a42.666667 42.666667 0 0 1-85.333333 0v-170.666667a42.666667 42.666667 0 0 1 42.666666-42.666666z m462.421334-368.853334c5.290667-20.181333 34.133333-20.181333 39.466666 0v0.085334c10.325333 39.722667 27.776 71.594667 52.309334 96.213333 24.448 24.490667 56.448 41.941333 96.213333 52.309333 20.224 5.290667 20.224 34.133333 0 39.466667-39.765333 10.325333-71.722667 27.776-96.213333 52.309333-24.448 24.490667-41.984 56.448-52.309334 96.213334-5.333333 20.224-34.133333 20.224-39.466666 0-10.368-39.765333-27.818667-71.722667-52.394667-96.213334-24.448-24.448-56.405333-41.984-96.213333-52.309333-20.181333-5.333333-20.181333-34.133333 0-39.466667 39.808-10.368 71.765333-27.818667 96.213333-52.394666 24.490667-24.448 42.026667-56.405333 52.394667-96.213334z"  ></path></symbol>
 <symbol id="icon-gaishu" viewBox="0 0 1024 1024"><path d="M384 490.666667a85.333333 85.333333 0 0 1 85.333333 85.333333V853.333333a85.333333 85.333333 0 0 1-85.333333 85.333334H170.666667a85.333333 85.333333 0 0 1-85.333334-85.333334v-277.333333a85.333333 85.333333 0 0 1 85.333334-85.333333h213.333333z m469.333333 128a85.333333 85.333333 0 0 1 85.333334 85.333333V853.333333a85.333333 85.333333 0 0 1-85.333334 85.333334h-213.333333a85.333333 85.333333 0 0 1-85.333333-85.333334v-149.333333a85.333333 85.333333 0 0 1 85.333333-85.333333h213.333333zM170.666667 853.333333h213.333333v-277.333333H170.666667V853.333333z m469.333333 0h213.333333v-149.333333h-213.333333V853.333333z m213.333333-768a85.333333 85.333333 0 0 1 85.333334 85.333334v277.333333a85.333333 85.333333 0 0 1-85.333334 85.333333h-213.333333a85.333333 85.333333 0 0 1-85.333333-85.333333V170.666667a85.333333 85.333333 0 0 1 85.333333-85.333334h213.333333z m-213.333333 362.666667h213.333333V170.666667h-213.333333v277.333333zM384 85.333333a85.333333 85.333333 0 0 1 85.333333 85.333334v149.333333a85.333333 85.333333 0 0 1-85.333333 85.333333H170.666667a85.333333 85.333333 0 0 1-85.333334-85.333333V170.666667a85.333333 85.333333 0 0 1 85.333334-85.333334h213.333333zM170.666667 320h213.333333V170.666667H170.666667v149.333333z"  ></path></symbol>
@@ -45,13 +46,8 @@
       <div class="home-stage">
         <a class="home-pro" href="#pro"><img src="assets/icon-spark.svg" width="15" height="15" alt="">升级 Pro 解锁更多</a>
         <div class="home-intro">
-          <h1 class="home-title">今天我可以帮你什么？</h1>
+          <h1 class="home-title" aria-live="polite"><strong>MoreAI，</strong>多一个你</h1>
           <div class="home-composer-mount">
-            <span class="home-chip" id="home-chip" hidden>
-              <img src="assets/icon-ppt.svg" width="16" height="16" alt="">
-              <span class="home-chip-name">粗野PPT模板</span>
-              <button type="button" aria-label="移除模板"><img src="assets/icon-close.svg" width="14" height="14" alt=""></button>
-            </span>
             <mai-composer
               id="home-composer"
               variant="home"
@@ -62,8 +58,6 @@
           </div>
         </div>
         <section class="home-inspiration" aria-label="灵感发现">
-          <h2 class="home-section">灵感发现</h2>
-          <a class="home-community" href="inspire/index.html">灵感社区<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a>
           <div class="wall"><div class="lens"></div></div>
           <div class="shade" aria-hidden="true"></div>
         </section>
@@ -87,135 +81,94 @@
       </section>
     </main>
   </div>
-  <div class="home-dialog" id="picker" hidden>
-    <div class="home-dialog-card" role="dialog" aria-labelledby="picker-title">
-      <header>
-        <h2 id="picker-title">选择模板</h2>
-        <button type="button" class="home-icon-btn" data-close aria-label="关闭">×</button>
-      </header>
-          <div class="home-grid">
-            <button type="button" class="home-card"><img src="assets/inspire-1.png" alt="Nook"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-2.png" alt="Youth Calm Kit"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-3.png" alt="Luxury Product Intro"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-4.png" alt="Life in the layers"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-5.png" alt="spring"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-6.png" alt="214 Birchwood Lane"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-7.png" alt="Around the World in Eighty Days"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-8.png" alt="warm"></button>
-          </div>
-    </div>
-  </div>
-  <script src="js/partial-sources.js?v=2026.12.21-36"></script>
+  <script src="../../js/partial-sources.js?v=20261228-nav1"></script>
   <script src="assets/ascii-light.js?v=2026.12.23-7"></script>
   <script src="assets/spectrum-light.js"></script>
-  <script src="js/home-layout.js?v=2026.12.23-42"></script>
+  <script src="js/home-layout.js?v=2026.12.28-8"></script>
   <script src="assets/edge-light.js?v=2026.12.23-19"></script>
   <script src="assets/hand-data.js"></script>
   <script src="assets/hands.js?v=2026.12.22-50" data-breakup-only></script>
   <script src="assets/wave-profile.js?v=2026.12.22-56"></script>
   <script src="assets/spectrum.js?v=2026.12.24-1"></script>
-  <script src="js/chat-view.js?v=2026.12.22-68"></script>
-  <script src="assets/send-wave.js?v=2026.12.22-65"></script>
-  <script src="js/partials.js"></script>
-  <script src="inspire/data.js"></script>
-  <script src="packages/components/dist/mai.iife.js"></script>
+  <script src="js/chat-view.js?v=20261228-input1"></script>
+  <script src="assets/send-wave.js?v=20261228-input1"></script>
+  <script src="../../js/partials.js"></script>
+  <script src="inspire/data.js?v=2026.12.28-6"></script>
+  <script src="../../packages/components/dist/mai.iife.js?v=20261228-input4"></script>
+
   <script>
     (function () {
       const modes = {
         "工作助手": {
+          headline: "**MoreAI，**多一个你",
           placeholder: "描述你想处理的工作或问题",
           examples: ["帮我写一份方案", "总结这件事的要点", "做一个清晰的结构提纲", "给出下一步建议"]
         },
-        "创作文档": {
-          placeholder: "描述你想创作的文档主题",
+        "文档写作": {
+          headline: "从一个**想法**，开始**撰写**",
+          placeholder: "想写什么文档？可以补充用途、读者和关键内容。",
           examples: ["写一份产品介绍文档", "起草一份品牌风格的方案说明", "整理一份会议纪要", "写一封客户合作邮件"]
         },
-        "分析数据": {
-          placeholder: "描述要分析的数据或问题",
+        "数据分析": {
+          headline: "从**数据**中，发现**趋势与线索**",
+          placeholder: "想通过数据了解什么？请描述问题，并提供相关数据。",
           examples: ["分析最近的销售数据并给出结论", "对比两个季度的关键指标", "找出转化率下降的原因", "用图表总结用户增长趋势"]
         },
-        "制作 PPT": {
-          placeholder: "描述您的演示主题",
-          examples: ["制作您品牌风格的演示文稿", "新社交媒体平台的宣传材料", "芯片行业投融资ppt", "ai人才招聘趋势报告"]
+        "PPT 制作": {
+          headline: "**一句话**，生成**完整**演示",
+          placeholder: "描述你的目标，AI 将其转化为逻辑清晰、结构完整的演示文稿。",
+          examples: ["制作品牌介绍 PPT", "推广一款社交新平台", "分析芯片行业投融资", "解读 AI 人才招聘趋势"]
+        },
+        "创意设计": {
+          headline: "将**灵感**变成**出彩的设计**",
+          placeholder: "想做什么样的设计？请描述你的需求，也可以补充风格偏好或参考素材。",
+          examples: ["设计一套品牌视觉识别系统", "制作一张活动宣传海报", "起草一套产品介绍文案", "设计移动端界面风格"]
         },
         "深度研究": {
-          placeholder: "描述你想深度研究的课题",
+          headline: "围绕一个**问题**，梳理**信息与依据**",
+          placeholder: "你想研究什么？可以补充关注范围、时间和用途。",
           examples: ["调研 ai人才招聘趋势并整理结论", "梳理竞品功能与定价差异", "总结行业政策对业务的影响", "研究目标用户的使用场景"]
         },
         "定时任务": {
+          headline: "**约定**时间，**自动**执行",
           placeholder: "描述要创建的定时任务",
           examples: ["每周一生成一份行业周报", "每天汇总待办并提醒进度", "每月初生成经营数据简报", "定时跟进项目风险清单"]
         }
       };
       const composer = document.getElementById("home-composer");
-      const chip = document.getElementById("home-chip");
-      const mount = document.querySelector(".home-composer-mount");
-
+      const heading = document.querySelector(".home-title");
+      const projectPage = new URLSearchParams(location.search).has("project");
       function syncModeUi(label) {
         const data = modes[label] || modes["工作助手"];
+        if (!projectPage) {
+          heading.replaceChildren(...data.headline.split("**").map((text, index) => {
+            if (index % 2 === 0) return text;
+            const accent = document.createElement("strong");
+            accent.textContent = text;
+            return accent;
+          }));
+        }
         composer.placeholder = data.placeholder;
         composer.suggestions = JSON.stringify(data.examples);
         composer.mode = label;
       }
 
-      function openTemplatePicker() {
-        const picker = document.querySelector("#picker");
-        const grid = picker.querySelector(".home-grid");
-        grid.onclick = (event) => {
-          const card = event.target.closest(".home-card");
-          if (!card) return;
-          useTemplate(card.querySelector("img").alt);
-          closeDialog(picker);
-        };
-        picker.hidden = false;
-      }
-
-      function useTemplate(name) {
-        chip.hidden = false;
-        chip.querySelector(".home-chip-name").textContent = name;
-        if (mount) mount.classList.add("has-chip");
-        syncModeUi("制作 PPT");
-      }
-
-      function closeDialog(dialog) {
-        dialog.hidden = true;
-      }
-
-      chip.querySelector("button").addEventListener("click", () => {
-        chip.hidden = true;
-        if (mount) mount.classList.remove("has-chip");
-      });
-
       composer.addEventListener("mode-change", (event) => {
         syncModeUi(event.detail.mode);
-      });
-      composer.addEventListener("plus-select", (event) => {
-        if (event.detail.key === "template") openTemplatePicker();
       });
       composer.addEventListener("upgrade", () => {
         location.hash = "pro";
       });
 
-      document.querySelectorAll(".home-dialog").forEach((dialog) => {
-        dialog.addEventListener("click", (event) => {
-          if (event.target === dialog || event.target.closest("[data-close]")) closeDialog(dialog);
-        });
-      });
       syncModeUi(composer.mode || "工作助手");
-      const templateId = new URLSearchParams(location.search).get("template");
-      const selected = window.INSPIRE_TEMPLATES.find(item => item.id === templateId);
-      if (selected) {
-        useTemplate(selected.name);
-        const url = new URL(location.href);
-        url.searchParams.delete("template");
-        history.replaceState(history.state, "", url);
-      }
     })();
   </script>
   <script src="js/inspiration-data.js"></script>
-  <script src="js/inspiration-wall.js?v=2026.12.23-38"></script>
-  <script src="js/inspiration.js?v=2026.12.24-1"></script>
-  <script src="assets/cover-luma.js"></script>
-  <script src="assets/composer-glass.js?v=2026.12.21-17"></script>
+  <script src="js/inspiration-wall.js?v=2026.12.28-2"></script>
+  <script src="js/inspiration.js?v=2026.12.28-2"></script>
+  <script src="assets/cover-luma.js?v=2026.12.28-8"></script>
+  <script src="assets/composer-glass.js?v=2026.12.28-12"></script>
+  <script src="../market/data.js?v=20261228-input5"></script>
+  <script src="../../js/composer-workspace.js?v=20261228-input5"></script>
 </body>
 </html>

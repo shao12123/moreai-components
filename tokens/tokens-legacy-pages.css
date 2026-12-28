@@ -1,0 +1,21 @@
+/**
+ * 整页画廊里，首页以外的成品页在 tokens-legacy.css 之后加载。
+ * 发送钮回到修改主色前的蓝色渐变。组件画廊仍用 tokens-legacy.css 把发送钮钉在当前灰阶。
+ * 色值只留在 tokens 目录。
+ */
+
+:root,
+html.dark,
+html.theme-dark,
+.dark,
+.scope-dark {
+  --chat-figma-send: #165dff;
+  --chat-figma-send-hover: #1e61ea;
+  --composer-send-from: #4a85ff;
+  --composer-send-to: #3370ff;
+  --composer-send-fg: var(--color-white-1);
+  --composer-send-fill: linear-gradient(180deg, var(--composer-send-from) 0%, var(--composer-send-to) 100%);
+  --composer-send-rim: linear-gradient(180deg, var(--color-brand-6) 0%, rgb(132 172 251 / 0%) 100%);
+  --composer-send-hover-overlay: color-mix(in srgb, var(--color-brand-1) 50%, transparent);
+  --send: var(--brand-color);
+}

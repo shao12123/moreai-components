@@ -1,9 +1,17 @@
-/* 规格表：从 tokens.css 读默认值和深色值。深色与默认相同则写「默认」。 */
+/* 规格表：从 tokens.css 读默认值和深色值。页面若加载了画廊旧色，规格跟着同一份覆盖。深色与默认相同则写「默认」。 */
 (function () {
+  var usesLegacy = !!document.querySelector('link[href*="tokens-legacy.css"]');
+  var legacyLink = usesLegacy
+    ? "<link rel='stylesheet' href='../tokens/tokens-legacy.css'>"
+    : "";
   var lightSrc =
-    "<!DOCTYPE html><html><head><link rel='stylesheet' href='../tokens/tokens.css'></head><body><div id='p'></div></body></html>";
+    "<!DOCTYPE html><html><head><link rel='stylesheet' href='../tokens/tokens.css'>" +
+    legacyLink +
+    "</head><body><div id='p'></div></body></html>";
   var darkSrc =
-    "<!DOCTYPE html><html class='dark theme-dark'><head><link rel='stylesheet' href='../tokens/tokens.css'></head><body><div id='p'></div></body></html>";
+    "<!DOCTYPE html><html class='dark theme-dark'><head><link rel='stylesheet' href='../tokens/tokens.css'>" +
+    legacyLink +
+    "</head><body><div id='p'></div></body></html>";
 
   var NAME_HINTS = {
     "--err-card": "错误卡底",

@@ -378,13 +378,14 @@
     }
 
     const nav = event.target.closest(".sidebar .nav-item");
-    if (nav && !nav.classList.contains("is-disabled")) {
+    if (nav && !nav.closest("[data-sidebar]") && !nav.classList.contains("is-disabled")) {
       nav.parentElement.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("is-active"));
       nav.classList.add("is-active");
     }
   });
 
   document.querySelectorAll(".composer").forEach((form) => {
+    if (form.closest("mai-composer")) return;
     const field = form.querySelector("textarea, input");
     const send = form.querySelector(".composer-send");
     if (!field || !send) return;

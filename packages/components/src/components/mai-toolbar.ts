@@ -30,7 +30,7 @@ function partialRoot(): string {
     return script.src.replace(/js\/partials\.js(?:\?.*)?$/, '');
   }
   const href = window.location.href;
-  if (href.includes('/demos/')) return new URL('../../', href).href;
+  if (href.includes('/demos/') || href.includes('/templates/')) return new URL('../../', href).href;
   if (href.includes('/library/')) return new URL('../', href).href;
   return new URL('./', href).href;
 }

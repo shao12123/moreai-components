@@ -2,7 +2,7 @@
 
 组件库服务一件事：同学不找设计，也能搭出和 MOREAI 桌面端同一套视觉的 demo，再交给开发实现。第一期不替换 Electron 里的生产组件，也不接真实接口。
 
-颜色以 `tokens/tokens.css` 为准：主色和中性色共用 `--color-gray-*`，`--color-brand-*` 挂到这套灰阶。此前品牌蓝保留为 `--color-blue-*` / `--color-blue-dark-*`，关键链接浅色取蓝 1、深色取深色蓝 1。组件画廊除对话输入外先加载 `tokens/tokens-legacy.css`，继续用旧色。字阶以 Figma「Typography · Inter / 平方简」为准（与 Electron `text-styles.css` 冲突时跟 Figma）。对话结构以 `chatdemo` 已定稿的思考过程、错误卡、输入框为准，不另画一套。
+颜色以 `tokens/tokens.css` 为准：主色和中性色共用 `--color-gray-*`，`--color-brand-*` 挂到这套灰阶。此前品牌蓝保留为 `--color-blue-*` / `--color-blue-dark-*`，关键链接浅色取蓝 1、深色取深色蓝 1。组件画廊除对话输入外先加载 `tokens/tokens-legacy.css`，主色回到修改主色前的品牌蓝；对话输入页不加载这份覆盖，发送钮仍用当前灰阶主色。整页画廊除助理首页、首页里的灵感社区，以及整页画廊的灵感社区外，加载同一份旧色，并再加载 `tokens/tokens-legacy-pages.css`，发送钮回到修改主色前的蓝色。助理首页和两处灵感社区保持当前灰阶主色。字阶以 Figma「Typography · Inter / 平方简」为准（与 Electron `text-styles.css` 冲突时跟 Figma）。对话结构以 `chatdemo` 已定稿的思考过程、错误卡、输入框为准，不另画一套。
 
 ## 第一期做这些
 
@@ -14,7 +14,7 @@
 - 字阶设计：Figma `yqXDOTr2jDco9DVso8EVXs` node `14786:418`（Inter + 平方简；中文同档 -2px）
 - 投影设计：Figma 同文件 node `5002:476` → `--shadow-1` / `--shadow-2` / `--shadow-3`（@td-shadow-1/2/3）
 - 应用壳：侧栏展开 210 / 收起 64 + 一块主区（占满剩余宽）；对话内页主区内的产物列属工作台分栏，不算壳第三栏
-- 库：`tokens/tokens.css`；画廊旧色覆盖：`tokens/tokens-legacy.css`
+- 库：`tokens/tokens.css`；画廊旧色覆盖：`tokens/tokens-legacy.css`（组件画廊除对话输入外，主色回到品牌蓝）；整页旧色：`tokens/tokens-legacy-pages.css`（首页、首页灵感社区和整页画廊灵感社区以外的成品页，发送钮回到修改主色前的蓝色）
 - 状态：浅色、深色（`html.dark` 与 `html.theme-dark` 同一套值）
 - 禁止：页面、组件、demo 里写死色值或投影；禁止飞书灰和品牌色字面量；字阶不要回退成 Electron 的 76 行高或 HarmonyOS 优先
 
@@ -94,7 +94,8 @@
 
 ### 工具栏 Toolbar（原导航项 + 左侧工具栏）
 
-- 现网：`sidebar-nav.tsx`、`sidebar.tsx` / `sidebar-toggle.tsx` / `sidebar-user.tsx`（展开 210；收起 64；收起方钮 34×34；子项 `pl-[34px]`）
+- 现网：`sidebar-nav.tsx`、`sidebar.tsx` / `sidebar-toggle.tsx` / `sidebar-user.tsx`（展开 210；收起 64；行高 34；主项间距 4；子项间距 2，左缩进 34；分区间距 8）
+- 顺序：Chat、仪表盘、任务、消息通知、云文档、应用与资源。项目列表在最近对话之前。日历在账户旁，收起时在头像上方。
 - 库：`mai-toolbar`（`state` expanded\|collapsed）。宿主 `display: contents`；DOM 真源仍是 [`partials/toolbar.html`](../partials/toolbar.html)（经 `MoreAIPartialSources` / 可选 `MoreAIPartials.mountOne`）；交互由组件打包 [`js/sidebar.js`](../js/sidebar.js)。页面另链 `css/shell.css` + 建议 [`js/partial-sources.js`](../js/partial-sources.js)（`file://` 与图标）；静态 `data-partial="toolbar"` 仅作过渡。
 - 库预览：[`library/sidebar.html`](../library/sidebar.html)；集成标本：[`demos/conversation-detail/index.html`](../demos/conversation-detail/index.html)、[`demos/assistant-home/index.html`](../demos/assistant-home/index.html)
 - 结构源：改 partial 后跑 `python3 scripts/sync-partial-sources.py`。禁止在整页/「整栏」再手写一份侧栏树。
@@ -140,7 +141,7 @@
 
 - 现网：首页 `AssistantPptLanding`；内页 `ConversationInput variant=figma` + `MessageInputBase`；加号 `composer-plus-menu.tsx` / `assistant-plus-menu.tsx`
 - 库：`mai-composer`（`variant` home|chat；展示页 [library/composer.html](../library/composer.html)）。样式 `css/composer.css` + `css/conversation.css`（figma 壳 / 加号）打进 `@moreai-carry/ui`；加号脚本 `js/composer-plus.js`
-- home：模式 Tab、积分条、速度、建议词胶囊；chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
+- home：模式 Tab、积分条、速度、建议词胶囊；浅色选中 Tab 底 `--bg-color-secondarycontainer-hover`，外壳底 `--bg-color-container`，内面板描边 `--composer-home-panel-rim`。chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
 - 状态：空 / 可发送、禁用、加号开合、home 模式与速度切换、建议词填入
 - 禁止：与 `mai-input` 混用；灵感网格 / 提及 / 技能面板 / 流式停止塞进本标签；library 与 demo 各抄半套输入框
 
@@ -189,17 +190,18 @@
 - 状态：有数据、空、加载、失败
 - 禁止：把完整设置树（账号、账单、组织等全部栏目）一次做进 demo。一次只做一个区块
 
-### 技能市场 Market（成品页）
+### 专家·技能·连接器 Market（成品页）
 
 - 现网：`src/pages/Dashboard/Market/`（experts / skills / connectors）；共用卡 `shared/components/market-resource-card.tsx`
+- 外观：复用首页与灵感社区的中性色、文字页签和胶囊筛选，场景与资源图标保留原色，详见[市场主题规范](../prompts/market.md)。
 - 成品：[`demos/market/`](../demos/market/)；共用 [`css/market.css`](../css/market.css) + [`js/market.js`](../js/market.js)。**只挂整页**，不进组件画廊 / `library` 侧栏（同灵感社区、对话内页）
-- 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；假数据示意；无 kit-bar。顶栏挂 `mai-tabs`/`mai-tab`/`mai-search`/`mai-chips`/`mai-toast`（Tab 用 `mai-icon`）；专家类型 `appearance="line"`、排序 `appearance="segmented"`；专家 / 技能 / 连接器网格挂 `mai-feeds`（`preset="expert"` 配 `mai-feed-expert` / `preset="compact"` 配 `mai-feed-skill`、`mai-feed-connector`）；弹层主 CTA 挂 `mai-button`；顶栏 specialty 钮仍本地
+- 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；操作为本地演示；无 kit-bar。顶栏挂 `mai-tabs`/`mai-tab`/`mai-search`/`mai-chips`/`mai-toast`（纯文字 Tab）；专家类型用无计数文字页签，公开目录使用静态快照，分类和排序用与灵感社区共用的玻璃胶囊；专家 / 技能 / 连接器网格挂 `mai-feeds`（`preset="expert"` 配 `mai-feed-expert` / `preset="compact"` 配 `mai-feed-skill`、`mai-feed-connector`）；弹层主 CTA 挂 `mai-button`；顶栏 specialty 钮仍本地
 - 禁止：改市场卡片的标题字号和 48px 图标尺寸；在卡片里接安装 / 上传 / 导入 / 自定义 MCP / 授权接口；场景轮播、精选条头、预览弹层留整页
 
 ### 灵感社区 Inspire（成品页）
 
 - 现网：`src/pages/Dashboard/Inspire/index.tsx` + `ppt-templates/*`（预览弹层）
-- 成品：[`demos/inspire/`](../demos/inspire/)；共用 [`css/inspire.css`](../css/inspire.css) + [`js/inspire.js`](../js/inspire.js)
+- 成品：[`demos/inspire/`](../demos/inspire/) 挂首页灵感社区同一套样式和脚本，见 [`demos/assistant-home/inspire/`](../demos/assistant-home/inspire/)。两处共用 [场景数据](../demos/assistant-home/inspire/data.js)
 - 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格（`mai-feeds preset="cover"` 配 `mai-feed-cover`，收藏用 `favoritable` / `favorited` 受控）、收藏空态插画、预览弹层（缩略轨 + 侧栏圆形 fav/download 挂 `mai-button` `round` +「使用该模板」挂 `mai-button`）。顶栏 / chip / toast 挂 `mai-tabs`（`mai-icon`）/`mai-search`/`mai-chips`/`mai-toast`
 - 禁止：做成 PPT 编辑器或落地页编辑器；接真实模板下载 / 上架接口
 
