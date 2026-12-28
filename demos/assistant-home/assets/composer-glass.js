@@ -93,13 +93,12 @@
                     + vec3(1.,.37,.1)*exp(-pow(abs(d-3.1)/1.05,2.));
         dispersion += mix(-.22,.29,dark)*weight*light*fringe;
       }
-      // The return button already blurs the wall via CSS. Give its entire
-      // face one opacity and limit the optical accents to the narrow rim.
+      // CSS blurs the live wall. Only composite refraction at the capsule edge.
       if (returnButton) {
-        float alpha = mix(.60,.55,dark)*coverage;
         float rim = 1.-smoothstep(.25,1.6,d);
+        float alpha = coverage*(.56*(1.-smoothstep(1.,9.,d))+.24*rim);
         vec3 surface = base + dispersion + vec3(mix(.04,.09,dark)*rim);
-        color = vec4(surface*alpha,alpha);
+        color = vec4(clamp(surface,0.,1.)*alpha,alpha);
         return;
       }
       if (galaxy && !pill) {

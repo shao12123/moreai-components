@@ -28,6 +28,7 @@ window.homeLayout = function(width, height, dockHeight) {
   // A shorter viewport exposes fewer rows without shrinking the four columns.
   const fullPreviewHeight = 330;
   const previewScale = Math.min(.94-.22*ease((width-520)/1060), fullPreviewHeight/twoRows);
-  const wallStart = start + dockHeight + 40;
+  // Anchor two scaled rows to the viewport bottom, leaving at least 40px after suggestions.
+  const wallStart = Math.max(start + dockHeight + 40, height - twoRows * previewScale);
   return {start, heading: Math.round(heading), previewScale, wallStart, headingSpace, compact};
 };

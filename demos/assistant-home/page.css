@@ -171,12 +171,12 @@ html:is(.dark,.theme-dark) .home-stage { --shade-tone: 0 0 0; }
   height: 38px;
   border-radius: 99px;
   border: 1px solid rgb(from var(--mono-ink) r g b / 14%);
-  background: rgb(from var(--mono-panel) r g b / 75%);
-  backdrop-filter: blur(16px);
+  background: transparent;
+  backdrop-filter: blur(15px) saturate(125%);
   color: var(--mono-ink);
   cursor: pointer;
 }
-/* Keep the optical rim visible while lifting the button face on hover. */
+/* Highlight the rim without tinting the center. */
 .home-return::after {
   content: "";
   position: absolute;
@@ -184,7 +184,6 @@ html:is(.dark,.theme-dark) .home-stage { --shade-tone: 0 0 0; }
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: rgb(from var(--mono-ink) r g b / 15%);
   box-shadow: inset 0 0 0 1px rgb(from var(--mono-ink) r g b / 32%);
   opacity: 0;
   transition: opacity 150ms ease;
@@ -205,9 +204,7 @@ html:is(.dark,.theme-dark) .home-stage { --shade-tone: 0 0 0; }
   display: none;
 }
 .home-return.has-glass:not([hidden]) {
-  background: transparent;
   border-color: transparent;
-  backdrop-filter: blur(15px) saturate(125%);
   box-shadow: 0 3px 12px rgb(0 0 0 / 12%);
 }
 .home-return.has-glass > canvas { display: block; }
