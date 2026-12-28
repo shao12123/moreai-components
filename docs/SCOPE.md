@@ -141,7 +141,7 @@
 
 - 现网：首页 `AssistantPptLanding`；内页 `ConversationInput variant=figma` + `MessageInputBase`；加号 `composer-plus-menu.tsx` / `assistant-plus-menu.tsx`
 - 库：`mai-composer`（`variant` home|chat；展示页 [library/composer.html](../library/composer.html)）。样式 `css/composer.css` + `css/conversation.css`（figma 壳 / 加号）打进 `@moreai-carry/ui`；加号脚本 `js/composer-plus.js`
-- home：模式 Tab、积分条、速度、建议词胶囊；浅色选中 Tab 底 `--bg-color-secondarycontainer-hover`，外壳底 `--bg-color-container`，内面板描边 `--composer-home-panel-rim`。chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
+- home：首页默认工作助手，内置七种模式的输入提示和建议词。建议词传 `[]` 可隐藏。浅色选中 Tab 底 `--bg-color-secondarycontainer-hover`，外壳为半透明玻璃，内面板描边 `--composer-home-panel-rim`。组件页和整页共用 `js/composer-workspace.js`、`css/composer-workspace.css` 和首页玻璃、边缘动效脚本。chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
 - 状态：空 / 可发送、禁用、加号开合、home 模式与速度切换、建议词填入
 - 禁止：与 `mai-input` 混用；灵感网格 / 提及 / 技能面板 / 流式停止塞进本标签；library 与 demo 各抄半套输入框
 
@@ -197,6 +197,11 @@
 - 成品：[`demos/market/`](../demos/market/)；共用 [`css/market.css`](../css/market.css) + [`js/market.js`](../js/market.js)。**只挂整页**，不进组件画廊 / `library` 侧栏（同灵感社区、对话内页）
 - 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；操作为本地演示；无 kit-bar。顶栏挂 `mai-tabs`/`mai-tab`/`mai-search`/`mai-chips`/`mai-toast`（纯文字 Tab）；专家类型用无计数文字页签，公开目录使用静态快照，分类和排序用与灵感社区共用的玻璃胶囊；专家 / 技能 / 连接器网格挂 `mai-feeds`（`preset="expert"` 配 `mai-feed-expert` / `preset="compact"` 配 `mai-feed-skill`、`mai-feed-connector`）；弹层主 CTA 挂 `mai-button`；顶栏 specialty 钮仍本地
 - 禁止：改市场卡片的标题字号和 48px 图标尺寸；在卡片里接安装 / 上传 / 导入 / 自定义 MCP / 授权接口；场景轮播、精选条头、预览弹层留整页
+
+### 资源流封面 Feeds
+
+- `mai-feeds preset="cover"` 挂组件库样式，尺寸写在网格上：`size="sm"` 为首页小卡（两列、间距 16，细内描边，标题叠在封面底部、悬停 / 键盘聚焦浮现），`size="lg"`（默认）为灵感社区大卡（标题在封面下方）。
+- 卡片用 `mai-feed-cover`：`title` / `cover` / `slides`（同一份 PPT 的内页，悬停每 1.4 秒翻页、离开复位、无圆点；上游旧的 `previews` 字段并入 `slides`，不再单独存在；属性为逗号分隔串，JS 可传数组，`data:` URI 用数组）/ `favoritable` + `favorited` 受控（点击只发 `favorite`，已收藏星标用 `--inspire-favorite` 金色）。收藏状态、搜索、详情弹窗由页面管理，个人收藏使用 `.is-fav` 保留卡片下方的标题。见[资源流示例](../library/feeds.html)。
 
 ### 灵感社区 Inspire（成品页）
 

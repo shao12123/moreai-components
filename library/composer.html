@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>对话输入 · 组件 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261228-parity1">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
   <link rel="stylesheet" href="../css/preview.css">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css">
-  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261228-home2">
+  <link rel="stylesheet" href="library.css?v=20261228-home1">
+  <link rel="stylesheet" href="../css/composer-workspace.css?v=20261228-mono1">
 </head>
 <body data-lib-page="composer">
   <header class="kit-bar">
@@ -33,7 +34,7 @@
             <p class="lib-kicker">对话 · Composer</p>
             <h1 class="text-headlineSmall">对话输入</h1>
           </div>
-          <p class="lib-lead"><code>mai-composer</code>。首页 <code>variant=&quot;home&quot;</code>（模式 Tab、积分、速度、建议词）；内页 <code>variant=&quot;chat&quot;</code>（figma 壳 + 加号 + 发送）。加号挂共用 <code>js/composer-plus.js</code>。与表单 <code>mai-input</code> 分离。不含灵感网格、提及编辑器、技能面板、流式停止。</p>
+          <p class="lib-lead"><code>mai-composer</code> 提供首页和对话内页两种输入框。首页示例与助手首页共用模式、建议词、资源菜单和玻璃效果。</p>
         </header>
 
         <section aria-labelledby="features">
@@ -50,17 +51,14 @@
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">首页 home</h3>
-              <p>切换模式、速度、建议词胶囊填入、积分关闭。加号同内页。</p>
-              <div class="lib-stage" style="flex-direction:column;align-items:stretch;max-width:760px">
-                <mai-composer
-                  id="home-demo"
-                  variant="home"
-                  mode="PPT 制作"
-                  placeholder="描述您的演示主题"
-                  credits-text="还剩 90 积分"
-                  suggestions='["帮我写一份方案","总结这件事的要点","做一个清晰的结构提纲","给出下一步建议"]' data-i18n="" data-i18n-mode-en="Make a PPT" data-i18n-placeholder-en="Describe your presentation topic" data-i18n-credits-text-en="90 credits left" data-i18n-suggestions-en='["Write me a proposal","Summarize the key points","Make a clear outline","Suggest the next step"]'></mai-composer>
-                <p class="muted" id="home-log" style="margin:8px 0 0;font-size:12px" data-i18n="" data-i18n-en="Event: —" data-i18n-prefix-en="Event: ">事件：—</p>
+              <p data-i18n="" data-i18n-en="Switch modes, select a project or attach files. Type / to find skills.">切换模式可更新提示和建议词。可添加附件、选择项目和连接器，输入 / 搜索技能。</p>
+              <div class="lib-stage home-stage" data-composer-preview style="flex-direction:column;align-items:stretch;max-width:774px;min-width:0">
+                <div class="home-title" aria-live="polite"></div>
+                <div class="home-composer-mount">
+                  <mai-composer id="home-demo" variant="home"></mai-composer>
+                </div>
               </div>
+              <p class="muted" id="home-log" style="overflow-wrap:anywhere;font-size:12px" data-i18n="" data-i18n-en="Event: —" data-i18n-prefix-en="Event: ">事件：—</p>
             </article>
 
             <article class="lib-feature lib-feature--wide">
@@ -76,6 +74,7 @@
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
           <p>设置 <code>has-attachments</code> 后可只发附件，附件由宿主页面管理。Enter 发送，Shift + Enter 换行，输入法选词时不会发送。</p>
+          <p>首页默认显示工作助手。传入 <code>suggestions='[]'</code> 可隐藏建议词。示例通过 <code>js/composer-workspace.js</code> 接入项目、附件和资源菜单，发送后在下方显示事件。</p>
           <p><a href="../demos/assistant-home/index.html">助手首页</a> 和 <a href="../demos/conversation-detail/index.html">对话内页</a> 演示文件粘贴、拖放、资源选择、斜杠搜索和停止生成。文件仅保存在当前页面内存中。</p>
           <pre class="lib-code"><code>&lt;link rel="stylesheet" href="tokens/tokens.css"&gt;
 &lt;link rel="stylesheet" href="packages/components/dist/ui.css"&gt;
@@ -83,12 +82,18 @@
 
 &lt;mai-composer variant="chat" placeholder="有什么想问的"&gt;&lt;/mai-composer&gt;
 
-&lt;mai-composer
-  variant="home"
-  mode="工作助手"
-  credits-text="还剩 90 积分"
-  suggestions='["帮我写一份方案","总结这件事的要点"]'
-&gt;&lt;/mai-composer&gt;</code></pre>
+&lt;div class="home-stage"&gt;
+  &lt;div class="home-title" aria-live="polite"&gt;&lt;/div&gt;
+  &lt;div class="home-composer-mount"&gt;
+    &lt;mai-composer id="home-demo" variant="home"&gt;&lt;/mai-composer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <p>在本仓库中接入与整页相同的演示工具栏时，在组件后加载以下资源。</p>
+          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="css/composer-workspace.css"&gt;
+&lt;script src="js/partial-sources.js"&gt;&lt;/script&gt;
+&lt;script src="demos/assistant-home/inspire/data.js"&gt;&lt;/script&gt;
+&lt;script src="demos/market/data.js"&gt;&lt;/script&gt;
+&lt;script src="js/composer-workspace.js" data-target="#home-demo"&gt;&lt;/script&gt;</code></pre>
         </section>
 
         <section class="lib-spec" aria-labelledby="spec">
@@ -109,6 +114,7 @@
                 <tr data-token="--chat-composer-radius" data-kind="text"><td><code>--chat-composer-radius</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--chat-surface" data-kind="color"><td><code>--chat-surface</code></td><td>chat 面板底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--chat-figma-send" data-kind="color"><td><code>--chat-figma-send</code></td><td>内页发送</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--composer-home-selection-bg" data-kind="color"><td><code>--composer-home-selection-bg</code></td><td>选中项目和模板分类</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--composer-send-from" data-kind="color"><td><code>--composer-send-from</code></td><td>首页发送渐变起</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--composer-home-shell-bg" data-kind="color"><td><code>--composer-home-shell-bg</code></td><td>首页外壳底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--composer-home-mode-on-bg" data-kind="color"><td><code>--composer-home-mode-on-bg</code></td><td>首页模式选中底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
@@ -126,11 +132,38 @@
             </table>
           </div>
         </section>
+        <section aria-labelledby="composer-api">
+          <h2 class="text-titleLarge lib-section-title" id="composer-api">参数与事件</h2>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead><tr><th>名称</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>variant</td><td>home | chat</td><td>chat</td><td>首页或对话页</td></tr>
+                <tr><td>mode / speed</td><td>string</td><td>工作助手 / 快速</td><td>当前模式与速度</td></tr>
+                <tr><td>modes / speeds / suggestions</td><td>JSON string[]</td><td>内置列表</td><td>自定义模式、速度和建议词</td></tr>
+                <tr><td>placeholder / value</td><td>string</td><td>随模式变化 / 空</td><td>提示文案与输入内容</td></tr>
+                <tr><td>credits-text / credits-hidden</td><td>string / boolean</td><td>还剩 90 积分 / false</td><td>积分提示与可见性</td></tr>
+                <tr><td>disabled / has-attachments</td><td>boolean</td><td>false</td><td>禁用输入或允许仅附件发送</td></tr>
+                <tr><td>submit</td><td>CustomEvent</td><td>—</td><td>detail 包含 value、mode、speed</td></tr>
+                <tr><td>mode-change / speed-change</td><td>CustomEvent</td><td>—</td><td>detail.mode 或 detail.speed</td></tr>
+                <tr><td>input / change / suggest</td><td>CustomEvent</td><td>—</td><td>detail.value 为输入或选中的文本</td></tr>
+                <tr><td>plus-select / upgrade / credits-dismiss</td><td>CustomEvent</td><td>—</td><td>菜单选择返回 key 和 item，积分操作返回空对象</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
     </main>
   </div>
-  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=20261228-home1"></script>
+  <script src="../js/partial-sources.js"></script>
+  <script src="../demos/assistant-home/inspire/data.js"></script>
+  <script src="../demos/market/data.js?v=20261228-input5"></script>
+  <script src="../js/composer-workspace.js?v=20261228-parity1" data-target="#home-demo"></script>
   <script src="../js/kit.js"></script>
+  <script src="../demos/assistant-home/assets/ascii-light.js"></script>
+  <script src="../demos/assistant-home/assets/edge-light.js"></script>
+  <script src="../demos/assistant-home/assets/composer-glass.js?v=20261228-home1"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
   <script>
@@ -142,12 +175,32 @@
         ["submit", "mode-change", "speed-change", "plus-select", "suggest", "upgrade", "credits-dismiss"].forEach(function (name) {
           el.addEventListener(name, function (ev) {
             var prefix = window.MoreAIKit ? MoreAIKit.configuredAttr(log, "prefix", "事件：") : "事件：";
-            log.textContent = prefix + name + " " + JSON.stringify(ev.detail);
+            const detail = ev.detail;
+            const summary = name === "submit" && detail.message
+              ? { message: detail.message, mode: detail.mode, speed: detail.speed }
+              : name === "plus-select" ? { key: detail.key } : detail;
+            log.textContent = prefix + name + " " + JSON.stringify(summary);
+            if (name === "submit" && el.variant === "home") el.value = "";
           });
         });
       }
       wire("chat-demo", "chat-log");
       wire("home-demo", "home-log");
+
+      const home = document.getElementById("home-demo");
+      const light = createEdgeLight(home.parentElement, matchMedia("(prefers-reduced-motion: reduce)"));
+      let visible = false;
+      function syncLight() {
+        if (visible && !home.value && !home.matches(":focus-within")) light.resume();
+        else light.hide();
+      }
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncLight();
+      }).observe(home);
+      for (const event of ["focusin", "focusout", "input", "submit"]) {
+        home.addEventListener(event, () => queueMicrotask(syncLight));
+      }
     })();
   </script>
 </body>

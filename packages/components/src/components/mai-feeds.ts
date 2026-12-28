@@ -1,5 +1,7 @@
 export type FeedsPreset = 'cover' | 'expert' | 'compact';
 
+export type CoverSize = 'sm' | 'lg';
+
 const PRESETS = new Set<FeedsPreset>(['cover', 'expert', 'compact']);
 
 /**
@@ -14,10 +16,11 @@ const PRESETS = new Set<FeedsPreset>(['cover', 'expert', 'compact']);
  * `preset`：`cover` 封面流（列距 18 / 行距 40 / 最多 4 列）·
  * `expert` 专家流（列距 16 / 行距 38 / 断点 1→2→3 列）· `compact` 紧凑流。
  * 列数和间距由库断点决定，页面不再自己写。
+ * `size` 只作用于封面流：`sm` 首页小卡（两列、紧凑间距），`lg` 灵感社区大卡（默认）。
  */
 export class MaiFeeds extends HTMLElement {
   static get observedAttributes() {
-    return ['preset', 'label'];
+    return ['preset', 'size', 'label'];
   }
 
   get preset(): FeedsPreset {
@@ -27,6 +30,15 @@ export class MaiFeeds extends HTMLElement {
 
   set preset(value: string) {
     this.setAttribute('preset', value);
+  }
+
+  /** 封面流：sm 为首页，lg 为灵感社区。 */
+  get size(): CoverSize {
+    return this.getAttribute('size') === 'sm' ? 'sm' : 'lg';
+  }
+
+  set size(value: CoverSize) {
+    this.setAttribute('size', value);
   }
 
   get label() {

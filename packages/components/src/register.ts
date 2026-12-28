@@ -75,7 +75,7 @@ export { MaiSearch } from './components/mai-search';
 export { MaiChip } from './components/mai-chip';
 export { MaiChips } from './components/mai-chips';
 export { MaiToast } from './components/mai-toast';
-export { MaiFeeds, type FeedsPreset } from './components/mai-feeds';
+export { MaiFeeds, type CoverSize, type FeedsPreset } from './components/mai-feeds';
 export {
   MaiFeedCover,
   feedCoverMotionCandidates,

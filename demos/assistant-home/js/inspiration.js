@@ -8,7 +8,20 @@
   let overlapping = false;
   const back = stage.querySelector('.home-return');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const templates = window.KreaWall.initWall(stage, window.inspirationTemplates);
+  const composer = dock.querySelector('mai-composer');
+  const templates = window.KreaWall.initWall(stage);
+  let canExpand = false;
+  let rows = 0;
+
+  function changeMode(mode) {
+    const items = window.homeTemplatesForMode(mode);
+    home.scrollTop = 0;
+    progress = previousRange = 0;
+    wall.parentElement.hidden = !items.length;
+    ({ canExpand, rows } = templates.setItems(items));
+    home.classList.toggle('short-catalogue', !canExpand);
+    position();
+  }
 
   function ease(value) {
     const t = Math.min(1, Math.max(0, value));
@@ -19,7 +32,7 @@
   let progress = 0;
   function position() {
     const h = stage.clientHeight;
-    const range = home.scrollHeight - home.clientHeight;
+    const range = canExpand ? home.scrollHeight - home.clientHeight : 0;
     if (previousRange && range !== previousRange) home.scrollTop = progress * range;
     previousRange = range;
     const atEnd = range > 0 && home.scrollTop >= range - 1;
@@ -32,7 +45,8 @@
     const shellHeight = shell.offsetHeight;
     const inputBottom = panel.getBoundingClientRect().bottom - dock.getBoundingClientRect().top;
     const bottom = Math.max(0, h - shellHeight - 18);
-    const {start, heading, previewScale, wallStart} = homeLayout(width, h, dock.offsetHeight + parseFloat(getComputedStyle(dock).marginTop));
+    const dockHeight = dock.offsetHeight + parseFloat(getComputedStyle(dock).marginTop);
+    const {start, heading, previewScale, wallStart} = homeLayout(width, h, dockHeight);
     stage.classList.toggle('over-templates', p > 0);
     home.parentElement.style.setProperty('--scene-opacity', Math.max(0, 1 - p * 1.35));
     stage.style.setProperty('--shell-height', shellHeight + 'px');
@@ -64,7 +78,13 @@
     stage.style.setProperty('--top-shade', topShade);
     stage.style.setProperty('--shade-height', Math.max(0, shellHeight - 6) + 'px');
     // Native page scrolling owns the gesture until the wall fills the viewport.
-    const scale = previewScale + (1-previewScale) * (1-wallY/wallStart);
+    let scale = previewScale + (1-previewScale) * (1-wallY/wallStart);
+    if (!canExpand && rows) {
+      // With scrolling disabled, keep the last row visible even on short screens.
+      const {tileH, gap} = homeTileMetrics(width);
+      const available = Math.max(0, h - wallStart - 8);
+      scale = Math.min(scale, available / (rows * tileH + (rows - 1) * gap));
+    }
     wall.style.transform = atEnd ? 'none' : `scale(${scale})`;
     stage.style.setProperty('--preview-inset', (width * (1-scale)/2) + 'px');
     stage.style.setProperty('--preview-scale', scale);
@@ -75,7 +95,7 @@
   // Listen on the scroller so a gesture starting above the cards keeps
   // its target even after the wall has moved underneath the pointer.
   home.addEventListener('wheel', e => {
-    if (!templates || e.defaultPrevented || e.ctrlKey || e.metaKey) return;
+    if (!canExpand || e.defaultPrevented || e.ctrlKey || e.metaKey) return;
     // Respect a scrollable editor, but allow an empty composer to pass
     // the same gesture through when it moves underneath the pointer.
     if (e.composedPath().some(node =>
@@ -86,7 +106,7 @@
     const horizontal = e.shiftKey && !e.deltaX;
     const dx = (horizontal ? e.deltaY : e.deltaX) * unit;
     const dy = horizontal ? 0 : e.deltaY * unit;
-    const range = home.scrollHeight - home.clientHeight;
+    const range = canExpand ? home.scrollHeight - home.clientHeight : 0;
     if (!range) return;
     const remaining = Math.max(0, range - home.scrollTop);
     if (!wall.classList.contains('expanded')) {
@@ -115,5 +135,6 @@
   const observer = new ResizeObserver(position);
   observer.observe(stage);
   observer.observe(dock);
-  position();
+  composer.addEventListener('mode-change', event => changeMode(event.detail.mode));
+  changeMode(composer.mode);
 })();

@@ -195,6 +195,17 @@ describe('mai-feed-cover', () => {
     expect(track().style.transform).toBe('translateX(-0%)');
   });
 
+  it('slides 可直接传 URL 数组：data: URI 里的逗号不会被拆成多帧', async () => {
+    const page2 = 'data:image/svg+xml;charset=utf-8,%3Csvg%3E%3C/svg%3E';
+    const page3 = 'data:image/svg+xml;charset=utf-8,%3Csvg%3E%3Crect/%3E%3C/svg%3E';
+    const el = make({ slides: [page2, page3] });
+    await el.updateComplete;
+    const srcs = [...el.querySelectorAll('.mai-feed-cover__slide img')].map((img) =>
+      img.getAttribute('src'),
+    );
+    expect(srcs).toEqual(['cover.png', page2, page3]);
+  });
+
   it('键盘聚焦封面不触发翻页或动效，打开 / 收藏仍是可聚焦按钮', async () => {
     vi.useFakeTimers();
     const slides = make({ slides: 'b.png', favoritable: true });

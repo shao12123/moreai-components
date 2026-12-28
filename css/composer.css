@@ -10,6 +10,86 @@ mai-composer[hidden] {
 
 /* —— 首页 variant=home —— */
 
+mai-composer[variant="home"] {
+  font-family: "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --mono-ink: var(--color-brand-1);
+  --mono-panel: color-mix(in srgb, var(--color-white-1) 75%, var(--color-brand-12));
+  --mono-paper: color-mix(in srgb, var(--color-white-1) 48%, var(--color-blue-12));
+  --mono-line: color-mix(in srgb, var(--mono-ink) 12%, color-mix(in srgb, var(--color-brand-11) 24%, var(--mono-panel)));
+  --mono-raised: color-mix(in srgb, var(--mono-ink) 5%, var(--mono-panel));
+  --composer-send-fill: var(--mono-ink);
+  --composer-send-fg: var(--mono-paper);
+  --composer-home-mode-on-shadow: none;
+  --chat-surface: var(--mono-panel);
+  --chat-composer-border: var(--mono-line);
+}
+:is(.dark, .theme-dark) mai-composer[variant="home"] {
+  --mono-ink: var(--color-brand-dark-1);
+  --mono-panel: color-mix(in srgb, var(--color-black) 87%, var(--color-white-1));
+  --mono-paper: color-mix(in srgb, var(--color-gray-14) 82%, var(--color-black));
+  --mono-line: color-mix(in srgb, var(--mono-ink) 13%, var(--mono-panel));
+  --composer-home-panel-bg: var(--color-gray-14);
+  --chat-composer-plus-foreground: var(--mono-ink);
+}
+mai-composer[variant="home"] .home-composer {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--mono-panel) 12.5%, transparent);
+  box-shadow: none;
+  box-sizing: border-box;
+  backdrop-filter: blur(5.4px);
+}
+:is(.dark, .theme-dark) mai-composer[variant="home"] .home-composer {
+  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--color-black) 24%, transparent);
+}
+@media (prefers-reduced-transparency: reduce) {
+  mai-composer[variant="home"] .home-composer {
+    background-color: var(--mono-panel);
+    backdrop-filter: none;
+  }
+}
+mai-composer[variant="home"] .home-panel {
+  position: relative;
+  isolation: isolate;
+  height: auto;
+  box-sizing: border-box;
+  min-height: calc(140px - 60px * var(--compact, 0));
+  row-gap: 0;
+}
+mai-composer[variant="home"] .home-field {
+  height: auto;
+  flex: 1;
+  min-height: calc(88px - 60px * var(--compact, 0));
+}
+mai-composer[variant="home"] textarea {
+  field-sizing: content;
+  line-height: 24px;
+  max-height: 112px;
+  overflow-y: auto;
+}
+mai-composer[variant="home"] .home-speed { display: flex; }
+mai-composer[variant="home"] .home-plus .home-icon-btn { border-radius: var(--radius-md); }
+mai-composer[variant="home"] .home-suggest button {
+  background-color: rgb(from var(--mono-raised) r g b / 74%);
+  border-color: rgb(from var(--mono-ink) r g b / 6%);
+  backdrop-filter: blur(8px);
+}
+:is(.dark, .theme-dark) mai-composer[variant="home"] .home-suggest button {
+  background-color: rgb(from var(--mono-raised) r g b / 72%);
+  border-color: rgb(from var(--mono-ink) r g b / 9%);
+}
+mai-composer[variant="home"] .home-suggest button:is(:hover, :focus-visible) {
+  background-color: rgb(from var(--mono-line) r g b / 86%);
+}
+mai-composer[variant="home"] .edge-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
 .home-composer {
   display: flex;
   flex-direction: column;
@@ -30,16 +110,16 @@ mai-composer[hidden] {
   overflow-x: auto;
   scrollbar-width: none;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   height: 28px;
-  padding: 0 16px;
+  padding: 0 8px;
 }
 
 .home-mode {
   flex: none;
   white-space: nowrap;
   height: 28px;
-  padding: 0 12px;
+  padding: 0 10px;
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
@@ -337,8 +417,8 @@ html.theme-dark .home-credits .home-icon-btn {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px 10px;
-  margin: 15px auto 0;
-  padding: 0 8px;
+  margin: 12px auto 0;
+  padding: 0;
   list-style: none;
 }
 
@@ -368,6 +448,36 @@ html.theme-dark .home-credits .home-icon-btn {
   font-size: 12px;
   line-height: 1;
   opacity: 0.72;
+}
+
+mai-composer .composer-lens {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  border-radius: var(--chat-composer-radius);
+  pointer-events: none;
+  z-index: -1;
+  display: none;
+}
+mai-composer .has-lens > .composer-lens { display: block; }
+mai-composer .home-composer.has-lens::after { content: none; }
+
+/* The shared lens canvas draws each capsule beneath the clickable text. */
+mai-composer .has-lens > .composer-lens { border-radius: 0; bottom: auto; }
+mai-composer[variant="home"]:has(.has-lens) .home-suggest button {
+  position: relative;
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: rgb(from var(--mono-ink) r g b / 5%);
+}
+html:is(.dark, .theme-dark) mai-composer[variant="home"]:has(.has-lens) .home-suggest button {
+  box-shadow: 0 2px 5px rgb(from var(--color-black) r g b / 6%);
+}
+mai-composer[variant="home"]:has(.has-lens) .home-suggest button:is(:hover, :focus-visible) {
+  background-color: rgb(from var(--mono-ink) r g b / 9%);
+  color: var(--composer-home-suggest-hover);
 }
 
 /* —— chat：宿主宽度对齐内页 —— */

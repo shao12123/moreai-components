@@ -1,5 +1,7 @@
 // Page integration only. Files stay in memory and the demos never contact a model.
 (() => {
+  const marketRoot = new URL('../demos/market/', document.currentScript.src);
+  const selector = document.currentScript.dataset.target || 'mai-composer';
   const { experts, skills, connectors } = window.MARKET_DATA;
   const enabled = window.demoConnectors;
   const templates = window.INSPIRE_TEMPLATES;
@@ -22,7 +24,7 @@
   function marketLink(tab, label, glyph) {
     const link = element('a', 'cw-more', label);
     link.prepend(icon(glyph));
-    link.href = '../market/index.html?tab=' + tab;
+    link.href = new URL('index.html?tab=' + tab, marketRoot).href;
     link.target = '_blank';
     link.rel = 'noopener';
     return link;
@@ -56,7 +58,7 @@
     if (item.iconUrl) {
       const avatar = element('img', 'cw-avatar');
       avatar.alt = '';
-      avatar.src = '../market/' + item.iconUrl;
+      avatar.src = new URL(item.iconUrl, marketRoot).href;
       return avatar;
     }
     if (type === 'file') {
@@ -612,6 +614,38 @@
     }, true);
 
     if (home) {
+      const headlines = {
+        "工作助手": "**MoreAI，**多一个你",
+        "文档写作": "从一个**想法**，开始**撰写**",
+        "数据分析": "从**数据**中，发现**趋势与线索**",
+        "PPT 制作": "**一句话**，生成**完整**演示",
+        "创意设计": "将**灵感**变成**出彩的设计**",
+        "深度研究": "围绕一个**问题**，梳理**信息与依据**",
+        "定时任务": "**约定**时间，**自动**执行",
+      };
+      const heading = host.closest('.home-stage')?.querySelector('.home-title');
+      function syncHeading() {
+        const tab = host.querySelector('.home-mode.is-on');
+        if (!tab) return;
+        const bar = tab.parentElement;
+        const bounds = bar.getBoundingClientRect();
+        const item = tab.getBoundingClientRect();
+        if (item.left < bounds.left || item.right > bounds.right) {
+          bar.scrollLeft += item.left - bounds.left - (bounds.width - item.width) / 2;
+        }
+        if (!heading || new URLSearchParams(location.search).has('project')) return;
+        const active = tab.textContent.trim();
+        if (heading.dataset.mode === active) return;
+        heading.dataset.mode = active;
+        const headline = headlines[active] || active;
+        heading.replaceChildren(...headline.split('**').map((text, index) =>
+          index % 2 ? element('strong', '', text) : text));
+      }
+      const refreshHeading = () => host.updateComplete.then(syncHeading);
+      host.addEventListener('mode-change', refreshHeading);
+      document.addEventListener('mai-locale', refreshHeading);
+      new ResizeObserver(syncHeading).observe(host.querySelector('.home-modes'));
+      syncHeading();
       const suggestions = host.querySelector('.home-suggest');
       suggestions?.addEventListener('click', event => {
         const target = event.target.closest('button');
@@ -624,7 +658,25 @@
         });
       }, true);
       host.addEventListener('suggest', () => host.updateComplete.then(() => field.focus()));
-      const projects = () => Array.from(document.querySelectorAll('.sidebar [data-project-entry]'), row => ({
+      // The component gallery has no live sidebar. Use the same project fixtures
+      // and session data, without mounting a second navigation tree.
+      const sample = document.createElement('template');
+      if (!document.querySelector('.sidebar [data-project-add]')) {
+        sample.innerHTML = window.MoreAIPartialSources?.toolbar || '';
+      }
+      const defaults = Array.from(sample.content.querySelectorAll('[data-project] .nav-text'), el => el.textContent);
+      const local = [];
+      const projectKey = 'moreai.demo.projects';
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(projectKey));
+        if (Array.isArray(saved)) local.push(...saved.filter(name => typeof name === 'string'));
+      } catch { /* Keep session projects in memory. */ }
+      const projects = () => defaults.length
+        ? [
+            ...local.map((title, index) => ({ title, id: String(defaults.length + index) })).reverse(),
+            ...defaults.map((title, id) => ({ title, id: String(id) }))
+          ]
+        : Array.from(document.querySelectorAll('.sidebar [data-project-entry]'), row => ({
         title: row.querySelector('.nav-text').textContent,
         id: new URL(row.nextElementSibling.querySelector('a').href).searchParams.get('project')
       }));
@@ -644,9 +696,26 @@
           popup.append(row);
         }
         const create = button('cw-more', '新建项目', () => {
-          close();
           const add = document.querySelector('.sidebar [data-project-add]');
-          if (!add) return;
+          if (!add) {
+            const input = element('input', 'cw-project-input');
+            input.placeholder = '项目名称，回车创建';
+            input.setAttribute('aria-label', '项目名称');
+            input.maxLength = 50;
+            input.onkeydown = event => {
+              if (event.isComposing || event.key !== 'Enter') return;
+              event.preventDefault();
+              if (!input.value.trim()) return;
+              local.push(input.value.trim());
+              try { sessionStorage.setItem(projectKey, JSON.stringify(local)); } catch {}
+              const item = projects()[0];
+              select('project', item, 'project:' + item.id);
+            };
+            create.replaceWith(input);
+            input.focus();
+            return;
+          }
+          close();
           const sidebar = add.closest('.sidebar');
           add.click();
           const input = sidebar.querySelector('.nav-project-name');
@@ -686,7 +755,10 @@
       }
       if (params.has('project')) window.addEventListener('load', () => {
         const item = projects().find(p => p.id === params.get('project'));
-        if (item) select('project', item, 'project:' + item.id);
+        if (item) {
+          if (heading) heading.textContent = item.title;
+          select('project', item, 'project:' + item.id);
+        }
       });
     }
 
@@ -722,5 +794,5 @@
     }, true);
   }
 
-  document.querySelectorAll('mai-composer').forEach(host => host.updateComplete.then(() => attach(host)));
+  document.querySelectorAll(selector).forEach(host => host.updateComplete.then(() => attach(host)));
 })();

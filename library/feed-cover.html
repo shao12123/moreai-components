@@ -211,7 +211,7 @@
               <tbody>
                 <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题；没有封面时兼作兜底文案。</td></tr>
                 <tr><td><code>cover</code></td><td><code>string</code></td><td>—</td><td>主封面地址，也是多图第一张与视频 poster。</td></tr>
-                <tr><td><code>slides</code></td><td><code>string</code></td><td>—</td><td>额外图片地址，逗号分隔；与 <code>cover</code> 一起去重成翻页帧。</td></tr>
+                <tr><td><code>slides</code></td><td><code>string | string[]</code></td><td>—</td><td>额外图片地址；HTML 属性逗号分隔，JS 可传数组（<code>data:</code> URI 自带逗号，用数组传）。与 <code>cover</code> 一起去重成翻页帧。</td></tr>
                 <tr><td><code>motion-src</code></td><td><code>string</code></td><td>—</td><td>显式动效地址，优先于 <code>motion-auto</code>；<code>.mp4 / .webm / .mov</code> 按视频渲染。</td></tr>
                 <tr><td><code>motion-auto</code></td><td><code>boolean</code></td><td><code>false</code></td><td>未给 <code>motion-src</code> 时，自动探测封面旁的同名 <code>.mp4</code> / <code>.gif</code>。</td></tr>
                 <tr><td><code>motion</code></td><td><code>hover | view</code></td><td><code>view</code></td><td>触发方式：进入视口播放（离开暂停）或仅悬停播放。</td></tr>

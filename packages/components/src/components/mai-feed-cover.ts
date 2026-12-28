@@ -98,9 +98,12 @@ export class MaiFeedCover extends MaiFeedCardBase {
   @property()
   cover = '';
 
-  /** 额外图片地址，逗号分隔；和 cover 一起去重成翻页帧。 */
+  /**
+   * 额外图片地址，和 cover 一起去重成翻页帧。HTML 属性用逗号分隔；
+   * JS 也可直接传 URL 数组（`data:` URI 自带逗号时必须用数组）。
+   */
   @property()
-  slides = '';
+  slides: string | readonly string[] = '';
 
   /** 显式动效地址（GIF 或 mp4 / webm / mov 视频）；优先于 `motion-auto`。 */
   @property({ attribute: 'motion-src' })
@@ -182,10 +185,9 @@ export class MaiFeedCover extends MaiFeedCardBase {
   }
 
   #extraSlides(): string[] {
-    return this.slides
-      .split(',')
-      .map((item) => item.trim())
-      .filter(Boolean);
+    const value = this.slides;
+    const items = Array.isArray(value) ? value : String(value ?? '').split(',');
+    return items.map((item) => String(item).trim()).filter(Boolean);
   }
 
   #allSlides(): string[] {
@@ -237,7 +239,8 @@ export class MaiFeedCover extends MaiFeedCardBase {
   }
 
   #syncAutoMotion(): void {
-    const key = this.motionAuto && !this.motionSrc.trim() ? `${this.cover}|${this.slides}` : '';
+    const slidesKey = Array.isArray(this.slides) ? this.slides.join('\n') : this.slides;
+    const key = this.motionAuto && !this.motionSrc.trim() ? `${this.cover}|${slidesKey}` : '';
     if (key === this.probeKey) return;
     this.probeToken += 1;
     this.probeKey = key;

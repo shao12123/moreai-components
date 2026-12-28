@@ -342,6 +342,14 @@ mai-feeds.inspire-grid.is-fav {
   row-gap: 40px;
 }
 
+mai-feeds.inspire-grid {
+  margin-top: 6px;
+}
+
+[data-inspire-fav][aria-pressed="true"] mai-icon {
+  color: var(--inspire-favorite);
+}
+
 .inspire-miss {
   margin-top: 20px;
   color: var(--text-color-secondary);

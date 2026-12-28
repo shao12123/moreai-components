@@ -14,6 +14,12 @@
 
 （写清：用哪张卡、展示状态、字段、事件、插槽）
 
+## 封面尺寸与收藏
+
+- 封面流尺寸写在网格上：`<mai-feeds preset="cover" size="sm">` 是首页小卡（两列、间距 16px，无边框 + 细内描边，标题叠在封面底部，悬停 / 键盘聚焦浮现）；`size="lg"`（默认）是灵感社区大卡，标题在封面下方。
+- 卡片用 `title`（JS 属性 `heading`）和 `cover`；多图用 `slides="page-2.png,page-3.png"`，首图由 `cover` 给出，悬停每 1.4 秒横滑一页、离开复位、无圆点。JS 也可直接给 `card.slides = ['page-2.png', 'page-3.png']`；`data:` URI 自带逗号，必须用数组传。
+- 收藏用 `favoritable` + `favorited`（受控）：组件发 `favorite`（`detail.favorited` 为期望状态），页面写回 `favorited`。已收藏星标使用 `--inspire-favorite` 金色。
+
 ## 硬约束
 
 1. 用 `mai-feeds` 的 `preset="cover" | "expert" | "compact"` 排版；不要自己写列数 / 列距 / 行距，也不要给卡片加外观控制属性。
