@@ -281,11 +281,6 @@
     function renderChips() {
       if (!chips) return;
       var viewport = chips.parentElement;
-      var hideForEmptyFav = state.favoritesOnly && state.favIds.length === 0 && !state.query.trim();
-      var wasHidden = viewport.hidden;
-      viewport.hidden = chips.hidden = hideForEmptyFav;
-      if (chips.hidden) return;
-
       var groupKey = state.favoritesOnly ? "favorites" : state.tab;
       var groupChanged = renderedGroup !== groupKey;
       var previous = groupChanged ? null : chips.querySelector("mai-chip[selected]");
@@ -303,7 +298,7 @@
         });
         renderedGroup = groupKey;
         viewport.scrollLeft = 0;
-      } else if (!wasHidden && previous && previous.dataset.cat === state.category) {
+      } else if (previous && previous.dataset.cat === state.category) {
         return;
       }
 
@@ -329,7 +324,7 @@
         if (!button) return;
         var old = highlight.getBoundingClientRect();
         button.prepend(highlight);
-        var animate = !!previous && !wasHidden && !groupChanged && !reducedMotion.matches;
+        var animate = !!previous && !groupChanged && !reducedMotion.matches;
         if (lens === undefined) {
           lens = global.CategoryGlass?.attach(chips.querySelector("canvas")) || null;
         } else if (lens) {
@@ -357,7 +352,7 @@
     function renderGrid() {
       stopFlip();
       var items = filtered();
-      var favEmpty = state.favoritesOnly && !state.query.trim() && state.favIds.length === 0;
+      var favEmpty = state.favoritesOnly && !state.category && !state.query.trim() && items.length === 0;
       if (empty) empty.hidden = !favEmpty;
       if (miss) {
         miss.hidden = favEmpty || items.length > 0;
