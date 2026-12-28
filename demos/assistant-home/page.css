@@ -13,11 +13,6 @@
   background: var(--mono-paper);
 }
 
-html:is(.dark, .theme-dark) .main[data-scheme="2"] {
-  --home-night: color-mix(in srgb, var(--color-black) 94%, var(--color-white-1));
-  background: var(--home-night);
-}
-
 .home-shader {
   position: absolute;
   inset: 0;
@@ -102,10 +97,10 @@ html:is(.dark, .theme-dark) .home-shader {
   z-index: 1;
   opacity: var(--top-shade, 0);
   background: linear-gradient(to bottom,
-    rgb(var(--shade-tone) / .76),
-    rgb(var(--shade-tone) / .58) 30%,
-    rgb(var(--shade-tone) / .22) 70%,
-    rgb(var(--shade-tone) / 0));
+    rgb(from var(--shade-tone) r g b / .76),
+    rgb(from var(--shade-tone) r g b / .58) 30%,
+    rgb(from var(--shade-tone) r g b / .22) 70%,
+    rgb(from var(--shade-tone) r g b / 0));
 }
 .home-intro {
   position: absolute;
@@ -144,8 +139,8 @@ html:is(.dark, .theme-dark) .home-shader {
 .home-inspiration .wall.expanded .tile { cursor: grab; }
 .home-inspiration .wall.expanded.dragging { cursor: grabbing; }
 .home-inspiration .card { clip-path: inset(0 round var(--tile-radius)); }
-.home-stage { --shade-tone: 255 255 255; }
-html:is(.dark,.theme-dark) .home-stage { --shade-tone: 0 0 0; }
+.home-stage { --shade-tone: var(--color-white-1); }
+html:is(.dark,.theme-dark) .home-stage { --shade-tone: var(--color-black); }
 /* The resting preview fades into the page without filtering its covers. */
 .home-inspiration::after {
   content: "";
@@ -208,7 +203,7 @@ html:is(.dark,.theme-dark) .home-stage { --shade-tone: 0 0 0; }
 }
 .home-return.has-glass:not([hidden]) {
   border-color: transparent;
-  box-shadow: 0 3px 12px rgb(0 0 0 / 12%);
+  box-shadow: 0 3px 12px rgb(from var(--color-black) r g b / 12%);
 }
 .home-return.has-glass > canvas { display: block; }
 
@@ -381,35 +376,16 @@ body {
   --composer-home-shell-bg: transparent;
   --composer-home-shell-border: var(--mono-line);
   --composer-home-shell-shadow: var(--mono-shadow);
-  --composer-home-panel-bg: #fff;
-  --composer-home-mode-on-bg: var(--bg-color-secondarycontainer-hover);
   --composer-home-mode-on-shadow: var(--mono-depth);
-  --composer-home-mode-fg: rgb(0 0 0 / 60%);
-  --composer-home-mode-fg-hover: rgb(0 0 0 / 90%);
-  --composer-home-placeholder: rgb(0 0 0 / 30%);
-  --composer-home-suggest-fg: var(--text-color-secondary);
-  --composer-home-suggest-hover: var(--text-color-primary);
   --composer-send-fill: var(--mono-ink);
-  --chat-composer-plus-foreground: #333333;
   --chat-surface: var(--mono-panel);
   --chat-composer-border: var(--mono-line);
-}
-
-html:is(.dark, .theme-dark) body {
-  --composer-home-panel-bg: var(--background);
-  --composer-home-mode-on-bg: #2a2a2a;
-  --composer-home-mode-fg: rgb(255 255 255 / 60%);
-  --composer-home-mode-fg-hover: var(--mono-ink);
-  --composer-home-placeholder: rgb(255 255 255 / 35%);
-  --composer-home-suggest-fg: var(--text-color-secondary);
-  --composer-home-suggest-hover: var(--text-color-primary);
-  --chat-composer-plus-foreground: var(--mono-ink);
 }
 
 html:not(.dark, .theme-dark) .app { color: var(--text-color-primary); }
 .home-dialog { color: var(--text-color-primary); }
 html:is(.dark, .theme-dark) .home-dialog { color: var(--mono-ink); }
-.home-send, .home-use { color: var(--mono-paper); }
+.home-send, .home-use { color: var(--btn-primary-fg); }
 .home-dialog-card { background: var(--bg-color-container); }
 .home-card img { border-color: var(--mono-line); }
 .home-chip img {
@@ -425,7 +401,6 @@ html:is(.dark, .theme-dark) .home-dialog { color: var(--mono-ink); }
   --glass-soft-shadow: transparent;
   --composer-home-shell-border: var(--glass-clear);
   --composer-home-shell-shadow: 0 8px 24px -8px var(--glass-soft-shadow);
-  --composer-home-mode-on-bg: var(--bg-color-secondarycontainer-hover);
   --composer-home-mode-on-shadow: none;
 }
 
@@ -433,17 +408,11 @@ html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-composer {
   --glass-base: rgb(from var(--mono-raised) r g b / 56%);
   --glass-sheen: rgb(from var(--color-white-1) r g b / 7%);
   --glass-soft-shadow: rgb(from var(--color-black) r g b / 24%);
-  --composer-home-panel-bg: var(--background);
-  --composer-home-mode-on-bg: #2a2a2a;
 }
 
 :where(.main[data-scheme]) .home .home-mode.is-on {
   color: var(--composer-home-mode-fg-hover);
   font-weight: 500;
-}
-
-html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-mode.is-on {
-  color: #fff;
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

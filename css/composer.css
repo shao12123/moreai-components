@@ -15,8 +15,8 @@ mai-composer[variant="home"] {
   --mono-ink: var(--color-brand-1);
   --mono-panel: var(--toolbar-panel);
   --mono-line: var(--toolbar-divider);
-  --mono-paper: color-mix(in srgb, var(--color-white-1) 48%, var(--color-blue-12));
-  --mono-raised: color-mix(in srgb, var(--mono-ink) 5%, var(--mono-panel));
+  --mono-paper: var(--toolbar-paper);
+  --mono-raised: var(--bg-color-secondarycontainer);
   --composer-send-fill: var(--mono-ink);
   --composer-send-fg: var(--mono-paper);
   --composer-home-mode-on-shadow: none;
@@ -25,7 +25,7 @@ mai-composer[variant="home"] {
 }
 :is(.dark, .theme-dark) mai-composer[variant="home"] {
   --mono-ink: var(--color-brand-dark-1);
-  --mono-paper: color-mix(in srgb, var(--color-gray-14) 82%, var(--color-black));
+  --mono-paper: var(--toolbar-paper);
   --composer-home-panel-bg: var(--color-gray-14);
   --chat-composer-plus-foreground: var(--mono-ink);
 }
@@ -270,7 +270,7 @@ mai-composer[variant="home"] .edge-light {
   padding: 10px;
   border: 0.5px solid var(--chat-composer-border, #dcdcdc);
   border-radius: var(--radius-xl);
-  background: var(--chat-surface, #fff);
+  background: var(--chat-surface, var(--color-white-1));
   box-shadow: var(--shadow-2);
 }
 
@@ -303,7 +303,7 @@ mai-composer[variant="home"] .edge-light {
   padding: 6px;
   border: 1px solid var(--composer-home-menu-border);
   border-radius: 12px;
-  box-shadow: 0 8px 28px rgb(20 30 50 / 14%);
+  box-shadow: 0 8px 28px rgb(from var(--color-shadow-slate) r g b / 14%);
 }
 
 .home-meta {
@@ -329,7 +329,7 @@ mai-composer[variant="home"] .edge-light {
   border: 1px solid var(--composer-home-credits-border);
   border-radius: var(--radius-pill);
   background: var(--composer-home-credits-bg);
-  color: rgb(0 0 0 / 80%);
+  color: rgb(from var(--color-black) r g b / 80%);
   font-size: 12px;
   font-weight: 500;
   line-height: 20px;
@@ -352,7 +352,7 @@ mai-composer[variant="home"] .edge-light {
 
 html.dark .home-credits,
 html.theme-dark .home-credits {
-  color: rgb(255 255 255 / 85%);
+  color: rgb(from var(--color-white-1) r g b / 85%);
 }
 
 .home-linkish {
@@ -375,7 +375,7 @@ html.theme-dark .home-credits {
   flex: none;
   width: 18px;
   height: 18px;
-  color: rgb(0 0 0 / 30%);
+  color: rgb(from var(--color-black) r g b / 30%);
 }
 
 .home-credits .home-icon-btn mai-icon {
@@ -384,7 +384,7 @@ html.theme-dark .home-credits {
 
 html.dark .home-credits .home-icon-btn,
 html.theme-dark .home-credits .home-icon-btn {
-  color: rgb(255 255 255 / 45%);
+  color: rgb(from var(--color-white-1) r g b / 45%);
 }
 
 .home-speed-btn {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>颜色与字阶 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css?v=20261228-palette1">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261228-palette2">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/preview.css">
 </head>
@@ -60,7 +60,7 @@
 
     <section class="specimen" id="light">
       <h2 class="text-titleLarge">浅色</h2>
-      <div class="scope-light">
+      <div class="scope-light" data-token-preview>
         <p class="catalog-lead">浅色主题。主色和中性色共用 1 到 14，数字越大越深。浅色主按钮用 12。关键链接用此前品牌蓝的 1 档。页面写语义 token，色阶只给语义映射用。</p>
         <div data-color-root="light"></div>
       </div>
@@ -547,7 +547,6 @@
           {
             title: "升级卡与浮层投影基色",
             tokens: [
-              ["升级卡光晕", "--color-upgrade-glow"],
               ["升级卡边缘", "--color-upgrade-rim"],
               ["浮层投影", "--color-shadow-slate"]
             ]
@@ -651,6 +650,12 @@
         });
         root.appendChild(family);
       });
+
+      const effects = document.createElement("div");
+      effects.className = "color-family";
+      effects.innerHTML = '<h3 class="text-titleMedium">装饰专色</h3><div class="swatch-grid"></div>';
+      addSwatch(effects.querySelector(".swatch-grid"), "升级卡光晕", "--color-upgrade-glow");
+      root.appendChild(effects);
     }
     mountColors("light");
     mountColors("dark");

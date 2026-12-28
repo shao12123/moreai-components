@@ -39,7 +39,7 @@ body:has(> .kit-bar) .app {
 }
 
 .sidebar[data-sidebar] .sidebar-mark { color: var(--toolbar-paper); }
-.sidebar[data-sidebar] .sidebar-user-avatar, .sidebar-flyout { filter: grayscale(1); }
+html:not([data-palette="neutral"]) :is(.sidebar[data-sidebar] .sidebar-user-avatar, .sidebar-flyout) { filter: grayscale(1); }
 .sidebar[data-sidebar] :focus-visible { outline-color: var(--toolbar-ink); }
 
 :is(.dark, .theme-dark, .scope-dark) .sidebar .home-upgrade-wrap {
@@ -1077,4 +1077,34 @@ html.theme-dark .user-menu-cta.is-buy:hover {
   background: var(--popover);
   color: var(--popover-foreground);
   box-shadow: var(--shadow-2);
+}
+
+/* 新版工具栏与收起浮层共用规范色，旧版蓝色页面沿用原有样式。 */
+html[data-palette="neutral"] {
+  & .sidebar-flyout-item:not(:hover, .is-on) { color: var(--toolbar-nav); }
+  & .sidebar-user-chevron { color: var(--toolbar-muted); }
+  & .home-upgrade { color: var(--toolbar-ink); }
+  & .user-menu-stat span { color: var(--text-color-secondary); }
+  & .user-menu-stat strong { color: var(--text-color-primary); }
+  & .user-menu-item-meta { color: var(--toolbar-muted); }
+  & .user-menu-cta.is-buy {
+    background: var(--toolbar-panel);
+    border-color: var(--component-border);
+    color: var(--toolbar-ink);
+  }
+  & :is(.sidebar-org-main, .nav-label, .user-menu-cta.is-buy, .user-menu-item, .user-menu-sub-item):hover,
+  & .user-menu-item.is-active,
+  & .user-menu-sub-item.is-on {
+    background: var(--toolbar-active);
+    color: var(--toolbar-ink);
+  }
+  & .sidebar-user-avatar:has(img.is-light)::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: var(--toolbar-muted);
+    mask: url("../assets/sidebar-user-avatar-icon.svg") center / contain no-repeat;
+  }
+  & .sidebar-user-avatar.is-menu::before { width: 16px; height: 16px; }
+  & .sidebar-user-avatar :is(img.is-light, img.is-dark) { display: none; }
 }

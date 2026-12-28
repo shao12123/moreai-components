@@ -4,29 +4,27 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  --surface: #fff;
+  --surface: var(--color-white-1);
   --chat-accent: var(--brand-color);
   --chat-arrow: var(--color-brand-12);
-  --chat-label: #98a2b3;
-  --chat-stroke: #e7e9ee;
-  --chat-inset: #f6f7f9;
+  --chat-label: var(--text-color-tertiary);
+  --chat-stroke: var(--component-stroke);
+  --chat-inset: var(--bg-color-secondarycontainer);
   font-family: Inter, "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   color: var(--text-color-primary);
   background: var(--color-gray-2);
   padding: 8px;
 }
 html:is(.dark,.theme-dark) .chat-view {
-  --surface: #111216;
+  --surface: var(--color-gray-13);
   --chat-accent: var(--mono-ink);
-  --chat-arrow: #111216;
+  --chat-arrow: var(--color-gray-13);
   --chat-label: var(--text-color-tertiary);
   --chat-stroke: var(--mono-line);
   --chat-inset: var(--mono-panel);
-  --component-border: var(--component-stroke);
-  --text-color-secondary: var(--mono-muted);
   --chat-figma-placeholder: var(--mono-muted);
   --chat-figma-send-hover: var(--mono-ink);
-  background: #090b0e;
+  background: var(--bg-color-page);
   color: var(--mono-ink);
 }
 .chat-panel {
@@ -127,7 +125,7 @@ html:is(.dark,.theme-dark) .chat-view .think-name {color: var(--mono-ink);}
   align-items: center;
   gap: 2px;
   padding: 12px;
-  background: #fff;
+  background: var(--color-white-1);
   border: 1px solid #f0f0f0;
   border-radius: 20px;
   box-shadow: 0 2px 4px rgb(0 0 0 / 4%);
