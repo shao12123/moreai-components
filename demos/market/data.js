@@ -81,6 +81,7 @@
         description: "擅长前端工程化、静态站点与容器部署，帮你把需求落到可上线的站点与发布检查清单。",
         tags: ["网站开发", "部署工具", "工程化"],
         iconText: "站",
+        iconColor: "var(--market-mark-ex-web)",
         version: "1.0.2",
         hot: 99,
         tryPrompts: [
@@ -99,6 +100,7 @@
         description: "面向投研与复盘场景，把行情、财报与行业对比整理成结构化研究笔记。",
         tags: ["股票研究", "基本面", "估值"],
         iconText: "股",
+        iconColor: "var(--market-mark-ex-stock)",
         version: "1.1.0",
         hot: 95,
         tryPrompts: [
@@ -117,6 +119,7 @@
         description: "擅长创作引人入胜的多平台内容，让品牌故事通过月报触达受众。",
         tags: ["内容策略", "多平台创作", "品牌故事"],
         iconText: "文",
+        iconColor: "var(--market-mark-ex-wen)",
         version: "1.0.1",
         hot: 97,
         tryPrompts: [
@@ -135,6 +138,7 @@
         description: "面向团队同步场景，帮你把零散进展收成结构清晰的周报，并标出风险与待办。",
         tags: ["周报", "复盘", "协作"],
         iconText: "周",
+        iconColor: "var(--market-mark-ex-weekly)",
         version: "1.0.0",
         hot: 88,
         tryPrompts: [
@@ -153,6 +157,7 @@
         description: "快速拆解竞品卖点、定价带与渠道打法，给出差异化建议。",
         tags: ["竞品", "定价", "渠道"],
         iconText: "竞",
+        iconColor: "var(--market-mark-ex-competitor)",
         version: "1.0.3",
         hot: 86,
         tryPrompts: [
@@ -171,6 +176,7 @@
         description: "把会议录音或草稿整理成结论、待办与责任人，方便会后跟进。",
         tags: ["会议", "待办", "纪要"],
         iconText: "会",
+        iconColor: "var(--market-mark-ex-meeting)",
         version: "1.0.0",
         hot: 91,
         tryPrompts: [
@@ -189,6 +195,7 @@
         description: "根据品牌语气与受众，产出短标题、社媒文案与落地页关键句。",
         tags: ["文案", "品牌", "社媒"],
         iconText: "品",
+        iconColor: "var(--market-mark-ex-brand)",
         version: "1.0.4",
         hot: 74,
         tryPrompts: [
@@ -207,6 +214,7 @@
         description: "为促销与新品上架设计宣传页信息架构与海报文案层级。",
         tags: ["海报", "宣传页", "电商"],
         iconText: "海",
+        iconColor: "var(--market-mark-ex-poster)",
         version: "1.0.0",
         hot: 80,
         tryPrompts: [
@@ -225,6 +233,7 @@
         description: "覆盖选品、listing 与投放节奏，适合跨境增长团队日常咨询。",
         tags: ["跨境", "选品", "投放"],
         iconText: "跨",
+        iconColor: "var(--market-mark-ex-cross)",
         version: "1.2.0",
         hot: 77,
         tryPrompts: [
@@ -243,6 +252,7 @@
         description: "面向立项与评审，生成目标、方案、里程碑与风险结构。",
         tags: ["方案", "立项", "评审"],
         iconText: "方",
+        iconColor: "var(--market-mark-ex-proposal)",
         version: "1.0.1",
         hot: 69,
         tryPrompts: [
@@ -261,6 +271,7 @@
         description: "根据目标时长与基础，拆出可执行的学习计划与检查点。",
         tags: ["学习", "计划", "教练"],
         iconText: "学",
+        iconColor: "var(--market-mark-ex-study)",
         version: "1.0.0",
         hot: 65,
         tryPrompts: [
@@ -279,6 +290,7 @@
         description: "团队型专家：覆盖假设、实验设计、指标与复盘。",
         tags: ["增长", "实验", "复盘"],
         iconText: "增",
+        iconColor: "var(--market-mark-ex-team-growth)",
         version: "1.0.0",
         hot: 72,
         tryPrompts: [
@@ -297,6 +309,7 @@
         description: "内容选题、排期与渠道分发的团队协作专家团。",
         tags: ["内容", "排期", "品牌"],
         iconText: "室",
+        iconColor: "var(--market-mark-ex-team-content)",
         version: "1.0.0",
         hot: 70,
         tryPrompts: [
@@ -312,6 +325,7 @@
         title: "测试用例生成专家",
         description: "根据需求与接口说明批量生成可执行测试用例。",
         iconText: "测",
+        iconColor: "var(--market-mark-sk-test)",
         category: "dev",
         featured: true,
         version: "1.0.0",
@@ -326,6 +340,7 @@
         title: "Word 文档生成",
         description: "Word文档生成的描述",
         iconText: "W",
+        iconColor: "var(--market-mark-sk-word)",
         category: "office",
         featured: true,
         version: "1.0.0",
@@ -340,6 +355,7 @@
         title: "去 AI 味",
         description: "改写文本，降低模板感与生硬表达。",
         iconText: "去",
+        iconColor: "var(--market-mark-sk-deai)",
         category: "content",
         featured: true,
         version: "1.0.1",
@@ -354,6 +370,7 @@
         title: "每日财经早报",
         description: "汇总当日财经要点，输出可读早报。",
         iconText: "每",
+        iconColor: "var(--market-mark-sk-news)",
         category: "invest",
         version: "1.0.0",
         tryPrompts: [
@@ -367,6 +384,7 @@
         title: "编程专家",
         description: "辅助调试、重构与代码解释。",
         iconText: "编",
+        iconColor: "var(--market-mark-sk-code)",
         category: "dev",
         version: "1.1.0",
         tryPrompts: [
@@ -380,6 +398,7 @@
         title: "网页访问",
         description: "浏览器自动化访问与信息提取示意。",
         iconText: "网",
+        iconColor: "var(--market-mark-sk-browser)",
         category: "efficiency",
         version: "1.0.0",
         tryPrompts: [
@@ -393,6 +412,7 @@
         title: "Excel 文件处理",
         description: "清洗表格、做透视与生成结论。",
         iconText: "X",
+        iconColor: "var(--market-mark-sk-excel)",
         category: "office",
         version: "1.0.2",
         tryPrompts: [
@@ -406,6 +426,7 @@
         title: "邮件润色",
         description: "按语气改写对外邮件。",
         iconText: "邮",
+        iconColor: "var(--market-mark-sk-mail)",
         category: "office",
         version: "1.0.0",
         tryPrompts: [
@@ -421,6 +442,7 @@
         title: "飞书",
         description: "连接飞书，支持云文档、多维表格与消息协作。",
         iconText: "飞",
+        iconColor: "var(--market-mark-cn-feishu)",
         tryPrompts: [
           "总结指定飞书文档的要点",
           "从多维表格提取本周待办",
@@ -432,6 +454,7 @@
         title: "金山文档",
         description: "连接金山文档，支持在线文档读写与协作。",
         iconText: "金",
+        iconColor: "var(--market-mark-cn-wps)",
         tryPrompts: [
           "读取这份金山文档并提炼大纲",
           "把会议纪要写入金山文档",
@@ -443,6 +466,7 @@
         title: "天眼查",
         description: "连接天眼查，查询企业工商与风险信息。",
         iconText: "天",
+        iconColor: "var(--market-mark-cn-tyc)",
         tryPrompts: [
           "查询这家公司的工商基本信息",
           "梳理关联企业与股东结构",
@@ -454,6 +478,7 @@
         title: "MySQL",
         description: "连接 MySQL，支持查询与数据探查。",
         iconText: "M",
+        iconColor: "var(--market-mark-cn-mysql)",
         tryPrompts: [
           "解释这张表的字段含义",
           "写一条按日期汇总的查询",
@@ -465,6 +490,7 @@
         title: "GitHub",
         description: "连接 GitHub，支持仓库管理、Issue 跟踪、PR 操作及代码工作流自动化。",
         iconText: "G",
+        iconColor: "var(--market-mark-cn-github)",
         tryPrompts: [
           "总结指定 GitHub 仓库最近一周的提交和 Pull Request 进展。",
           "整理这个 GitHub 仓库的未关闭 Issue，按优先级提出处理建议。",
@@ -476,6 +502,7 @@
         title: "Outlook",
         description: "连接 Outlook，支持邮件整理与日程摘要。",
         iconText: "O",
+        iconColor: "var(--market-mark-cn-outlook)",
         tryPrompts: [
           "汇总未读邮件中的行动项",
           "整理今天的会议日程",
@@ -487,6 +514,7 @@
         title: "SMTP",
         description: "通过 SMTP 发送邮件与通知。",
         iconText: "S",
+        iconColor: "var(--market-mark-cn-smtp)",
         tryPrompts: [
           "配置一封系统通知邮件模板",
           "按收件人列表生成发送摘要",
@@ -498,6 +526,7 @@
         title: "PostgreSQL",
         description: "连接 PostgreSQL，支持查询与分析。",
         iconText: "P",
+        iconColor: "var(--market-mark-cn-pg)",
         tryPrompts: [
           "分析这张表的索引使用情况",
           "写一条周活用户统计查询",
@@ -509,6 +538,7 @@
         title: "Notion",
         description: "连接 Notion，同步页面与数据库。",
         iconText: "N",
+        iconColor: "var(--market-mark-cn-notion)",
         tryPrompts: [
           "把项目状态同步到 Notion 数据库",
           "从页面提取待办清单",
@@ -520,6 +550,7 @@
         title: "Linear",
         description: "连接 Linear，跟踪 Issue 与迭代进度。",
         iconText: "L",
+        iconColor: "var(--market-mark-cn-linear)",
         tryPrompts: [
           "汇总本迭代未完成 Issue",
           "按优先级整理阻塞项",
@@ -531,6 +562,7 @@
         title: "Sentry",
         description: "连接 Sentry，查看错误与告警趋势。",
         iconText: "Se",
+        iconColor: "var(--market-mark-cn-sentry)",
         tryPrompts: [
           "总结过去 24 小时的高优错误",
           "对比本周与上周错误量变化",
@@ -542,6 +574,7 @@
         title: "Stripe",
         description: "连接 Stripe，查看支付与订阅概况。",
         iconText: "St",
+        iconColor: "var(--market-mark-cn-stripe)",
         tryPrompts: [
           "汇总本月成功支付与退款",
           "列出即将续费的订阅",
@@ -553,6 +586,7 @@
         title: "Supabase",
         description: "连接 Supabase，查询数据与鉴权概况。",
         iconText: "Su",
+        iconColor: "var(--market-mark-cn-supabase)",
         tryPrompts: [
           "查看最近新增用户趋势",
           "检查某张表的 RLS 策略摘要",

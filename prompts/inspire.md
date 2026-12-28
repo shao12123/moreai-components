@@ -4,7 +4,7 @@
 
 - 仓库：https://github.com/shao12123/moreai-components
 - 成品：`demos/inspire/index.html`
-- 样式：与首页灵感社区相同，挂 `demos/assistant-home/inspire/` 的样式和脚本，以及 `demos/assistant-home/css/appearance.css`
+- 样式：与首页灵感社区相同，挂 `demos/assistant-home/inspire/` 的样式和脚本，以及 `demos/assistant-home/css/appearance.css`。分类条与市场共用 `css/category-switch.css` 和 `js/category-switch.js`
 - 壳：侧栏「应用&资源 → 灵感社区」
 - 线上对照：`https://moreaita.koudingvip.com/dashboard/inspire`（结构参考 moreai-electron `Dashboard/Inspire`；部署 SHA 未用 ToolHub 对齐时注明）
 

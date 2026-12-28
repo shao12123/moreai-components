@@ -73,6 +73,8 @@
     var recommend = root.querySelector("[data-market-recommend]");
     var toolbar = root.querySelector("[data-expert-toolbar]");
     var categories = root.querySelector("[data-market-categories]");
+    var updateCategories = global.createCategorySwitch(categories);
+    var updateSort = global.createCategorySwitch(root.querySelector(".market-sort"), "sort");
     var empty = root.querySelector("[data-market-empty]");
     var dialog = root.querySelector("[data-market-dialog]");
     var dialogCard = root.querySelector("[data-market-dialog-card]");
@@ -146,7 +148,9 @@
       return (
         '<span class="' +
         cls +
-        '">' +
+        '"' +
+        (item.iconColor ? ' style="background:' + escapeHtml(item.iconColor) + ';color:var(--color-white-1)"' : "") +
+        ">" +
         escapeHtml(item.iconText || (item.title || "").slice(0, 1)) +
         "</span>"
       );
@@ -266,64 +270,33 @@
       if (!toolbar) return;
       toolbar.hidden = state.tab !== "experts";
       if (state.tab !== "experts") return;
-      var counts = { expert: 0, team: 0 };
-      (data.experts || []).forEach(function (item) {
-        if (item.kind === "team") counts.team += 1;
-        else counts.expert += 1;
-      });
-      toolbar.innerHTML =
-        '<mai-tabs class="market-kind-tabs" appearance="line" label="专家类型">' +
-        '<mai-tab value="expert" data-kind="expert"' +
-        (state.kind === "expert" ? " selected" : "") +
-        ">专家（" +
-        counts.expert +
-        "）</mai-tab>" +
-        '<mai-tab value="team" data-kind="team"' +
-        (state.kind === "team" ? " selected" : "") +
-        ">专家团（" +
-        counts.team +
-        "）</mai-tab></mai-tabs>" +
-        '<mai-tabs class="market-sort" appearance="segmented" label="专家排序">' +
-        SORTS.map(function (s) {
-          return (
-            '<mai-tab value="' +
-            s.id +
-            '" data-sort="' +
-            s.id +
-            '"' +
-            (state.sort === s.id ? " selected" : "") +
-            ">" +
-            s.label +
-            "</mai-tab>"
-          );
-        }).join("") +
-        "</mai-tabs>";
+      var kinds = toolbar.querySelector(".market-kind-tabs");
+      if (!kinds) {
+        var counts = { expert: 0, team: 0 };
+        (data.experts || []).forEach(function (item) {
+          counts[item.kind === "team" ? "team" : "expert"] += 1;
+        });
+        kinds = document.createElement("mai-tabs");
+        kinds.className = "market-kind-tabs";
+        kinds.setAttribute("label", "专家类型");
+        kinds.innerHTML =
+          '<mai-tab value="expert" data-kind="expert">专家（' + counts.expert + '）</mai-tab>' +
+          '<mai-tab value="team" data-kind="team">专家团（' + counts.team + '）</mai-tab>';
+        toolbar.prepend(kinds);
+      }
+      kinds.select(state.kind);
+      updateSort("sort", SORTS, state.sort);
     }
 
     function renderCategories() {
       if (!categories) return;
       var show =
         (state.tab === "experts" || state.tab === "skills") && !state.query.trim();
-      categories.hidden = !show;
+      categories.parentElement.hidden = !show;
       if (!show) return;
-      var cats =
-        state.tab === "skills"
-          ? data.skillCategories || [{ id: "", label: "全部" }]
-          : data.categories || [{ id: "", label: "全部" }];
-      var current = state.tab === "skills" ? state.skillCategory : state.category;
-      categories.innerHTML = cats
-        .map(function (c) {
-          return (
-            "<mai-chip data-cat=\"" +
-            escapeHtml(c.id) +
-            "\"" +
-            (current === c.id ? " selected" : "") +
-            ">" +
-            escapeHtml(c.label) +
-            "</mai-chip>"
-          );
-        })
-        .join("");
+      var skills = state.tab === "skills";
+      var options = (skills ? data.skillCategories : data.categories) || [{ id: "", label: "全部" }];
+      updateCategories(state.tab, options, skills ? state.skillCategory : state.category);
     }
 
     function cardHtml(item, tab, featuredCard) {
@@ -339,6 +312,7 @@
         '" mark="' +
         escapeHtml(item.iconText || (item.title || "").slice(0, 1)) +
         '"' +
+        (item.iconColor ? ' mark-color="' + escapeHtml(item.iconColor) + '"' : "") +
         (item.alias ? ' alias="' + escapeHtml(item.alias) + '"' : "") +
         (tab === "experts" && (item.summary || item.description)
           ? ' summary="' + escapeHtml(item.summary || item.description || "") + '"'

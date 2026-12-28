@@ -802,6 +802,41 @@ html.theme-dark,
 
 /* 市场复用 Chat 中性底色；文字与背景混成实色，保留暗色对比度。 */
 :root {
+  /* 市场资源标识沿用各自的原色，深浅色主题共用。 */
+  --market-mark-ex-web: #3b82f6;
+  --market-mark-ex-stock: #10b981;
+  --market-mark-ex-wen: #8b5cf6;
+  --market-mark-ex-weekly: #f59e0b;
+  --market-mark-ex-competitor: #ef4444;
+  --market-mark-ex-meeting: #06b6d4;
+  --market-mark-ex-brand: #ec4899;
+  --market-mark-ex-poster: #f97316;
+  --market-mark-ex-cross: #6366f1;
+  --market-mark-ex-proposal: #0ea5e9;
+  --market-mark-ex-study: #14b8a6;
+  --market-mark-ex-team-growth: #22c55e;
+  --market-mark-ex-team-content: #a855f7;
+  --market-mark-sk-test: #16a34a;
+  --market-mark-sk-word: #2b579a;
+  --market-mark-sk-deai: #92400e;
+  --market-mark-sk-news: #15803d;
+  --market-mark-sk-code: #78350f;
+  --market-mark-sk-browser: #4285f4;
+  --market-mark-sk-excel: #217346;
+  --market-mark-sk-mail: #2563eb;
+  --market-mark-cn-feishu: #3370ff;
+  --market-mark-cn-wps: #24b35b;
+  --market-mark-cn-tyc: #ff6a00;
+  --market-mark-cn-mysql: #00758f;
+  --market-mark-cn-github: #24292f;
+  --market-mark-cn-outlook: #0078d4;
+  --market-mark-cn-smtp: #64748b;
+  --market-mark-cn-pg: #336791;
+  --market-mark-cn-notion: #111111;
+  --market-mark-cn-linear: #5e6ad2;
+  --market-mark-cn-sentry: #362d59;
+  --market-mark-cn-stripe: #635bff;
+  --market-mark-cn-supabase: #3ecf8e;
   --market-toast-action-color: var(--color-brand-1);
   --market-toast-success-color: #0f8204;
   --market-surface-soft: var(--chat-menu-search);

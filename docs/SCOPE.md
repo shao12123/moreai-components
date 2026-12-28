@@ -193,9 +193,9 @@
 ### 专家·技能·连接器 Market（成品页）
 
 - 现网：`src/pages/Dashboard/Market/`（experts / skills / connectors）；共用卡 `shared/components/market-resource-card.tsx`
-- 外观：复用首页与灵感社区的中性色、文字页签和胶囊筛选，详见[市场黑白主题规范](../prompts/market.md)。
+- 外观：复用首页与灵感社区的中性色、文字页签和胶囊筛选，场景与资源图标保留原色，详见[市场主题规范](../prompts/market.md)。
 - 成品：[`demos/market/`](../demos/market/)；共用 [`css/market.css`](../css/market.css) + [`js/market.js`](../js/market.js)。**只挂整页**，不进组件画廊 / `library` 侧栏（同灵感社区、对话内页）
-- 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；假数据示意；无 kit-bar。顶栏挂 `mai-tabs`/`mai-tab`/`mai-search`/`mai-chips`/`mai-toast`（纯文字 Tab）；专家类型 `appearance="line"`、排序 `appearance="segmented"`；专家 / 技能 / 连接器网格挂 `mai-feeds`（`identity` / `compact`）；弹层主 CTA 挂 `mai-button`；顶栏 specialty 钮仍本地
+- 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；假数据示意；无 kit-bar。顶栏挂 `mai-tabs`/`mai-tab`/`mai-search`/`mai-chips`/`mai-toast`（纯文字 Tab）；专家类型用文字页签，分类和排序用与灵感社区共用的玻璃胶囊；专家 / 技能 / 连接器网格挂 `mai-feeds`（`identity` / `compact`）；弹层主 CTA 挂 `mai-button`；顶栏 specialty 钮仍本地
 - 禁止：改市场卡片的标题字号和 48px 图标尺寸；在卡片里接安装 / 上传 / 导入 / 自定义 MCP / 授权接口；场景轮播、精选条头、预览弹层留整页
 
 ### 灵感社区 Inspire（成品页）

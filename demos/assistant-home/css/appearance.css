@@ -72,7 +72,7 @@ html:is(.dark, .theme-dark) .sidebar .home-upgrade-glow {
 }
 
 /* Shared glass for home suggestions and template filters. */
-:is(.home-suggest, [data-inspire-chips], [data-market-categories]) {
+:is(.home-suggest, [data-glass-host]) {
   --suggest-filter: blur(8px);
   --suggest-glass: rgb(from var(--mono-raised) r g b / 74%);
   --suggest-hover: rgb(from var(--mono-line) r g b / 86%);
@@ -80,7 +80,7 @@ html:is(.dark, .theme-dark) .sidebar .home-upgrade-glow {
   --suggest-text: color-mix(in srgb, var(--mono-ink) 82%, var(--mono-panel));
 }
 
-html:is(.dark, .theme-dark) :is(.home-suggest, [data-inspire-chips], [data-market-categories]) {
+html:is(.dark, .theme-dark) :is(.home-suggest, [data-glass-host]) {
   --suggest-glass: rgb(from var(--mono-raised) r g b / 72%);
   --suggest-edge: rgb(from var(--mono-ink) r g b / 9%);
 }
