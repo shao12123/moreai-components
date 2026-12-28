@@ -981,7 +981,7 @@ html.theme-dark,
   --market-picker-tag-text: var(--muted-foreground);
   --market-picker-subtitle: var(--muted-foreground);
   --market-expert-surface: var(--background);
-  --market-expert-scenes: var(--color-blue-dark-8);
+  --market-expert-scenes: var(--color-blue-dark-11);
   --market-expert-panel-border: var(--border);
   --market-expert-scene-border: var(--border);
   --market-expert-detail-heading: var(--foreground);
