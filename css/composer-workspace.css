@@ -213,7 +213,11 @@
 .cw .composer-plus-sub[data-sub=tools] .cw-more { height: 32px; padding-inline: 4px; }
 .cw .composer-plus-sub[data-sub=connector] { width: min(240px, var(--cw-side)); }
 .cw .composer-plus-sub[data-sub=skill] { max-height: min(405px, 100dvh - 24px); }
-.cw mai-search { width: 100%; min-width: 0; }
+.cw mai-search {
+  width: 100%;
+  min-width: 0;
+  --bg-color-container: var(--chat-menu-search);
+}
 .cw .cw-connectors {
   display: inline-flex;
   flex: none;
