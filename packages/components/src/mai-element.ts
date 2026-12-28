@@ -1,6 +1,6 @@
 import { LitElement, type PropertyValues } from 'lit';
 import { property } from 'lit/decorators.js';
-import { subscribeLocale, t, type MaiMessageParams } from './i18n';
+import { subscribeLocale, t, tList, type MaiMessageParams } from './i18n';
 
 /**
  * light DOM 基类。样式来自 @moreai/ui/ui.css，页面 CSS 可直接覆盖。
@@ -48,6 +48,12 @@ export abstract class MaiElement extends LitElement {
   protected maiText(key: string, params?: MaiMessageParams): string {
     const override = this.locale.trim();
     return t(key, params, override || undefined);
+  }
+
+  /** 当前实例语言下的内置数组文案。 */
+  protected maiList(key: string): string[] {
+    const override = this.locale.trim();
+    return tList(key, override || undefined);
   }
 
   /**

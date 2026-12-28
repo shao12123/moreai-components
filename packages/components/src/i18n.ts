@@ -8,6 +8,7 @@ export type MaiLocale = 'zh-CN' | 'en-US';
 export type MaiMessageParams = Record<string, string | number>;
 
 type LocaleTable = Record<string, string>;
+type LocaleListTable = Record<string, readonly string[]>;
 
 const ZH: LocaleTable = {
   'thinking.fail': '图片生成失败',
@@ -57,19 +58,12 @@ const ZH: LocaleTable = {
   'composer.placeholder.chat': '有什么想问的',
   'composer.upgrade': '升级',
   'composer.credits': '还剩 90 积分',
-  'composer.examples.assistant': '["帮我写一份方案","总结这件事的要点","做一个清晰的结构提纲","给出下一步建议"]',
   'composer.placeholder.doc': '想写什么文档？可以补充用途、读者和关键内容。',
-  'composer.examples.doc': '["写一份产品介绍文档","起草一份品牌风格的方案说明","整理一份会议纪要","写一封客户合作邮件"]',
   'composer.placeholder.data': '想通过数据了解什么？请描述问题，并提供相关数据。',
-  'composer.examples.data': '["分析最近的销售数据并给出结论","对比两个季度的关键指标","找出转化率下降的原因","用图表总结用户增长趋势"]',
   'composer.placeholder.ppt': '描述你的目标，AI 将其转化为逻辑清晰、结构完整的演示文稿。',
-  'composer.examples.ppt': '["制作品牌介绍 PPT","推广一款社交新平台","分析芯片行业投融资","解读 AI 人才招聘趋势"]',
   'composer.placeholder.design': '想做什么样的设计？请描述你的需求，也可以补充风格偏好或参考素材。',
-  'composer.examples.design': '["设计一套品牌视觉识别系统","制作一张活动宣传海报","起草一套产品介绍文案","设计移动端界面风格"]',
   'composer.placeholder.research': '你想研究什么？可以补充关注范围、时间和用途。',
-  'composer.examples.research': '["调研 ai人才招聘趋势并整理结论","梳理竞品功能与定价差异","总结行业政策对业务的影响","研究目标用户的使用场景"]',
   'composer.placeholder.schedule': '描述要创建的定时任务',
-  'composer.examples.schedule': '["每周一生成一份行业周报","每天汇总待办并提醒进度","每月初生成经营数据简报","定时跟进项目风险清单"]',
   'composer.mode.assistant': '工作助手',
   'composer.mode.doc': '文档写作',
   'composer.mode.data': '数据分析',
@@ -151,6 +145,16 @@ const ZH: LocaleTable = {
   'feed.connector.status.failed': '检测失败',
 };
 
+const ZH_EXAMPLES: LocaleListTable = {
+  'composer.examples.assistant': ['帮我写一份方案', '总结这件事的要点', '做一个清晰的结构提纲', '给出下一步建议'],
+  'composer.examples.doc': ['写一份产品介绍文档', '起草一份品牌风格的方案说明', '整理一份会议纪要', '写一封客户合作邮件'],
+  'composer.examples.data': ['分析最近的销售数据并给出结论', '对比两个季度的关键指标', '找出转化率下降的原因', '用图表总结用户增长趋势'],
+  'composer.examples.ppt': ['制作品牌介绍 PPT', '推广一款社交新平台', '分析芯片行业投融资', '解读 AI 人才招聘趋势'],
+  'composer.examples.design': ['设计一套品牌视觉识别系统', '制作一张活动宣传海报', '起草一套产品介绍文案', '设计移动端界面风格'],
+  'composer.examples.research': ['调研 ai人才招聘趋势并整理结论', '梳理竞品功能与定价差异', '总结行业政策对业务的影响', '研究目标用户的使用场景'],
+  'composer.examples.schedule': ['每周一生成一份行业周报', '每天汇总待办并提醒进度', '每月初生成经营数据简报', '定时跟进项目风险清单'],
+};
+
 const EN: LocaleTable = {
   'thinking.fail': 'Image failed',
   'thinking.thumb': 'Thumbnail',
@@ -199,19 +203,12 @@ const EN: LocaleTable = {
   'composer.placeholder.chat': 'What do you want to ask?',
   'composer.upgrade': 'Upgrade',
   'composer.credits': '90 credits left',
-  'composer.examples.assistant': '["Write me a proposal","Summarize the key points","Make a clear outline","Suggest the next step"]',
   'composer.placeholder.doc': 'What would you like to write? Include the purpose, audience and key points.',
-  'composer.examples.doc': '["Introduce a product","Draft a brand proposal","Write meeting notes","Email a client"]',
   'composer.placeholder.data': 'What would you like to learn? Describe the question and share your data.',
-  'composer.examples.data': '["Analyze sales","Compare two quarters","Explain a drop in conversion","Chart user growth"]',
   'composer.placeholder.ppt': 'Describe your goal to create a clear, well-structured presentation.',
-  'composer.examples.ppt': '["Introduce a brand","Promote a social platform","Analyze chip investments","Explore AI hiring trends"]',
   'composer.placeholder.design': 'Describe your design, style preferences and references.',
-  'composer.examples.design': '["Design a brand identity","Make an event poster","Draft product copy","Design a mobile interface"]',
   'composer.placeholder.research': 'What would you like to research? Include the scope, timeline and purpose.',
-  'composer.examples.research': '["Research AI hiring","Compare competitors","Review policy changes","Study user needs"]',
   'composer.placeholder.schedule': 'Describe the task you want to schedule.',
-  'composer.examples.schedule': '["Weekly industry report","Daily task reminder","Monthly business brief","Track project risks"]',
   'composer.mode.assistant': 'Work assistant',
   'composer.mode.doc': 'Write a document',
   'composer.mode.data': 'Analyze data',
@@ -293,6 +290,16 @@ const EN: LocaleTable = {
   'feed.connector.status.failed': 'Check failed',
 };
 
+const EN_EXAMPLES: LocaleListTable = {
+  'composer.examples.assistant': ['Write me a proposal', 'Summarize the key points', 'Make a clear outline', 'Suggest the next step'],
+  'composer.examples.doc': ['Introduce a product', 'Draft a brand proposal', 'Write meeting notes', 'Email a client'],
+  'composer.examples.data': ['Analyze sales', 'Compare two quarters', 'Explain a drop in conversion', 'Chart user growth'],
+  'composer.examples.ppt': ['Introduce a brand', 'Promote a social platform', 'Analyze chip investments', 'Explore AI hiring trends'],
+  'composer.examples.design': ['Design a brand identity', 'Make an event poster', 'Draft product copy', 'Design a mobile interface'],
+  'composer.examples.research': ['Research AI hiring', 'Compare competitors', 'Review policy changes', 'Study user needs'],
+  'composer.examples.schedule': ['Weekly industry report', 'Daily task reminder', 'Monthly business brief', 'Track project risks'],
+};
+
 type LocaleListener = () => void;
 
 let current: MaiLocale = 'zh-CN';
@@ -348,18 +355,32 @@ function fill(text: string, params?: MaiMessageParams): string {
  * 取词条。`localeOverride` 为空则用全局语言；传入非法值时归一成 zh-CN，不继承全局。
  */
 export function t(key: string, params?: MaiMessageParams, localeOverride?: string | null): string {
-  const loc =
-    localeOverride == null || String(localeOverride).trim() === ''
-      ? current
-      : normalizeLocale(localeOverride);
+  const loc = resolveLocale(localeOverride);
   const text = lookup(loc === 'en-US' ? EN : ZH, key) ?? lookup(ZH, key) ?? key;
   return fill(text, params);
+}
+
+function resolveLocale(localeOverride?: string | null): MaiLocale {
+  return localeOverride == null || String(localeOverride).trim() === ''
+    ? current
+    : normalizeLocale(localeOverride);
+}
+
+/**
+ * 取数组词条（如首页建议词）。`localeOverride` 规则同 `t`；缺词条先回退中文，再回退空数组。
+ * 返回副本，调用方修改不会污染内置文案。
+ */
+export function tList(key: string, localeOverride?: string | null): string[] {
+  const loc = resolveLocale(localeOverride);
+  const value = (loc === 'en-US' ? EN_EXAMPLES[key] : undefined) ?? ZH_EXAMPLES[key];
+  return value ? value.slice() : [];
 }
 
 export type MaiI18nBridge = {
   setLocale: typeof setLocale;
   getLocale: typeof getLocale;
   t: typeof t;
+  tList: typeof tList;
   subscribe: typeof subscribeLocale;
   normalizeLocale: typeof normalizeLocale;
 };
@@ -368,6 +389,7 @@ const bridge: MaiI18nBridge = {
   setLocale,
   getLocale,
   t,
+  tList,
   subscribe: subscribeLocale,
   normalizeLocale,
 };
