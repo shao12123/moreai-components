@@ -525,7 +525,13 @@ html.theme-dark .sidebar {
 @media (hover: hover) {
   .sidebar [data-project-entry]:not(:hover, :focus-within) > .nav-add { opacity: 0; }
 }
-.sidebar [data-project-entry] > .nav-add:hover { background: var(--toolbar-panel); color: var(--toolbar-ink); }
+.sidebar [data-project-entry] > .nav-add:is(:hover, :focus-visible) {
+  background: var(--color-white-1);
+  color: var(--toolbar-ink);
+}
+:is(.dark, .theme-dark, .scope-dark) .sidebar [data-project-entry] > .nav-add:is(:hover, :focus-visible) {
+  background: var(--color-gray-10);
+}
 .sidebar .nav-project-empty { padding: 8px 12px; }
 .sidebar .nav-project-empty, .sidebar [data-project-chats] { color: var(--text-color-secondary); font-size: 12px; }
 .sidebar [data-project-chats]:not(:has(a)) { padding: 4px 8px 4px 30px; line-height: 18px; }

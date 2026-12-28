@@ -787,6 +787,7 @@ mai-tab {
 }
 
 mai-tab > .mai-tab-btn {
+  -webkit-tap-highlight-color: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -824,8 +825,11 @@ mai-tab > .mai-tab-btn:hover {
 }
 
 mai-tab > .mai-tab-btn:active:not(:disabled) {
-  background: var(--bg-color-secondarycontainer-active);
   color: var(--text-color-primary);
+}
+
+:where(mai-tabs[appearance='segmented']) mai-tab > .mai-tab-btn:active:not(:disabled) {
+  background: var(--bg-color-secondarycontainer-active);
 }
 
 mai-tab[selected] > .mai-tab-btn,
