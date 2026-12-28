@@ -44,7 +44,7 @@ export abstract class MaiFeedCardBase extends MaiElement {
   @property({ type: Boolean, reflect: true })
   error = false;
 
-  /** 整个卡片不可交互（按钮禁用）。 */
+  /** 操作区禁用（预览 / 选择仍可点；菜单项是否可用由页面给的按钮决定）。 */
   @property({ type: Boolean, reflect: true })
   disabled = false;
 
@@ -155,11 +155,19 @@ export abstract class MaiFeedCardBase extends MaiElement {
     return html`<span class="mai-feed-notice" title=${this.notice}>${this.notice}</span>`;
   }
 
-  /** 更多菜单：页面在 `slot="menu"` 里写按钮，菜单内容与权限归页面。 */
-  protected renderMenu(): TemplateResult | typeof nothing {
+  /**
+   * 更多菜单：页面在 `slot="menu"` 里写按钮，菜单内容与权限归页面。
+   * hoverOnly 时触发钮只在 hover / focus-within / menu-open / 无 hover 设备显示；
+   * triggerDisabled 默认跟随卡片 disabled（封面卡沿用），三张市场卡按前端不随卡片禁用。
+   */
+  protected renderMenu(options: { hoverOnly?: boolean; triggerDisabled?: boolean } = {}): TemplateResult | typeof nothing {
     if (!this.hasSlot('menu')) return nothing;
     const label = this.maiText('feed.more');
-    return html`<span class="mai-feed-menu-anchor">
+    const triggerDisabled = options.triggerDisabled ?? this.disabled;
+    const anchorClass = options.hoverOnly
+      ? 'mai-feed-menu-anchor mai-feed-menu-anchor--hover'
+      : 'mai-feed-menu-anchor';
+    return html`<span class=${anchorClass}>
       <button
         type="button"
         class="mai-feed-actionbtn"
@@ -169,7 +177,7 @@ export abstract class MaiFeedCardBase extends MaiElement {
         aria-controls=${this.menuId}
         aria-label=${label}
         title=${label}
-        ?disabled=${this.disabled}
+        ?disabled=${triggerDisabled}
         @click=${this.#onMenuTriggerClick}
         @keydown=${this.#onMenuTriggerKeydown}
       >
@@ -197,7 +205,9 @@ export abstract class MaiFeedCardBase extends MaiElement {
     const menu = this.querySelector<HTMLElement>('.mai-feed-menu');
     if (!menu) return [];
     const nodes = menu.querySelectorAll<HTMLElement>('button, a[href], [role="menuitem"]');
-    return Array.from(nodes).filter((el) => !(el as HTMLButtonElement).disabled);
+    return Array.from(nodes).filter(
+      (el) => !(el as HTMLButtonElement).disabled && el.getAttribute('aria-disabled') !== 'true',
+    );
   }
 
   private focusMenuItem(index: number): void {
@@ -222,6 +232,7 @@ export abstract class MaiFeedCardBase extends MaiElement {
     const target = event.target as Element | null;
     const item = target?.closest('button, a[href], [role="menuitem"]');
     if (!item || !this.contains(item)) return;
+    if ((item as HTMLButtonElement).disabled || item.getAttribute('aria-disabled') === 'true') return;
     const menu = this.querySelector<HTMLElement>('.mai-feed-menu');
     if (!menu || !menu.contains(item)) return;
     const action = item.getAttribute('data-action') ?? '';

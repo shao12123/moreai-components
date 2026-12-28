@@ -112,6 +112,7 @@ const ZH: LocaleTable = {
   'feed.favorite': '收藏',
   'feed.favorited': '取消收藏',
   'feed.expert.chat': '和专家对话',
+  'feed.expert.summon': '召唤',
   'feed.expert.picker': '选择专家 {title}',
   'feed.expert.added': '已添加',
   'feed.expert.tags': '标签',
@@ -120,7 +121,8 @@ const ZH: LocaleTable = {
   'feed.skill.installing': '安装中',
   'feed.skill.installed': '已安装',
   'feed.skill.chat': '使用 {title} 聊天',
-  'feed.skill.toggle': '启用 {title}',
+  'feed.skill.toggle': '启停技能 {title}',
+  'feed.skill.activationUnsupported': '当前技能暂不支持此启停操作',
   'feed.skill.pin': '置顶 {title}',
   'feed.skill.unpin': '取消置顶 {title}',
   'feed.connector.connect': '连接 {title}',
@@ -129,7 +131,12 @@ const ZH: LocaleTable = {
   'feed.connector.authorizing': '授权中',
   'feed.connector.connected': '已连接',
   'feed.connector.reconnect': '重新连接 {title}',
+  'feed.connector.reauthorize': '重新授权',
   'feed.connector.chat': '与 {title} 聊天',
+  'feed.connector.status.saved': '已保存',
+  'feed.connector.status.probing': '检测中',
+  'feed.connector.status.passed': '检测已通过',
+  'feed.connector.status.failed': '检测失败',
 };
 
 const EN: LocaleTable = {
@@ -235,6 +242,7 @@ const EN: LocaleTable = {
   'feed.favorite': 'Add to favorites',
   'feed.favorited': 'Remove from favorites',
   'feed.expert.chat': 'Chat with this expert',
+  'feed.expert.summon': 'Summon',
   'feed.expert.picker': 'Select expert {title}',
   'feed.expert.added': 'Added',
   'feed.expert.tags': 'Tags',
@@ -243,7 +251,8 @@ const EN: LocaleTable = {
   'feed.skill.installing': 'Installing',
   'feed.skill.installed': 'Installed',
   'feed.skill.chat': 'Chat with {title}',
-  'feed.skill.toggle': 'Enable {title}',
+  'feed.skill.toggle': 'Enable or disable skill {title}',
+  'feed.skill.activationUnsupported': 'This skill cannot be enabled or disabled right now',
   'feed.skill.pin': 'Pin {title}',
   'feed.skill.unpin': 'Unpin {title}',
   'feed.connector.connect': 'Connect {title}',
@@ -252,7 +261,12 @@ const EN: LocaleTable = {
   'feed.connector.authorizing': 'Authorizing',
   'feed.connector.connected': 'Connected',
   'feed.connector.reconnect': 'Reconnect {title}',
+  'feed.connector.reauthorize': 'Authorize again',
   'feed.connector.chat': 'Chat with {title}',
+  'feed.connector.status.saved': 'Saved',
+  'feed.connector.status.probing': 'Checking',
+  'feed.connector.status.passed': 'Check passed',
+  'feed.connector.status.failed': 'Check failed',
 };
 
 type LocaleListener = () => void;

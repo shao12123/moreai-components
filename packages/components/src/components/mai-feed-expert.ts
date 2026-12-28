@@ -5,11 +5,14 @@ import './mai-icon';
 import './mai-tag';
 
 /**
- * 专家卡（identity 规格：48 图标 + 标题/别名 + 两行摘要 + 标签）。
+ * 专家卡，对齐前端 MarketExpertCard 的 normal / picker 两种形态。
  *
- * 正常模式：整卡预览（activate）、右上角召唤（chat）与页面给的更多菜单。
- * 选择器模式（mode="picker"）：整卡是选择按钮（select），右上角出现选中标记。
- * 标签最多露 3 个，按标签行可用宽度逐级隐藏；动作区宽度会实测并让出标题位置。
+ * normal：整卡预览（activate）；动作区（召唤 chat + 页面给的更多菜单）仅
+ * hover / focus-within / menu-open / 无 hover 设备显示；catalog 未添加时「召唤」
+ * 是渐变蓝主按钮，其余是默认黑色聊天按钮。摘要单行、标签按动作栏实测宽度最多 3 个。
+ *
+ * picker：整卡是选择按钮（select，aria-pressed），高 170px，摘要两行，
+ * 已选显示右上角勾选标记；不显示聊天 / 菜单。disabled 不拦截预览与选择。
  */
 @customElement('mai-feed-expert')
 export class MaiFeedExpert extends MaiFeedCardBase {
@@ -41,9 +44,13 @@ export class MaiFeedExpert extends MaiFeedCardBase {
   @property({ type: Boolean, reflect: true })
   selected = false;
 
-  /** 召唤按钮文案；不写用内置词条。 */
+  /** 召唤按钮文案；不写用内置词条（catalog 未添加用「召唤」，其余用聊天文案）。 */
   @property({ attribute: 'chat-label' })
   chatLabel = '';
+
+  /** 操作忙碌（例如提交中）：aria-busy，且聊天按钮禁用；不拦截预览与选择。 */
+  @property({ type: Boolean, reflect: true })
+  busy = false;
 
   @state()
   private visibleTags = Number.POSITIVE_INFINITY;
@@ -160,6 +167,12 @@ export class MaiFeedExpert extends MaiFeedCardBase {
     this.emit('chat');
   };
 
+  /** 卡片内边距（整卡）也可点：只在点击落空到 article 自身时按主按钮处理。 */
+  #onCardClick = (event: MouseEvent): void => {
+    if (event.target !== event.currentTarget) return;
+    this.#onMainClick();
+  };
+
   protected override render() {
     const picker = this.mode === 'picker';
     const tagList = this.#tagList();
@@ -169,8 +182,15 @@ export class MaiFeedExpert extends MaiFeedCardBase {
       ? this.maiText('feed.expert.picker', { title })
       : this.maiText('feed.preview', { title });
     const added = this.source === 'catalog' && this.added;
+    const summon = !picker && this.source === 'catalog' && !this.added;
+    const chatLabel =
+      this.chatLabel || this.maiText(summon ? 'feed.expert.summon' : 'feed.expert.chat');
     return html`
-      <article class="mai-feed-card mai-feed-expert">
+      <article
+        class="mai-feed-card mai-feed-expert"
+        aria-busy=${this.busy ? 'true' : nothing}
+        @click=${this.#onCardClick}
+      >
         <button
           type="button"
           class="mai-feed-expert__main"
@@ -217,13 +237,14 @@ export class MaiFeedExpert extends MaiFeedCardBase {
           : html`<span class="mai-feed-expert__actions" data-feed-actions>
               <button
                 type="button"
-                class="mai-feed-expert__chat"
-                ?disabled=${this.disabled}
+                class="mai-feed-expert__chat ${summon ? 'mai-feed-expert__summon' : ''}"
+                data-feed-chat
+                ?disabled=${this.disabled || this.busy}
                 @click=${this.#onChat}
               >
-                ${this.chatLabel || this.maiText('feed.expert.chat')}
+                ${chatLabel}
               </button>
-              ${this.renderMenu()}
+              ${this.renderMenu({ triggerDisabled: false })}
             </span>`}
         ${added
           ? html`<span class="mai-feed-sr" role="status">${this.maiText('feed.expert.added')}</span>`

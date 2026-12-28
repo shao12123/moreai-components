@@ -1278,6 +1278,30 @@ mai-feed-connector[error] .mai-feed-notice {
   flex: none;
 }
 
+/* hoverOnly 菜单：仅 hover / focus-within / menu-open / 无 hover 设备显示；
+   用 opacity 不用 visibility，关闭后触发器仍可聚焦。 */
+.mai-feed-menu-anchor--hover {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.mai-feed-card:hover .mai-feed-menu-anchor--hover,
+.mai-feed-card:focus-within .mai-feed-menu-anchor--hover,
+mai-feed-expert[menu-open] .mai-feed-menu-anchor--hover,
+mai-feed-skill[menu-open] .mai-feed-menu-anchor--hover,
+mai-feed-connector[menu-open] .mai-feed-menu-anchor--hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .mai-feed-menu-anchor--hover {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
 .mai-feed-menu {
   position: absolute;
   top: calc(100% + 4px);
@@ -1535,68 +1559,101 @@ mai-feed-connector[error] .mai-feed-notice {
   outline-offset: 2px;
 }
 
-/* —— 专家卡：identity 规格（20 内边距 / 圆角 16 / 图 48 / 摘要 2 行 / tag 单行） —— */
+/* —— 专家卡：对齐前端 MarketExpertCard（identity 正常 / 170px picker） —— */
 .mai-feed-expert {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  position: relative;
+  min-height: 154px;
   padding: 20px;
-  border: 1px solid var(--component-border);
+  border: 1px solid var(--market-skill-border);
   border-radius: 16px;
-  background: var(--bg-color-container);
+  background: var(--card);
+  color: var(--market-skill-foreground);
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
-.mai-feed-expert:hover {
-  background: var(--bg-color-container-hover);
+.mai-feed-expert:hover,
+.mai-feed-expert:focus-within,
+.mai-feed-expert[menu-open] {
+  background: var(--market-surface-soft);
 }
 
-mai-feed-expert[selected] .mai-feed-expert {
-  border-color: var(--brand-color);
-  background: var(--brand-soft);
+mai-feed-expert[source='catalog'] .mai-feed-expert:hover,
+mai-feed-expert[source='catalog'] .mai-feed-expert:focus-within {
+  background: var(--market-library-hover);
+}
+
+mai-feed-expert[mode='picker'] .mai-feed-expert {
+  height: 170px;
+  border-color: var(--market-connector-border);
+  background: var(--card);
+}
+
+mai-feed-expert[mode='picker'] .mai-feed-expert:hover {
+  background: var(--market-library-hover);
+}
+
+mai-feed-expert[mode='picker'][selected] .mai-feed-expert,
+mai-feed-expert[mode='picker'][selected] .mai-feed-expert:hover {
+  border-color: var(--color-brand-1);
+  background: var(--color-brand-12);
+}
+
+html.dark mai-feed-expert[mode='picker'][selected] .mai-feed-expert,
+html.theme-dark mai-feed-expert[mode='picker'][selected] .mai-feed-expert,
+.dark mai-feed-expert[mode='picker'][selected] .mai-feed-expert,
+.scope-dark mai-feed-expert[mode='picker'][selected] .mai-feed-expert {
+  border-color: var(--color-brand-dark-1);
+  background: var(--color-brand-dark-10);
 }
 
 .mai-feed-expert__main {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 12px;
   width: 100%;
+  height: 100%;
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
   border-radius: 8px;
   background: transparent;
+  color: inherit;
   text-align: left;
   cursor: pointer;
 }
 
 .mai-feed-expert__main:focus-visible {
-  outline: 1px solid var(--ring);
-  outline-offset: 4px;
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 .mai-feed-expert__top {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 12px;
   min-width: 0;
 }
 
 .mai-feed-expert__id {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 2px;
   flex: 1;
   min-width: 0;
+  min-height: 40px;
 }
 
 .mai-feed-expert__title {
   display: block;
   padding-right: calc(var(--mai-feed-actions-width, 0px) + 8px);
   overflow: hidden;
-  color: var(--text-color-primary);
-  font-size: var(--text-title-medium-size);
+  color: inherit;
+  font-size: 16px;
   line-height: 22px;
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
@@ -1604,14 +1661,16 @@ mai-feed-expert[selected] .mai-feed-expert {
 }
 
 mai-feed-expert[mode='picker'] .mai-feed-expert__title {
-  padding-right: 26px;
+  padding-right: 24px;
+  color: var(--market-connector-foreground);
 }
 
 .mai-feed-expert__alias {
   display: block;
+  height: 16px;
   overflow: hidden;
-  color: var(--text-color-secondary);
-  font-size: var(--text-body-small-size);
+  color: var(--market-picker-subtitle);
+  font-size: 12px;
   line-height: 16px;
   font-weight: var(--font-weight-regular);
   white-space: nowrap;
@@ -1619,14 +1678,24 @@ mai-feed-expert[mode='picker'] .mai-feed-expert__title {
 }
 
 .mai-feed-expert__summary {
-  display: -webkit-box;
-  min-height: 32px;
+  display: block;
+  width: 100%;
+  height: 16px;
   overflow: hidden;
-  color: var(--text-color-secondary);
-  font-size: var(--text-body-small-size);
+  color: var(--market-connector-muted);
+  font-size: 12px;
   line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+mai-feed-expert[mode='picker'] .mai-feed-expert__summary {
+  display: -webkit-box;
+  height: 32px;
+  white-space: normal;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .mai-feed-expert__tagswrap {
@@ -1648,6 +1717,36 @@ mai-feed-expert[mode='picker'] .mai-feed-expert__title {
 .mai-feed-expert__tags mai-tag {
   flex: none;
   max-width: 100%;
+  min-width: 0;
+}
+
+.mai-feed-expert__tags mai-tag > .mai-tag,
+.mai-feed-expert__tagmeasure mai-tag > .mai-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 24px;
+  padding: 4px 8px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--market-picker-tag);
+  color: var(--market-picker-tag-text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--font-weight-regular);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: background-color 0.15s ease;
+}
+
+mai-feed-expert[source='personal'][mode='normal'] .mai-feed-expert:hover .mai-feed-expert__tags mai-tag > .mai-tag,
+mai-feed-expert[source='personal'][mode='normal']
+  .mai-feed-expert:focus-within
+  .mai-feed-expert__tags
+  mai-tag
+  > .mai-tag,
+mai-feed-expert[source='personal'][mode='normal'][menu-open] .mai-feed-expert__tags mai-tag > .mai-tag {
+  background: var(--market-surface-hover);
 }
 
 .mai-feed-expert__tagmeasure {
@@ -1670,7 +1769,7 @@ mai-feed-expert[mode='picker'] .mai-feed-expert__title {
 
 .mai-feed-expert__actions {
   position: absolute;
-  top: 16px;
+  top: 20px;
   right: 20px;
   display: flex;
   align-items: center;
@@ -1701,16 +1800,17 @@ mai-feed-expert[menu-open] .mai-feed-expert__actions {
   flex: none;
   box-sizing: border-box;
   height: 28px;
+  min-width: 64px;
   margin: 0;
-  padding: 0 10px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  background: var(--brand-color);
-  color: var(--btn-primary-fg);
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--foreground) 90%, transparent);
+  color: var(--background);
   font: inherit;
-  font-size: var(--text-body-small-size);
+  font-size: 12px;
   line-height: 20px;
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -1718,12 +1818,9 @@ mai-feed-expert[menu-open] .mai-feed-expert__actions {
     opacity 0.15s ease;
 }
 
-.mai-feed-expert__chat:hover:not(:disabled) {
-  background: var(--brand-color-hover);
-}
-
+.mai-feed-expert__chat:hover:not(:disabled),
 .mai-feed-expert__chat:active:not(:disabled) {
-  background: var(--brand-color-active);
+  background: var(--foreground);
 }
 
 .mai-feed-expert__chat:focus-visible {
@@ -1732,8 +1829,31 @@ mai-feed-expert[menu-open] .mai-feed-expert__actions {
 }
 
 .mai-feed-expert__chat:disabled {
-  background: var(--brand-color-disabled);
+  opacity: 0.5;
   cursor: not-allowed;
+}
+
+.mai-feed-expert__chat.mai-feed-expert__summon {
+  height: 24px;
+  min-width: 42px;
+  padding: 0 8px;
+  border: 1px solid var(--color-brand-6);
+  border-radius: 8px;
+  background: var(--market-skill-brand-gradient);
+  color: var(--color-white-1);
+  font-size: 12px;
+  line-height: 22px;
+  font-weight: var(--font-weight-medium);
+}
+
+.mai-feed-expert__chat.mai-feed-expert__summon:hover:not(:disabled),
+.mai-feed-expert__chat.mai-feed-expert__summon:active:not(:disabled) {
+  background: var(--market-skill-brand-gradient);
+  filter: brightness(1.05);
+}
+
+.mai-feed-expert__chat.mai-feed-expert__summon:active:not(:disabled) {
+  filter: brightness(0.95);
 }
 
 .mai-feed-expert__selected {
@@ -1746,39 +1866,138 @@ mai-feed-expert[menu-open] .mai-feed-expert__actions {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--brand-color);
-  color: var(--btn-primary-fg);
+  background: var(--color-brand-1);
+  color: var(--color-white-1);
   pointer-events: none;
+}
+
+html.dark .mai-feed-expert__selected,
+html.theme-dark .mai-feed-expert__selected,
+.dark .mai-feed-expert__selected,
+.scope-dark .mai-feed-expert__selected {
+  background: var(--color-brand-dark-1);
 }
 
 .mai-feed-expert__selected mai-icon {
   font-size: 12px;
 }
 
-/* —— 技能卡 / 连接器卡：compact 规格（16 内边距 / 圆角 12 / 图 48 圆角 12） —— */
-.mai-feed-skill,
-.mai-feed-connector {
-  display: block;
-  padding: var(--space-4);
-  border: 1px solid var(--component-border);
+/* 专家 / 技能图标：48px 圆角 16，浅底 + object-contain（不是品牌色方块） */
+.mai-feed-expert .mai-feed-icon,
+.mai-feed-skill .mai-feed-icon {
+  border-radius: 16px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.mai-feed-expert .mai-feed-icon img,
+.mai-feed-skill .mai-feed-icon img {
+  object-fit: contain;
+}
+
+/* —— 技能卡：overlay 规格（p20 pt20 pb16 / 圆角 12 / 图 48 圆角 16 / 标题 16-22） —— */
+.mai-feed-skill {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  padding: 20px 20px 16px;
+  border: 1px solid var(--market-skill-border);
   border-radius: 12px;
-  background: var(--bg-color-container);
+  background: var(--card);
+  color: var(--market-skill-foreground);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .mai-feed-skill:hover,
-.mai-feed-connector:hover {
-  background: var(--bg-color-container-hover);
+.mai-feed-skill:focus-within {
+  background: var(--market-surface-soft);
 }
 
-mai-feed-skill[state='disabled'] > .mai-feed-card {
+/* 个人库已安装卡：hover/focus 是 library-hover，featured 阴影，描述专色 */
+.mai-feed-skill[source='personal'] .mai-feed-skill {
+  box-shadow: var(--market-skill-featured-shadow);
+}
+
+.mai-feed-skill[source='personal']:hover .mai-feed-skill,
+.mai-feed-skill[source='personal']:focus-within .mai-feed-skill {
+  background: var(--market-library-hover);
+}
+
+.mai-feed-skill[source='personal'] .mai-feed-skill__desc {
+  color: var(--market-skill-description);
+}
+
+.mai-feed-skill[source='personal'][state='disabled'] .mai-feed-skill {
   opacity: 0.5;
+}
+
+.mai-feed-skill[source='personal'][state='disabled'] .mai-feed-skill__desc {
+  color: var(--market-connector-muted);
+}
+
+/* 目录卡禁用态：只淡化主内容按钮（动作不变灰） */
+.mai-feed-skill[source='catalog'][state='disabled'] .mai-feed-skill__main {
+  opacity: 0.4;
+}
+
+/* 批量选择：inline 布局，Checkbox 独立在卡片前 */
+.mai-feed-skill--inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mai-feed-skill__checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--input);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-white-1);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.mai-feed-skill__checkbox[aria-checked='true'] {
+  border-color: var(--market-library-enabled);
+  background: var(--market-library-enabled);
+}
+
+.mai-feed-skill__checkbox:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.mai-feed-skill__checkbox:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mai-feed-skill__checkbox mai-icon {
+  font-size: 12px;
 }
 
 .mai-feed-skill__main,
 .mai-feed-connector__main {
+  grid-column: 1 / 3;
+  grid-row: 1;
   display: flex;
   align-items: flex-start;
-  gap: var(--space-3);
+  gap: 12px;
   width: 100%;
   min-width: 0;
   margin: 0;
@@ -1786,79 +2005,157 @@ mai-feed-skill[state='disabled'] > .mai-feed-card {
   border: 0;
   border-radius: 8px;
   background: transparent;
+  color: inherit;
   text-align: left;
   cursor: pointer;
 }
 
+.mai-feed-skill--inline .mai-feed-skill__main {
+  grid-column: auto;
+  grid-row: auto;
+  flex: 1;
+}
+
 .mai-feed-skill__main:focus-visible,
 .mai-feed-connector__main:focus-visible {
-  outline: 1px solid var(--ring);
-  outline-offset: 4px;
-}
-
-.mai-feed-skill__main:disabled,
-.mai-feed-connector__main:disabled {
-  cursor: default;
-}
-
-mai-feed-skill[disabled] .mai-feed-skill__title,
-mai-feed-connector[disabled] .mai-feed-connector__title {
-  color: var(--text-color-disabled);
-}
-
-.mai-feed-skill__check {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  box-sizing: border-box;
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
-  border: 1px solid var(--component-border);
-  border-radius: var(--radius-sm);
-  background: var(--bg-color-container);
-  color: transparent;
-}
-
-.mai-feed-skill__check mai-icon {
-  font-size: 12px;
-}
-
-.mai-feed-skill__check.is-checked {
-  border-color: var(--brand-color);
-  background: var(--brand-color);
-  color: var(--btn-primary-fg);
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 .mai-feed-skill__id,
 .mai-feed-connector__id {
   display: flex;
   flex-direction: column;
-  gap: 2px;
   flex: 1;
   min-width: 0;
+  min-height: 46px;
 }
 
 .mai-feed-skill__title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  padding-right: calc(var(--mai-feed-skill-actions-width, 0px) + 8px);
+  display: block;
+  padding: 1px calc(var(--mai-feed-skill-actions-width, 0px) + 8px) 1px 0;
   overflow: hidden;
-  color: var(--text-color-primary);
-  font-size: var(--text-title-small-size);
-  line-height: 20px;
+  color: inherit;
+  font-size: 16px;
+  line-height: 22px;
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mai-feed-skill--inline .mai-feed-skill__title {
+  padding-right: 0;
 }
 
 .mai-feed-skill__nametext {
-  min-width: 0;
+  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.mai-feed-skill__desc {
+  display: block;
+  margin-top: 4px;
+  padding: 1px 0;
+  overflow: hidden;
+  color: var(--market-skill-muted);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mai-feed-skill .mai-feed-notice {
+  margin-top: 4px;
+  padding: 1px 0;
+  color: var(--market-skill-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.mai-feed-skill[error] .mai-feed-notice {
+  color: var(--market-connector-error);
+}
+
+.mai-feed-skill__actions {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  justify-self: end;
+}
+
+.mai-feed-skill[source='personal'] .mai-feed-skill__actions {
+  gap: 0;
+}
+
+.mai-feed-skill--inline .mai-feed-skill__actions {
+  grid-column: auto;
+  grid-row: auto;
+  margin-top: 0;
+  flex: none;
+}
+
+/* 目录 24px 添加按钮：圆角 6，skill-action 底，灰度图标 */
+.mai-feed-skill__add,
+.mai-feed-connector__add {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--market-skill-action);
+  color: var(--color-gray-8);
+}
+
+.mai-feed-skill__add {
+  border-radius: 6px;
+}
+
+.mai-feed-skill__add mai-icon,
+.mai-feed-connector__add mai-icon {
+  font-size: 14px;
+}
+
+.mai-feed-skill__add:hover:not(:disabled),
+.mai-feed-connector__add:hover:not(:disabled) {
+  background: var(--market-surface-hover);
+  color: var(--text-color-primary);
+}
+
+.mai-feed-skill__add:disabled,
+.mai-feed-connector__add:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* 目录已添加：绿点 + 28px chat 图标（同组） */
+.mai-feed-skill__added {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+}
+
+.mai-feed-skill__status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  outline: none;
+}
+
+.mai-feed-skill__status:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 .mai-feed-skill__dot {
@@ -1869,42 +2166,10 @@ mai-feed-connector[disabled] .mai-feed-connector__title {
   background: var(--success-color);
 }
 
-.mai-feed-skill__desc,
-.mai-feed-connector__desc {
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--text-color-secondary);
-  font-size: var(--text-body-small-size);
-  line-height: 20px;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.mai-feed-connector__title {
-  display: block;
-  min-width: 0;
-  padding-right: calc(var(--mai-feed-connector-actions-width, 0px) + 8px);
-  overflow: hidden;
-  color: var(--text-color-primary);
-  font-size: var(--text-title-small-size);
-  line-height: 20px;
-  font-weight: var(--font-weight-semibold);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.mai-feed-skill__actions,
-.mai-feed-connector__actions {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
+/* 个人库置顶：未置顶 hover / focus / menu-open / 无 hover 才显示；已置顶常显 */
 .mai-feed-skill__pin {
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.15s ease;
 }
 
@@ -1913,12 +2178,34 @@ mai-feed-connector[disabled] .mai-feed-connector__title {
 .mai-feed-skill[menu-open] .mai-feed-skill__pin,
 .mai-feed-skill__pin.is-pinned {
   opacity: 1;
+  pointer-events: auto;
 }
 
 @media (hover: none) {
   .mai-feed-skill__pin {
     opacity: 1;
+    pointer-events: auto;
   }
+}
+
+/* 个人库开关：33×24 wrapper，26×16 track；hover / focus wrapper 用 skill-action 底 */
+.mai-feed-skill__switchwrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 33px;
+  height: 24px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.mai-feed-skill__switchwrap:hover,
+.mai-feed-skill:hover .mai-feed-skill__switchwrap,
+.mai-feed-skill:focus-within .mai-feed-skill__switchwrap {
+  background: var(--market-skill-action);
 }
 
 .mai-feed-switch {
@@ -1927,111 +2214,384 @@ mai-feed-connector[disabled] .mai-feed-connector__title {
   align-items: center;
   flex: none;
   box-sizing: border-box;
-  width: 33px;
-  height: 20px;
-  margin: 0 2px 0 4px;
+  width: 26px;
+  height: 16px;
+  margin: 0;
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--bg-color-secondarycontainer-active);
+  background: var(--market-library-disabled);
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
 
 .mai-feed-switch[aria-checked='true'] {
-  background: var(--brand-color);
+  background: var(--market-library-enabled);
 }
 
 .mai-feed-switch__thumb {
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 16px;
-  height: 16px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: var(--bg-color-container);
+  background: var(--color-white-1);
   box-shadow: var(--shadow-1);
   transition: transform 0.15s ease;
 }
 
 .mai-feed-switch[aria-checked='true'] .mai-feed-switch__thumb {
-  transform: translateX(13px);
+  transform: translateX(10px);
 }
 
 .mai-feed-switch:focus-visible {
-  outline: 1px solid var(--ring);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
 .mai-feed-switch:disabled {
+  cursor: not-allowed;
+}
+
+.mai-feed-skill__switchwrap .mai-feed-switch:disabled {
+  opacity: 1;
+}
+
+/* —— 连接器卡：overlay 覆盖 rounded16 p20；hover / focus library-hover —— */
+.mai-feed-connector {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  padding: 20px;
+  border: 1px solid var(--market-skill-border);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--market-skill-foreground);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.mai-feed-connector:hover,
+.mai-feed-connector:focus-within {
+  background: var(--market-library-hover);
+}
+
+.mai-feed-connector .mai-feed-icon {
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted-foreground);
+}
+
+.mai-feed-connector .mai-feed-icon img {
+  object-fit: contain;
+}
+
+.mai-feed-connector__title {
+  display: block;
+  padding: 1px calc(var(--mai-feed-connector-actions-width, 0px) + 8px) 1px 0;
+  overflow: hidden;
+  color: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mai-feed-connector__desc {
+  display: block;
+  max-width: 246px;
+  margin-top: 4px;
+  padding: 1px 0;
+  overflow: hidden;
+  color: var(--market-connector-muted);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* notice：单行 max-w 246，connector-error；原生 title 悬停看完整消息 */
+.mai-feed-connector .mai-feed-notice {
+  display: block;
+  max-width: 246px;
+  margin-top: 4px;
+  padding: 1px 0;
+  overflow: hidden;
+  color: var(--market-connector-error);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mai-feed-connector__actions {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+}
+
+/* 目录技能 / 连接器的菜单触发器紧跟内部尺寸：28px 圆角 8，图标 12px */
+.mai-feed-card > .mai-feed-actions [data-feed-menu-trigger] mai-icon,
+.mai-feed-skill [data-feed-menu-trigger] mai-icon,
+.mai-feed-connector [data-feed-menu-trigger] mai-icon,
+.mai-feed-expert [data-feed-menu-trigger] mai-icon {
+  font-size: 12px;
+}
+
+/* 连接器 24px 动作（圆角 8），gap 8 */
+.mai-feed-connector .mai-feed-actionbtn,
+.mai-feed-connector__add {
+  height: 24px;
+  min-width: 24px;
+  width: 24px;
+  padding: 3px;
+  border-radius: 8px;
+}
+
+.mai-feed-connector .mai-feed-actionbtn mai-icon {
+  font-size: 14px;
+}
+
+/* 已连接的箭头外跳 chat：24px，skill-action 底 */
+.mai-feed-connector__chat,
+.mai-feed-connector__reconnect {
+  background: var(--market-skill-action);
+  color: var(--market-skill-foreground);
+}
+
+.mai-feed-connector__chat:hover:not(:disabled),
+.mai-feed-connector__reconnect:hover:not(:disabled) {
+  background: var(--market-surface-hover);
+  color: var(--market-skill-foreground);
+}
+
+.mai-feed-connector__chat:disabled,
+.mai-feed-connector__reconnect:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-/* —— 连接器卡状态点 / 授权中 —— */
-.mai-feed-statusdot {
-  display: inline-block;
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--text-color-tertiary);
-}
-
-.mai-feed-statusdot.is-on {
-  background: var(--success-color);
-}
-
-.mai-feed-statusdot.is-pending {
-  background: var(--warning-color);
-}
-
+/* 已连接状态点按钮：24px，8px dot，颜色按 status */
 .mai-feed-connector__status {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
   box-sizing: border-box;
-  height: 28px;
-  min-width: 28px;
+  width: 24px;
+  height: 24px;
   margin: 0;
-  padding: 0 6px;
+  padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 50%;
   background: transparent;
-  color: var(--text-color-secondary);
-  font: inherit;
-  font-size: var(--text-body-small-size);
-  line-height: 20px;
-  font-weight: var(--font-weight-medium);
-  white-space: nowrap;
+  color: inherit;
   cursor: pointer;
+  outline: none;
   transition: background-color 0.15s ease;
 }
 
-.mai-feed-connector__status:hover:not(:disabled) {
-  background: var(--bg-color-secondarycontainer-hover);
-  color: var(--text-color-primary);
+.mai-feed-connector__status:hover {
+  background: var(--market-skill-action);
 }
 
 .mai-feed-connector__status:focus-visible {
-  outline: 1px solid var(--ring);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
-.mai-feed-connector__status:disabled {
-  color: var(--text-color-disabled);
-  cursor: not-allowed;
+.mai-feed-connector__added {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
 }
 
-.mai-feed-connector__status--label {
-  gap: 6px;
-  padding: 0 8px;
+.mai-feed-statusdot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted-foreground);
 }
 
-.mai-feed-connector__connecting,
-.mai-feed-skill__installing {
+.mai-feed-statusdot.is-pending {
+  background: var(--market-connector-pending);
+}
+
+.mai-feed-statusdot.is-passed {
+  background: var(--market-connector-passed);
+}
+
+.mai-feed-statusdot.is-failed {
+  background: var(--destructive);
+}
+
+/* pending：脉冲点（24px 状态位）+ 24px 取消按钮；hover / focus 时 spinner 变 x */
+.mai-feed-connector__pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+}
+
+.mai-feed-connector__pendingstatus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  outline: none;
+}
+
+.mai-feed-connector__pendingstatus:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.mai-feed-connector__pulse {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--market-connector-pending);
+  animation: mai-feed-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes mai-feed-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.mai-feed-connector__cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-fg);
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.mai-feed-connector__cancel:hover {
+  background: var(--btn-secondary-hover);
+}
+
+.mai-feed-connector__cancel:active {
+  background: var(--btn-secondary-active);
+}
+
+.mai-feed-connector__cancel:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.mai-feed-connector__cancel-spin {
+  font-size: 14px;
+}
+
+.mai-feed-connector__cancel-x {
+  display: none;
+  font-size: 16px;
+}
+
+.mai-feed-connector__cancel:hover .mai-feed-connector__cancel-spin,
+.mai-feed-connector__cancel:focus-visible .mai-feed-connector__cancel-spin {
+  display: none;
+}
+
+.mai-feed-connector__cancel:hover .mai-feed-connector__cancel-x,
+.mai-feed-connector__cancel:focus-visible .mai-feed-connector__cancel-x {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mai-feed-connector__pulse {
+    animation: none;
+  }
+}
+
+/* 三张市场卡自带的菜单外观（封面卡的菜单保持原样） */
+mai-feed-expert .mai-feed-menu,
+mai-feed-skill .mai-feed-menu,
+mai-feed-connector .mai-feed-menu {
+  width: 166px;
+  min-width: 166px;
+  max-width: 280px;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--market-resource-menu-shadow);
+}
+
+mai-feed-expert .mai-feed-menu > button,
+mai-feed-expert .mai-feed-menu > a,
+mai-feed-expert .mai-feed-menu > [role='menuitem'],
+mai-feed-skill .mai-feed-menu > button,
+mai-feed-skill .mai-feed-menu > a,
+mai-feed-skill .mai-feed-menu > [role='menuitem'],
+mai-feed-connector .mai-feed-menu > button,
+mai-feed-connector .mai-feed-menu > a,
+mai-feed-connector .mai-feed-menu > [role='menuitem'] {
+  height: 28px;
+  min-height: 28px;
+  gap: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: color-mix(in srgb, var(--foreground) 90%, transparent);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: var(--font-weight-regular);
+}
+
+mai-feed-expert .mai-feed-menu > button:hover:not(:disabled),
+mai-feed-expert .mai-feed-menu > a:hover,
+mai-feed-expert .mai-feed-menu > [role='menuitem']:hover,
+mai-feed-skill .mai-feed-menu > button:hover:not(:disabled),
+mai-feed-skill .mai-feed-menu > a:hover,
+mai-feed-skill .mai-feed-menu > [role='menuitem']:hover,
+mai-feed-connector .mai-feed-menu > button:hover:not(:disabled),
+mai-feed-connector .mai-feed-menu > a:hover,
+mai-feed-connector .mai-feed-menu > [role='menuitem']:hover {
+  background: var(--market-library-hover);
+  color: var(--foreground);
+}
+
+mai-feed-expert .mai-feed-menu > button[data-danger],
+mai-feed-skill .mai-feed-menu > button[data-danger],
+mai-feed-connector .mai-feed-menu > button[data-danger] {
+  color: var(--destructive);
+}
+
+mai-feed-expert .mai-feed-menu > button mai-icon,
+mai-feed-skill .mai-feed-menu > button mai-icon,
+mai-feed-connector .mai-feed-menu > button mai-icon {
+  font-size: 14px;
 }
 
 /* —— 图片宫格 —— */

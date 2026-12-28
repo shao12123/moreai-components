@@ -164,4 +164,72 @@ describe('mai-feed-expert', () => {
     expect(mark?.textContent?.trim()).toBe('站');
     expect(mark?.getAttribute('style')?.replace(/\s/g, '')).toContain('background-color:#0a59f7');
   });
+
+  it('catalog 未添加：召唤渐变按钮 class；已添加 / 个人改回黑色聊天按钮', async () => {
+    const el = make();
+    await el.updateComplete;
+    expect(el.querySelector('.mai-feed-expert__chat')?.classList.contains('mai-feed-expert__summon')).toBe(true);
+    expect(el.querySelector('.mai-feed-expert__chat')?.textContent?.trim()).toBe('召唤');
+
+    el.added = true;
+    await el.updateComplete;
+    expect(el.querySelector('.mai-feed-expert__chat')?.classList.contains('mai-feed-expert__summon')).toBe(false);
+    expect(el.querySelector('.mai-feed-expert__chat')?.textContent?.trim()).toBe('和专家对话');
+
+    el.added = false;
+    el.source = 'personal';
+    await el.updateComplete;
+    expect(el.querySelector('.mai-feed-expert__chat')?.classList.contains('mai-feed-expert__summon')).toBe(false);
+
+    el.chatLabel = '聊一聊';
+    await el.updateComplete;
+    expect(el.querySelector('.mai-feed-expert__chat')?.textContent?.trim()).toBe('聊一聊');
+  });
+
+  it('disabled 只禁用聊天动作，不拦截预览 / 选择；菜单元件仍可开', async () => {
+    const el = make({ disabled: true });
+    el.innerHTML = '<button slot="menu" data-action="edit">编辑</button>';
+    await el.updateComplete;
+    let activates = 0;
+    let chats = 0;
+    el.addEventListener('activate', () => {
+      activates += 1;
+    });
+    el.addEventListener('chat', () => {
+      chats += 1;
+    });
+    const main = el.querySelector<HTMLButtonElement>('.mai-feed-expert__main');
+    expect(main?.disabled).toBe(false);
+    main?.click();
+    expect(activates).toBe(1);
+    const chat = el.querySelector<HTMLButtonElement>('.mai-feed-expert__chat');
+    expect(chat?.disabled).toBe(true);
+    chat?.click();
+    expect(chats).toBe(0);
+    expect(el.querySelector<HTMLButtonElement>('[data-feed-menu-trigger]')?.disabled).toBe(false);
+
+    el.disabled = false;
+    el.mode = 'picker';
+    await el.updateComplete;
+    expect(el.querySelector<HTMLButtonElement>('.mai-feed-expert__main')?.disabled).toBe(false);
+    let picked = 0;
+    el.addEventListener('select', () => {
+      picked += 1;
+    });
+    el.querySelector<HTMLElement>('.mai-feed-expert')?.click();
+    expect(picked).toBe(1);
+  });
+
+  it('busy：aria-busy 且聊天禁用；picker 没有聊天', async () => {
+    const el = make({ busy: true });
+    await el.updateComplete;
+    expect(el.querySelector('.mai-feed-expert')?.getAttribute('aria-busy')).toBe('true');
+    expect(el.querySelector<HTMLButtonElement>('.mai-feed-expert__chat')?.disabled).toBe(true);
+
+    el.mode = 'picker';
+    await el.updateComplete;
+    expect(el.querySelector('.mai-feed-expert__chat')).toBeNull();
+    expect(el.querySelector('.mai-feed-expert__actions')).toBeNull();
+    expect(el.querySelector('.mai-feed-expert')?.getAttribute('aria-busy')).toBe('true');
+  });
 });
