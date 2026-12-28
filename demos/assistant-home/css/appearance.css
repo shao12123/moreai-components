@@ -1,7 +1,8 @@
 /* 首页和灵感社区共用的中性色。升级入口继续使用组件库的渐变。 */
 body {
   --mono-ink: var(--color-brand-1);
-  --mono-paper: var(--color-brand-12);
+  /* 参考页使用浅蓝纸面。这里的品牌色已改为灰阶，直接取规范中的蓝色 12。 */
+  --mono-paper: color-mix(in srgb, var(--color-white-1) 48%, var(--color-blue-12));
   --mono-panel: color-mix(in srgb, var(--color-white-1) 75%, var(--color-brand-12));
   --mono-side: color-mix(in srgb, var(--mono-ink) 3%, var(--mono-paper));
   --mono-raised: color-mix(in srgb, var(--mono-ink) 5%, var(--mono-panel));
@@ -38,7 +39,7 @@ html:not(.dark, .theme-dark) body {
 
 html:is(.dark, .theme-dark) body {
   --mono-ink: var(--color-brand-dark-1);
-  --mono-paper: var(--color-brand-dark-12);
+  --mono-paper: color-mix(in srgb, var(--color-gray-14) 82%, var(--color-black));
   --mono-panel: color-mix(in srgb, var(--color-black) 87%, var(--color-white-1));
   --mono-side: color-mix(in srgb, var(--color-black) 91%, var(--color-white-1));
   --sidebar-canvas: var(--sidebar);
@@ -68,11 +69,6 @@ html:is(.dark, .theme-dark) .sidebar .home-upgrade {
 
 html:is(.dark, .theme-dark) .sidebar .home-upgrade-glow {
   opacity: .35;
-}
-
-/* ASCII 方案的深色背景。 */
-html:is(.dark, .theme-dark) .main[data-scheme]:not([data-scheme="2"]) {
-  background: #050505;
 }
 
 /* Shared glass for home suggestions and template filters. */

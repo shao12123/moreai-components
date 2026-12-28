@@ -13,7 +13,7 @@
   background: var(--mono-paper);
 }
 
-html:is(.dark, .theme-dark) .main {
+html:is(.dark, .theme-dark) .main[data-scheme="2"] {
   --home-night: color-mix(in srgb, var(--color-black) 94%, var(--color-white-1));
   background: var(--home-night);
 }
@@ -808,8 +808,4 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
 /* 色彩规范落点。主色、纸色和未登记描边保持原样。积分胶囊跟组件库 token。 */
 .home-suggest {
   --suggest-text: var(--composer-home-suggest-fg);
-}
-
-html:is(.dark, .theme-dark) .main[data-scheme]:not([data-scheme="2"]) {
-  background: var(--bg-color-page);
 }
