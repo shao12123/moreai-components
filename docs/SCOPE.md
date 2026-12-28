@@ -195,19 +195,19 @@
 - 现网：`src/pages/Dashboard/Market/`（experts / skills / connectors）；共用卡 `shared/components/market-resource-card.tsx`
 - 外观：复用首页与灵感社区的中性色、文字页签和胶囊筛选，场景与资源图标保留原色，详见[市场主题规范](../prompts/market.md)。
 - 成品：[`demos/market/`](../demos/market/)；共用 [`css/market.css`](../css/market.css) + [`js/market.js`](../js/market.js)。**只挂整页**，不进组件画廊 / `library` 侧栏（同灵感社区、对话内页）
-- 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；操作为本地演示；无 kit-bar。顶栏挂 `mai-tabs`/`mai-tab`/`mai-search`/`mai-chips`/`mai-toast`（纯文字 Tab）；专家类型用无计数文字页签，公开目录使用静态快照，分类和排序用与灵感社区共用的玻璃胶囊；专家 / 技能 / 连接器网格挂 `mai-feeds`（`preset="expert"` 配 `mai-feed-expert` / `preset="compact"` 配 `mai-feed-skill`、`mai-feed-connector`）；弹层主 CTA 挂 `mai-button`；顶栏 specialty 钮仍本地
+- 状态：三 Tab 浏览、搜索；专家（场景区 / 分类 / identity「召唤」/ 详情：版本+专家帮你做）；技能（精选+推荐 / 卡片「+」/ 安装弹层）；连接器（自定义入口 / 连接双标弹层）；操作为本地演示；无 kit-bar。顶栏挂 `mai-tabs`/`mai-tab`/`mai-search`/`mai-chips`/`mai-toast`（纯文字 Tab）；专家类型用无计数文字页签，公开目录使用静态快照，分类和排序用与灵感社区共用的玻璃胶囊；专家 / 技能 / 连接器网格挂 `mai-feeds`（`preset="expert"` 配 `mai-feed-expert` / `preset="compact"` 配 `mai-feed-skill`、`mai-feed-connector`）；详情弹窗由三类市场卡内置，主 CTA 挂 `mai-button`；顶栏 specialty 钮仍本地
 - 禁止：改市场卡片的标题字号和 48px 图标尺寸；在卡片里接安装 / 上传 / 导入 / 自定义 MCP / 授权接口；场景轮播、精选条头、预览弹层留整页
 
 ### 资源流封面 Feeds
 
 - `mai-feeds preset="cover"` 挂组件库样式，尺寸写在网格上：`size="sm"` 为首页小卡（两列、间距 16，细内描边，标题叠在封面底部、悬停 / 键盘聚焦浮现），`size="lg"`（默认）为灵感社区大卡（标题在封面下方）。
-- 卡片用 `mai-feed-cover`：`title` / `cover` / `slides`（同一份 PPT 的内页，悬停每 1.4 秒翻页、离开复位、无圆点；上游旧的 `previews` 字段并入 `slides`，不再单独存在；属性为逗号分隔串，JS 可传数组，`data:` URI 用数组）/ `favoritable` + `favorited` 受控（点击只发 `favorite`，已收藏星标用 `--inspire-favorite` 金色）。收藏状态、搜索、详情弹窗由页面管理，个人收藏使用 `.is-fav` 保留卡片下方的标题。见[资源流示例](../library/feeds.html)。
+- 卡片用 `mai-feed-cover`：`title` / `cover` / `slides`（同一份 PPT 的内页，悬停每 1.4 秒翻页、离开复位、无圆点；上游旧的 `previews` 字段并入 `slides`，不再单独存在；属性为逗号分隔串，JS 可传数组，`data:` URI 用数组）/ `favoritable` + `favorited` 受控（点击只发 `favorite`，已收藏星标用 `--inspire-favorite` 金色）。收藏状态和搜索由页面管理，详情弹窗由卡片内置，个人收藏使用 `.is-fav` 保留卡片下方的标题。见[资源流示例](../library/feeds.html)。
 
 ### 灵感社区 Inspire（成品页）
 
 - 现网：`src/pages/Dashboard/Inspire/index.tsx` + `ppt-templates/*`（预览弹层）
 - 成品：[`demos/inspire/`](../demos/inspire/) 挂首页灵感社区同一套样式和脚本，见 [`demos/assistant-home/inspire/`](../demos/assistant-home/inspire/)。两处共用 [场景数据](../demos/assistant-home/inspire/data.js)
-- 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格（`mai-feeds preset="cover"` 配 `mai-feed-cover`，收藏用 `favoritable` / `favorited` 受控）、收藏空态插画、预览弹层（缩略轨 + 侧栏圆形 fav/download 挂 `mai-button` `round` +「使用该模板」挂 `mai-button`）。顶栏 / chip / toast 挂 `mai-tabs`（`mai-icon`）/`mai-search`/`mai-chips`/`mai-toast`
+- 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格（`mai-feeds preset="cover"` 配 `mai-feed-cover`，收藏用 `favoritable` / `favorited` 受控）、收藏空态插画、卡片内置预览弹层（缩略轨、翻页、收藏 / 下载 / 使用模板）。顶栏 / chip / toast 挂 `mai-tabs`（`mai-icon`）/`mai-search`/`mai-chips`/`mai-toast`
 - 禁止：做成 PPT 编辑器或落地页编辑器；接真实模板下载 / 上架接口
 
 ### Pricing 套餐弹层（成品页）

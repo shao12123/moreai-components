@@ -115,7 +115,7 @@ export class MaiFeedSkill extends MaiFeedCardBase {
       this.emit('select', { selected: !this.selected });
       return;
     }
-    this.emit('activate');
+    this.activateDetail();
   };
 
   #onCheckboxClick = (): void => {
@@ -246,6 +246,17 @@ export class MaiFeedSkill extends MaiFeedCardBase {
     return html`<span class="mai-feed-skill__actions" data-feed-actions>${inner}</span>`;
   }
 
+  private renderCardDetail() {
+    const installed = this.#installed();
+    const label = installed ? this.maiText('feed.detail.chat')
+      : this.maiText(this.state === 'installing' ? 'feed.skill.installing' : 'feed.install');
+    return this.renderDetail({
+      description: this.description,
+      content: html`<div class="mai-feed-detail__identity">${this.renderIcon('jineng', false)}</div>`,
+      actions: this.detailAction(label, installed ? this.#onChat : this.#onInstall, this.disabled || this.state === 'installing'),
+    });
+  }
+
   protected override render() {
     const inline = this.selectable;
     const title = this.heading;
@@ -289,6 +300,7 @@ export class MaiFeedSkill extends MaiFeedCardBase {
         </button>
         ${inline ? nothing : this.#renderActions()}
       </article>
+      ${this.renderCardDetail()}
     `;
   }
 }

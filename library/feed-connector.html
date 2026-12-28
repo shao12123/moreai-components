@@ -38,14 +38,14 @@
         </header>
 
         <section aria-labelledby="connector-features">
-          <h2 id="connector-features" class="text-titleLarge lib-section-title">特性演示</h2>
+          <h2 id="connector-features" class="text-titleLarge lib-section-title">特性演示</h2><p data-i18n="" data-i18n-en="Click the card body to open its built-in detail. Close via the close button, Escape or backdrop. Actions and selection modes stay independent.">点击卡片主体打开内置详情；关闭按钮、Esc 和遮罩均可关闭。操作按钮与选择模式保持各自行为。</p>
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">未连接 · 连接中 · 授权中 · 已连接 · 失败</h3>
               <p data-i18n-en="Try it: connect → connecting (hover / focus turns the loader dot into an x, click to cancel); the failed card reconnects; the connected card has a status dot (opens details), chat and a menu that only shows on hover / focus.">可试：未连接点加号 → 连接中（hover / focus 取消按钮从转圈变 x，可取消）；失败卡点刷新图标重连；已连接卡有状态点（看详情）、聊天与 hover / focus 才出现的更多菜单。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="compact" label="连接器状态演示" style="width:100%">
-                  <mai-feed-connector
+                  <mai-feed-connector detail-version="1.0"
                     id="conn-idle"
                     state="idle"
                     title="飞书云文档"
@@ -187,7 +187,12 @@
                 <tr data-token="--foreground" data-kind="color"><td><code>--foreground</code></td><td>前景色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--color-white-1" data-kind="color"><td><code>--color-white-1</code></td><td>按钮 / 圆点白色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--market-resource-menu-shadow" data-kind="text"><td><code>--market-resource-menu-shadow</code></td><td>资源菜单阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-              </tbody>
+              <tr data-token="--market-skill-dialog-shadow" data-kind="text"><td><code>--market-skill-dialog-shadow</code></td><td>弹窗阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--radius-xl" data-kind="text"><td><code>--radius-xl</code></td><td>详情圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--space-6" data-kind="text"><td><code>--space-6</code></td><td>详情内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--market-expert-detail-heading" data-kind="text"><td><code>--market-expert-detail-heading</code></td><td>详情标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--text-title-large-size" data-kind="text"><td><code>--text-title-large-size</code></td><td>详情字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+</tbody>
             </table>
           </div>
         </section>
@@ -240,7 +245,7 @@
                 <tr><th scope="col">事件</th><th scope="col">detail</th><th scope="col">说明</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>activate</code></td><td><code>{ id, title }</code></td><td>点整卡预览。</td></tr>
+                <tr><td><code>activate</code></td><td><code>{ id, title }</code></td><td>点整卡默认打开内置详情；可取消。</td></tr>
                 <tr><td><code>connect</code></td><td><code>{ id, title }</code></td><td>未连接时点连接。</td></tr>
                 <tr><td><code>cancel</code></td><td><code>{ id, title }</code></td><td>连接中时点按钮取消。</td></tr>
                 <tr><td><code>chat</code></td><td><code>{ id, title }</code></td><td>已连接时点聊天。</td></tr>
@@ -251,6 +256,15 @@
               </tbody>
             </table>
           </div>
+<h3 class="text-titleMedium"><span data-i18n="" data-i18n-en="Built-in detail">内置详情</span></h3><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th><span data-i18n="" data-i18n-en="Parameter">参数</span></th><th><span data-i18n="" data-i18n-en="Type">类型</span></th><th><span data-i18n="" data-i18n-en="Default">默认值</span></th><th><span data-i18n="" data-i18n-en="Description">说明</span></th></tr></thead><tbody><tr><td><code>detail-open / detailOpen</code></td><td>boolean</td><td>false</td><td><span data-i18n="" data-i18n-en="Detail visibility; can be controlled directly.">详情开关，可受控写入。</span></td></tr>
+                <tr><td><code>detail-disabled / detailDisabled</code></td><td>boolean</td><td>false</td><td><span data-i18n="" data-i18n-en="Disable automatic detail; activate still fires.">停用默认内置详情，仍发 activate。</span></td></tr>
+                <tr><td><code>detail-description / detailDescription</code></td><td>string</td><td>&#x27;&#x27;</td><td><span data-i18n="" data-i18n-en="Full description, defaults to the card summary.">完整说明，默认使用卡片简介。</span></td></tr>
+                <tr><td><code>detail-version / detailVersion</code></td><td>string</td><td>&#x27;&#x27;</td><td><span data-i18n="" data-i18n-en="Detail version.">详情版本。</span></td></tr>
+                <tr><td><code>detailExamples</code></td><td>string[]</td><td>[]</td><td><span data-i18n="" data-i18n-en="JS property only; example prompts.">仅 JS 属性；示例列表。</span></td></tr>
+                <tr><td><code>slot=&quot;detail&quot;</code></td><td>Node</td><td>—</td><td><span data-i18n="" data-i18n-en="Additional body; hidden while closed, preserved on reopen.">追加正文；关闭时隐藏，重开保留节点。</span></td></tr>
+                <tr><td><code>slot=&quot;detail-actions&quot;</code></td><td>Node</td><td>—</td><td><span data-i18n="" data-i18n-en="Replace default detail actions.">替换默认详情操作区。</span></td></tr>
+                <tr><td><code>showDetail() / closeDetail()</code></td><td>method</td><td>—</td><td><span data-i18n="" data-i18n-en="Request opening or closing; emits cancelable detail-open-change.">请求开合，触发可取消的 detail-open-change。</span></td></tr></tbody></table></div>
+          <p><span data-i18n="" data-i18n-en="detail-open-change: { id, title, open }, cancelable; setting detailOpen does not emit. example: { id, title, prompt }; the page handles the business action.">detail-open-change：{ id, title, open }，可取消；直接写 detailOpen 不发事件。example：{ id, title, prompt }，由页面处理业务。</span></p><p><span data-i18n="" data-i18n-en="Load detail data asynchronously after activate. Legacy pages with external dialogs must preventDefault() on activate or set detail-disabled to avoid duplicates.">详情数据可在 activate 后异步写入。旧页面保留外部详情时需取消 activate 或设置 detail-disabled，避免重复弹窗。</span></p>
         </section>
       </div>
     </main>
@@ -276,7 +290,7 @@
         var card = event.target;
         if (card && card.tagName && card.tagName.toLowerCase() === "mai-feed-connector") card.state = "idle";
       });
-      ["activate", "chat", "status", "menu-select", "menu-open"].forEach(function (name) {
+      ["detail-open-change", "example", "activate", "chat", "status", "menu-select", "menu-open"].forEach(function (name) {
         page.addEventListener(name, function (event) {
           var detail = event.detail || {};
           if (out) out.textContent = name + " " + detail.id + (name === "menu-select" ? " · " + detail.action : "");

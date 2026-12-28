@@ -160,7 +160,7 @@ export class MaiFeedExpert extends MaiFeedCardBase {
       this.emit('select', { selected: !this.selected });
       return;
     }
-    this.emit('activate');
+    this.activateDetail();
   };
 
   #onChat = (): void => {
@@ -172,6 +172,18 @@ export class MaiFeedExpert extends MaiFeedCardBase {
     if (event.target !== event.currentTarget) return;
     this.#onMainClick();
   };
+
+  private renderCardDetail() {
+    return this.renderDetail({
+      description: this.summary,
+      content: html`<div class="mai-feed-detail__identity">
+        ${this.renderIcon('zhuanjia', false)}
+        ${this.alias ? html`<span>${this.alias}</span>` : nothing}
+        <div class="mai-feed-detail__tags">${this.#tagList().map(tag => html`<mai-tag>${tag}</mai-tag>`)}</div>
+      </div>`,
+      actions: this.detailAction(this.chatLabel || this.maiText('feed.expert.summon'), this.#onChat, this.disabled || this.busy),
+    });
+  }
 
   protected override render() {
     const picker = this.mode === 'picker';
@@ -249,6 +261,7 @@ export class MaiFeedExpert extends MaiFeedCardBase {
           ? html`<span class="mai-feed-sr" role="status">${this.maiText('feed.expert.added')}</span>`
           : nothing}
       </article>
+      ${this.renderCardDetail()}
     `;
   }
 }

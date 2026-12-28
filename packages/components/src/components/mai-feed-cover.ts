@@ -133,6 +133,15 @@ export class MaiFeedCover extends MaiFeedCardBase {
   @property({ type: Boolean, reflect: true })
   favorited = false;
 
+  @property({ type: Boolean, reflect: true })
+  downloadable = false;
+
+  @property({ attribute: 'download-state', reflect: true })
+  downloadState: 'idle' | 'busy' | 'success' = 'idle';
+
+  @state()
+  private detailPage = 0;
+
   @state()
   private hovering = false;
 
@@ -311,11 +320,11 @@ export class MaiFeedCover extends MaiFeedCardBase {
   };
 
   #onMediaClick = (): void => {
-    this.emit('activate');
+    this.activateDetail();
   };
 
   #onTitleClick = (): void => {
-    this.emit('activate');
+    this.activateDetail();
   };
 
   #onFavorite = (event: Event): void => {
@@ -336,6 +345,45 @@ export class MaiFeedCover extends MaiFeedCardBase {
   #lift(): boolean {
     if (this.surface !== 'chat') return false;
     return !this.#motionUrl();
+  }
+
+  override showDetail(): void {
+    if (!this.detailOpen) this.detailPage = 0;
+    super.showDetail();
+  }
+
+  private renderCardDetail() {
+    const slides = this.#allSlides();
+    const page = Math.min(this.detailPage, Math.max(0, slides.length - 1));
+    return this.renderDetail({
+      media: slides.length ? html`<div class="mai-feed-detail__gallery">
+        <img class="mai-feed-detail__preview" src=${slides[page]} alt=${this.#titleText()} />
+        ${slides.length > 1 ? html`<div class="mai-feed-detail__pages">
+          <button type="button" ?disabled=${page === 0} @click=${() => { this.detailPage = page - 1; }}
+            aria-label=${this.maiText('feed.detail.previous')}><mai-icon name="zuo"></mai-icon></button>
+          <span aria-live="polite">${page + 1} / ${slides.length}</span>
+          <button type="button" ?disabled=${page === slides.length - 1} @click=${() => { this.detailPage = page + 1; }}
+            aria-label=${this.maiText('feed.detail.next')}><mai-icon name="you"></mai-icon></button>
+        </div><div class="mai-feed-detail__thumbs">${slides.map((src, index) => html`<button type="button"
+          aria-label=${this.maiText('feed.detail.page', { n: index + 1 })} aria-pressed=${index === page}
+          @click=${() => { this.detailPage = index; }}><img src=${src} alt="" loading="lazy" /></button>`)}</div>` : nothing}
+      </div>` : nothing,
+      actions: html`<div class="mai-feed-detail__cover-tools">
+        ${this.favoritable ? html`<button type="button" class="mai-feed-detail__icon-action"
+          aria-label=${this.maiText(this.favorited ? 'feed.favorited' : 'feed.favorite')}
+          title=${this.maiText(this.favorited ? 'feed.favorited' : 'feed.favorite')}
+          aria-pressed=${this.favorited} ?disabled=${this.disabled}
+          @click=${this.#onFavorite}><mai-icon name=${this.favorited ? 'xingxingtianchong' : 'xingxing'}></mai-icon></button>` : nothing}
+        ${this.downloadable ? html`<button type="button" class="mai-feed-detail__icon-action"
+          aria-label=${this.maiText(`feed.detail.download.${this.downloadState}`)}
+          title=${this.maiText(`feed.detail.download.${this.downloadState}`)}
+          ?disabled=${this.disabled || this.downloadState === 'busy'}
+          @click=${() => this.emit('download')}><mai-icon
+            name=${this.downloadState === 'busy' ? 'jiazai' : this.downloadState === 'success' ? 'xiaoyan-xiao' : 'xiazai'}
+          ></mai-icon></button>` : nothing}
+        </div>
+        ${this.detailAction(this.maiText('feed.detail.use'), () => this.emit('use'))}`,
+    });
   }
 
   protected override render() {
@@ -460,6 +508,7 @@ export class MaiFeedCover extends MaiFeedCardBase {
           ${title}
         </button>
       </article>
+      ${this.renderCardDetail()}
     `;
   }
 }

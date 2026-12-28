@@ -64,20 +64,6 @@
   };
   var FAVORITES_CATEGORIES = [{ id: "", label: "全部" }].concat(TABS);
 
-  /* 预览侧栏圆形钮：mai-icon / 线稿，槽内尺寸由 mai-button[round] 锁 12.6 */
-  var ICON_STAR = '<mai-icon name="xingxing"></mai-icon>';
-  var ICON_STAR_FILL = '<mai-icon name="xingxingtianchong"></mai-icon>';
-  var ICON_DOWNLOAD = '<mai-icon name="xiazai"></mai-icon>';
-  var ICON_CHECK =
-    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var ICON_SPIN = '<mai-icon name="jiazai"></mai-icon>';
-
-  function setProjected(el, html) {
-    if (!el) return;
-    if (typeof el.replaceProjectedHtml === "function") el.replaceProjectedHtml(html);
-    else el.innerHTML = html;
-  }
-
   function loadFavIds(templates) {
     try {
       var saved = localStorage.getItem(STORAGE_KEY);
@@ -129,9 +115,6 @@
       category: "",
       query: "",
       favIds: loadFavIds(templates),
-      previewId: null,
-      page: 0,
-      downloadStatus: "idle",
     };
     var downloadTimer = 0;
 
@@ -143,13 +126,7 @@
     var chips = root.querySelector("[data-inspire-chips]");
     var empty = root.querySelector("[data-inspire-empty]");
     var miss = root.querySelector("[data-inspire-miss]");
-    var dialog = root.querySelector("[data-inspire-dialog]");
     var search = root.querySelector("[data-inspire-search]");
-
-    function byId(id) {
-      for (var i = 0; i < templates.length; i++) if (templates[i].id === id) return templates[i];
-      return null;
-    }
 
     function tabOf(t) {
       return t.tab || "ppt";
@@ -170,8 +147,10 @@
       else next.push(id);
       state.favIds = next;
       saveFavIds(next);
-      render();
-      if (state.previewId === id) syncPreview();
+      root.querySelectorAll("mai-feed-cover").forEach(function (card) {
+        card.favorited = isFav(card.id);
+      });
+      if (!root.querySelector("mai-feed-cover[detail-open]")) render();
       toast(root, i >= 0 ? "已取消收藏" : "收藏成功");
     }
 
@@ -257,95 +236,25 @@
         grid.querySelectorAll("mai-feed-cover").forEach(function (card, index) {
           // 用 JS 数组传 slides：data: URI 自带逗号，走属性逗号串会被拆坏。
           card.slides = slidesOf(items[index]);
+          card.detailDescription = items[index].description || "这个灵感还没有简介";
+          card.downloadable = true;
         });
       }
     }
 
-    function syncPreview() {
-      if (!dialog) return;
-      var t = byId(state.previewId);
-      if (!t) {
-        dialog.hidden = true;
-        return;
-      }
-      dialog.hidden = false;
-      var slides = slidesOf(t);
-      if (state.page >= slides.length) state.page = 0;
-      var main = dialog.querySelector("[data-inspire-main]");
-      var thumbs = dialog.querySelector("[data-inspire-thumbs]");
-      var title = dialog.querySelector("[data-inspire-title]");
-      var desc = dialog.querySelector("[data-inspire-desc]");
-      var favBtn = dialog.querySelector("[data-inspire-fav]");
-      var dlBtn = dialog.querySelector("[data-inspire-download]");
-      var prev = dialog.querySelector("[data-inspire-prev]");
-      var next = dialog.querySelector("[data-inspire-next]");
-      if (title) title.textContent = t.name;
-      if (desc) desc.textContent = t.description || "这个灵感还没有简介";
-      if (main) main.innerHTML = '<img src="' + slides[state.page] + '" alt="">';
-      if (thumbs) {
-        thumbs.innerHTML = slides
-          .map(function (src, i) {
-            return (
-              '<button type="button" class="inspire-thumb' +
-              (i === state.page ? " is-on" : "") +
-              '" data-page="' +
-              i +
-              '"><span><img src="' +
-              src +
-              '" alt=""></span></button>'
-            );
-          })
-          .join("");
-      }
-      if (favBtn) {
-        var fav = isFav(t.id);
-        favBtn.classList.toggle("is-on", fav);
-        favBtn.setAttribute("aria-pressed", fav ? "true" : "false");
-        favBtn.setAttribute("aria-label", fav ? "已收藏" : "收藏");
-        setProjected(favBtn, fav ? ICON_STAR_FILL : ICON_STAR);
-      }
-      if (dlBtn) {
-        dlBtn.classList.toggle("is-busy", state.downloadStatus === "busy");
-        dlBtn.classList.toggle("is-success", state.downloadStatus === "success");
-        dlBtn.disabled = state.downloadStatus === "busy";
-        if (state.downloadStatus === "busy") setProjected(dlBtn, ICON_SPIN);
-        else if (state.downloadStatus === "success") setProjected(dlBtn, ICON_CHECK);
-        else setProjected(dlBtn, ICON_DOWNLOAD);
-      }
-      if (prev) prev.hidden = state.page <= 0;
-      if (next) next.hidden = state.page >= slides.length - 1;
-    }
-
     function openPreview(id) {
-      state.previewId = id;
-      state.page = 0;
-      state.downloadStatus = "idle";
-      clearTimeout(downloadTimer);
-      syncPreview();
+      var card = Array.from(root.querySelectorAll("mai-feed-cover")).find(function (node) { return node.id === id; });
+      if (card) card.showDetail();
     }
 
-    function closePreview() {
-      state.previewId = null;
-      state.downloadStatus = "idle";
-      clearTimeout(downloadTimer);
-      if (dialog) dialog.hidden = true;
-    }
-
-    function mockDownload() {
-      if (!state.previewId || state.downloadStatus === "busy") return;
-      state.downloadStatus = "busy";
-      syncPreview();
+    function mockDownload(card) {
+      if (card.downloadState === "busy") return;
+      card.downloadState = "busy";
       clearTimeout(downloadTimer);
       downloadTimer = setTimeout(function () {
-        state.downloadStatus = "success";
-        syncPreview();
+        card.downloadState = "success";
         toast(root, "下载成功");
-        downloadTimer = setTimeout(function () {
-          if (state.downloadStatus === "success") {
-            state.downloadStatus = "idle";
-            syncPreview();
-          }
-        }, 4000);
+        downloadTimer = setTimeout(function () { card.downloadState = "idle"; }, 4000);
       }, 700);
     }
 
@@ -428,38 +337,6 @@
         toggleFav(fav.getAttribute("data-fav"));
         return;
       }
-      if (e.target.closest("[data-inspire-close]") || e.target === dialog) {
-        closePreview();
-        return;
-      }
-      var pageBtn = e.target.closest("[data-page]");
-      if (pageBtn && dialog && dialog.contains(pageBtn)) {
-        state.page = Number(pageBtn.getAttribute("data-page")) || 0;
-        syncPreview();
-        return;
-      }
-      if (e.target.closest("[data-inspire-prev]")) {
-        state.page = Math.max(0, state.page - 1);
-        syncPreview();
-        return;
-      }
-      if (e.target.closest("[data-inspire-next]")) {
-        state.page += 1;
-        syncPreview();
-        return;
-      }
-      if (e.target.closest("[data-inspire-fav]") && state.previewId) {
-        toggleFav(state.previewId);
-        return;
-      }
-      if (e.target.closest("[data-inspire-download]") && state.previewId) {
-        mockDownload();
-        return;
-      }
-      if (e.target.closest("[data-inspire-use]") && state.previewId) {
-        useTemplate(state.previewId);
-        closePreview();
-      }
     });
 
     root.addEventListener("favorite", function (e) {
@@ -468,10 +345,18 @@
       toggleFav(item.id);
     });
 
-    root.addEventListener("activate", function (e) {
-      var item = e.target && e.target.closest ? e.target.closest("mai-feed-cover") : null;
-      if (!item || !root.contains(item)) return;
-      openPreview(item.id);
+    root.addEventListener("download", function (e) {
+      var card = e.target.closest("mai-feed-cover");
+      if (card) mockDownload(card);
+    });
+    root.addEventListener("use", function (e) {
+      var card = e.target.closest("mai-feed-cover");
+      if (!card) return;
+      useTemplate(card.id);
+      card.closeDetail();
+    });
+    root.addEventListener("detail-open-change", function (e) {
+      if (!e.detail.open && state.favoritesOnly) queueMicrotask(render);
     });
 
     if (search) {
@@ -484,10 +369,6 @@
         render();
       });
     }
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && state.previewId) closePreview();
-    });
 
     render();
     return { render: render, openPreview: openPreview };

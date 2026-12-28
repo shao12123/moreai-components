@@ -8,7 +8,7 @@
 
 ## 落点
 
-灵感封面流用 `mai-feed-cover`（cover 规格），市场专家卡用 `mai-feed-expert`（identity 规格），技能与连接器用 `mai-feed-skill` / `mai-feed-connector`（overlay 规格，对齐前端市场卡）；专家 / 技能 / 连接器的默认行为、交互与视觉以前端 `MarketResourceCard` 体系为准，`source` 区分目录与个人库。搜索、空态、权限、菜单内容、弹窗、埋点留在页面。
+灵感封面流用 `mai-feed-cover`（cover 规格），市场专家卡用 `mai-feed-expert`（identity 规格），技能与连接器用 `mai-feed-skill` / `mai-feed-connector`（overlay 规格，对齐前端市场卡）；专家 / 技能 / 连接器的默认行为、交互与视觉以前端 `MarketResourceCard` 体系为准，`source` 区分目录与个人库。搜索、空态、权限、菜单内容、业务请求、埋点留在页面；详情弹窗由卡片内置。
 
 ## 我要改成
 
@@ -23,8 +23,19 @@
 ## 硬约束
 
 1. 用 `mai-feeds` 的 `preset="cover" | "expert" | "compact"` 排版；不要自己写列数 / 列距 / 行距，也不要给卡片加外观控制属性。
-2. 四张公开卡：`mai-feed-cover`、`mai-feed-expert`、`mai-feed-skill`、`mai-feed-connector`。所有卡片只接展示状态、发意图事件；不要再用旧通用卡加 `variant` 的写法，也不要把卡片收成一张通用卡。
+2. 四张公开卡：`mai-feed-cover`、`mai-feed-expert`、`mai-feed-skill`、`mai-feed-connector`。业务状态由属性驱动、操作发意图事件，详情开合由卡片管理；不要再用旧通用卡加 `variant` 的写法，也不要把卡片收成一张通用卡。
 3. 专家卡头像可用 `mark-src`（优先于 `mark`），没有图片时用 `mark` 和 `mark-color`。颜色只写 `var(--…)`，尺寸和字阶取库 tokens；要改视觉效果请在 `packages/components` 里给语义化 token / 状态样式，不要在页面用 `className` / px 覆盖。
-4. 图标、操作扩展用插槽：专家 / 技能 / 连接器支持 `slot="icon"`、`slot="menu"`（封面卡无插槽，收藏用 `favoritable` / `favorited`）。菜单项带 `data-action`，组件发 `menu-select`。
-5. 状态全部受控：点击只发意图事件（`install` / `cancel` / `toggle` / `pin` / `select` / `connect` / `reconnect` / `status` / `favorite` 等），由页面写回属性。
+4. 图标、操作扩展用插槽：专家 / 技能 / 连接器支持 `slot="icon"`、`slot="menu"`（四类卡都支持详情插槽，封面卡收藏用 `favoritable` / `favorited`）。菜单项带 `data-action`，组件发 `menu-select`。
+5. 业务状态受控：点击只发意图事件（`install` / `cancel` / `toggle` / `pin` / `select` / `connect` / `reconnect` / `status` / `favorite` 等），由页面写回属性。
 6. 不扩 `mai-card`。
+
+## 四类卡片内置详情
+
+点击卡片主体默认打开详情；关闭钮、Esc 和遮罩关闭并恢复焦点。选择模式仍只选择，动作按钮不打开详情；连接器状态点打开本卡详情。
+
+- `detail-open` / `detailOpen` 可直接控制开关；`showDetail()` / `closeDetail()` 发可取消的 `detail-open-change`（`{ id, title, open }`）。直接赋值不发事件。
+- `detail-description` 覆盖简介，`detail-version` 显示版本，JS 属性 `detailExamples = ['示例']` 提供示例按钮；异步查询后写回即可。
+- `slot="detail"` 追加正文；`slot="detail-actions"` 替换操作区。关闭时不显示这些内容，重开保留原节点和监听器。
+- 封面内置图片翻页与缩略图；收藏发 `favorite`，使用发 `use`；`downloadable` 显示下载入口并发 `download`，`download-state` 接收 idle / busy / success。
+- 专家发 `chat`；技能按状态发 `install` / `chat`；连接器按状态发 `connect` / `reconnect` / `cancel` / `chat`；示例点击发 `example`（含 `prompt`）。业务请求和业务状态仍由页面负责。
+- 旧页面保留外部详情时，须设置 `detail-disabled` 或取消 `activate`，避免重复打开；新页面不再监听 activate 来拼弹窗。

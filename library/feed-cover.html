@@ -38,14 +38,14 @@
         </header>
 
         <section aria-labelledby="cover-features">
-          <h2 id="cover-features" class="text-titleLarge lib-section-title">特性演示</h2>
+          <h2 id="cover-features" class="text-titleLarge lib-section-title">特性演示</h2><p data-i18n="" data-i18n-en="Click the card body to open its built-in detail. Close via the close button, Escape or backdrop. Actions and selection modes stay independent.">点击卡片主体打开内置详情；关闭按钮、Esc 和遮罩均可关闭。操作按钮与选择模式保持各自行为。</p>
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">封面 / 悬停多图翻页 / 收藏</h3>
               <p data-i18n="" data-i18n-en="Hover the cover: slides move smoothly by one page every 1.4s and reset on leave. There are no page dots, and keyboard focus alone does not cycle slides — the favorite and open buttons stay keyboard operable. The unfavorited star appears on hover or its own keyboard focus; a favorited star stays visible.">悬停封面：多图每 1.4s 平滑横滑一页，离开复位。没有翻页圆点；仅键盘聚焦不会触发翻页，但不影响收藏和打开按钮。未收藏的星形在悬停或自身键盘聚焦时出现，已收藏时始终显示。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="cover" label="封面演示" style="max-width:640px">
-                  <mai-feed-cover
+                  <mai-feed-cover detail-version="1.0" downloadable
                     id="cover-main"
                     title="Real Estate All-Hands Update"
                     cover="../demos/assistant-home/assets/inspire-1.png"
@@ -196,7 +196,12 @@
                 <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>角标圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-title-small-size" data-kind="text"><td><code>--text-title-small-size</code></td><td>标题字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--font-weight-medium" data-kind="text"><td><code>--font-weight-medium</code></td><td>标题 / 角标字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-              </tbody>
+              <tr data-token="--market-skill-dialog-shadow" data-kind="text"><td><code>--market-skill-dialog-shadow</code></td><td>弹窗阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--radius-xl" data-kind="text"><td><code>--radius-xl</code></td><td>详情圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--space-6" data-kind="text"><td><code>--space-6</code></td><td>详情内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--market-expert-detail-heading" data-kind="text"><td><code>--market-expert-detail-heading</code></td><td>详情标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--text-title-large-size" data-kind="text"><td><code>--text-title-large-size</code></td><td>详情字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+</tbody>
             </table>
           </div>
         </section>
@@ -230,13 +235,24 @@
                 <tr><th scope="col">事件</th><th scope="col">detail</th><th scope="col">说明</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>activate</code></td><td><code>{ id, title }</code></td><td>点封面或标题。</td></tr>
+                <tr><td><code>activate</code></td><td><code>{ id, title }</code></td><td>点封面或标题，默认打开内置详情；可取消。</td></tr>
                 <tr><td><code>favorite</code></td><td><code>{ id, title, favorited }</code></td><td>点收藏钮；<code>favorited</code> 是期望的新状态，由页面写回。</td></tr>
               </tbody>
             </table>
           </div>
           <h3 class="text-titleMedium">工具函数</h3>
           <p data-i18n="" data-i18n-en="Both are exported on the package entry and on MoreAI. feedCoverMotionCandidates(cover, slides) returns the .mp4 / .gif candidates to probe (declared sources first, then the cover's sibling). probeFeedCoverMotion(url) checks the response's content type or file signature and resolves true / false.">两者都从包入口导出，也挂在 <code>MoreAI</code> 上。<code>feedCoverMotionCandidates(cover, slides)</code> 返回待探测的 <code>.mp4 / .gif</code> 候选（先显式地址，再封面旁的同名文件）；<code>probeFeedCoverMotion(url)</code> 校验响应类型或文件头，返回 <code>true / false</code>。</p>
+<h3 class="text-titleMedium"><span data-i18n="" data-i18n-en="Built-in detail">内置详情</span></h3><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th><span data-i18n="" data-i18n-en="Parameter">参数</span></th><th><span data-i18n="" data-i18n-en="Type">类型</span></th><th><span data-i18n="" data-i18n-en="Default">默认值</span></th><th><span data-i18n="" data-i18n-en="Description">说明</span></th></tr></thead><tbody><tr><td><code>detail-open / detailOpen</code></td><td>boolean</td><td>false</td><td><span data-i18n="" data-i18n-en="Detail visibility; can be controlled directly.">详情开关，可受控写入。</span></td></tr>
+                <tr><td><code>detail-disabled / detailDisabled</code></td><td>boolean</td><td>false</td><td><span data-i18n="" data-i18n-en="Disable automatic detail; activate still fires.">停用默认内置详情，仍发 activate。</span></td></tr>
+                <tr><td><code>detail-description / detailDescription</code></td><td>string</td><td>&#x27;&#x27;</td><td><span data-i18n="" data-i18n-en="Full description, defaults to the card summary.">完整说明，默认使用卡片简介。</span></td></tr>
+                <tr><td><code>detail-version / detailVersion</code></td><td>string</td><td>&#x27;&#x27;</td><td><span data-i18n="" data-i18n-en="Detail version.">详情版本。</span></td></tr>
+                <tr><td><code>detailExamples</code></td><td>string[]</td><td>[]</td><td><span data-i18n="" data-i18n-en="JS property only; example prompts.">仅 JS 属性；示例列表。</span></td></tr>
+                <tr><td><code>slot=&quot;detail&quot;</code></td><td>Node</td><td>—</td><td><span data-i18n="" data-i18n-en="Additional body; hidden while closed, preserved on reopen.">追加正文；关闭时隐藏，重开保留节点。</span></td></tr>
+                <tr><td><code>slot=&quot;detail-actions&quot;</code></td><td>Node</td><td>—</td><td><span data-i18n="" data-i18n-en="Replace default detail actions.">替换默认详情操作区。</span></td></tr>
+                <tr><td><code>showDetail() / closeDetail()</code></td><td>method</td><td>—</td><td><span data-i18n="" data-i18n-en="Request opening or closing; emits cancelable detail-open-change.">请求开合，触发可取消的 detail-open-change。</span></td></tr>
+                <tr><td><code>downloadable</code></td><td>boolean</td><td>false</td><td><span data-i18n="" data-i18n-en="Show download action.">显示下载入口。</span></td></tr>
+                <tr><td><code>download-state / downloadState</code></td><td>idle | busy | success</td><td>idle</td><td><span data-i18n="" data-i18n-en="Page-owned download status.">页面写回下载状态。</span></td></tr></tbody></table></div>
+          <p><span data-i18n="" data-i18n-en="detail-open-change: { id, title, open }, cancelable; setting detailOpen does not emit. example: { id, title, prompt }; the page handles the business action.">detail-open-change：{ id, title, open }，可取消；直接写 detailOpen 不发事件。example：{ id, title, prompt }，由页面处理业务。</span></p><p><span data-i18n="" data-i18n-en="use / download: { id, title }, use-template or download intent.">use / download：{ id, title }，使用模板 / 下载意图。</span></p><p><span data-i18n="" data-i18n-en="Load detail data asynchronously after activate. Legacy pages with external dialogs must preventDefault() on activate or set detail-disabled to avoid duplicates.">详情数据可在 activate 后异步写入。旧页面保留外部详情时需取消 activate 或设置 detail-disabled，避免重复弹窗。</span></p>
         </section>
       </div>
     </main>
