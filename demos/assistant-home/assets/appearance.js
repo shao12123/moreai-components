@@ -23,6 +23,7 @@
   }
   apply();
   document.addEventListener('moreai-partials-ready', apply);
+  document.addEventListener('DOMContentLoaded', apply, {once: true});
   system.addEventListener('change', apply);
   document.addEventListener('click', event => {
     const value = event.target.closest('[data-menu-value]')?.dataset.menuValue;

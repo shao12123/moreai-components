@@ -1,10 +1,10 @@
-在我的 MOREAI demo 里加入「技能市场」成品页。
+在我的 MOREAI demo 里加入「专家·技能·连接器」成品页。
 
 ## 取码
 
 - 仓库：https://github.com/shao12123/moreai-components
 - 成品：`demos/market/index.html`（`?tab=experts|skills|connectors`）
-- 样式：`css/market.css` + `js/market.js`
+- 先加载 `tokens/tokens.css` 和组件库，再加载 `demos/assistant-home/css/appearance.css`、`css/market.css` 和 `demos/market/page.css`。外观偏好使用 `demos/assistant-home/assets/appearance.js`，页面交互使用 `js/market.js`。
 - 线上对照：`https://moreaita.koudingvip.com/dashboard/market?tab=experts`
 - 说明：整页成品，不是组件库零件
 
@@ -17,6 +17,21 @@
 - **连接器**：搜索 + 自定义连接器、卡片「+」、连接弹层（平台标 ••• 连接器标、连接、试试这样用）
 
 成品页不要挂 kit-bar；召唤 / 安装 / 连接仅静态示意。
+
+## 黑白主题规范
+
+三个页签与助手首页、灵感社区使用同一套浅色、深色和跟随系统设置。保留侧栏升级入口原有品牌渐变。
+
+| 元素 | 颜色与状态 | 尺寸 |
+| --- | --- | --- |
+| 页面与卡片 | 页面 `--mono-paper`，卡片和弹窗 `--mono-panel`，描边 `--mono-line`，悬停 `--mono-raised` | 桌面页面内边距 20px，专家卡间距 16px，紧凑卡间距 12px |
+| 顶部导航 | 纯文字，选中项 `--mono-ink`，其余降低对比度 | 字号 16px，间距 20px，搜索和操作按钮高 32px |
+| 分类与排序 | 中性胶囊轨道，选中项独立浮起，文字用 `--mono-ink` | 轨道高 36px，内边距 4px，选项高 28px |
+| 专家与精选技能 | 字标用 `--mono-ink` 底与 `--mono-paper` 文字，场景封面使用灰度图 | 列表字标 48px |
+| 推荐技能与连接器 | 字标用 `--mono-raised` 底与 `--mono-ink` 文字 | 列表字标 48px |
+| 主操作与辅助信息 | 召唤、安装、连接使用 `--btn-primary-bg` 和 `--btn-primary-fg`，说明和标签用 `--mono-muted` | 卡片标题字号沿用组件库 |
+
+资源数据只提供图标文字或图片，避免用内联色值覆盖主题。页面不加载旧蓝色主题。
 
 ## 我要改成
 

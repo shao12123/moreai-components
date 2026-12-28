@@ -1,3 +1,5 @@
+.app { height: 100dvh; min-height: 0; }
+
 .main-fill {
   min-height: 0;
   overflow: hidden;
@@ -8,3 +10,6 @@
 .main-fill > .market-page {
   flex: 1;
 }
+
+/* 外观子菜单可越过资源卡片，详情弹窗仍在侧栏上方。 */
+.app .sidebar { z-index: 1; }

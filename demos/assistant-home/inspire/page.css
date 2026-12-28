@@ -17,24 +17,6 @@
   --inspire-sticky-bg: var(--mono-paper);
   background: var(--inspire-sticky-bg);
   color: var(--mono-ink);
-  --text-color-primary: var(--mono-ink);
-  --text-color-secondary: var(--mono-muted);
-  --text-color-placeholder: var(--mono-muted);
-  --component-border: var(--mono-line);
-  --bg-color-container: var(--mono-panel);
-  --bg-color-container-hover: var(--mono-raised);
-  --bg-color-secondarycontainer: var(--mono-raised);
-  --bg-color-secondarycontainer-active: var(--sidebar-accent-active);
-  --btn-primary-bg: var(--mono-ink);
-  --btn-primary-fg: var(--mono-paper);
-  --btn-primary-hover: color-mix(in srgb, var(--mono-ink) 88%, var(--mono-panel));
-  --btn-primary-active: var(--mono-muted);
-  --btn-outline-border: var(--mono-line);
-  --btn-outline-fg: var(--mono-ink);
-  --btn-outline-hover-border: var(--mono-muted);
-  --btn-outline-hover-bg: var(--mono-raised);
-  --btn-outline-active-bg: var(--sidebar-accent-active);
-  --ring: var(--mono-ink);
 }
 html:not(.dark, .theme-dark) .mai-feed-cover { box-shadow: none; }
 @media (max-width: 900px) {

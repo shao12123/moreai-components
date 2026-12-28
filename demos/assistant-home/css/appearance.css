@@ -1,4 +1,4 @@
-/* 首页和灵感社区共用的中性色。升级入口继续使用组件库的渐变。 */
+/* 首页、灵感社区与资源市场共用的中性色。升级入口继续使用组件库的渐变。 */
 body {
   --mono-ink: var(--color-brand-1);
   /* 参考页使用浅蓝纸面。这里的品牌色已改为灰阶，直接取规范中的蓝色 12。 */
@@ -72,7 +72,7 @@ html:is(.dark, .theme-dark) .sidebar .home-upgrade-glow {
 }
 
 /* Shared glass for home suggestions and template filters. */
-:is(.home-suggest, [data-inspire-chips]) {
+:is(.home-suggest, [data-inspire-chips], [data-market-categories]) {
   --suggest-filter: blur(8px);
   --suggest-glass: rgb(from var(--mono-raised) r g b / 74%);
   --suggest-hover: rgb(from var(--mono-line) r g b / 86%);
@@ -80,7 +80,29 @@ html:is(.dark, .theme-dark) .sidebar .home-upgrade-glow {
   --suggest-text: color-mix(in srgb, var(--mono-ink) 82%, var(--mono-panel));
 }
 
-html:is(.dark, .theme-dark) :is(.home-suggest, [data-inspire-chips]) {
+html:is(.dark, .theme-dark) :is(.home-suggest, [data-inspire-chips], [data-market-categories]) {
   --suggest-glass: rgb(from var(--mono-raised) r g b / 72%);
   --suggest-edge: rgb(from var(--mono-ink) r g b / 9%);
+}
+
+/* 资源页的控件在同一深浅色表面上渲染。 */
+.main-fill {
+  --text-color-primary: var(--mono-ink);
+  --text-color-secondary: var(--mono-muted);
+  --text-color-placeholder: var(--mono-muted);
+  --component-border: var(--mono-line);
+  --bg-color-container: var(--mono-panel);
+  --bg-color-container-hover: var(--mono-raised);
+  --bg-color-secondarycontainer: var(--mono-raised);
+  --bg-color-secondarycontainer-active: var(--sidebar-accent-active);
+  --btn-primary-bg: var(--mono-ink);
+  --btn-primary-fg: var(--mono-paper);
+  --btn-primary-hover: color-mix(in srgb, var(--mono-ink) 88%, var(--mono-panel));
+  --btn-primary-active: var(--mono-muted);
+  --btn-outline-border: var(--mono-line);
+  --btn-outline-fg: var(--mono-ink);
+  --btn-outline-hover-border: var(--mono-muted);
+  --btn-outline-hover-bg: var(--mono-raised);
+  --btn-outline-active-bg: var(--sidebar-accent-active);
+  --ring: var(--mono-ink);
 }

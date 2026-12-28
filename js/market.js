@@ -20,7 +20,7 @@
   var ICON_SHUFFLE =
     '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12.5 3.5H10l-2.2 3M3.5 3.5h2.2L8 6.8m0 2.4 2.2 3.1H12.5M3.5 12.5h2.2L8 9.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 3.5 14 5l-1.5 1.5M12.5 10.5 14 12l-1.5 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ICON_AGENT =
-    '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#3370FF"/><path d="M24 12c6.6 0 12 5.4 12 12v2.2c0 1.2-.7 2.3-1.8 2.8L30 31.2v2.3c0 1.1-.9 2-2 2h-8c-1.1 0-2-.9-2-2v-2.3l-4.2-2.2c-1.1-.5-1.8-1.6-1.8-2.8V24c0-6.6 5.4-12 12-12Z" fill="#fff" opacity=".92"/><circle cx="19.5" cy="23.5" r="2" fill="#3370FF"/><circle cx="28.5" cy="23.5" r="2" fill="#3370FF"/></svg>';
+    '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect width="48" height="48" rx="12" fill="var(--mono-ink)"/><path d="M24 12c6.6 0 12 5.4 12 12v2.2c0 1.2-.7 2.3-1.8 2.8L30 31.2v2.3c0 1.1-.9 2-2 2h-8c-1.1 0-2-.9-2-2v-2.3l-4.2-2.2c-1.1-.5-1.8-1.6-1.8-2.8V24c0-6.6 5.4-12 12-12Z" fill="var(--mono-paper)" opacity=".92"/><circle cx="19.5" cy="23.5" r="2" fill="var(--mono-ink)"/><circle cx="28.5" cy="23.5" r="2" fill="var(--mono-ink)"/></svg>';
 
   function toast(root, text) {
     var el = root.querySelector("mai-toast[data-market-toast], [data-market-toast]");
@@ -139,7 +139,6 @@
     }
 
     function iconHtml(item, sizeClass) {
-      var style = item.iconColor ? ' style="background:' + escapeHtml(item.iconColor) + ';color:#fff"' : "";
       var cls = "market-card-icon" + (sizeClass ? " " + sizeClass : "");
       if (item.iconUrl) {
         return '<span class="' + cls + '"><img src="' + escapeHtml(item.iconUrl) + '" alt=""></span>';
@@ -147,9 +146,7 @@
       return (
         '<span class="' +
         cls +
-        '"' +
-        style +
-        ">" +
+        '">' +
         escapeHtml(item.iconText || (item.title || "").slice(0, 1)) +
         "</span>"
       );
@@ -342,7 +339,6 @@
         '" mark="' +
         escapeHtml(item.iconText || (item.title || "").slice(0, 1)) +
         '"' +
-        (item.iconColor ? ' mark-color="' + escapeHtml(item.iconColor) + '"' : "") +
         (item.alias ? ' alias="' + escapeHtml(item.alias) + '"' : "") +
         (tab === "experts" && (item.summary || item.description)
           ? ' summary="' + escapeHtml(item.summary || item.description || "") + '"'
@@ -537,6 +533,7 @@
       var tab = e.target.closest("[data-market-tab]");
       if (tab && root.contains(tab)) {
         state.tab = tab.getAttribute("data-market-tab");
+        root.querySelector("[data-market-scroll]").scrollTop = 0;
         state.category = "";
         state.skillCategory = "";
         state.kind = "expert";
