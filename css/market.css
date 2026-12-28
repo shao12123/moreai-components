@@ -193,7 +193,7 @@ html:is(.dark, .theme-dark) .market-scenes::before {
   height: 200px;
   overflow: hidden;
   border-radius: 16px;
-  background: var(--bg-color-container);
+  background: var(--card);
   box-shadow: inset 0 0 0 0.5px var(--market-expert-scene-border);
 }
 
@@ -235,7 +235,7 @@ html:is(.dark, .theme-dark) .market-scenes::before {
   padding: 8px;
   list-style: none;
   overflow-y: auto;
-  background: var(--bg-color-container);
+  background: var(--card);
 }
 
 .market-scene-list button {
@@ -258,8 +258,8 @@ html:is(.dark, .theme-dark) .market-scenes::before {
   cursor: pointer;
 }
 
-.market-scene-list button:hover {
-  background: var(--market-library-hover);
+.market-scene-list button:is(:hover, :focus-visible) {
+  background: var(--bg-color-secondarycontainer-hover);
 }
 
 .market-scene-list button span {
