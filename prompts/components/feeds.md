@@ -8,7 +8,7 @@
 
 ## 落点
 
-灵感封面流用 `mai-feed-cover`（cover 规格），市场专家卡用 `mai-feed-expert`（identity 规格），技能与连接器用 `mai-feed-skill` / `mai-feed-connector`（compact 规格）。搜索、空态、权限、菜单内容、弹窗、埋点留在页面。
+灵感封面流用 `mai-feed-cover`（cover 规格），市场专家卡用 `mai-feed-expert`（identity 规格），技能与连接器用 `mai-feed-skill` / `mai-feed-connector`（overlay 规格，对齐前端市场卡）；专家 / 技能 / 连接器的默认行为、交互与视觉以前端 `MarketResourceCard` 体系为准，`source` 区分目录与个人库。搜索、空态、权限、菜单内容、弹窗、埋点留在页面。
 
 ## 我要改成
 

@@ -34,7 +34,7 @@
             <p class="lib-kicker">基础 · Feed · Expert</p>
             <h1 class="text-headlineSmall">专家卡</h1>
           </div>
-          <p class="lib-lead" data-i18n-en="&lt;code&gt;mai-feed-expert&lt;/code&gt; (identity spec). 48px brand-image slot, title / alias, two-line summary, single-line tags, and a library-spec button. Normal mode previews the card and offers chat + page menu; picker mode selects the whole card and shows the selected mark. Tags and the action area yield to the real available width."><code>mai-feed-expert</code>（identity 规格）。48px 品牌图槽、标题 / 别名、两行摘要、单行标签与库规格按钮。正常模式整卡预览，带召唤与页面给的更多菜单；选择器模式整卡选择并显示选中标记。标签与动作区按实际可用宽度让位。</p>
+          <p class="lib-lead" data-i18n-en="&lt;code&gt;mai-feed-expert&lt;/code&gt; (identity spec, aligned with the front-end MarketExpertCard). 48px icon (radius 16), title / alias, single-line summary (two lines in picker mode), up to three tags. Normal-mode actions (summon / menu) show on hover, focus or menu-open only: catalog summon is gradient blue, personal chat is the default black button. Picker mode is a 170px whole-card toggle with a top-right check mark."><code>mai-feed-expert</code>（identity 规格，对齐前端 MarketExpertCard）。48px 图标（圆角 16）、标题 / 别名、单行摘要（选择器模式两行）、最多 3 个标签。正常模式动作区（召唤 / 菜单）只在 hover、focus 或菜单打开时显示，目录态召唤为渐变蓝、个人态为黑色聊天按钮；选择器模式 170px 整卡选择并显示右上角勾选标记。</p>
         </header>
 
         <section aria-labelledby="expert-features">
@@ -42,7 +42,7 @@
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">正常模式 · 整卡预览 / 召唤 / 更多菜单</h3>
-              <p data-i18n-en="Click the card for &lt;code&gt;activate&lt;/code&gt;; chat emits &lt;code&gt;chat&lt;/code&gt;; menu items are page-owned in &lt;code&gt;slot=&quot;menu&quot;&lt;/code&gt; and report their &lt;code&gt;data-action&lt;/code&gt;. Real brand images go through &lt;code&gt;icon-src&lt;/code&gt;.">点整卡发 <code>activate</code>，点召唤发 <code>chat</code>；更多菜单由页面在 <code>slot="menu"</code> 里给，点后带 <code>data-action</code> 发 <code>menu-select</code>。真实品牌图用 <code>icon-src</code>。</p>
+              <p data-i18n-en="Click the card for &lt;code&gt;activate&lt;/code&gt;; chat emits &lt;code&gt;chat&lt;/code&gt;; menu items are page-owned in &lt;code&gt;slot=&quot;menu&quot;&lt;/code&gt; and report their &lt;code&gt;data-action&lt;/code&gt;. Real brand images go through &lt;code&gt;icon-src&lt;/code&gt;.">点整卡发 <code>activate</code>，点召唤发 <code>chat</code>；更多菜单由页面在 <code>slot="menu"</code> 里给，点后带 <code>data-action</code> 发 <code>menu-select</code>。真实品牌图用 <code>icon-src</code>。动作区只在 hover / focus / 菜单打开时出现（触屏常显），键盘 Tab 进入也能看到。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="expert" label="专家演示" style="max-width:900px">
                   <mai-feed-expert
@@ -68,13 +68,22 @@
                     source="catalog"
                     added
                   ></mai-feed-expert>
+                  <mai-feed-expert
+                    id="expert-personal"
+                    title="财务分析专家"
+                    alias="finance-analyst"
+                    summary="来源为个人库：聊天按钮为默认黑底。"
+                    tags="财务,报表"
+                    mark="财"
+                    source="personal"
+                  ></mai-feed-expert>
                 </mai-feeds>
               </div>
             </article>
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">选择器模式 · 整卡选择 / 选中标记</h3>
-              <p data-i18n-en="&lt;code&gt;mode=&quot;picker&quot;&lt;/code&gt; turns the whole card into a toggle. Click emits &lt;code&gt;select&lt;/code&gt; with the next state; the page writes &lt;code&gt;selected&lt;/code&gt; back and the check mark appears."><code>mode="picker"</code> 时整卡是选择按钮。点击发 <code>select</code>（带期望状态），页面写回 <code>selected</code> 后出现选中标记。</p>
+              <p data-i18n-en="&lt;code&gt;mode=&quot;picker&quot;&lt;/code&gt; turns the whole card into a toggle. Click emits &lt;code&gt;select&lt;/code&gt; with the next state; the page writes &lt;code&gt;selected&lt;/code&gt; back and the check mark appears."><code>mode="picker"</code> 时整卡是选择按钮：卡片高 170px、摘要两行，默认 card 底、hover 为 library-hover 底，已选为品牌色描边 + brand-12 浅底并显示右上角 18px 勾选标记；聊天 / 菜单隐藏。点击发 <code>select</code>（带期望状态），页面写回 <code>selected</code> 后出现选中标记。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="expert" label="选择器演示" style="max-width:900px">
                   <mai-feed-expert
@@ -144,34 +153,62 @@
 
         <section class="lib-spec" aria-labelledby="spec">
           <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
-          <p data-i18n-en="Identity spec: 20 padding, radius 16, 48px brand-image slot (radius 16), title 16 / 22, two-line summary, single-line tags, and the library button. Selected / hover / focus visuals live in the library CSS.">identity 规格：20 内边距、圆角 16、48px 图标槽（圆角 16）、标题 16 / 22、摘要两行、标签单行、按钮沿用库规格。选中 / 悬停 / 聚焦视觉都在库内样式。</p>
+          <p data-i18n-en="Identity spec: 20 padding, radius 16, 48px icon (radius 16), title 16 / 22, single-line summary (two lines, 32 high in picker), tags 24 high (radius 6, 12 / 16); hover / focus use &lt;code&gt;--market-surface-soft&lt;/code&gt; (catalog group &lt;code&gt;--market-library-hover&lt;/code&gt;). Selected / hover / focus visuals live in the library CSS.">identity 规格：20 内边距、圆角 16、48px 图标（圆角 16）、标题 16 / 22、正常态单行摘要（选择器两行 32 高）、标签 24 高（圆角 6、12 / 16）；hover / focus 用 <code>--market-surface-soft</code>（目录组 <code>--market-library-hover</code>），选中 / 悬停 / 聚焦视觉都在库内样式。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
                 <tr><th scope="col">token</th><th scope="col">名称</th><th scope="col">默认值</th><th scope="col">深色值</th></tr>
               </thead>
               <tbody>
-                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-container-hover" data-kind="color"><td><code>--bg-color-container-hover</code></td><td>悬停卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>正文 / 标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>主要文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>次要文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>品牌 / 选中</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color-hover" data-kind="color"><td><code>--brand-color-hover</code></td><td>品牌悬停</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color-active" data-kind="color"><td><code>--brand-color-active</code></td><td>品牌按下</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color-disabled" data-kind="color"><td><code>--brand-color-disabled</code></td><td>品牌禁用</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-soft" data-kind="color"><td><code>--brand-soft</code></td><td>选中 / 品牌浅底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-primary-fg" data-kind="color"><td><code>--btn-primary-fg</code></td><td>按钮前景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-disabled" data-kind="color"><td><code>--text-color-disabled</code></td><td>禁用文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--error-color" data-kind="color"><td><code>--error-color</code></td><td>错误色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--success-color" data-kind="color"><td><code>--success-color</code></td><td>已添加状态点</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer" data-kind="color"><td><code>--bg-color-secondarycontainer</code></td><td>菜单项悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer-hover" data-kind="color"><td><code>--bg-color-secondarycontainer-hover</code></td><td>次要容器悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer-active" data-kind="color"><td><code>--bg-color-secondarycontainer-active</code></td><td>次要容器按下底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>菜单底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>菜单描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--ring" data-kind="color"><td><code>--ring</code></td><td>焦点环</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--shadow-2" data-kind="text"><td><code>--shadow-2</code></td><td>菜单阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--space-1" data-kind="text"><td><code>--space-1</code></td><td>间距 4</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>间距 8</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--space-3" data-kind="text"><td><code>--space-3</code></td><td>间距 12</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-sm" data-kind="text"><td><code>--radius-sm</code></td><td>菜单项圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>菜单圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--font-weight-regular" data-kind="text"><td><code>--font-weight-regular</code></td><td>常规字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--font-weight-medium" data-kind="text"><td><code>--font-weight-medium</code></td><td>中等字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--font-weight-semibold" data-kind="text"><td><code>--font-weight-semibold</code></td><td>半粗字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-title-medium-size" data-kind="text"><td><code>--text-title-medium-size</code></td><td>标题中号字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-body-small-size" data-kind="text"><td><code>--text-body-small-size</code></td><td>小正文字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-body-medium-size" data-kind="text"><td><code>--text-body-medium-size</code></td><td>菜单项字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-title-medium-size" data-kind="text"><td><code>--text-title-medium-size</code></td><td>标题中号字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>品牌色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-soft" data-kind="color"><td><code>--brand-soft</code></td><td>品牌浅底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-skill-border" data-kind="color"><td><code>--market-skill-border</code></td><td>卡片描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--card" data-kind="color"><td><code>--card</code></td><td>卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-skill-foreground" data-kind="color"><td><code>--market-skill-foreground</code></td><td>标题 / 正文</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-surface-soft" data-kind="color"><td><code>--market-surface-soft</code></td><td>悬停 / focus 底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-library-hover" data-kind="color"><td><code>--market-library-hover</code></td><td>已安装 / 目录悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-connector-border" data-kind="color"><td><code>--market-connector-border</code></td><td>选择态描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-brand-1" data-kind="color"><td><code>--color-brand-1</code></td><td>品牌 / 已选描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-brand-12" data-kind="color"><td><code>--color-brand-12</code></td><td>已选浅底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-brand-dark-1" data-kind="color"><td><code>--color-brand-dark-1</code></td><td>深色品牌色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-brand-dark-10" data-kind="color"><td><code>--color-brand-dark-10</code></td><td>深色已选描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-connector-foreground" data-kind="color"><td><code>--market-connector-foreground</code></td><td>选择态标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-picker-subtitle" data-kind="color"><td><code>--market-picker-subtitle</code></td><td>选择态别名</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-connector-muted" data-kind="color"><td><code>--market-connector-muted</code></td><td>次要 / 描述文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-picker-tag" data-kind="color"><td><code>--market-picker-tag</code></td><td>选择态标签底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-picker-tag-text" data-kind="color"><td><code>--market-picker-tag-text</code></td><td>选择态标签文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-surface-hover" data-kind="color"><td><code>--market-surface-hover</code></td><td>悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-brand-6" data-kind="color"><td><code>--color-brand-6</code></td><td>召唤按钮描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-skill-brand-gradient" data-kind="text"><td><code>--market-skill-brand-gradient</code></td><td>召唤按钮渐变</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-white-1" data-kind="color"><td><code>--color-white-1</code></td><td>按钮 / 圆点白色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--muted" data-kind="color"><td><code>--muted</code></td><td>菜单悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--muted-foreground" data-kind="color"><td><code>--muted-foreground</code></td><td>次要前景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--destructive" data-kind="color"><td><code>--destructive</code></td><td>危险色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--foreground" data-kind="color"><td><code>--foreground</code></td><td>前景色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--background" data-kind="color"><td><code>--background</code></td><td>背景色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-resource-menu-shadow" data-kind="text"><td><code>--market-resource-menu-shadow</code></td><td>资源菜单阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
               </tbody>
             </table>
           </div>
@@ -187,21 +224,22 @@
               <tbody>
                 <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题。</td></tr>
                 <tr><td><code>alias</code></td><td><code>string</code></td><td>—</td><td>别名 / 英文名。</td></tr>
-                <tr><td><code>summary</code></td><td><code>string</code></td><td>—</td><td>两行摘要。</td></tr>
+                <tr><td><code>summary</code></td><td><code>string</code></td><td>—</td><td>正常模式单行摘要，选择器模式两行。</td></tr>
                 <tr><td><code>tags</code></td><td><code>string</code></td><td>—</td><td>逗号分隔，最多 3 个 <code>mai-tag</code>，按可用宽度逐级隐藏。</td></tr>
                 <tr><td><code>icon-src</code></td><td><code>string</code></td><td>—</td><td>真实品牌图；失败或无图时依次回退 <code>mark-src</code>、<code>mark</code>，再回退内置图标。</td></tr>
                 <tr><td><code>mark-src</code></td><td><code>string</code></td><td>—</td><td>字标头像地址（如市场专家头像），优先于字标、次于 <code>icon-src</code>。JS 属性 <code>markSrc</code>。</td></tr>
                 <tr><td><code>mark-color</code></td><td><code>string</code></td><td>—</td><td>字标底色，仅影响 <code>mark</code> 字标。JS 属性 <code>markColor</code>。</td></tr>
                 <tr><td><code>mark</code></td><td><code>string</code></td><td>—</td><td>无图时的字标。</td></tr>
-                <tr><td><code>source</code></td><td><code>catalog | personal</code></td><td><code>catalog</code></td><td>只有 <code>catalog</code> 且 <code>added</code> 时读屏播报「已添加」；<code>personal</code> 的菜单由页面给。</td></tr>
+                <tr><td><code>source</code></td><td><code>catalog | personal</code></td><td><code>catalog</code></td><td><code>catalog</code> 的召唤按钮为渐变蓝，<code>personal</code> 为默认黑色聊天按钮；只有 <code>catalog</code> 且 <code>added</code> 时读屏播报「已添加」。菜单由页面给。</td></tr>
                 <tr><td><code>added</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否已添加（来源相关读屏状态）。</td></tr>
                 <tr><td><code>mode</code></td><td><code>normal | picker</code></td><td><code>normal</code></td><td>正常 / 选择器模式。</td></tr>
                 <tr><td><code>selected</code></td><td><code>boolean</code></td><td><code>false</code></td><td>选择器模式的选中态（受控）。</td></tr>
-                <tr><td><code>chat-label</code></td><td><code>string</code></td><td>内置词条</td><td>召唤按钮文案。</td></tr>
+                <tr><td><code>chat-label</code></td><td><code>string</code></td><td>内置词条</td><td>召唤按钮文案，默认「召唤」（目录与个人一致）。</td></tr>
                 <tr><td><code>menu-open</code></td><td><code>boolean</code></td><td><code>false</code></td><td>更多菜单开合（反映为属性，可受控写入）。</td></tr>
                 <tr><td><code>notice</code></td><td><code>string</code></td><td>—</td><td>状态提示，替代摘要的单行文案；悬停看全文。</td></tr>
                 <tr><td><code>error</code></td><td><code>boolean</code></td><td><code>false</code></td><td>提示为错误语义。</td></tr>
-                <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>整体不可交互。</td></tr>
+                <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>禁用聊天按钮；不拦截预览 / 选择，菜单入口仍可聚焦。</td></tr>
+                <tr><td><code>busy</code></td><td><code>boolean</code></td><td><code>false</code></td><td>召唤按钮 loading 态（禁用并显示转圈）。</td></tr>
               </tbody>
             </table>
           </div>

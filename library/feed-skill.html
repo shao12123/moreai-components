@@ -34,7 +34,7 @@
             <p class="lib-kicker">基础 · Feed · Skill</p>
             <h1 class="text-headlineSmall">技能卡</h1>
           </div>
-          <p class="lib-lead" data-i18n-en="&lt;code&gt;mai-feed-skill&lt;/code&gt; (compact spec). 16 padding, 48px icon (radius 12), title 14 / 20, two-line description, and 28px radius-8 action buttons. States: available / installing (cancellable) / installed (green dot + chat) / disabled. Also pins, an enabled switch, and batch selection."><code>mai-feed-skill</code>（compact 规格）。16 内边距、48px 图标（圆角 12）、标题 14 / 20、描述两行、28px 圆角 8 动作按钮。状态：未安装 / 安装中（可取消）/ 已安装（绿点 + 聊天）/ 停用；另有置顶、启用开关与批量勾选。</p>
+          <p class="lib-lead" data-i18n-en="&lt;code&gt;mai-feed-skill&lt;/code&gt; (overlay spec, aligned with the front-end MarketSkillCard and MarketInstalledSkillCard). 20 padding, radius 12, 48px icon (radius 16), title 16 / 22, single-line description; catalog not-added has only a 24px add button, added shows a hoverOnly menu + green status dot + 28px chat icon; personal library has a hoverOnly menu, pin and switch; batch selection uses a leading Checkbox and hides actions."><code>mai-feed-skill</code>（overlay 规格，对齐前端 MarketSkillCard 与 MarketInstalledSkillCard）。20 内边距、圆角 12、48px 图标（圆角 16）、标题 16 / 22、单行描述；目录未添加只有 24px 加号按钮，已添加为 hoverOnly 菜单 + 绿色状态点 + 28px 聊天图标；个人库为 hoverOnly 菜单、置顶、开关；批量勾选用前置 Checkbox 并隐藏动作。</p>
         </header>
 
         <section aria-labelledby="skill-features">
@@ -42,7 +42,7 @@
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">未安装 · 安装中 · 已安装 · 停用</h3>
-              <p data-i18n-en="The four states in one compact flow. Click install → installing (click again to cancel); installed shows the green dot + chat, pin and the enabled switch; the switch toggles installed / disabled and the disabled card fades.">同一条紧凑流里的四个状态。点安装 → 安装中（再点取消）；已安装显示绿点 + 聊天、置顶与启用开关；开关切换已安装 / 停用，停用后整卡变淡。</p>
+              <p data-i18n-en="The catalog flow: click add → installing (loading, button disabled; the front-end has no cancel wording state); added shows the hover-only menu + green dot + 28px chat icon. Catalog disabled only dims the main content, actions stay available.">目录流：点加号 → 安装中（转圈、按钮禁用，前端没有取消文字态）；已添加显示 hoverOnly 菜单 + 绿点 + 28px 聊天图标。目录 disabled 只淡化主内容，动作仍可用。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="compact" label="技能状态演示" style="width:100%">
                   <mai-feed-skill
@@ -78,12 +78,34 @@
                   ></mai-feed-skill>
                 </mai-feeds>
               </div>
-              <p class="lib-hint" data-i18n-en="Try: install the first card, toggle the switch, pin / unpin, open the menu.">可试：点第一张安装、切换开关、置顶 / 取消置顶、打开更多菜单。</p>
+              <p class="lib-hint" data-i18n-en="Try: click add on the first card, hover / focus the added card to reveal its menu, dot and chat icon.">可试：点第一张的加号安装；hover / focus 已添加卡显示其菜单、状态点与聊天图标。</p>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">个人库 · 菜单 / 置顶 / 启用开关</h3>
+              <p data-i18n-en="&lt;code&gt;source=&quot;personal&quot;&lt;/code&gt; aligns with the front-end MarketInstalledSkillCard. Actions only show on hover / focus / menu-open; pin appears only with &lt;code&gt;pinnable&lt;/code&gt; (hover-only until pinned); the 33×20 switch sits inside a 24px wrapper. There is no standalone chat button — chat lives in the page menu; there is no green dot before the title."><code>source="personal"</code> 对齐前端 MarketInstalledSkillCard。动作只在 hover / focus / 菜单打开时显示；置顶仅 <code>pinnable</code> 时出现（未置顶也 hoverOnly，已置顶常显）；33×20 开关装在 24px 高 wrapper 里。没有独立聊天按钮（聊天在页面菜单里），标题前没有绿点。</p>
+              <div class="lib-stage" style="align-items:stretch;width:100%">
+                <mai-feeds preset="compact" label="个人库技能演示" style="width:100%">
+                  <mai-feed-skill id="skill-personal-installed" source="personal" state="installed" pinnable pinned title="表格分析" description="个人库：已启用，已置顶。">
+                    <button slot="menu" type="button" data-action="chat">聊天</button>
+                    <button slot="menu" type="button" data-action="edit">编辑</button>
+                    <button slot="menu" type="button" data-action="remove" data-danger>移除</button>
+                  </mai-feed-skill>
+                  <mai-feed-skill id="skill-personal" source="personal" state="installed" pinnable title="网页摘要" description="个人库：未置顶，置顶入口 hoverOnly。">
+                    <button slot="menu" type="button" data-action="chat">聊天</button>
+                    <button slot="menu" type="button" data-action="remove" data-danger>移除</button>
+                  </mai-feed-skill>
+                  <mai-feed-skill id="skill-personal-off" source="personal" state="disabled" pinnable title="代码审查" description="个人库：已停用，整卡淡化，开关关闭。">
+                    <button slot="menu" type="button" data-action="chat">聊天</button>
+                  </mai-feed-skill>
+                </mai-feeds>
+              </div>
+              <p class="lib-hint" data-i18n-en="Try: hover / focus to reveal actions; toggle the switch, pin / unpin, open the menu.">可试：hover / focus 显示动作；切换开关、置顶 / 取消置顶、打开菜单。</p>
             </article>
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">批量勾选</h3>
-              <p data-i18n-en="&lt;code&gt;selectable&lt;/code&gt; shows the check slot and hides actions; the whole card emits &lt;code&gt;select&lt;/code&gt; with the next state and the page writes &lt;code&gt;selected&lt;/code&gt; back."><code>selectable</code> 时显示勾选位并隐藏动作；整卡发 <code>select</code>（带期望状态），页面写回 <code>selected</code> 后显示勾选标记。</p>
+              <p data-i18n-en="&lt;code&gt;selectable&lt;/code&gt; (inline, like the front-end install batch mode) renders a leading Checkbox outside the content button and hides actions; toggling it (or the main content) emits &lt;code&gt;select&lt;/code&gt; with the next state and the page writes &lt;code&gt;selected&lt;/code&gt; back."><code>selectable</code>（inline，对齐前端安装批量模式）在内容按钮之外渲染前置 Checkbox 并隐藏动作；勾选它（或点主内容）发 <code>select</code>（带期望状态），页面写回 <code>selected</code> 后同步勾选。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="compact" label="批量勾选演示" style="width:100%">
                   <mai-feed-skill
@@ -131,36 +153,60 @@
 
         <section class="lib-spec" aria-labelledby="spec">
           <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
-          <p data-i18n-en="Compact spec: 16 padding, radius 12, 48px icon (radius 12), title 14 / 20, two-line description, 28px radius-8 action buttons, tag 12. Installing spinner, pending / connected dots, disabled and selected visuals are library-owned.">compact 规格：16 内边距、圆角 12、48px 图标（圆角 12）、标题 14 / 20、描述两行、28px 圆角 8 动作按钮、标签 12。安装中转圈、进行中 / 已连接状态点、停用与选中视觉均由库内定义。</p>
+          <p data-i18n-en="Overlay spec: 20 padding, radius 12, 48px icon (radius 16), title 16 / 22, single-line description 12 / 16; added / hover / focus use &lt;code&gt;--market-library-hover&lt;/code&gt;, featured cards the featured shadow; personal library adds the pin, the 33×20 switch in a 24px wrapper and the full-card disabled fade. Batch selection puts a Checkbox before the card and hides actions.">overlay 规格：20 内边距、圆角 12、48px 图标（圆角 16）、标题 16 / 22、单行描述 12 / 16；已添加 / hover / focus 用 <code>--market-library-hover</code>，精选卡加 featured 阴影；个人库另有置顶、24px wrapper 里的 33×20 开关与整卡停用淡化。批量勾选把 Checkbox 放在卡片前并隐藏动作。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
                 <tr><th scope="col">token</th><th scope="col">名称</th><th scope="col">默认值</th><th scope="col">深色值</th></tr>
               </thead>
               <tbody>
-                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-container-hover" data-kind="color"><td><code>--bg-color-container-hover</code></td><td>悬停卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-secondarycontainer-hover" data-kind="color"><td><code>--bg-color-secondarycontainer-hover</code></td><td>次要容器悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-secondarycontainer-active" data-kind="color"><td><code>--bg-color-secondarycontainer-active</code></td><td>次要容器按下底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>主要文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>次要文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-color-tertiary" data-kind="color"><td><code>--text-color-tertiary</code></td><td>三级文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-disabled" data-kind="color"><td><code>--text-color-disabled</code></td><td>禁用文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>品牌 / 选中</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-primary-fg" data-kind="color"><td><code>--btn-primary-fg</code></td><td>按钮前景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--success-color" data-kind="color"><td><code>--success-color</code></td><td>成功 / 已连接</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--warning-color" data-kind="color"><td><code>--warning-color</code></td><td>警告 / 进行中</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--error-color" data-kind="color"><td><code>--error-color</code></td><td>错误色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--success-color" data-kind="color"><td><code>--success-color</code></td><td>已添加状态点</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer" data-kind="color"><td><code>--bg-color-secondarycontainer</code></td><td>菜单项悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer-hover" data-kind="color"><td><code>--bg-color-secondarycontainer-hover</code></td><td>次要容器悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer-active" data-kind="color"><td><code>--bg-color-secondarycontainer-active</code></td><td>次要容器按下底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>菜单底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>菜单描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--ring" data-kind="color"><td><code>--ring</code></td><td>焦点环</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>胶囊圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-sm" data-kind="text"><td><code>--radius-sm</code></td><td>小圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--shadow-1" data-kind="text"><td><code>--shadow-1</code></td><td>阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--space-3" data-kind="text"><td><code>--space-3</code></td><td>间距 12</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--space-4" data-kind="text"><td><code>--space-4</code></td><td>间距 16</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--shadow-2" data-kind="text"><td><code>--shadow-2</code></td><td>菜单阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-1" data-kind="text"><td><code>--space-1</code></td><td>间距 4</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>间距 8</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-sm" data-kind="text"><td><code>--radius-sm</code></td><td>菜单项圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>菜单圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--font-weight-regular" data-kind="text"><td><code>--font-weight-regular</code></td><td>常规字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--font-weight-medium" data-kind="text"><td><code>--font-weight-medium</code></td><td>中等字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--font-weight-semibold" data-kind="text"><td><code>--font-weight-semibold</code></td><td>半粗字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-body-small-size" data-kind="text"><td><code>--text-body-small-size</code></td><td>小正文字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-title-small-size" data-kind="text"><td><code>--text-title-small-size</code></td><td>标题小号字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-body-medium-size" data-kind="text"><td><code>--text-body-medium-size</code></td><td>菜单项字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-title-medium-size" data-kind="text"><td><code>--text-title-medium-size</code></td><td>标题中号字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>品牌色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-soft" data-kind="color"><td><code>--brand-soft</code></td><td>品牌浅底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-skill-border" data-kind="color"><td><code>--market-skill-border</code></td><td>卡片描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--card" data-kind="color"><td><code>--card</code></td><td>卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-skill-foreground" data-kind="color"><td><code>--market-skill-foreground</code></td><td>标题 / 正文</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-surface-soft" data-kind="color"><td><code>--market-surface-soft</code></td><td>悬停 / focus 底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-skill-featured-shadow" data-kind="text"><td><code>--market-skill-featured-shadow</code></td><td>精选卡阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-library-hover" data-kind="color"><td><code>--market-library-hover</code></td><td>已安装 / 目录悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-skill-description" data-kind="color"><td><code>--market-skill-description</code></td><td>已安装描述文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-connector-muted" data-kind="color"><td><code>--market-connector-muted</code></td><td>次要 / 描述文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--input" data-kind="color"><td><code>--input</code></td><td>开关描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-white-1" data-kind="color"><td><code>--color-white-1</code></td><td>按钮 / 圆点白色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-library-enabled" data-kind="color"><td><code>--market-library-enabled</code></td><td>开关开启</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-skill-muted" data-kind="color"><td><code>--market-skill-muted</code></td><td>次要图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-connector-error" data-kind="color"><td><code>--market-connector-error</code></td><td>错误提示</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-skill-action" data-kind="color"><td><code>--market-skill-action</code></td><td>动作悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-gray-8" data-kind="color"><td><code>--color-gray-8</code></td><td>禁用图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-surface-hover" data-kind="color"><td><code>--market-surface-hover</code></td><td>悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>胶囊圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-library-disabled" data-kind="color"><td><code>--market-library-disabled</code></td><td>开关关闭</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--shadow-1" data-kind="text"><td><code>--shadow-1</code></td><td>阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--foreground" data-kind="color"><td><code>--foreground</code></td><td>前景色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--muted-foreground" data-kind="color"><td><code>--muted-foreground</code></td><td>次要前景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--destructive" data-kind="color"><td><code>--destructive</code></td><td>危险色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-resource-menu-shadow" data-kind="text"><td><code>--market-resource-menu-shadow</code></td><td>资源菜单阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
               </tbody>
             </table>
           </div>
@@ -174,21 +220,22 @@
                 <tr><th scope="col">属性</th><th scope="col">类型</th><th scope="col">默认值</th><th scope="col">说明</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>state</code></td><td><code>available | installing | installed | disabled</code></td><td><code>available</code></td><td>展示状态；<code>disabled</code> = 已安装但被停用（开关关、整卡变淡）。非法值回退 <code>available</code>。</td></tr>
-                <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题（已安装状态前面带绿点）。</td></tr>
-                <tr><td><code>description</code></td><td><code>string</code></td><td>—</td><td>两行描述。</td></tr>
+                <tr><td><code>state</code></td><td><code>available | installing | installed | disabled</code></td><td><code>available</code></td><td>展示状态；<code>disabled</code> = 已安装但被停用（目录：主内容淡化、动作不变灰；个人：整卡淡化、开关关闭）。非法值回退 <code>available</code>。</td></tr>
+                <tr><td><code>source</code></td><td><code>catalog | personal</code></td><td><code>catalog</code></td><td>来源：<code>catalog</code> = 市场目录（加号 / 已添加），<code>personal</code> = 个人库已安装（菜单 / 置顶 / 开关 / 批量勾选）。</td></tr>
+                <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题（没有标题前绿点；绿点只在目录已添加卡的右侧状态区）。</td></tr>
+                <tr><td><code>description</code></td><td><code>string</code></td><td>—</td><td>单行描述。</td></tr>
                 <tr><td><code>icon-src</code></td><td><code>string</code></td><td>—</td><td>真实品牌图；失败或无图时依次回退 <code>mark-src</code>、<code>mark</code>，再回退内置图标。</td></tr>
                 <tr><td><code>mark-src</code></td><td><code>string</code></td><td>—</td><td>字标头像地址，优先于字标、次于 <code>icon-src</code>。JS 属性 <code>markSrc</code>。</td></tr>
                 <tr><td><code>mark-color</code></td><td><code>string</code></td><td>—</td><td>字标底色，仅影响 <code>mark</code> 字标。JS 属性 <code>markColor</code>。</td></tr>
                 <tr><td><code>mark</code></td><td><code>string</code></td><td>—</td><td>无图时的字标。</td></tr>
-                <tr><td><code>pinnable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否展示置顶入口（仅已安装 / 停用显示）。</td></tr>
+                <tr><td><code>pinnable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否提供置顶入口（仅 <code>source=&quot;personal&quot;</code>）；未置顶也 hoverOnly，已置顶常显。</td></tr>
                 <tr><td><code>pinned</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否已置顶（受控）。</td></tr>
-                <tr><td><code>selectable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>批量勾选模式：显示勾选位、隐藏动作，整卡点击发 <code>select</code>。</td></tr>
+                <tr><td><code>selectable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>批量勾选模式（inline）：Checkbox 作为独立前置控件（<code>role=&quot;checkbox&quot;</code>）、隐藏动作区；勾选或点主内容发 <code>select</code>。</td></tr>
                 <tr><td><code>selected</code></td><td><code>boolean</code></td><td><code>false</code></td><td>勾选模式的选中态（受控）。</td></tr>
                 <tr><td><code>menu-open</code></td><td><code>boolean</code></td><td><code>false</code></td><td>更多菜单开合。</td></tr>
                 <tr><td><code>notice</code></td><td><code>string</code></td><td>—</td><td>状态提示，替代描述的单行文案；悬停看全文。</td></tr>
                 <tr><td><code>error</code></td><td><code>boolean</code></td><td><code>false</code></td><td>提示为错误语义。</td></tr>
-                <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>整体不可交互。</td></tr>
+                <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>目录：只淡化主内容按钮，动作仍可用。个人：整卡淡化（描述用 connector-muted）。禁用菜单项、置顶、开关与 Checkbox；不拦截预览 / 选择。</td></tr>
               </tbody>
             </table>
           </div>
@@ -213,8 +260,7 @@
               <tbody>
                 <tr><td><code>activate</code></td><td><code>{ id, title }</code></td><td>点整卡预览（非勾选模式）。</td></tr>
                 <tr><td><code>install</code></td><td><code>{ id, title }</code></td><td>未安装时点安装。</td></tr>
-                <tr><td><code>cancel</code></td><td><code>{ id, title }</code></td><td>安装中时点按钮取消。</td></tr>
-                <tr><td><code>chat</code></td><td><code>{ id, title }</code></td><td>已安装 / 停用时点聊天。</td></tr>
+                <tr><td><code>chat</code></td><td><code>{ id, title }</code></td><td>目录已添加时点 28px 聊天图标（个人库没有独立聊天按钮，聊天在菜单里）。</td></tr>
                 <tr><td><code>toggle</code></td><td><code>{ id, title, enabled }</code></td><td>开关切换；<code>enabled</code> 为期望状态。</td></tr>
                 <tr><td><code>pin</code></td><td><code>{ id, title, pinned }</code></td><td>置顶切换；<code>pinned</code> 为期望状态。</td></tr>
                 <tr><td><code>select</code></td><td><code>{ id, title, selected }</code></td><td>批量勾选模式点整卡；<code>selected</code> 为期望状态。</td></tr>
@@ -236,7 +282,7 @@
     (function () {
       var out = document.getElementById("skill-event");
       var page = document.querySelector(".lib-page");
-      var events = ["activate", "chat", "install", "cancel", "select", "toggle", "pin", "menu-select", "menu-open"];
+      var events = ["activate", "chat", "install", "select", "toggle", "pin", "menu-select", "menu-open"];
       events.forEach(function (name) {
         page.addEventListener(name, function (event) {
           var detail = event.detail || {};
@@ -245,7 +291,6 @@
           var tag = card.tagName.toLowerCase();
           if (tag !== "mai-feed-skill") return;
           if (name === "install") card.state = "installing";
-          if (name === "cancel") card.state = "available";
           if (name === "toggle") card.state = detail.enabled ? "installed" : "disabled";
           if (name === "pin") card.pinned = Boolean(detail.pinned);
           if (name === "select") card.selected = Boolean(detail.selected);

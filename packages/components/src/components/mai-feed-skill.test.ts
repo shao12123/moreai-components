@@ -143,7 +143,7 @@ describe('mai-feed-skill', () => {
     expect(el.querySelector('.mai-feed-switch')).not.toBeNull();
   });
 
-  it('disabled 只禁用动作区，主内容仍可预览', async () => {
+  it('disabled 只禁用聊天 / pin / switch，主内容与菜单入口仍可用（前端菜单入口不随卡片禁用）', async () => {
     const el = make({ source: 'personal', state: 'installed', pinnable: true, disabled: true });
     el.innerHTML = '<button slot="menu" data-action="chat">聊天</button>';
     await el.updateComplete;
@@ -157,7 +157,7 @@ describe('mai-feed-skill', () => {
     expect(activates).toBe(1);
     expect(el.querySelector<HTMLButtonElement>('.mai-feed-skill__pin')?.disabled).toBe(true);
     expect(el.querySelector<HTMLButtonElement>('.mai-feed-switch')?.disabled).toBe(true);
-    expect(el.querySelector<HTMLButtonElement>('[data-feed-menu-trigger]')?.disabled).toBe(true);
+    expect(el.querySelector<HTMLButtonElement>('[data-feed-menu-trigger]')?.disabled).toBe(false);
   });
 
   it('选择模式：前置 Checkbox 可读、隐藏动作区、主按钮与勾选框都发 select', async () => {

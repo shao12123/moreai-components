@@ -169,7 +169,7 @@ export class MaiFeedSkill extends MaiFeedCardBase {
   #renderCatalogAdded() {
     const installedLabel = this.maiText('feed.skill.installed');
     const chat = this.maiText('feed.skill.chat', { title: this.heading });
-    return html`${this.renderMenu({ hoverOnly: true, triggerDisabled: this.disabled })}
+    return html`${this.renderMenu({ hoverOnly: true, triggerDisabled: false })}
       <span
         class="mai-feed-skill__added"
         data-feed-added
@@ -202,7 +202,7 @@ export class MaiFeedSkill extends MaiFeedCardBase {
   #renderPersonal() {
     const on = this.state === 'installed';
     const toggleLabel = this.maiText('feed.skill.toggle', { title: this.heading });
-    return html`${this.renderMenu({ hoverOnly: true, triggerDisabled: this.disabled })}
+    return html`${this.renderMenu({ hoverOnly: true, triggerDisabled: false })}
       ${this.pinnable
         ? (() => {
             const pinLabel = this.maiText(this.pinned ? 'feed.skill.unpin' : 'feed.skill.pin', {
@@ -248,7 +248,6 @@ export class MaiFeedSkill extends MaiFeedCardBase {
 
   protected override render() {
     const inline = this.selectable;
-    const personal = this.source === 'personal';
     const title = this.heading;
     return html`
       <article class="mai-feed-card mai-feed-skill${inline ? ' mai-feed-skill--inline' : ''}">

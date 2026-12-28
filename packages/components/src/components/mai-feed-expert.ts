@@ -8,8 +8,8 @@ import './mai-tag';
  * 专家卡，对齐前端 MarketExpertCard 的 normal / picker 两种形态。
  *
  * normal：整卡预览（activate）；动作区（召唤 chat + 页面给的更多菜单）仅
- * hover / focus-within / menu-open / 无 hover 设备显示；catalog 未添加时「召唤」
- * 是渐变蓝主按钮，其余是默认黑色聊天按钮。摘要单行、标签按动作栏实测宽度最多 3 个。
+ * hover / focus-within / menu-open / 无 hover 设备显示；catalog（含已添加）的「召唤」
+ * 是渐变蓝主按钮，personal 是默认黑色聊天按钮。摘要单行、标签按动作栏实测宽度最多 3 个。
  *
  * picker：整卡是选择按钮（select，aria-pressed），高 170px，摘要两行，
  * 已选显示右上角勾选标记；不显示聊天 / 菜单。disabled 不拦截预览与选择。
@@ -44,7 +44,7 @@ export class MaiFeedExpert extends MaiFeedCardBase {
   @property({ type: Boolean, reflect: true })
   selected = false;
 
-  /** 召唤按钮文案；不写用内置词条（catalog 未添加用「召唤」，其余用聊天文案）。 */
+  /** 召唤按钮文案；不写用内置词条「召唤」（前端 normal 态固定文案）。 */
   @property({ attribute: 'chat-label' })
   chatLabel = '';
 
@@ -182,9 +182,8 @@ export class MaiFeedExpert extends MaiFeedCardBase {
       ? this.maiText('feed.expert.picker', { title })
       : this.maiText('feed.preview', { title });
     const added = this.source === 'catalog' && this.added;
-    const summon = !picker && this.source === 'catalog' && !this.added;
-    const chatLabel =
-      this.chatLabel || this.maiText(summon ? 'feed.expert.summon' : 'feed.expert.chat');
+    const summon = !picker && this.source === 'catalog';
+    const chatLabel = this.chatLabel || this.maiText('feed.expert.summon');
     return html`
       <article
         class="mai-feed-card mai-feed-expert"

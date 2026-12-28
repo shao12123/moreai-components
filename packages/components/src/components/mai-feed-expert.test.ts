@@ -165,7 +165,7 @@ describe('mai-feed-expert', () => {
     expect(mark?.getAttribute('style')?.replace(/\s/g, '')).toContain('background-color:#0a59f7');
   });
 
-  it('catalog 未添加：召唤渐变按钮 class；已添加 / 个人改回黑色聊天按钮', async () => {
+  it('catalog（含已添加）为召唤渐变按钮；仅个人来源为黑色聊天按钮，默认文案都是「召唤」', async () => {
     const el = make();
     await el.updateComplete;
     expect(el.querySelector('.mai-feed-expert__chat')?.classList.contains('mai-feed-expert__summon')).toBe(true);
@@ -173,13 +173,14 @@ describe('mai-feed-expert', () => {
 
     el.added = true;
     await el.updateComplete;
-    expect(el.querySelector('.mai-feed-expert__chat')?.classList.contains('mai-feed-expert__summon')).toBe(false);
-    expect(el.querySelector('.mai-feed-expert__chat')?.textContent?.trim()).toBe('和专家对话');
+    expect(el.querySelector('.mai-feed-expert__chat')?.classList.contains('mai-feed-expert__summon')).toBe(true);
+    expect(el.querySelector('.mai-feed-expert__chat')?.textContent?.trim()).toBe('召唤');
 
     el.added = false;
     el.source = 'personal';
     await el.updateComplete;
     expect(el.querySelector('.mai-feed-expert__chat')?.classList.contains('mai-feed-expert__summon')).toBe(false);
+    expect(el.querySelector('.mai-feed-expert__chat')?.textContent?.trim()).toBe('召唤');
 
     el.chatLabel = '聊一聊';
     await el.updateComplete;

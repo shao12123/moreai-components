@@ -34,7 +34,7 @@
             <p class="lib-kicker">基础 · Feed · Connector</p>
             <h1 class="text-headlineSmall">连接器卡</h1>
           </div>
-          <p class="lib-lead" data-i18n-en="&lt;code&gt;mai-feed-connector&lt;/code&gt; (compact spec). States: not connected / connecting (cancellable) / authorizing / connected (status dot + chat) / failed (reconnect). Unavailable and errors use a single-line notice that shows the full text on hover."><code>mai-feed-connector</code>（compact 规格）。状态：未连接 / 连接中（可取消）/ 授权中 / 已连接（状态点 + 聊天）/ 失败（重连）；不可用与错误用单行提示，悬停看全文。</p>
+          <p class="lib-lead" data-i18n-en="&lt;code&gt;mai-feed-connector&lt;/code&gt; (overlay spec, aligned with the front-end MarketConnectorCard). 20 padding, radius 16, 48px icon (radius 10), title 16 / 22, single-line description (max 246). States: idle has only a 24px plus button; connecting / authorizing show a pulsing dot + 24px cancel button (turns into an x on hover / focus); connected shows a hoverOnly menu + 24px status dot + 24px external-link chat icon; failed shows a hoverOnly menu + standalone 24px reconnect icon. Notice is single-line, hover shows the full text."><code>mai-feed-connector</code>（overlay 规格，对齐前端 MarketConnectorCard）。20 内边距、圆角 16、48px 图标（圆角 10）、标题 16 / 22、单行描述（最宽 246）。状态：未连接只有 24px 加号；连接中 / 授权中为脉冲点 + 24px 取消按钮（hover / focus 转成 x）；已连接为 hoverOnly 菜单 + 24px 状态点 + 24px 箭头外跳聊天图标；失败为 hoverOnly 菜单 + 独立 24px 重连图标。notice 单行，悬停看全文。</p>
         </header>
 
         <section aria-labelledby="connector-features">
@@ -42,7 +42,7 @@
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">未连接 · 连接中 · 授权中 · 已连接 · 失败</h3>
-              <p data-i18n-en="Try it: connect → connecting (click again to cancel); the failed card reconnects; the connected card has a status dot (opens details), chat and the page menu.">可试：未连接点连接 → 连接中（再点取消）；失败卡点重连；已连接卡有状态点（看详情）、聊天与页面给的更多菜单。</p>
+              <p data-i18n-en="Try it: connect → connecting (hover / focus turns the loader dot into an x, click to cancel); the failed card reconnects; the connected card has a status dot (opens details), chat and a menu that only shows on hover / focus.">可试：未连接点加号 → 连接中（hover / focus 取消按钮从转圈变 x，可取消）；失败卡点刷新图标重连；已连接卡有状态点（看详情）、聊天与 hover / focus 才出现的更多菜单。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="compact" label="连接器状态演示" style="width:100%">
                   <mai-feed-connector
@@ -68,6 +68,7 @@
                     state="connected"
                     title="Slack"
                     description="已连接，点状态点看详情。"
+                    status="passed"
                     status-label="Slack 已连接"
                   >
                     <button slot="menu" type="button" data-action="edit">编辑</button>
@@ -81,7 +82,7 @@
                   ></mai-feed-connector>
                 </mai-feeds>
               </div>
-              <p class="lib-hint" data-i18n-en="The status dot's screen-reader label comes from &lt;code&gt;status-label&lt;/code&gt;, falling back to the built-in wording.">状态点的读屏文案来自 <code>status-label</code>，不写用内置词条。</p>
+              <p class="lib-hint" data-i18n-en="The status dot colour follows &lt;code&gt;status&lt;/code&gt; (pending / authorizing → connector-pending, passed → connector-passed, failed → destructive, otherwise muted-foreground). Its screen-reader label comes from &lt;code&gt;status-label&lt;/code&gt;, falling back to the built-in wording.">状态点颜色由 <code>status</code> 决定（pending / authorizing → connector-pending，passed → connector-passed，failed → destructive，其余 muted-foreground）。读屏 / 悬停文案来自 <code>status-label</code>，不写用内置词条。</p>
             </article>
 
             <article class="lib-feature lib-feature--wide">
@@ -136,37 +137,56 @@
 
         <section class="lib-spec" aria-labelledby="spec">
           <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
-          <p data-i18n-en="Compact spec: 16 padding, radius 12, 48px icon (radius 12), title 14 / 20, two-line description, 28px radius-8 action buttons. Status dots (pending / connected), error notice, cancel-while-connecting and reconnect visuals are library-owned.">compact 规格：16 内边距、圆角 12、48px 图标（圆角 12）、标题 14 / 20、描述两行、28px 圆角 8 动作按钮。状态点（进行中 / 已连接）、错误提示、连接中取消与重连视觉都由库内定义。</p>
+          <p data-i18n-en="Overlay spec: 20 padding, radius 16, 48px icon (radius 10), title 16 / 22, single-line description 12 / 16 (max 246), 24px radius-8 icon actions (gap 2); hover / focus use &lt;code&gt;--market-library-hover&lt;/code&gt;. Status dots (pending / passed / failed / default), error notice, cancel-while-connecting and reconnect visuals are library-owned.">overlay 规格：20 内边距、圆角 16、48px 图标（圆角 10）、标题 16 / 22、单行描述 12 / 16（最宽 246）、24px 圆角 8 图标动作（间距 2）；hover / focus 用 <code>--market-library-hover</code>。状态点（pending / passed / failed / 默认）、错误提示、连接中取消与重连视觉都由库内定义。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
                 <tr><th scope="col">token</th><th scope="col">名称</th><th scope="col">默认值</th><th scope="col">深色值</th></tr>
               </thead>
               <tbody>
-                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-container-hover" data-kind="color"><td><code>--bg-color-container-hover</code></td><td>悬停卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-secondarycontainer-hover" data-kind="color"><td><code>--bg-color-secondarycontainer-hover</code></td><td>次要容器悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-secondarycontainer-active" data-kind="color"><td><code>--bg-color-secondarycontainer-active</code></td><td>次要容器按下底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>主要文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>次要文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-color-tertiary" data-kind="color"><td><code>--text-color-tertiary</code></td><td>三级文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-disabled" data-kind="color"><td><code>--text-color-disabled</code></td><td>禁用文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>品牌 / 选中</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--btn-primary-fg" data-kind="color"><td><code>--btn-primary-fg</code></td><td>按钮前景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--success-color" data-kind="color"><td><code>--success-color</code></td><td>成功 / 已连接</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--warning-color" data-kind="color"><td><code>--warning-color</code></td><td>警告 / 进行中</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--error-color" data-kind="color"><td><code>--error-color</code></td><td>错误提示</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--error-color" data-kind="color"><td><code>--error-color</code></td><td>错误色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--success-color" data-kind="color"><td><code>--success-color</code></td><td>已添加状态点</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer" data-kind="color"><td><code>--bg-color-secondarycontainer</code></td><td>菜单项悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer-hover" data-kind="color"><td><code>--bg-color-secondarycontainer-hover</code></td><td>次要容器悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-secondarycontainer-active" data-kind="color"><td><code>--bg-color-secondarycontainer-active</code></td><td>次要容器按下底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>菜单底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>菜单描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--ring" data-kind="color"><td><code>--ring</code></td><td>焦点环</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>胶囊圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-sm" data-kind="text"><td><code>--radius-sm</code></td><td>小圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--shadow-1" data-kind="text"><td><code>--shadow-1</code></td><td>阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--space-3" data-kind="text"><td><code>--space-3</code></td><td>间距 12</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--space-4" data-kind="text"><td><code>--space-4</code></td><td>间距 16</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--shadow-2" data-kind="text"><td><code>--shadow-2</code></td><td>菜单阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-1" data-kind="text"><td><code>--space-1</code></td><td>间距 4</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>间距 8</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-sm" data-kind="text"><td><code>--radius-sm</code></td><td>菜单项圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>菜单圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--font-weight-regular" data-kind="text"><td><code>--font-weight-regular</code></td><td>常规字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--font-weight-medium" data-kind="text"><td><code>--font-weight-medium</code></td><td>中等字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--font-weight-semibold" data-kind="text"><td><code>--font-weight-semibold</code></td><td>半粗字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-body-small-size" data-kind="text"><td><code>--text-body-small-size</code></td><td>小正文字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-title-small-size" data-kind="text"><td><code>--text-title-small-size</code></td><td>标题小号字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-body-medium-size" data-kind="text"><td><code>--text-body-medium-size</code></td><td>菜单项字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-title-medium-size" data-kind="text"><td><code>--text-title-medium-size</code></td><td>标题中号字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>品牌色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-soft" data-kind="color"><td><code>--brand-soft</code></td><td>品牌浅底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-skill-border" data-kind="color"><td><code>--market-skill-border</code></td><td>卡片描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--card" data-kind="color"><td><code>--card</code></td><td>卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-skill-foreground" data-kind="color"><td><code>--market-skill-foreground</code></td><td>标题 / 正文</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-library-hover" data-kind="color"><td><code>--market-library-hover</code></td><td>已安装 / 目录悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--muted-foreground" data-kind="color"><td><code>--muted-foreground</code></td><td>次要前景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-connector-muted" data-kind="color"><td><code>--market-connector-muted</code></td><td>次要 / 描述文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-connector-error" data-kind="color"><td><code>--market-connector-error</code></td><td>错误提示</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-skill-action" data-kind="color"><td><code>--market-skill-action</code></td><td>动作悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-surface-hover" data-kind="color"><td><code>--market-surface-hover</code></td><td>悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-connector-pending" data-kind="color"><td><code>--market-connector-pending</code></td><td>连接中状态点</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-connector-passed" data-kind="color"><td><code>--market-connector-passed</code></td><td>已连接状态点</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--destructive" data-kind="color"><td><code>--destructive</code></td><td>危险色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--btn-secondary-bg" data-kind="color"><td><code>--btn-secondary-bg</code></td><td>次按钮底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--btn-secondary-fg" data-kind="color"><td><code>--btn-secondary-fg</code></td><td>次按钮文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--btn-secondary-hover" data-kind="color"><td><code>--btn-secondary-hover</code></td><td>次按钮悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--btn-secondary-active" data-kind="color"><td><code>--btn-secondary-active</code></td><td>次按钮按下底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--foreground" data-kind="color"><td><code>--foreground</code></td><td>前景色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-white-1" data-kind="color"><td><code>--color-white-1</code></td><td>按钮 / 圆点白色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--market-resource-menu-shadow" data-kind="text"><td><code>--market-resource-menu-shadow</code></td><td>资源菜单阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
               </tbody>
             </table>
           </div>
@@ -180,9 +200,15 @@
                 <tr><th scope="col">属性</th><th scope="col">类型</th><th scope="col">默认值</th><th scope="col">说明</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>state</code></td><td><code>idle | connecting | authorizing | connected | failed</code></td><td><code>idle</code></td><td>展示状态；非法值回退 <code>idle</code>。连接中可取消，失败可重连，已连接显示状态点。</td></tr>
+                <tr><td><code>state</code></td><td><code>idle | connecting | authorizing | connected | failed</code></td><td><code>idle</code></td><td>展示状态；非法值回退 <code>idle</code>。<code>connecting</code> / <code>authorizing</code> 为统一的 pending 分支（脉冲点 + 取消按钮；<code>cancellable=false</code> 时只留禁用 loading 加号），<code>failed</code> 为独立重连图标，<code>connected</code> 显示状态点 + 聊天。</td></tr>
+                <tr><td><code>status</code></td><td><code>saved | probing | passed | failed | &quot;&quot;</code></td><td>—</td><td>连接检测状态（前端 connector.status）：决定状态点颜色（pending → connector-pending，passed → connector-passed，failed → destructive，其余 muted-foreground）与 <code>data-connector-status</code>。</td></tr>
+                <tr><td><code>status-label</code></td><td><code>string</code></td><td>内置词条</td><td>状态点的读屏 / 悬停文案；不写按 <code>state</code> 与 <code>status</code> 取内置词条。</td></tr>
+                <tr><td><code>can-connect</code></td><td><code>boolean</code></td><td><code>true</code></td><td>是否可发起连接 / 重连（前端 connector.canConnect）；不为真时连接 / 重连按钮禁用。</td></tr>
+                <tr><td><code>chat-disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>不可聊天（前端 canChat = false）：24px 箭头外跳 chat 按钮禁用。</td></tr>
+                <tr><td><code>auth-expired</code></td><td><code>boolean</code></td><td><code>false</code></td><td>凭据过期（前端 connector.authExpired）：重连 tooltip 用「重新授权」。</td></tr>
+                <tr><td><code>cancellable</code></td><td><code>boolean</code></td><td><code>true</code></td><td>pending 时是否提供取消；<code>false</code>（前端 Form 类型）只显示禁用的 loading 加号，不自造文字态。</td></tr>
                 <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题。</td></tr>
-                <tr><td><code>description</code></td><td><code>string</code></td><td>—</td><td>两行描述。</td></tr>
+                <tr><td><code>description</code></td><td><code>string</code></td><td>—</td><td>单行描述（最宽 246）。</td></tr>
                 <tr><td><code>status-label</code></td><td><code>string</code></td><td>内置词条</td><td>已连接状态点的读屏 / 悬停文案。</td></tr>
                 <tr><td><code>icon-src</code></td><td><code>string</code></td><td>—</td><td>真实品牌图；失败或无图时依次回退 <code>mark-src</code>、<code>mark</code>，再回退内置图标。</td></tr>
                 <tr><td><code>mark-src</code></td><td><code>string</code></td><td>—</td><td>字标头像地址，优先于字标、次于 <code>icon-src</code>。JS 属性 <code>markSrc</code>。</td></tr>
@@ -190,7 +216,7 @@
                 <tr><td><code>mark</code></td><td><code>string</code></td><td>—</td><td>无图时的字标。</td></tr>
                 <tr><td><code>notice</code></td><td><code>string</code></td><td>—</td><td>状态提示，替代描述的单行文案；悬停看全文。</td></tr>
                 <tr><td><code>error</code></td><td><code>boolean</code></td><td><code>false</code></td><td>提示为错误语义。</td></tr>
-                <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>整体不可交互（例如不可用）。</td></tr>
+                <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>不可连接 / 不可用：连接与重连按钮禁用；已连接的状态点与菜单仍可用。</td></tr>
                 <tr><td><code>menu-open</code></td><td><code>boolean</code></td><td><code>false</code></td><td>更多菜单开合。</td></tr>
               </tbody>
             </table>
@@ -219,7 +245,7 @@
                 <tr><td><code>cancel</code></td><td><code>{ id, title }</code></td><td>连接中时点按钮取消。</td></tr>
                 <tr><td><code>chat</code></td><td><code>{ id, title }</code></td><td>已连接时点聊天。</td></tr>
                 <tr><td><code>reconnect</code></td><td><code>{ id, title }</code></td><td>失败时点重连。</td></tr>
-                <tr><td><code>status</code></td><td><code>{ id, title }</code></td><td>点已连接状态点 / 授权中标签，看详情。</td></tr>
+                <tr><td><code>status</code></td><td><code>{ id, title }</code></td><td>点已连接状态点（24px 状态点按钮），看详情。</td></tr>
                 <tr><td><code>menu-select</code></td><td><code>{ id, title, action }</code></td><td>点菜单项。</td></tr>
                 <tr><td><code>menu-open</code></td><td><code>{ id, title, open }</code></td><td>更多菜单开合。</td></tr>
               </tbody>
