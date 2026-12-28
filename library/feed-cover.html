@@ -34,15 +34,15 @@
             <p class="lib-kicker">基础 · Feed · Cover</p>
             <h1 class="text-headlineSmall">灵感封面卡</h1>
           </div>
-          <p class="lib-lead" data-i18n-en="&lt;code&gt;mai-feed-cover&lt;/code&gt;: a 284:160 cover with a 14/24 title. Hover or focus turns multi-image covers, plays motion, and reveals page dots. Favorite is controlled: click emits &lt;code&gt;favorite&lt;/code&gt;, the page writes &lt;code&gt;favorited&lt;/code&gt; back."><code>mai-feed-cover</code>：284:160 封面加 14/24 标题。悬停或聚焦时多图逐张翻页、播动效并显示翻页点。收藏是受控的：点击只发 <code>favorite</code>，由页面写回 <code>favorited</code>。</p>
+          <p class="lib-lead" data-i18n="" data-i18n-en="&lt;code&gt;mai-feed-cover&lt;/code&gt;: a 284:160 cover with a 14/24 title. Hover cycles multi-image slides every 1.4s (no dots, resets on leave). Motion is on in view by default: auto-detect GIF / MP4 beside the cover, play in view, pause when out. &lt;code&gt;surface&lt;/code&gt; picks the front-end behaviour: Chat lifts on hover and observes 0.55, Inspire stays flat and observes 0.35. Favorite is controlled."><code>mai-feed-cover</code>：284:160 封面加 14/24 标题。悬停多图每 1.4s 平滑横滑、离开复位、没有圆点；动效默认进视口播放，也可用同名封面文件自动探测 GIF / MP4。<code>surface</code> 表达前端差异：Chat 悬停上浮、阈值 0.55，Inspire 不上浮、阈值 0.35。收藏是受控的。</p>
         </header>
 
         <section aria-labelledby="cover-features">
           <h2 id="cover-features" class="text-titleLarge lib-section-title">特性演示</h2>
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">封面 / 多图翻页 / 角标 / 收藏</h3>
-              <p data-i18n-en="Hover or focus the cover to cycle slides; click the star to toggle favorite. Badge stays on the cover.">悬停或聚焦封面看多图逐张翻页；点星形收藏，页面把状态写回。角标留在封面上。</p>
+              <h3 class="text-titleMedium">封面 / 悬停多图翻页 / 收藏</h3>
+              <p data-i18n="" data-i18n-en="Hover the cover: slides move smoothly by one page every 1.4s and reset on leave. There are no page dots, and keyboard focus alone does not cycle slides — the favorite and open buttons stay keyboard operable. The unfavorited star appears on hover or its own keyboard focus; a favorited star stays visible.">悬停封面：多图每 1.4s 平滑横滑一页，离开复位。没有翻页圆点；仅键盘聚焦不会触发翻页，但不影响收藏和打开按钮。未收藏的星形在悬停或自身键盘聚焦时出现，已收藏时始终显示。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="cover" label="封面演示" style="max-width:640px">
                   <mai-feed-cover
@@ -50,51 +50,93 @@
                     title="Real Estate All-Hands Update"
                     cover="../demos/assistant-home/assets/inspire-1.png"
                     slides="../demos/assistant-home/assets/inspire-2.png,../demos/assistant-home/assets/inspire-3.png,../demos/assistant-home/assets/inspire-4.png"
-                    badge="精选"
                     favoritable
+                    surface="inspire"
                   ></mai-feed-cover>
                   <mai-feed-cover
                     id="cover-favorited"
                     title="Home Food Café Brand Deck"
                     cover="../demos/assistant-home/assets/inspire-2.png"
                     slides="../demos/assistant-home/assets/inspire-3.png,../demos/assistant-home/assets/inspire-4.png"
-                    badge="已收藏"
                     favoritable
                     favorited
+                    surface="inspire"
                   ></mai-feed-cover>
                 </mai-feeds>
               </div>
             </article>
 
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">兜底封面 / 悬停动效 / 禁用</h3>
-              <p data-i18n-en="Without a cover the title becomes the cover fallback. Hovering plays &lt;code&gt;motion-src&lt;/code&gt; (gif or mp4 / webm / mov). Disabled dims and blocks every control.">没有封面时标题居中兜底。悬停播放 <code>motion-src</code>（动图或 mp4 / webm / mov 视频）。<code>disabled</code> 时变淡并禁用所有控件。</p>
+              <h3 class="text-titleMedium">视口自动播放 / 自动探测 / 显式动效 / surface</h3>
+              <p data-i18n="" data-i18n-en="Default &lt;code&gt;motion=&quot;view&quot;&lt;/code&gt;: play when the card enters the viewport, pause when it leaves. Without &lt;code&gt;motion-src&lt;/code&gt;, &lt;code&gt;motion-auto&lt;/code&gt; probes the sibling &lt;code&gt;.mp4&lt;/code&gt; / &lt;code&gt;.gif&lt;/code&gt; of the cover file. This demo toggles &lt;code&gt;surface&lt;/code&gt; on every card below: Chat observes 0.55 and lifts PPT / document / data cards on hover; Inspire observes 0.35 and never lifts (default is Chat). The hover-only card needs a pointer over it.">默认 <code>motion="view"</code>：进入视口播放、离开暂停。没有 <code>motion-src</code> 时，<code>motion-auto</code> 会探测封面旁的同名 <code>.mp4</code> / <code>.gif</code>。下面的开关会切换所有卡片的 <code>surface</code>：Chat 阈值 0.55、PPT / 文档 / 数据卡悬停上浮；Inspire 阈值 0.35、从不上浮（默认 Chat）。最后的卡片只在悬停时播放。</p>
+              <div class="lib-stage" id="cover-surface-demo" style="align-items:stretch;width:100%">
+                <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:900px">
+                  <div role="group" aria-label="surface" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                    <span class="text-bodyMedium" data-i18n="" data-i18n-en="surface:">surface：</span>
+                    <button type="button" class="btn btn-outline btn-sm" data-surface-choice="chat" aria-pressed="false" data-i18n="" data-i18n-en="Chat · hover lift · threshold 0.55">Chat · 悬停上浮 · 阈值 0.55</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-surface-choice="inspire" aria-pressed="true" data-i18n="" data-i18n-en="Inspire · no lift · threshold 0.35">Inspire · 不上浮 · 阈值 0.35</button>
+                  </div>
+                  <mai-feeds preset="cover" label="自动播放动效演示" style="max-width:900px">
+                    <mai-feed-cover
+                      id="cover-motion-auto"
+                      title="自动探测动效（cover.gif）"
+                      cover="../assets/feed-cover-motion/cover.jpg"
+                      motion-auto
+                      favoritable
+                      surface="inspire"
+                    ></mai-feed-cover>
+                    <mai-feed-cover
+                      id="cover-motion-src"
+                      title="显式 motion-src 动效"
+                      cover="../assets/feed-cover-motion/cover.jpg"
+                      motion-src="../assets/feed-cover-motion/cover.gif"
+                      favoritable
+                      surface="inspire"
+                    ></mai-feed-cover>
+                    <mai-feed-cover
+                      id="cover-motion-hover"
+                      title="motion=hover 仅悬停播放"
+                      cover="../assets/feed-cover-motion/cover.jpg"
+                      motion-src="../assets/feed-cover-motion/cover.gif"
+                      motion="hover"
+                      favoritable
+                      surface="inspire"
+                    ></mai-feed-cover>
+                  </mai-feeds>
+                </div>
+              </div>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium">兜底封面 / 左下角标 / 禁用（库扩展）</h3>
+              <p data-i18n="" data-i18n-en="Without a cover the title is the fallback, left aligned at 13px; a broken still image stays broken — no frame swap and no fallback title. The badge sits at the bottom-left as on the front end's data-analysis card. The front end has no disabled state: &lt;code&gt;disabled&lt;/code&gt; is a library-only extension kept for existing callers and off by default.">没有封面时标题左对齐 13px 兜底；静图加载失败保持原样，不换帧也不回退标题。角标在左下角，对应前端 data-analysis 卡片的胶囊。前端没有禁用态：<code>disabled</code> 只是组件库里为已有调用方保留的扩展，默认关闭。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
-                <mai-feeds preset="cover" label="封面兜底与动效" style="max-width:900px">
+                <mai-feeds preset="cover" label="封面兜底与扩展" style="max-width:900px">
                   <mai-feed-cover
                     id="cover-fallback"
-                    title="这个模板还没有封面图，标题会居中兜底显示"
-                    badge="草稿"
+                    title="这个模板还没有封面图，标题会左对齐兜底显示"
+                    badge="演示数据"
+                    surface="inspire"
                   ></mai-feed-cover>
                   <mai-feed-cover
-                    id="cover-motion"
-                    title="Hover 播放动图 / 视频"
-                    cover="../demos/assistant-home/assets/inspire-5.png"
-                    motion-src="../demos/assistant-home/assets/inspire-6.png"
-                    motion="hover"
-                    favoritable
+                    id="cover-broken"
+                    title="静图失败时保持原样，不换帧也不回退标题"
+                    cover="../assets/feed-cover-motion/missing.jpg"
+                    badge="演示数据"
+                    surface="inspire"
                   ></mai-feed-cover>
                   <mai-feed-cover
                     id="cover-disabled"
-                    title="暂不可用的模板"
+                    title="暂不可用的模板（库扩展）"
                     cover="../demos/assistant-home/assets/inspire-7.png"
                     favoritable
                     disabled
+                    surface="inspire"
                   ></mai-feed-cover>
                 </mai-feeds>
               </div>
             </article>
-            <p class="lib-note" aria-live="polite">最近一次：<strong id="cover-event" data-i18n-en="(no interaction yet)">（尚未交互）</strong></p>
+            <p class="lib-note" aria-live="polite">最近一次：<strong id="cover-event">（尚未交互）</strong></p>
           </div>
         </section>
 
@@ -105,47 +147,55 @@
   title="Real Estate All-Hands Update"
   cover="cover.png"
   slides="page-2.png,page-3.png"
-  badge="精选"
   favoritable
-  favorited
+  surface="inspire"
 &gt;&lt;/mai-feed-cover&gt;
 
-&lt;!-- 没有封面：标题兜底 --&gt;
-&lt;mai-feed-cover title="这个模板还没有封面图" badge="草稿"&gt;&lt;/mai-feed-cover&gt;
-
-&lt;!-- 悬停播放动图 / 视频 --&gt;
+&lt;!-- 进视口自动播放：先试 cover.mp4，再试 cover.gif；离开暂停 --&gt;
 &lt;mai-feed-cover
-  title="Hover 播放"
-  cover="cover.png"
-  motion-src="preview.mp4"
-  motion="hover"
-&gt;&lt;/mai-feed-cover&gt;</code></pre>
+  title="自动探测动效"
+  cover="cover.jpg"
+  motion-auto
+&gt;&lt;/mai-feed-cover&gt;
+
+&lt;!-- 显式动效；默认 motion="view"，motion="hover" 才是仅悬停 --&gt;
+&lt;mai-feed-cover
+  title="显式动效"
+  cover="cover.jpg"
+  motion-src="cover.gif"
+&gt;&lt;/mai-feed-cover&gt;
+
+&lt;!-- 没有封面：标题左对齐兜底；badge 对应 data-analysis 的左下角标 --&gt;
+&lt;mai-feed-cover title="这个模板还没有封面图" badge="演示数据"&gt;&lt;/mai-feed-cover&gt;</code></pre>
           <p class="lib-usage-copy"><button type="button" class="btn btn-outline btn-sm" data-copy-usage>复制用法</button></p>
+          <p class="lib-note" data-i18n="" data-i18n-en="Without setting &lt;code&gt;surface&lt;/code&gt; the component behaves like a Chat card (0.55, hover lift). Use &lt;code&gt;surface=&quot;inspire&quot;&lt;/code&gt; for the Inspire list. Motion URLs: .gif is an animated image; .mp4 / .webm / .mov render as video. Probe helpers are exported: MoreAI.feedCoverMotionCandidates(cover, slides) lists candidates, MoreAI.probeFeedCoverMotion(url) checks the first bytes.">不写 <code>surface</code> 时按前端 Chat 卡片处理（阈值 0.55、悬停上浮）；灵感列表传 <code>surface="inspire"</code>。动效地址：<code>.gif</code> 为动图，<code>.mp4 / .webm / .mov</code> 按视频渲染。自动探测的工具函数也随包导出：<code>MoreAI.feedCoverMotionCandidates(cover, slides)</code> 给出候选地址，<code>MoreAI.probeFeedCoverMotion(url)</code> 校验文件头。</p>
         </section>
 
         <section class="lib-spec" aria-labelledby="spec">
           <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
-          <p data-i18n-en="Cover 284:160, radius 12, edge var(--component-border), shadow var(--shadow-1); title 14 / 24 in two lines. Fallback title and badge use library tokens; all states come from library CSS.">封面 284:160、圆角 12、描边 <code>--component-border</code>、阴影 <code>--shadow-1</code>；标题 14 / 24、一行截断。兜底标题、角标与收藏钮都用库 token，状态视觉在库内。</p>
+          <p data-i18n="" data-i18n-en="Cover 284:160, radius 12, 1px border, shadow tokens; title 14 / 24 in two lines. Colors follow the front end: border #E4E4E7, base #EEE, with dark values from tokens. Fallback is left aligned at 13px; the favorite button is 30×30 at top-right 7 / 9, black translucent with a white icon, visible on hover or keyboard focus when unfavorited, and always visible when favorited (no brand color). The badge is a bottom-left dark pill (data-analysis only). Chat lifts on hover with a deeper shadow; Inspire never lifts.">封面 284:160、圆角 12、1px 描边，阴影走 token；标题 14 / 24 两行。配色对齐前端：边框 #E4E4E7、底 #EEE，深色由 token 给出。兜底左对齐 13px；收藏钮 30×30、右上 7 / 9、黑底半透明白图标，未收藏时悬停或键盘聚焦才出现，已收藏常显（不变品牌色）；角标是左下角深色胶囊（仅 data-analysis）；Chat 悬停上浮且阴影更深，Inspire 不上浮。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
                 <tr><th scope="col">token</th><th scope="col">名称</th><th scope="col">默认值</th><th scope="col">深色值</th></tr>
               </thead>
               <tbody>
-                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-secondarycontainer" data-kind="color"><td><code>--bg-color-secondarycontainer</code></td><td>封面底 / 兜底底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>收藏钮底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>兜底文案</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-color-tertiary" data-kind="color"><td><code>--text-color-tertiary</code></td><td>翻页点</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>已收藏</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--shadow-1" data-kind="text"><td><code>--shadow-1</code></td><td>阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--feed-cover-border" data-kind="color"><td><code>--feed-cover-border</code></td><td>封面描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--feed-cover-surface" data-kind="color"><td><code>--feed-cover-surface</code></td><td>封面底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--feed-cover-shadow" data-kind="text"><td><code>--feed-cover-shadow</code></td><td>封面阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--feed-cover-shadow-hover" data-kind="text"><td><code>--feed-cover-shadow-hover</code></td><td>悬停阴影（Chat）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--feed-cover-title" data-kind="color"><td><code>--feed-cover-title</code></td><td>标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--muted-foreground" data-kind="color"><td><code>--muted-foreground</code></td><td>兜底文案</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-black" data-kind="color"><td><code>--color-black</code></td><td>角标 / 收藏钮底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-white-1" data-kind="color"><td><code>--color-white-1</code></td><td>角标 / 收藏钮文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--ring" data-kind="color"><td><code>--ring</code></td><td>聚焦描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>封面圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>翻页点容器</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>间距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>封面与标题 / 角标偏移</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-3" data-kind="text"><td><code>--space-3</code></td><td>兜底内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-4" data-kind="text"><td><code>--space-4</code></td><td>角标最大宽扣减</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>封面 / 收藏钮圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>角标圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-title-small-size" data-kind="text"><td><code>--text-title-small-size</code></td><td>标题字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--font-weight-medium" data-kind="text"><td><code>--font-weight-medium</code></td><td>标题字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--font-weight-medium" data-kind="text"><td><code>--font-weight-medium</code></td><td>标题 / 角标字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
               </tbody>
             </table>
           </div>
@@ -162,12 +212,14 @@
                 <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题；没有封面时兼作兜底文案。</td></tr>
                 <tr><td><code>cover</code></td><td><code>string</code></td><td>—</td><td>主封面地址，也是多图第一张与视频 poster。</td></tr>
                 <tr><td><code>slides</code></td><td><code>string</code></td><td>—</td><td>额外图片地址，逗号分隔；与 <code>cover</code> 一起去重成翻页帧。</td></tr>
-                <tr><td><code>motion-src</code></td><td><code>string</code></td><td>—</td><td>悬停播放的动图或视频地址；<code>.mp4 / .webm / .mov</code> 按视频渲染。</td></tr>
-                <tr><td><code>motion</code></td><td><code>hover | view</code></td><td><code>hover</code></td><td>触发方式：悬停 / 聚焦，或进入视口。</td></tr>
-                <tr><td><code>badge</code></td><td><code>string</code></td><td>—</td><td>左上角角标文案。</td></tr>
+                <tr><td><code>motion-src</code></td><td><code>string</code></td><td>—</td><td>显式动效地址，优先于 <code>motion-auto</code>；<code>.mp4 / .webm / .mov</code> 按视频渲染。</td></tr>
+                <tr><td><code>motion-auto</code></td><td><code>boolean</code></td><td><code>false</code></td><td>未给 <code>motion-src</code> 时，自动探测封面旁的同名 <code>.mp4</code> / <code>.gif</code>。</td></tr>
+                <tr><td><code>motion</code></td><td><code>hover | view</code></td><td><code>view</code></td><td>触发方式：进入视口播放（离开暂停）或仅悬停播放。</td></tr>
+                <tr><td><code>surface</code></td><td><code>chat | inspire</code></td><td><code>chat</code></td><td>对齐前端两种卡片：Chat 阈值 0.55、PPT / 文档 / 数据卡悬停上浮；Inspire 阈值 0.35、不上浮。</td></tr>
+                <tr><td><code>badge</code></td><td><code>string</code></td><td>—</td><td>左下角深色胶囊文案（对应前端 data-analysis 角标）；库内通用扩展。</td></tr>
                 <tr><td><code>favoritable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否显示收藏入口。</td></tr>
                 <tr><td><code>favorited</code></td><td><code>boolean</code></td><td><code>false</code></td><td>已收藏（受控），反映为属性。</td></tr>
-                <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>整体不可交互。</td></tr>
+                <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>整体不可交互；前端没有禁用态，这是库扩展，默认关闭。</td></tr>
               </tbody>
             </table>
           </div>
@@ -183,6 +235,8 @@
               </tbody>
             </table>
           </div>
+          <h3 class="text-titleMedium">工具函数</h3>
+          <p data-i18n="" data-i18n-en="Both are exported on the package entry and on MoreAI. feedCoverMotionCandidates(cover, slides) returns the .mp4 / .gif candidates to probe (declared sources first, then the cover's sibling). probeFeedCoverMotion(url) checks the response's content type or file signature and resolves true / false.">两者都从包入口导出，也挂在 <code>MoreAI</code> 上。<code>feedCoverMotionCandidates(cover, slides)</code> 返回待探测的 <code>.mp4 / .gif</code> 候选（先显式地址，再封面旁的同名文件）；<code>probeFeedCoverMotion(url)</code> 校验响应类型或文件头，返回 <code>true / false</code>。</p>
         </section>
       </div>
     </main>
@@ -205,6 +259,23 @@
           card.favorited = Boolean(event.detail && event.detail.favorited);
         }
         if (out) out.textContent = "favorite " + (event.detail && event.detail.id) + " → " + (event.detail && event.detail.favorited);
+      });
+
+      var surfaceButtons = document.querySelectorAll("[data-surface-choice]");
+      function setSurface(choice) {
+        surfaceButtons.forEach(function (btn) {
+          var on = btn.getAttribute("data-surface-choice") === choice;
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          btn.classList.toggle("is-on", on);
+        });
+        document.querySelectorAll("mai-feed-cover").forEach(function (card) {
+          card.setAttribute("surface", choice);
+        });
+      }
+      surfaceButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setSurface(btn.getAttribute("data-surface-choice"));
+        });
       });
     })();
   </script>

@@ -76,7 +76,11 @@ export { MaiChip } from './components/mai-chip';
 export { MaiChips } from './components/mai-chips';
 export { MaiToast } from './components/mai-toast';
 export { MaiFeeds, type FeedsPreset } from './components/mai-feeds';
-export { MaiFeedCover } from './components/mai-feed-cover';
+export {
+  MaiFeedCover,
+  feedCoverMotionCandidates,
+  probeFeedCoverMotion,
+} from './components/mai-feed-cover';
 export { MaiFeedExpert } from './components/mai-feed-expert';
 export { MaiFeedSkill, type FeedSkillState } from './components/mai-feed-skill';
 export { MaiFeedConnector, type FeedConnectorState } from './components/mai-feed-connector';

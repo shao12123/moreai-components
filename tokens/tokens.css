@@ -1624,3 +1624,22 @@ html.theme-dark,
   --shadow-outline-popover: 0 2px 10px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.18);
   --outline-flash-color: var(--color-brand-dark-1);
 }
+
+/* —— 封面卡：对齐前端 PptTemplateCard 的边框 / 底 / 阴影 / 标题色 —— */
+:root {
+  --feed-cover-border: #e4e4e7;
+  --feed-cover-surface: #eeeeee;
+  --feed-cover-shadow: 0px 2px 4px 0px rgb(0 0 0 / 5%);
+  --feed-cover-shadow-hover: 0 10px 20px rgb(16 24 40 / 12%);
+  --feed-cover-title: #000000;
+}
+
+html.dark,
+html.theme-dark,
+.dark,
+.scope-dark {
+  --feed-cover-border: rgb(255 255 255 / 10%);
+  --feed-cover-surface: rgb(255 255 255 / 5%);
+  --feed-cover-shadow: none;
+  --feed-cover-title: #ffffff;
+}

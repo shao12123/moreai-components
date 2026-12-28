@@ -1375,7 +1375,7 @@ mai-feed-connector[menu-open] .mai-feed-menu-anchor--hover {
   font-size: 16px;
 }
 
-/* —— 封面卡：284:160 / 圆角 12 / 标题 14-24 —— */
+/* —— 封面卡：284:160 / 圆角 12 / 标题 14-24（对齐前端 PptTemplateCard） —— */
 .mai-feed-cover {
   display: flex;
   flex-direction: column;
@@ -1384,14 +1384,34 @@ mai-feed-connector[menu-open] .mai-feed-menu-anchor--hover {
 
 .mai-feed-cover__frame {
   position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   width: 100%;
   aspect-ratio: 284 / 160;
   overflow: hidden;
-  border: 1px solid var(--component-border);
+  border: 1px solid var(--feed-cover-border);
   border-radius: 12px;
-  background: var(--bg-color-secondarycontainer);
-  box-shadow: var(--shadow-1);
+  background: var(--feed-cover-surface);
+  box-shadow: var(--feed-cover-shadow);
+}
+
+/* Chat 的 PPT / 文档 / 数据卡：悬停上浮 4px 并加深阴影；Inspire 不上浮。 */
+@media (prefers-reduced-motion: no-preference) {
+  .mai-feed-cover--lift {
+    transition: transform 200ms ease-out;
+  }
+
+  .mai-feed-cover--lift:hover {
+    transform: translateY(-4px);
+  }
+
+  .mai-feed-cover--lift .mai-feed-cover__frame {
+    transition: box-shadow 200ms ease-out;
+  }
+
+  .mai-feed-cover--lift:hover .mai-feed-cover__frame {
+    box-shadow: var(--feed-cover-shadow-hover);
+  }
 }
 
 .mai-feed-cover__media {
@@ -1403,12 +1423,30 @@ mai-feed-connector[menu-open] .mai-feed-menu-anchor--hover {
   overflow: hidden;
   border: 0;
   background: transparent;
+  font: inherit;
   cursor: pointer;
 }
 
 .mai-feed-cover__media:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -2px;
+}
+
+.mai-feed-cover__track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.mai-feed-cover__track.is-animating {
+  transition: transform 300ms ease;
+}
+
+.mai-feed-cover__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
 }
 
 .mai-feed-cover__img,
@@ -1420,117 +1458,95 @@ mai-feed-connector[menu-open] .mai-feed-menu-anchor--hover {
   pointer-events: none;
 }
 
+/* 单张静图（文档 / 数据）从顶部开始裁切，和前端 object-top 一致。 */
+.mai-feed-cover__img--top {
+  object-position: top;
+}
+
+.mai-feed-cover__motion {
+  position: absolute;
+  inset: 0;
+}
+
+video.mai-feed-cover__motion {
+  opacity: 0;
+  transition: opacity 150ms linear;
+}
+
+video.mai-feed-cover__motion.is-playing {
+  opacity: 1;
+}
+
 .mai-feed-cover__fallback {
-  display: -webkit-box;
+  display: block;
   width: 100%;
   height: 100%;
   margin: 0;
-  padding: var(--space-5);
-  overflow: hidden;
-  color: var(--text-color-secondary);
-  font-size: var(--text-title-small-size);
-  line-height: 24px;
-  font-weight: var(--font-weight-semibold);
-  text-align: center;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  align-content: center;
+  padding: var(--space-3);
+  color: var(--muted-foreground);
+  font-size: 13px;
+  text-align: left;
 }
 
+/* 仅数据卡出现：左下黑色胶囊。 */
 .mai-feed-cover__badge {
   position: absolute;
-  top: var(--space-2);
+  bottom: var(--space-2);
   left: var(--space-2);
+  z-index: 2;
   display: inline-block;
-  max-width: calc(100% - 56px);
-  height: 24px;
-  padding: 0 var(--space-2);
+  max-width: calc(100% - var(--space-4));
+  padding: 2px 6px;
   overflow: hidden;
-  border-radius: var(--radius-sm);
-  background: var(--bg-color-container);
-  color: var(--text-color-primary);
-  line-height: 24px;
-  font-size: var(--text-body-small-size);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-black) 55%, transparent);
+  color: var(--color-white-1);
+  font-size: 10px;
+  line-height: 14px;
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
   text-overflow: ellipsis;
-  box-shadow: var(--shadow-1);
   pointer-events: none;
 }
 
 .mai-feed-cover__fav {
   position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
+  top: 7px;
+  right: 9px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   margin: 0;
   padding: 0;
-  border: 0;
+  border: 1px solid color-mix(in srgb, var(--color-white-1) 30%, transparent);
   border-radius: var(--radius-md);
-  background: var(--bg-color-container);
-  color: var(--text-color-secondary);
+  background: color-mix(in srgb, var(--color-black) 30%, transparent);
+  color: var(--color-white-1);
+  opacity: 0;
   cursor: pointer;
-  box-shadow: var(--shadow-1);
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
 }
 
-.mai-feed-cover__fav:hover:not(:disabled) {
-  background: var(--bg-color-container-hover);
-  color: var(--text-color-primary);
+.mai-feed-cover:hover .mai-feed-cover__fav,
+.mai-feed-cover__fav:focus-visible,
+.mai-feed-cover__fav[aria-pressed='true'] {
+  opacity: 1;
 }
 
 .mai-feed-cover__fav:focus-visible {
-  outline: 1px solid var(--ring);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
-.mai-feed-cover__fav[aria-pressed='true'] {
-  color: var(--brand-color);
-}
-
 .mai-feed-cover__fav:disabled {
-  color: var(--text-color-disabled);
   cursor: not-allowed;
 }
 
 .mai-feed-cover__fav mai-icon {
-  font-size: 16px;
-}
-
-.mai-feed-cover__dots {
-  position: absolute;
-  left: 50%;
-  bottom: var(--space-2);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 4px 6px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-color-container);
-  transform: translateX(-50%);
-  box-shadow: var(--shadow-1);
-  pointer-events: none;
-}
-
-.mai-feed-cover__dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--text-color-tertiary);
-  opacity: 0.5;
-}
-
-.mai-feed-cover__dot.is-on {
-  background: var(--text-color-primary);
-  opacity: 1;
+  font-size: 14px;
 }
 
 .mai-feed-cover__title {
@@ -1542,7 +1558,7 @@ mai-feed-connector[menu-open] .mai-feed-menu-anchor--hover {
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--text-color-primary);
+  color: var(--feed-cover-title);
   font: inherit;
   font-size: var(--text-title-small-size);
   line-height: 24px;
@@ -1552,6 +1568,18 @@ mai-feed-connector[menu-open] .mai-feed-menu-anchor--hover {
   overflow: hidden;
   text-overflow: ellipsis;
   cursor: pointer;
+}
+
+/* .mai-feed-card button 用 font/color: inherit 重置按钮字体与颜色，封面标题和收藏钮需提高优先级才能按前端取值。 */
+.mai-feed-card .mai-feed-cover__fav {
+  color: var(--color-white-1);
+}
+
+.mai-feed-card .mai-feed-cover__title {
+  color: var(--feed-cover-title);
+  font-size: var(--text-title-small-size);
+  line-height: 24px;
+  font-weight: var(--font-weight-medium);
 }
 
 .mai-feed-cover__title:focus-visible {
