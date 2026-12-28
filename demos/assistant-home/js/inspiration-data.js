@@ -1,5 +1,5 @@
 // Keep the working assistant's existing cover order. Other modes use the
-// community catalogue, with short sample responses for data and research.
+// community catalogue, with short sample responses for data analysis.
 const extraCovers = [
   ['Real Estate All-Hands Update', 'estate'],
   ['Home Food Café Brand Deck', 'cafe'],
@@ -23,18 +23,19 @@ const assistantCovers = extraCovers.map(([title, file]) => ({
   title, eyebrow: 'PPT 模板', cover: 'assets/previews/' + file + '.svg'
 }));
 const homeCategories = {
-  '文档写作': ['doc', 8],
-  '数据分析': ['data', 6],
-  'PPT 制作': ['ppt', 12],
-  '创意设计': ['design', 8],
-  '深度研究': ['research', 3]
+  doc: ['文档写作', 8],
+  data: ['数据分析', 6],
+  ppt: ['PPT 制作', 12],
+  design: ['创意设计', 8],
+  research: ['深度研究', 8]
 };
 
 window.homeTemplatesForMode = function(mode) {
-  if (mode === '定时任务') return [];
-  if (!homeCategories[mode]) return assistantCovers;
-  const [tab, count] = homeCategories[mode];
+  if (mode === 'schedule' || mode === '定时任务') return [];
+  const tab = Object.keys(homeCategories).find(key => key === mode || homeCategories[key][0] === mode);
+  if (!tab) return assistantCovers;
+  const [eyebrow, count] = homeCategories[tab];
   return window.INSPIRE_TEMPLATES.filter(item => item.tab === tab).slice(0, count).map(item => ({
-    title: item.name, eyebrow: mode, cover: item.cover
+    id: item.id, title: item.name, eyebrow, cover: item.cover
   }));
 };

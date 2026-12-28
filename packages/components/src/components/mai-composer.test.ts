@@ -132,6 +132,23 @@ describe('mai-composer', () => {
     expect(onSubmit.mock.calls[0][0].detail.value).toBe('你好');
   });
 
+  it('首页设计与研究入口位于 PPT 和定时任务之间，切换后更新提示和建议', async () => {
+    const el = make({ variant: 'home' });
+    await el.updateComplete;
+    const tabs = [...el.querySelectorAll<HTMLButtonElement>('.home-mode')];
+    expect(tabs.map(tab => tab.dataset.modeKey)).toEqual([
+      'assistant', 'doc', 'data', 'ppt', 'design', 'research', 'schedule',
+    ]);
+    for (const [index, label] of [[4, '创意设计'], [5, '深度研究']] as const) {
+      tabs[index].click();
+      await el.updateComplete;
+      expect(el.mode).toBe(label);
+      expect(tabs[index].getAttribute('aria-selected')).toBe('true');
+      expect(el.querySelector('textarea')?.placeholder).toContain(label.slice(2));
+      expect(el.querySelectorAll('.home-suggest button')).toHaveLength(4);
+    }
+  });
+
   it('home 切换 mode 派发 mode-change', async () => {
     const el = make({ variant: 'home' });
     await el.updateComplete;

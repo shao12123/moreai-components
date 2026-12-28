@@ -20,7 +20,7 @@ const APPEARANCES = new Set<TabsAppearance>(['default', 'line', 'segmented']);
  * 点击项会同步 `selected`，并冒泡可取消的 `change`（`detail.value`）。
  * 页面若用 `data-*` + `closest` 自己管状态，也可只改 DOM，不必听 `change`。
  * `dense`：更紧的间距。
- * `appearance`：`default` 顶栏 / `line` 宽间距文案行/ `segmented` 灰底白滑块（排序、月年）。
+ * `appearance`：`default` 顶栏 / `line` 宽间距文案行/ `segmented` 二级玻璃胶囊（排序、分类）。
  */
 @customElement('mai-tabs')
 export class MaiTabs extends MaiElement {

@@ -74,7 +74,7 @@
 }
 [data-glass-host][data-glass-moving]::after,
 [data-glass-host] [data-glass-highlight] {
-  box-shadow: 0 1px 3px rgb(0 0 0 / 12%), inset 0 1px 0 rgb(255 255 255 / 14%);
+  box-shadow: var(--tab-selected-shadow);
 }
 [data-glass-host][data-glass-moving] [data-glass-highlight] {opacity: 0;}
 @media (forced-colors: active) {
@@ -116,26 +116,10 @@
 }
 
 .main-fill :is(.inspire, .market-page) mai-chips[data-glass-host] {
-  --track-color: var(--bg-color-secondarycontainer-hover);
-  --selected-color: var(--bg-color-container);
-  --suggest-filter: saturate(145%) blur(14px);
-  --pill-fill: rgb(from var(--selected-color) r g b / 78%);
-  background: rgb(from var(--track-color) r g b / 64%);
-  box-shadow:
-    inset 0 0 0 1px rgb(from var(--mono-ink) r g b / 5%),
-    inset 0 1px rgb(from var(--color-white-1) r g b / 18%),
-    0 1px 3px rgb(from var(--color-black) r g b / 4%);
-}
-
-html:is(.dark, .theme-dark) .main-fill :is(.inspire, .market-page) mai-chips[data-glass-host] {
-  --selected-color: var(--color-gray-9);
-}
-
-[data-glass-host] [data-glass-highlight] {
-  box-shadow:
-    inset 0 0 0 1px rgb(from var(--mono-ink) r g b / 3%),
-    inset 0 1px rgb(from var(--color-white-1) r g b / 14%),
-    0 1px 2px rgb(from var(--color-black) r g b / 6%);
+  --suggest-filter: var(--tab-track-filter);
+  --pill-fill: var(--tab-selected-bg);
+  background: var(--tab-track-bg);
+  box-shadow: var(--tab-track-shadow);
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -143,11 +127,5 @@ html:is(.dark, .theme-dark) .main-fill :is(.inspire, .market-page) mai-chips[dat
     background: var(--edge-color);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-  }
-
-  .main-fill :is(.inspire, .market-page) mai-chips[data-glass-host] {
-    --suggest-filter: none;
-    --pill-fill: var(--selected-color);
-    background: var(--track-color);
   }
 }

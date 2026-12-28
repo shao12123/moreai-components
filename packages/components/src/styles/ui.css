@@ -731,35 +731,42 @@ mai-tabs[appearance='line'] > .mai-tabs__list {
   gap: 24px;
 }
 
-/* segmented：推荐排序 / 月年切换 */
+/* 二级分类与排序使用和整页筛选条相同的玻璃表面。 */
 mai-tabs[appearance='segmented'] {
   flex: none;
+  font-family: var(--font-inspire);
 }
 
 mai-tabs[appearance='segmented'] > .mai-tabs__list {
-  gap: 2px;
-  height: 34px;
-  padding: 2px;
-  border-radius: var(--radius-md);
-  background: var(--bg-color-secondarycontainer);
+  box-sizing: border-box;
+  gap: var(--space-1);
+  height: 36px;
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--tab-track-bg);
+  box-shadow: var(--tab-track-shadow);
+  -webkit-backdrop-filter: var(--tab-track-filter);
+  backdrop-filter: var(--tab-track-filter);
 }
 
 mai-tabs[appearance='segmented'] mai-tab > .mai-tab-btn {
-  height: 30px;
+  height: 28px;
   padding: 0 10px;
-  border-radius: 6px;
-  font-size: var(--text-body-small-size);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-body-medium-size);
   line-height: var(--text-body-small-line);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-medium);
   color: var(--text-color-secondary);
 }
 
-mai-tabs[appearance='segmented'] mai-tab[selected] > .mai-tab-btn,
-mai-tabs[appearance='segmented'] mai-tab.is-on > .mai-tab-btn {
-  background: var(--bg-color-container);
+mai-tabs[appearance='segmented'] mai-tab > .mai-tab-btn:hover:not(:disabled) {
   color: var(--text-color-primary);
-  font-weight: var(--font-weight-semibold);
-  box-shadow: var(--shadow-1);
+}
+
+mai-tabs[appearance='segmented'] mai-tab:is([selected], .is-on) > .mai-tab-btn {
+  background: var(--tab-selected-bg);
+  color: var(--text-color-primary);
+  box-shadow: var(--tab-selected-shadow);
 }
 
 mai-tabs[appearance='segmented'] mai-tab .mai-tab__content {
@@ -811,10 +818,6 @@ mai-tab > .mai-tab-btn:hover {
 
 mai-tab > .mai-tab-btn:active:not(:disabled) {
   color: var(--text-color-primary);
-}
-
-:where(mai-tabs[appearance='segmented']) mai-tab > .mai-tab-btn:active:not(:disabled) {
-  background: var(--bg-color-secondarycontainer-active);
 }
 
 mai-tab[selected] > .mai-tab-btn,

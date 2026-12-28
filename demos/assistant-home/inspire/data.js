@@ -151,6 +151,71 @@
     research: ["研究路径", "明确研究问题|收集与核实资料|归纳主要发现", "研究重点"]
   };
 
+  // Local HTML presentation samples for the two visual categories. Each cover
+  // and its two content slides use the same palette and topic.
+  // [cover lines, kicker, paper, ink, accent, outline, second-page heading]
+  var briefs = {
+    "design-1": ["极简科技品牌|VI 视觉规范", "IDENTITY SYSTEM", "162039", "f2f4ff", "a6fcda", "标志安全区|主辅色与字阶|数字触点示例", "视觉识别系统"],
+    "design-2": ["精品烘焙|品牌识别手册", "BAKERY STUDIO", "ffe6b8", "642e21", "e46c3e", "品牌故事|包装字体|门店视觉延展", "品牌体验"],
+    "design-3": ["RED|BRUTALIST", "EXHIBITION POSTER", "f13728", "171518", "fff2d6", "标题层级|实验网格|展期信息编排", "艺术展览海报"],
+    "design-4": ["春季市集|主视觉海报", "SPRING MARKET", "d2e7ff", "1a4387", "f78244", "主题插画|日期与地点|社交平台适配", "春季活动视觉"],
+    "design-5": ["小红书图文|封面套系", "SOCIAL SERIES", "f8b8d0", "4b1743", "fff6cb", "主标题钩子|图文排版|系列封面变化", "封面设计"],
+    "design-6": ["公众号头图|与活动长图", "EDITORIAL KIT", "1b554c", "fff6d9", "c6ec74", "首屏信息|长图阅读顺序|报名引导", "移动端阅读"],
+    "design-7": ["AI 协作工作台|UI 设计系统", "PRODUCT UI", "e8e5fc", "292667", "6657ed", "色彩与组件|协同编辑状态|键盘与焦点", "工作台设计"],
+    "design-8": ["健康管理|移动端体验", "MOBILE HEALTH", "082f37", "ecfff4", "6ae4bf", "每日目标|运动记录|趋势与反馈", "健康管理 App"],
+    "research-1": ["生成式 AI|办公软件研究", "AI OFFICE  /  2026", "11234e", "eef2fc", "6499ff", "市场边界|厂商与商业模式|应用趋势", "行业研究框架"],
+    "research-2": ["新能源汽车|出海供应链", "EV SUPPLY CHAIN", "daeae8", "143d41", "149e95", "地区政策|关键供应商|本地化成本", "出海路径"],
+    "research-3": ["具身智能|机器人产业链", "ROBOTICS", "29292a", "faf0dd", "f58549", "核心零部件|整机与控制|应用场景", "产业链拆解"],
+    "research-4": ["云计算厂商|财报与战略", "CLOUD STRATEGY", "e8ebfb", "243571", "687fe4", "营收结构|资本开支|AI 业务投入", "财务分析框架"],
+    "research-5": ["全球协作软件|案例复盘", "COLLABORATION", "391f42", "fce6ef", "f49bba", "产品驱动增长|企业客户转化|国际化路径", "增长复盘"],
+    "research-6": ["消费电子|产品矩阵研究", "CONSUMER TECH", "f5e8ca", "372c2a", "ce6a38", "硬件组合|软件生态|用户生命周期", "产品矩阵"],
+    "research-7": ["AI Agent|桌面竞品分析", "DESKTOP AGENTS", "1b3565", "f0f8fa", "8be2ca", "跨应用任务|权限与隐私|体验与价格", "评测维度"],
+    "research-8": ["企业知识库|文档工具评测", "KNOWLEDGE BASE", "ddedd2", "183c32", "559f6a", "检索评测|权限与协作|迁移成本", "选型指南"]
+  };
+
+  function briefCover(id, brief) {
+    var [title, kicker, paper, ink, accent] = brief;
+    var n = Number(id.split("-")[1]);
+    var design = id.startsWith("design-");
+    var lines = title.split("|");
+    var art = "";
+    function repeat(count, draw) {
+      return Array.from({length: count}, (_, i) => draw(i)).join("");
+    }
+    if (design) {
+      var marks = [
+        () => repeat(9, i => '<rect x="-102" y="-102" width="204" height="204" rx="32" fill="none" stroke-width="4" transform="rotate('+ i*7 +')"/>'),
+        () => repeat(6, i => '<ellipse cy="-64" rx="42" ry="74" transform="rotate('+ i*60 +')"/>') + '<circle r="48" fill="#'+ink+'"/>',
+        () => repeat(16, i => '<rect x="-13" y="-150" width="26" height="105" transform="rotate('+i*22.5+')"/>'),
+        () => repeat(11, i => '<ellipse cy="-78" rx="26" ry="61" transform="rotate('+i*360/11+')"/>') + '<circle r="38" fill="#'+ink+'"/>',
+        () => repeat(3, i => '<g transform="translate('+ (i-1)*37 +' 0) rotate('+ (i-1)*14 +')"><rect x="-78" y="-103" width="156" height="206" rx="14" stroke="#'+ink+'" stroke-width="4"/><circle r="48" cy="-25" fill="#'+paper+'"/><path d="M-54 55h108M-54 73h68" stroke="#'+ink+'" stroke-width="6"/></g>'),
+        () => repeat(9, i => '<path d="M-130 '+(i*24-98)+'q65 -92 130 0t130 0" fill="none" stroke-width="12"/>'),
+        () => repeat(9, i => '<rect x="'+(i%3*80-116)+'" y="'+(Math.floor(i/3)*80-116)+'" width="72" height="72" rx="'+(i%3*14+6)+'" opacity="'+(1-i*.08)+'"/>'),
+        () => repeat(3, i => '<circle fill="none" r="'+(112-i*30)+'" stroke-width="21" stroke-linecap="round" stroke-dasharray="'+(530-i*181)+' 800" transform="rotate('+(-90+i*32)+')"/>')
+      ];
+      art = marks[n-1]();
+    } else {
+      var grid = repeat(7, i => '<path d="M-126 '+(i*42-126)+'h252 M'+(i*42-126)+' -126v252"/>');
+      var charts = [
+        () => repeat(14, i => '<ellipse rx="126" ry="52" transform="rotate('+i*13+')"/>'),
+        () => '<path d="M-115 68L-62 -76 32 55 107 -85 -115 68M-62 -76L107 -85 32 55Z"/>'+[[-115,68],[-62,-76],[32,55],[107,-85]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="13" fill="#'+accent+'"/>').join(''),
+        () => repeat(6, i => '<rect x="-75" y="-75" width="150" height="150" transform="translate(0 '+(i*20-50)+') scale(1 .58) rotate(45)" fill="#'+paper+'"/>'),
+        () => repeat(7, i => '<path d="M'+(i*36-108)+' 112v-'+[60,92,78,142,119,186,225][i]+'" stroke-width="24"/>'),
+        () => repeat(5, i => '<circle r="74" transform="rotate('+i*72+') translate(0 -50)"/>'),
+        () => repeat(16, i => '<rect width="51" height="51" x="'+(i%4*60-115)+'" y="'+(Math.floor(i/4)*60-115)+'" fill="#'+accent+'" fill-opacity="'+((i*7%16+1)/17)+'"/>'),
+        () => repeat(4, i => '<path d="M-122 '+(i*46-18)+'L-43 '+(i*27-72)+' 40 '+(i*20-30)+' 122 '+(i*46-110)+'" stroke-width="9"/>'),
+        () => repeat(5, i => '<path d="M-112 -104h224v132L0 86 -112 28Z" fill="#'+paper+'" transform="translate(0 '+(i*20-39)+') scale('+(1-i*.1)+')"/>')
+      ];
+      art = '<g opacity=".28" stroke-width="1">'+grid+'</g>'+charts[n-1]();
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">'+
+      '<rect width="640" height="360" fill="#'+paper+'"/><g transform="translate(475 180)" stroke="#'+accent+'" stroke-width="3" fill="'+(design?'#'+accent:'none')+'">'+art+'</g>'+
+      '<g font-family="Arial, PingFang SC, sans-serif" fill="#'+ink+'"><text x="32" y="46" font-size="15" letter-spacing="2">'+kicker+'</text>'+
+      '<text x="30" y="166" font-size="44" font-weight="700">'+lines[0]+'<tspan x="30" dy="54">'+lines[1]+'</tspan></text>'+
+      '<path d="M32 294h245" stroke="#'+ink+'"/><text x="32" y="323" font-size="14">'+(design?'DESIGN':'RESEARCH')+'   /   0'+n+'</text></g></svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
   function deckPages(id, name, deck, image) {
     var [file, paper, ink, section, points, focus, takeaway] = deck;
     function text(x, y, size, value) {
@@ -189,7 +254,11 @@
     var deck = decks[row[0]];
     var index = i % palettes.length;
     var image;
-    if (!deck) {
+    var brief = briefs[row[0]];
+    if (brief) {
+      image = briefCover(row[0], brief);
+      deck = [null, brief[2], brief[3], brief[6], brief[5], outlines[row[1]][2], row[4]];
+    } else if (!deck) {
       image = new URL("inspire-" + (index + 1) + ".png", assets).href;
       if (outlines[row[1]]) deck = [null, ...palettes[index], ...outlines[row[1]], row[4]];
     }

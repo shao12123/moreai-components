@@ -1670,6 +1670,28 @@ html.theme-dark,
 /* 顶栏文字 Tab 在各主题作用域内跟随主文字色。 */
 :root, .scope-light, .dark, .theme-dark, .scope-dark {
   --tab-color-inactive: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+  --tab-track-bg: rgb(from var(--bg-color-secondarycontainer-hover) r g b / 64%);
+  --tab-selected-bg: rgb(from var(--bg-color-container) r g b / 78%);
+  --tab-track-shadow:
+    inset 0 0 0 1px rgb(from var(--text-color-primary) r g b / 5%),
+    inset 0 1px rgb(from var(--color-white-1) r g b / 18%),
+    0 1px 3px rgb(from var(--color-black) r g b / 4%);
+  --tab-selected-shadow:
+    inset 0 0 0 1px rgb(from var(--text-color-primary) r g b / 3%),
+    inset 0 1px rgb(from var(--color-white-1) r g b / 14%),
+    0 1px 2px rgb(from var(--color-black) r g b / 6%);
+  --tab-track-filter: saturate(145%) blur(14px);
+}
+.dark, .theme-dark, .scope-dark {
+  --tab-selected-bg: rgb(from var(--color-gray-9) r g b / 78%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root, .scope-light, .dark, .theme-dark, .scope-dark {
+    --tab-track-bg: var(--bg-color-secondarycontainer-hover);
+    --tab-selected-bg: var(--bg-color-container);
+    --tab-track-filter: none;
+  }
+  .dark, .theme-dark, .scope-dark { --tab-selected-bg: var(--color-gray-9); }
 }
 
 /* 工具栏沿用助手首页的中性色，独立于旧版画廊的品牌蓝和灰阶覆盖。 */
