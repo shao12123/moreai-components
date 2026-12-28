@@ -451,7 +451,6 @@ body {
   --composer-home-suggest-hover: var(--text-color-primary);
   --composer-send-fill: var(--mono-ink);
   --chat-composer-plus-foreground: #333333;
-  --chat-file-ppt-foreground: var(--text-color-primary);
   --chat-surface: var(--mono-panel);
   --chat-composer-border: var(--mono-line);
   --sidebar-foreground: #090b0e;
@@ -468,7 +467,6 @@ html:is(.dark, .theme-dark) body {
   --composer-home-suggest-fg: var(--text-color-secondary);
   --composer-home-suggest-hover: var(--text-color-primary);
   --chat-composer-plus-foreground: var(--mono-ink);
-  --chat-file-ppt-foreground: var(--mono-ink);
   --sidebar-foreground: var(--mono-ink);
   --sidebar-nav-fg: #b8bcc4;
   --sidebar-muted-label: #858e9c;
@@ -481,8 +479,7 @@ html:is(.dark, .theme-dark) .home-dialog { color: var(--mono-ink); }
 .home-dialog-card { background: var(--bg-color-container); }
 .home-card img { border-color: var(--mono-line); }
 .home-chip img,
-.home-plus, .home-speed, .home-suggest mai-icon,
-.composer-plus-menu {
+.home-speed, .home-suggest mai-icon {
   filter: grayscale(1);
 }
 

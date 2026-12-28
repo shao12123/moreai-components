@@ -731,6 +731,11 @@ html.theme-dark .sidebar-user-avatar .is-dark {
   flex: none;
 }
 
+/* The sticky sidebar owns a stacking context, including the account flyout. */
+.sidebar[data-sidebar]:has([data-user-menu].is-open) {
+  z-index: 80;
+}
+
 .user-menu {
   position: absolute;
   bottom: calc(100% + 8px);

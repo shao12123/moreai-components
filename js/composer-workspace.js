@@ -6,7 +6,6 @@
   const modes = { doc: '文档写作', data: '数据分析', ppt: 'PPT 制作', design: '创意设计', research: '深度研究' };
   const sources = {
     expert: experts, skill: skills, connector: connectors, template: templates,
-    tools: [{ title: '联网搜索', description: '搜索互联网获取最新公开信息' }],
     kb: [{ title: '产品资料（示例）' }, { title: '项目文档（示例）' }]
   };
   const pinKey = 'moreai.demo.pinnedSkills';
@@ -42,18 +41,47 @@
       return avatar;
     }
     if (type === 'file') {
+      if (/\.mp4$/i.test(item.name)) return icon('shipin');
+      if (/\.(md|markdown)$/i.test(item.name)) return icon('wendang-md');
+      if (/\.(css|scss|tsx?|jsx?|mjs|cjs|vue)$/i.test(item.name)) return icon('daima-wenjian');
       if (/\.pdf$/i.test(item.name)) return icon('wendang-pdf');
       if (/\.(xlsx?|csv)$/i.test(item.name)) return icon('wendang-xlsx');
       if (/\.pptx?$/i.test(item.name)) return icon('wendang-PPT');
       if (item.type.startsWith('image/')) return icon('tupian');
     }
     return icon({ skill: 'jineng', connector: 'lianjie', template: 'wendang-PPT',
-      kb: 'wenjian2', tools: 'sousuo' }[type] || 'wendang');
+      kb: 'wenjian2' }[type] || 'wendang');
   }
   function fileLimit(file) {
     if (/\.(css|scss|tsx?|jsx?|mjs|cjs|vue)$/i.test(file.name)) return 2;
+    if (file.type.startsWith('image/') && !/^image\/(png|jpeg|gif|webp)$/i.test(file.type)) return 5;
     if (/^text\//.test(file.type) || /\.(txt|md|markdown|csv|json|html?)$/i.test(file.name)) return 5;
     return 50;
+  }
+
+  const formats = '.docx .pdf .pptx .txt .md .html .htm .xlsx .csv .png .jpg .jpeg .gif .webp .mp4 .zip';
+  const tools = [
+    { name: '联网搜索', paths: '<circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="3" ry="6.5"/><path d="M1.5 8h13"/>' },
+    { name: '终端命令', paths: '<rect x="1" y="2" width="14" height="12" rx="2"/><path d="m4 5 3 3-3 3m4 0h4"/>' }
+  ];
+  // These switches only set context for the local demonstration.
+  const disabledTools = new Set();
+  function fillTools(box) {
+    const rows = tools.map(tool => {
+      const row = button('cw-tool', '', () => {
+        if (disabledTools.has(tool.name)) disabledTools.delete(tool.name);
+        else disabledTools.add(tool.name);
+        document.querySelectorAll('.cw-tool').forEach(control => {
+          control.setAttribute('aria-checked', String(!disabledTools.has(control.textContent)));
+        });
+      });
+      row.setAttribute('role', 'switch');
+      row.setAttribute('aria-checked', String(!disabledTools.has(tool.name)));
+      row.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">' + tool.paths + '</svg>';
+      row.append(tool.name, element('span', 'cw-switch'));
+      return row;
+    });
+    box.replaceChildren(...rows);
   }
 
   function confirmAction(heading, description, cancelLabel, confirmLabel, action) {
@@ -81,9 +109,11 @@
     const upload = document.createElement('input');
     upload.type = 'file';
     upload.multiple = true;
+    upload.accept = formats.replaceAll(' ', ',');
     upload.hidden = true;
     status.role = 'status';
-    panel.prepend(strip);
+    if (home) field.before(strip);
+    else panel.prepend(strip);
     const resources = element('div', 'cw-bound');
     plus.parentElement.after(resources);
     const projectName = element('span', 'cw-project-name');
@@ -91,6 +121,65 @@
     host.classList.add('cw');
     const picked = new Map();
     const files = new Map();
+    const pasted = new WeakMap();
+    const hint = element('div', 'cw-hint');
+    hint.popover = 'manual';
+    hint.role = 'tooltip';
+    host.append(hint);
+    let hintTimer, mediaURL;
+    function hideHint() {
+      clearTimeout(hintTimer);
+      if (hint.matches(':popover-open')) hint.hidePopover();
+      hint.replaceChildren();
+      if (mediaURL) URL.revokeObjectURL(mediaURL);
+      mediaURL = null;
+    }
+    function bindHint(anchor, content, right = false) {
+      function show() {
+        hideHint();
+        hintTimer = setTimeout(() => {
+          if (!anchor.getClientRects().length) return;
+          content();
+          hint.showPopover();
+          const rect = anchor.getBoundingClientRect();
+          const bounds = right ? menu.getBoundingClientRect() : rect;
+          const beside = right && bounds.right + hint.offsetWidth + 20 <= innerWidth;
+          const x = beside ? bounds.right + 8 : bounds.left;
+          const above = bounds.top > hint.offsetHeight + 20 || bounds.top > innerHeight - bounds.bottom;
+          const y = beside ? rect.top : above ? bounds.top - hint.offsetHeight - 8 : bounds.bottom + 8;
+          hint.style.left = Math.max(12, Math.min(x, innerWidth - hint.offsetWidth - 12)) + 'px';
+          hint.style.top = Math.max(12, Math.min(y, innerHeight - hint.offsetHeight - 12)) + 'px';
+        }, 220);
+      }
+      anchor.addEventListener('mouseenter', show);
+      anchor.addEventListener('focusin', show);
+      anchor.addEventListener('mouseleave', hideHint);
+      anchor.addEventListener('focusout', hideHint);
+    }
+    bindHint(menu.querySelector('[data-plus=upload]'), () => {
+      hint.append(element('strong', '', '添加附件'),
+        element('div', '', '支持 ' + formats),
+        element('div', '', '附件合计不超过 200 MB'),
+        element('div', '', '文档 / 视频 / 压缩包每份最多 50 MB，JPEG、PNG、GIF、WebP 每张最多 50 MB'),
+        element('div', '', '其他支持的图片每张最多 5 MB'),
+        element('div', '', '纯文本每份最多 5 MB，源代码每份最多 2 MB'));
+    }, true);
+    function bindPreview(tag, file) {
+      const text = pasted.get(file);
+      const video = file.type === 'video/mp4';
+      if (!text && !video && !file.type.startsWith('image/')) return;
+      tag.removeAttribute('title');
+      bindHint(tag, () => {
+        if (text) {
+          hint.append(element('strong', '', Array.from(text).length + ' 字符'), element('pre', '', text.slice(0, 500)));
+        } else {
+          const media = element(video ? 'video' : 'img', 'cw-preview');
+          mediaURL = URL.createObjectURL(file);
+          media.src = mediaURL;
+          hint.append(media);
+        }
+      });
+    }
     let timer, previousMode;
     function activate(label) {
       const tab = Array.from(host.querySelectorAll('.home-mode')).find(t => t.textContent.trim() === label);
@@ -108,6 +197,7 @@
     }
     function render() {
       host.hasAttachments = files.size > 0;
+      hideHint();
       strip.replaceChildren();
       resources.replaceChildren();
       function chip(key, item, group) {
@@ -115,6 +205,7 @@
         const label = item.title || item.name;
         const tag = element('span', 'cw-chip cw-' + type);
         tag.title = label;
+        if (type === 'file') bindPreview(tag, item);
         const mark = element('span', 'cw-mark');
         const remove = button('cw-remove', '', () => {
           if (group === picked) removePick(key);
@@ -176,7 +267,9 @@
       e.preventDefault();
       let name = '粘贴文本.txt';
       for (let i = 2; files.has(name); i++) name = '粘贴文本 (' + i + ').txt';
-      addFiles([new File([text], name, { type: 'text/plain' })]);
+      const file = new File([text], name, { type: 'text/plain' });
+      pasted.set(file, text);
+      addFiles([file]);
     });
     panel.addEventListener('dragover', e => {
       if (!e.dataTransfer.types.includes('Files')) return;
@@ -198,6 +291,7 @@
     host.append(popup);
     let slash, current = 0;
     function close() {
+      hideHint();
       slash = null;
       projectName.parentElement?.setAttribute('aria-expanded', 'false');
       if (popup.matches(':popover-open')) popup.hidePopover();
@@ -273,7 +367,7 @@
         list.scrollTop = 0;
       }
       box.replaceChildren();
-      if (query === undefined && type !== 'tools') {
+      if (query === undefined) {
         const input = element('input', 'cw-search');
         input.placeholder = '搜索' + labels[type];
         input.setAttribute('aria-label', input.placeholder);
@@ -302,6 +396,7 @@
     menu.popover = 'manual';
     new MutationObserver(() => {
       if (menu.hidden) {
+        hideHint();
         if (menu.matches(':popover-open')) menu.hidePopover();
         return;
       }
@@ -309,15 +404,23 @@
       const anchor = plus.getBoundingClientRect();
       const width = menu.offsetWidth;
       const side = Math.min(300, innerWidth - width - 16);
-      const height = Math.min(310, innerHeight - 16);
-      const bottom = Math.max(height + 8, Math.min(innerHeight - 8, anchor.top - 8));
+      const bottom = Math.max(menu.offsetHeight + 8, Math.min(innerHeight - 8, anchor.top - 8));
       menu.style.left = Math.max(8, Math.min(anchor.left, innerWidth - width - side - 8)) + 'px';
       menu.style.top = bottom - menu.offsetHeight + 'px';
       menu.style.setProperty('--cw-side', side + 'px');
     }).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
     for (const sub of menu.querySelectorAll('[data-sub]')) {
       const type = sub.dataset.sub;
-      if (sources[type]) fill(sub, type, sources[type]);
+      if (type === 'tools') fillTools(sub);
+      else if (sources[type]) fill(sub, type, sources[type]);
+      const trigger = menu.querySelector('[data-plus="' + type + '"]');
+      const align = () => {
+        const bounds = menu.getBoundingClientRect();
+        const top = trigger.getBoundingClientRect().top;
+        sub.style.top = Math.max(12, Math.min(top, innerHeight - sub.offsetHeight - 12)) - bounds.top - 1 + 'px';
+      };
+      new MutationObserver(() => { if (!sub.hidden) align(); })
+        .observe(sub, { attributes: true, attributeFilter: ['hidden'] });
     }
     function open(type, anchor, items = sources[type], query) {
       popup.classList.remove('cw-project-menu');
@@ -340,6 +443,7 @@
       if (!popup.contains(e.target) && popup.matches(':popover-open')) close();
     });
     document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') hideHint();
       if (!popup.matches(':popover-open')) return;
       const projectsOpen = popup.classList.contains('cw-project-menu');
       if (e.key === 'Escape') {
@@ -371,7 +475,13 @@
       highlight(popup.querySelectorAll('button'));
     });
     field.addEventListener('keydown', e => {
-      if (e.isComposing || e.keyCode === 229 || !slash) return;
+      if (e.isComposing || e.keyCode === 229) return;
+      if (home && e.key === 'Backspace' && !e.repeat && !field.selectionEnd && strip.lastElementChild?.classList.contains('cw-file')) {
+        e.preventDefault();
+        strip.lastElementChild.querySelector('.cw-remove').click();
+        return;
+      }
+      if (!slash) return;
       const rows = popup.querySelectorAll('button');
       if (!rows.length || !['ArrowUp', 'ArrowDown', 'Enter', 'Tab'].includes(e.key) || e.shiftKey) return close();
       e.preventDefault();
@@ -480,6 +590,7 @@
       if (cancel) { e.stopImmediatePropagation(); return; }
       close();
       const detail = e.detail;
+      detail.tools = tools.map(tool => tool.name).filter(name => !disabledTools.has(name));
       detail.files = Array.from(files.values());
       detail.resources = Array.from(picked.values());
       detail.message = [...detail.resources.map(r => r.title || r.name), ...files.keys(), detail.value].filter(Boolean).join('\n');
