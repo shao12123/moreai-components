@@ -438,7 +438,7 @@ html:not(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-panel:focus-
 }
 
 body {
-  --composer-home-shell-bg: var(--mono-raised);
+  --composer-home-shell-bg: transparent;
   --composer-home-shell-border: var(--mono-line);
   --composer-home-shell-shadow: var(--mono-shadow);
   --composer-home-panel-bg: #fff;
@@ -540,19 +540,6 @@ html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-mode.is-on {
     box-shadow: inset 0 0 0 var(--home-rim-width) rgb(255 255 255 / 16%);
   }
 
-  :where(.main[data-scheme]) .home .home-composer::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    z-index: -1;
-    border-radius: var(--chat-composer-radius);
-    background: #fff;
-    pointer-events: none;
-  }
-
-  html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-composer::before {
-    background: var(--background);
-  }
   html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-composer::after { content: none; }
 
   :where(.main[data-scheme]) .home .home-composer::after {
@@ -658,13 +645,11 @@ html:not(.dark, .theme-dark) .main {
   mask-image: linear-gradient(black 0 var(--shell-height), rgb(0 0 0 / var(--suggest-opacity, 1)) var(--shell-height));
 }
 .home .home-composer.has-lens { position: relative; isolation: isolate; }
-/* Sample the live template wall behind the canvas as the scene fades. */
+/* Keep mode labels legible over the moving templates without tinting the shell. */
 .home-stage.over-templates .home-composer {
-  -webkit-backdrop-filter: blur(min(15px, 45px * var(--progress))) saturate(125%);
-  backdrop-filter: blur(min(15px, 45px * var(--progress))) saturate(125%);
+  --composer-home-mode-fg: var(--mono-ink);
 }
 .home .has-lens > .composer-lens { display: block; }
-.home .home-composer.has-lens::before,
 .home .home-composer.has-lens::after { content: none; }
 
 /* The shared lens canvas draws each capsule beneath the clickable text. */
