@@ -68,15 +68,15 @@
 
             <article class="lib-feature lib-feature--wide" id="video-autoplay">
               <h3 class="text-titleMedium" data-i18n="" data-i18n-en="3-second video · autoplay">3 秒视频 · 自动播放</h3>
-              <p data-i18n="" data-i18n-en="A real 3-second silent MP4. It starts playing and loops when the card enters the viewport; scroll it out of view to pause. No click or hover is needed.">一段真实的 3 秒静音 MP4。卡片进入视口后自动循环播放，滚出视口后暂停，无需点击或悬停。</p>
+              <p data-i18n="" data-i18n-en="A 3-second silent MP4 with smooth orbital motion at 30 fps. It starts playing and loops when the card enters the viewport; scroll it out of view to pause. No click or hover is needed.">一段 30 帧/秒的 3 秒静音 MP4，展示小球连续环绕运动。卡片进入视口后自动循环播放，滚出视口后暂停，无需点击或悬停。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="cover" label="3 秒视频自动播放" style="max-width:360px"
                   data-i18n="" data-i18n-label-en="3-second video autoplay">
                   <mai-feed-cover
                     id="cover-video-autoplay"
                     title="3 秒视频自动播放"
-                    cover="../assets/feed-cover-motion/cover.jpg"
-                    motion-src="../assets/feed-cover-motion/autoplay-3s.mp4"
+                    cover="../assets/feed-cover-motion/autoplay-poster.jpg"
+                    motion-src="../assets/feed-cover-motion/autoplay-3s.mp4?v=orbit-30fps"
                     motion="view"
                     surface="inspire"
                     data-i18n=""
@@ -174,8 +174,8 @@
 &lt;!-- 3 秒静音视频：进入视口自动循环播放，离开暂停 --&gt;
 &lt;mai-feed-cover
   title="3 秒视频自动播放"
-  cover="../assets/feed-cover-motion/cover.jpg"
-  motion-src="../assets/feed-cover-motion/autoplay-3s.mp4"
+  cover="../assets/feed-cover-motion/autoplay-poster.jpg"
+  motion-src="../assets/feed-cover-motion/autoplay-3s.mp4?v=orbit-30fps"
   motion="view"
   surface="inspire"
 &gt;&lt;/mai-feed-cover&gt;

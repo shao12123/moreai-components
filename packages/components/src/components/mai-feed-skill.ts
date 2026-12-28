@@ -251,8 +251,10 @@ export class MaiFeedSkill extends MaiFeedCardBase {
     const label = installed ? this.maiText('feed.detail.chat')
       : this.maiText(this.state === 'installing' ? 'feed.skill.installing' : 'feed.install');
     return this.renderDetail({
+      layout: 'skill',
       description: this.description,
-      content: html`<div class="mai-feed-detail__identity">${this.renderIcon('jineng', false)}</div>`,
+      examplesDisabled: this.disabled || this.state === 'installing',
+      content: this.renderIcon('jineng', false),
       actions: this.detailAction(label, installed ? this.#onChat : this.#onInstall, this.disabled || this.state === 'installing'),
     });
   }

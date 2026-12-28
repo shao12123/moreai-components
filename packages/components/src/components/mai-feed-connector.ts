@@ -301,10 +301,18 @@ export class MaiFeedConnector extends MaiFeedCardBase {
     const label = pending ? this.#statusText() : connected ? this.maiText('feed.detail.chat')
       : failed ? this.maiText('feed.connector.reconnect', { title: this.heading }) : this.maiText('feed.connect');
     return this.renderDetail({
+      layout: 'connector',
+      heading: this.maiText('feed.connector.connect', { title: this.heading }),
       description: this.description,
-      content: html`<div class="mai-feed-detail__identity mai-feed-detail__connection">
-        <mai-icon name="lianjie"></mai-icon><span aria-hidden="true">•••</span>${this.renderIcon('lianjie', false)}
-      </div>${this.state !== 'idle' ? html`<p role="status">${this.statusLabel || this.#statusText()}</p>` : nothing}`,
+      status: this.state !== 'idle' ? this.statusLabel || this.#statusText() : '',
+      examplesDisabled: pending || this.disabled || (connected ? this.chatDisabled : !this.canConnect),
+      content: html`<span class="mai-feed-detail__agent">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="var(--text-color-primary)"/>
+          <path d="M24 12c6.6 0 12 5.4 12 12v2.2c0 1.2-.7 2.3-1.8 2.8L30 31.2v2.3c0 1.1-.9 2-2 2h-8c-1.1 0-2-.9-2-2v-2.3l-4.2-2.2c-1.1-.5-1.8-1.6-1.8-2.8V24c0-6.6 5.4-12 12-12Z" fill="var(--bg-color-container)"/>
+          <circle cx="19.5" cy="23.5" r="2" fill="var(--text-color-primary)"/>
+          <circle cx="28.5" cy="23.5" r="2" fill="var(--text-color-primary)"/>
+        </svg></span><span class="mai-feed-detail__dots">•••</span>${this.renderIcon('lianjie', false)}`,
       actions: html`${this.detailAction(label, connected ? this.#onChat : failed ? this.#onReconnect : this.#onConnect,
         pending || (connected ? this.chatDisabled : this.disabled || !this.canConnect))}
         ${pending && this.cancellable ? this.detailAction(this.maiText('feed.connector.cancel', { title: this.heading }), this.#onCancel, false) : nothing}`,

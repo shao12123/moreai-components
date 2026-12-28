@@ -42,3 +42,7 @@
 - 封面内置图片翻页与缩略图；收藏发 `favorite`，使用发 `use`；`downloadable` 显示下载入口并发 `download`，`download-state` 接收 idle / busy / success。
 - 专家发 `chat`；技能按状态发 `install` / `chat`；连接器按状态发 `connect` / `reconnect` / `cancel` / `chat`；示例点击发 `example`（含 `prompt`）。业务请求和业务状态仍由页面负责。
 - 旧页面保留外部详情时，须设置 `detail-disabled` 或取消 `activate`，避免重复打开；新页面不再监听 activate 来拼弹窗。
+
+### 市场详情布局
+
+专家详情按市场页展示头像、标题与别名、标题下方召唤、简介、完整标签、版本和示例；`kind="expert"`（默认）显示「专家帮你做」，`kind="team"` 显示「团队帮你做」。技能详情保留标题下方安装 / 聊天、版本和「试试这样用」。连接器详情使用居中的 MoreAI 与服务双标识、连接标题、说明、连接操作和示例，不显示技能版本区。三类布局均由卡片内部实现，展示页的「市场详情 · 完整示例」复用市场数据。

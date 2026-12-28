@@ -20,6 +20,10 @@ export class MaiFeedExpert extends MaiFeedCardBase {
   @property()
   alias = '';
 
+  /** 详情示例区分专家与专家团。 */
+  @property()
+  kind: 'expert' | 'team' = 'expert';
+
   /** 两行摘要。 */
   @property()
   summary = '';
@@ -175,12 +179,13 @@ export class MaiFeedExpert extends MaiFeedCardBase {
 
   private renderCardDetail() {
     return this.renderDetail({
+      layout: 'expert',
       description: this.summary,
-      content: html`<div class="mai-feed-detail__identity">
-        ${this.renderIcon('zhuanjia', false)}
-        ${this.alias ? html`<span>${this.alias}</span>` : nothing}
-        <div class="mai-feed-detail__tags">${this.#tagList().map(tag => html`<mai-tag>${tag}</mai-tag>`)}</div>
-      </div>`,
+      alias: this.alias,
+      tags: this.tags.split(',').map(tag => tag.trim()).filter(Boolean),
+      examplesLabel: this.maiText(this.kind === 'team' ? 'feed.detail.teamExamples' : 'feed.detail.expertExamples'),
+      examplesDisabled: this.disabled || this.busy,
+      content: this.renderIcon('zhuanjia', false),
       actions: this.detailAction(this.chatLabel || this.maiText('feed.expert.summon'), this.#onChat, this.disabled || this.busy),
     });
   }

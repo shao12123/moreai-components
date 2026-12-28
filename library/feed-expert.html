@@ -40,6 +40,17 @@
         <section aria-labelledby="expert-features">
           <h2 id="expert-features" class="text-titleLarge lib-section-title">特性演示</h2><p data-i18n="" data-i18n-en="Click the card body to open its built-in detail. Close via the close button, Escape or backdrop. Actions and selection modes stay independent.">点击卡片主体打开内置详情；关闭按钮、Esc 和遮罩均可关闭。操作按钮与选择模式保持各自行为。</p>
           <div class="lib-features">
+            <article class="lib-feature lib-feature--wide" id="market-detail">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Market detail · complete example">市场详情 · 完整示例</h3>
+              <p data-i18n="" data-i18n-en="Click these cards to view the same resource content and detail layout as the market page, including primary actions and example prompts.">点击下方卡片，查看与市场页相同的资源资料和详情布局，包含主操作和使用示例。</p>
+              <div class="lib-stage" style="align-items:stretch;width:100%">
+                <mai-feeds preset="expert" style="width:100%">
+                  <mai-feed-expert id="detail-expert" data-market-detail-demo="expert-35"></mai-feed-expert>
+                  <mai-feed-expert id="detail-team" data-market-detail-demo="team-62"></mai-feed-expert>
+                </mai-feeds>
+              </div>
+            </article>
+
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">正常模式 · 整卡预览 / 召唤 / 更多菜单</h3>
               <p data-i18n-en="Click the card for &lt;code&gt;activate&lt;/code&gt;; chat emits &lt;code&gt;chat&lt;/code&gt;; menu items are page-owned in &lt;code&gt;slot=&quot;menu&quot;&lt;/code&gt; and report their &lt;code&gt;data-action&lt;/code&gt;. Real brand images go through &lt;code&gt;icon-src&lt;/code&gt;.">点整卡发 <code>activate</code>，点召唤发 <code>chat</code>；更多菜单由页面在 <code>slot="menu"</code> 里给，点后带 <code>data-action</code> 发 <code>menu-select</code>。真实品牌图用 <code>icon-src</code>。动作区只在 hover / focus / 菜单打开时出现（触屏常显），键盘 Tab 进入也能看到。</p>
@@ -214,6 +225,8 @@
 <tr data-token="--space-6" data-kind="text"><td><code>--space-6</code></td><td>详情内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--market-expert-detail-heading" data-kind="text"><td><code>--market-expert-detail-heading</code></td><td>详情标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--text-title-large-size" data-kind="text"><td><code>--text-title-large-size</code></td><td>详情字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--market-dialog-close-icon" data-kind="text"><td><code>--market-dialog-close-icon</code></td><td>关闭图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--font-weight-bold" data-kind="text"><td><code>--font-weight-bold</code></td><td>详情标题字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 </tbody>
             </table>
           </div>
@@ -228,7 +241,8 @@
               </thead>
               <tbody>
                 <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题。</td></tr>
-                <tr><td><code>alias</code></td><td><code>string</code></td><td>—</td><td>别名 / 英文名。</td></tr>
+                <tr><td><code>kind</code></td><td><code>expert | team</code></td><td><code>expert</code></td><td data-i18n="" data-i18n-en="Selects the expert or team example heading in the detail dialog.">详情示例标题区分「专家帮你做」与「团队帮你做」。</td></tr>
+<tr><td><code>alias</code></td><td><code>string</code></td><td>—</td><td>别名 / 英文名。</td></tr>
                 <tr><td><code>summary</code></td><td><code>string</code></td><td>—</td><td>正常模式单行摘要，选择器模式两行。</td></tr>
                 <tr><td><code>tags</code></td><td><code>string</code></td><td>—</td><td>逗号分隔，最多 3 个 <code>mai-tag</code>，按可用宽度逐级隐藏。</td></tr>
                 <tr><td><code>icon-src</code></td><td><code>string</code></td><td>—</td><td>真实品牌图；失败或无图时依次回退 <code>mark-src</code>、<code>mark</code>，再回退内置图标。</td></tr>
@@ -293,6 +307,8 @@
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
   <script src="copy-usage.js"></script>
+  <script src="../demos/market/data.js"></script>
+  <script src="feed-detail-demo.js"></script>
   <script>
     (function () {
       var out = document.getElementById("expert-event");

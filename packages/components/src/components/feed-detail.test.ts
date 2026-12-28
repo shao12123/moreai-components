@@ -37,7 +37,7 @@ describe('资源卡内置详情', () => {
       expect(activate).toHaveBeenCalledTimes(1);
       expect(card.detailOpen).toBe(true);
       expect(card.querySelector('dialog')?.open).toBe(true);
-      expect(card.querySelector('dialog')?.getAttribute('aria-labelledby')).toBe(card.querySelector('h2')?.id);
+      expect(card.querySelector('dialog')?.getAttribute('aria-labelledby')).toBe((card.querySelector('[data-feed-detail-title]') || card.querySelector('h2'))?.id);
       card.querySelector<HTMLButtonElement>('.mai-dialog__close')!.click();
       await flush(card);
       expect(card.detailOpen).toBe(false);
@@ -118,7 +118,7 @@ describe('资源卡内置详情', () => {
     await flush(card);
     expect(card.querySelector('.mai-feed-detail__description')?.textContent).toBe('Loaded description');
     expect(card.querySelector('[data-feed-slot="detail"]')?.contains(content)).toBe(true);
-    expect(card.querySelector('.mai-dialog__actions')?.contains(action)).toBe(true);
+    expect(card.querySelector('.mai-feed-detail__actions')?.contains(action)).toBe(true);
     const example = vi.fn(); card.addEventListener('example', example);
     card.querySelector<HTMLButtonElement>('.mai-feed-detail__example')!.click();
     expect(example.mock.calls[0][0].detail).toEqual({ id: 'resource-1', title: 'Resource', prompt: 'Example prompt' });
@@ -131,12 +131,12 @@ describe('资源卡内置详情', () => {
     const install = vi.fn(); const chat = vi.fn();
     card.addEventListener('install', install); card.addEventListener('chat', chat);
     card.showDetail(); await flush(card);
-    card.querySelector<HTMLButtonElement>('.mai-dialog__actions button')!.click();
+    card.querySelector<HTMLButtonElement>('.mai-feed-detail__actions button')!.click();
     expect(install).toHaveBeenCalledTimes(1);
     card.state = 'installing'; await flush(card);
-    expect(card.querySelector<HTMLButtonElement>('.mai-dialog__actions button')!.disabled).toBe(true);
+    expect(card.querySelector<HTMLButtonElement>('.mai-feed-detail__actions button')!.disabled).toBe(true);
     card.state = 'installed'; await flush(card);
-    card.querySelector<HTMLButtonElement>('.mai-dialog__actions button')!.click();
+    card.querySelector<HTMLButtonElement>('.mai-feed-detail__actions button')!.click();
     expect(chat).toHaveBeenCalledTimes(1);
     expect(card.detailOpen).toBe(true);
   });
@@ -152,11 +152,11 @@ describe('资源卡内置详情', () => {
     await flush(card);
     expect(card.querySelector('img.mai-feed-detail__preview')?.getAttribute('src')).toBe('third.png');
     const favorite = vi.fn(); card.addEventListener('favorite', favorite);
-    card.querySelector<HTMLButtonElement>('.mai-dialog__actions button')!.click();
+    card.querySelector<HTMLButtonElement>('.mai-feed-detail__actions button')!.click();
     expect(favorite.mock.calls[0][0].detail.favorited).toBe(true);
     expect(card.favorited).toBe(false);
     card.favorited = true; await flush(card);
-    expect(card.querySelector('.mai-dialog__actions button')?.getAttribute('aria-label')).toBe('取消收藏');
+    expect(card.querySelector('.mai-feed-detail__actions button')?.getAttribute('aria-label')).toBe('取消收藏');
   });
 
   it('未打开详情时，作者提供的详情节点不会漏到卡片外', async () => {
@@ -178,7 +178,7 @@ describe('资源卡内置详情', () => {
     expect(card.querySelector('.mai-feed-detail')?.textContent).toContain('检测已通过');
     card.state = 'connecting'; await flush(card);
     const cancel = vi.fn(); card.addEventListener('cancel', cancel);
-    const buttons = card.querySelectorAll<HTMLButtonElement>('.mai-dialog__actions button');
+    const buttons = card.querySelectorAll<HTMLButtonElement>('.mai-feed-detail__actions button');
     expect(buttons[0]!.disabled).toBe(true);
     buttons[1]!.click(); expect(cancel).toHaveBeenCalledTimes(1);
   });
@@ -188,8 +188,53 @@ describe('资源卡内置详情', () => {
     const second = await make('mai-feed-skill');
     first.showDetail(); await flush(first);
     setLocale('en-US'); await flush(first);
-    expect(first.querySelector('.mai-dialog__actions')?.textContent).toContain('Install');
+    expect(first.querySelector('.mai-feed-detail__actions')?.textContent).toContain('Install');
     expect(second.detailOpen).toBe(false);
     expect(second.querySelector('dialog')).toBeNull();
+  });
+
+  it('专家详情保留标题别名、完整标签、版本和专家团示例标题，召唤在标题下方', async () => {
+    const card = await make('mai-feed-expert');
+    card.alias = 'Research team'; card.kind = 'team';
+    card.tags = 'Research,Writing,Review,Delivery';
+    card.detailVersion = '1.2.0'; card.detailExamples = ['Write a report'];
+    card.showDetail(); await flush(card);
+    const head = card.querySelector('.mai-feed-detail__market-head')!;
+    expect(head.querySelector('[data-feed-detail-title]')?.textContent).toContain('Research team');
+    expect(head.querySelector('.mai-feed-detail__actions')?.textContent).toContain('召唤');
+    expect(card.querySelectorAll('.mai-feed-detail__tags mai-tag')).toHaveLength(4);
+    expect(card.querySelector('.mai-feed-detail__version strong')?.textContent).toBe('v1.2.0');
+    expect(card.querySelector('.mai-feed-detail__examples h3')?.textContent).toContain('团队帮你做');
+    card.busy = true; await flush(card);
+    expect(card.querySelector<HTMLButtonElement>('.mai-feed-detail__example')?.disabled).toBe(true);
+    card.kind = 'expert'; card.detailVersion = 'v2.0'; card.locale = 'en-US'; await flush(card);
+    expect(card.querySelector('.mai-feed-detail__examples h3')?.textContent).toContain('What this expert can do');
+    expect(card.querySelector('.mai-feed-detail__version strong')?.textContent).toBe('v2.0');
+  });
+
+  it('技能详情把安装放在标题下，并展示版本与使用示例', async () => {
+    const card = await make('mai-feed-skill');
+    card.detailVersion = '1.0'; card.detailExamples = ['Generate test cases'];
+    card.showDetail(); await flush(card);
+    expect(card.querySelector('.mai-feed-detail__market-head .mai-feed-detail__actions')?.textContent).toContain('安装');
+    expect(card.querySelector('.mai-feed-detail__market-body .mai-feed-detail__version strong')?.textContent).toBe('v1.0');
+    expect(card.querySelector('.mai-feed-detail__examples h3')?.textContent).toContain('试试这样用');
+    expect(card.querySelectorAll('.mai-feed-detail__example-list li')).toHaveLength(1);
+    expect(card.querySelector('.mai-dialog__actions')).toBeNull();
+  });
+
+  it('连接器详情展示品牌双标识和连接标题，不显示技能版本区', async () => {
+    const card = await make('mai-feed-connector');
+    card.heading = 'Feishu'; card.markSrc = 'feishu.svg';
+    card.detailVersion = '1.0'; card.detailExamples = ['Summarize a document'];
+    card.showDetail(); await flush(card);
+    expect(card.querySelector('.mai-feed-detail__agent svg')).not.toBeNull();
+    expect(card.querySelector('.mai-feed-detail__connection img')?.getAttribute('src')).toBe('feishu.svg');
+    expect(card.querySelector('[data-feed-detail-title]')?.textContent).toBe('连接 Feishu');
+    expect(card.querySelector('.mai-feed-detail__connect .mai-feed-detail__actions')?.textContent).toContain('连接');
+    expect(card.querySelector('.mai-feed-detail__version')).toBeNull();
+    const example = vi.fn(); card.addEventListener('example', example);
+    card.querySelector<HTMLButtonElement>('.mai-feed-detail__example')!.click();
+    expect(example.mock.calls[0][0].detail.prompt).toBe('Summarize a document');
   });
 });

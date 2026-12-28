@@ -292,6 +292,7 @@
         var kind = card.localName === "mai-feed-expert" ? "experts" : card.localName === "mai-feed-skill" ? "skills" : "connectors";
         var found = findItem(card.id, kind);
         if (!found) return;
+        if (kind === 'experts') card.kind = found.item.kind === 'team' ? 'team' : 'expert';
         card.detailDescription = found.item.description || found.item.summary || "";
         card.detailVersion = found.item.version || "";
         card.detailExamples = found.item.tryPrompts || [];

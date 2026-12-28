@@ -7,6 +7,20 @@ import './mai-button';
 
 let feedMenuSeq = 0;
 
+interface FeedDetailOptions {
+  layout?: 'expert' | 'skill' | 'connector';
+  heading?: string;
+  alias?: string;
+  tags?: readonly string[];
+  examplesLabel?: string;
+  examplesDisabled?: boolean;
+  status?: string;
+  description?: string;
+  media?: TemplateResult | typeof nothing;
+  content?: TemplateResult | typeof nothing;
+  actions?: TemplateResult | typeof nothing;
+}
+
 /**
  * 资源流四张卡共用的内部底座（不注册标签，不对外公开）。
  *
@@ -116,17 +130,13 @@ export abstract class MaiFeedCardBase extends MaiElement {
   }
 
   /** 默认正文与业务动作均由具体卡片提供，页面可以补充正文或替换操作区。 */
-  protected renderDetail(options: {
-    description?: string;
-    media?: TemplateResult | typeof nothing;
-    content?: TemplateResult | typeof nothing;
-    actions?: TemplateResult | typeof nothing;
-  } = {}): TemplateResult | typeof nothing {
+  protected renderDetail(options: FeedDetailOptions = {}): TemplateResult | typeof nothing {
     if (!this.detailOpen) return nothing;
     const description = this.detailDescription || options.description || '';
     return html`<mai-dialog
-      class="mai-feed-detail"
-      .heading=${this.heading || this.maiText('feed.untitled')}
+      class=${options.layout ? 'mai-feed-detail mai-feed-detail--market' : 'mai-feed-detail'}
+      data-feed-detail-layout=${options.layout || nothing}
+      .heading=${options.heading || this.heading || this.maiText('feed.untitled')}
       .locale=${this.locale}
       .open=${true}
       size="lg"
@@ -134,6 +144,7 @@ export abstract class MaiFeedCardBase extends MaiElement {
       @click=${this.#onDetailBackdrop}
     >
       <div class="mai-feed-detail__layout">
+        ${options.layout ? this.#renderMarketDetail(options, description) : html`
         ${options.media}
         <div class="mai-feed-detail__content">
         ${options.content}
@@ -149,11 +160,69 @@ export abstract class MaiFeedCardBase extends MaiElement {
         </section>` : nothing}
         <div data-feed-slot="detail"></div>
         </div>
+        `}
       </div>
-      <div slot="actions" class="mai-feed-detail__actions">
+      ${options.layout ? nothing : html`<div slot="actions" class="mai-feed-detail__actions">
         ${this.hasSlot('detail-actions') ? html`<div data-feed-slot="detail-actions"></div>` : options.actions}
-      </div>
+      </div>`}
     </mai-dialog>`;
+  }
+
+  #renderMarketDetail(options: FeedDetailOptions, description: string): TemplateResult {
+    const title = options.heading || this.heading || this.maiText('feed.untitled');
+    const actions = html`<div class="mai-feed-detail__actions">
+      ${this.hasSlot('detail-actions') ? html`<div data-feed-slot="detail-actions"></div>` : options.actions}
+    </div>`;
+    const status = this.notice || options.status;
+    const extra = html`${status ? html`<p class="mai-feed-detail__status" role="status">${status}</p>` : nothing}
+      ${this.#renderMarketExamples(options)}<div data-feed-slot="detail"></div>`;
+    if (options.layout === 'connector') {
+      return html`<div class="mai-feed-detail__connect">
+        <div class="mai-feed-detail__connection" aria-hidden="true">${options.content}</div>
+        <h2 data-feed-detail-title>${title}</h2>
+        ${description ? html`<p class="mai-feed-detail__description">${description}</p>` : nothing}
+        ${actions}${extra}
+      </div>`;
+    }
+    const alias = options.alias?.trim();
+    const version = this.detailVersion.trim();
+    return html`<header class="mai-feed-detail__market-head">
+      <div class="mai-feed-detail__identity" aria-hidden="true">${options.content}</div>
+      <div class="mai-feed-detail__heading-main">
+        <h2 data-feed-detail-title title=${[title, alias].filter(Boolean).join(' | ')}>
+          <span>${title}</span>${alias && alias !== title ? html`<span class="mai-feed-detail__alias">
+            <span aria-hidden="true">|</span> ${alias}</span>` : nothing}
+        </h2>
+        ${actions}
+      </div>
+    </header>
+    <div class="mai-feed-detail__market-body">
+      ${description ? html`<p class="mai-feed-detail__description" title=${description}>${description}</p>` : nothing}
+      ${options.tags?.length ? html`<div class="mai-feed-detail__tags">
+        ${options.tags.map(tag => html`<mai-tag>${tag}</mai-tag>`)}</div>` : nothing}
+      ${version ? html`<div class="mai-feed-detail__version">
+        <strong>${/^v/i.test(version) ? version : `v${version}`}</strong>
+        <span>${this.maiText('feed.detail.version')}</span>
+      </div>` : nothing}
+      ${extra}
+    </div>`;
+  }
+
+  #renderMarketExamples(options: FeedDetailOptions): TemplateResult | typeof nothing {
+    if (!this.detailExamples.length) return nothing;
+    const disabled = options.examplesDisabled ?? this.disabled;
+    return html`<section class="mai-feed-detail__examples">
+      <h3>${options.layout === 'expert'
+        ? html`<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 8.8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="currentColor" stroke-width="1.4"/><path d="M8 14.5s4.5-3.2 4.5-7A4.5 4.5 0 1 0 3.5 7.5c0 3.8 4.5 7 4.5 7Z" stroke="currentColor" stroke-width="1.4"/></svg>`
+        : html`<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.2 11.5h3.6M6.6 13h2.8M8 2.5a3.8 3.8 0 0 0-2.2 6.9c.4.3.7.8.7 1.3v.3h3v-.3c0-.5.3-1 .7-1.3A3.8 3.8 0 0 0 8 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+        <span>${options.examplesLabel || this.maiText('feed.detail.examples')}</span></h3>
+      <ul class="mai-feed-detail__example-list">${this.detailExamples.map(prompt => html`<li>
+        <button type="button" class="mai-feed-detail__example" ?disabled=${disabled}
+          @click=${() => { if (!disabled) this.emit('example', { prompt }); }}>
+          <span>${prompt}</span><mai-icon name="jiantouyoushangxiao"></mai-icon>
+        </button>
+      </li>`)}</ul>
+    </section>`;
   }
 
   protected detailAction(label: string, action: () => void, disabled = this.disabled): TemplateResult {
@@ -225,7 +294,7 @@ export abstract class MaiFeedCardBase extends MaiElement {
     if (detail) void detail.updateComplete.then(() => {
       if (!detail.isConnected) return;
       const dialog = detail.querySelector('dialog');
-      const title = detail.querySelector('h2');
+      const title = detail.querySelector('[data-feed-detail-title]') || detail.querySelector('h2');
       if (dialog && title) {
         title.id = `${this.menuId}-detail-title`;
         dialog.setAttribute('aria-labelledby', title.id);

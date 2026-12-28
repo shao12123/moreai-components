@@ -40,6 +40,16 @@
         <section aria-labelledby="connector-features">
           <h2 id="connector-features" class="text-titleLarge lib-section-title">特性演示</h2><p data-i18n="" data-i18n-en="Click the card body to open its built-in detail. Close via the close button, Escape or backdrop. Actions and selection modes stay independent.">点击卡片主体打开内置详情；关闭按钮、Esc 和遮罩均可关闭。操作按钮与选择模式保持各自行为。</p>
           <div class="lib-features">
+            <article class="lib-feature lib-feature--wide" id="market-detail">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Market detail · complete example">市场详情 · 完整示例</h3>
+              <p data-i18n="" data-i18n-en="Click these cards to view the same resource content and detail layout as the market page, including primary actions and example prompts.">点击下方卡片，查看与市场页相同的资源资料和详情布局，包含主操作和使用示例。</p>
+              <div class="lib-stage" style="align-items:stretch;width:100%">
+                <mai-feeds preset="compact" style="width:100%">
+                  <mai-feed-connector id="detail-connector" data-market-detail-demo="cn-feishu"></mai-feed-connector>
+                </mai-feeds>
+              </div>
+            </article>
+
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">未连接 · 连接中 · 授权中 · 已连接 · 失败</h3>
               <p data-i18n-en="Try it: connect → connecting (hover / focus turns the loader dot into an x, click to cancel); the failed card reconnects; the connected card has a status dot (opens details), chat and a menu that only shows on hover / focus.">可试：未连接点加号 → 连接中（hover / focus 取消按钮从转圈变 x，可取消）；失败卡点刷新图标重连；已连接卡有状态点（看详情）、聊天与 hover / focus 才出现的更多菜单。</p>
@@ -192,6 +202,9 @@
 <tr data-token="--space-6" data-kind="text"><td><code>--space-6</code></td><td>详情内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--market-expert-detail-heading" data-kind="text"><td><code>--market-expert-detail-heading</code></td><td>详情标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--text-title-large-size" data-kind="text"><td><code>--text-title-large-size</code></td><td>详情字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--market-surface-soft" data-kind="text"><td><code>--market-surface-soft</code></td><td>示例底色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--market-dialog-close-icon" data-kind="text"><td><code>--market-dialog-close-icon</code></td><td>关闭图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--font-weight-bold" data-kind="text"><td><code>--font-weight-bold</code></td><td>详情标题字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 </tbody>
             </table>
           </div>
@@ -274,6 +287,8 @@
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
   <script src="copy-usage.js"></script>
+  <script src="../demos/market/data.js"></script>
+  <script src="feed-detail-demo.js"></script>
   <script>
     (function () {
       var out = document.getElementById("connector-event");
