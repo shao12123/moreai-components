@@ -28,6 +28,28 @@
     node.addEventListener('click', click);
     return node;
   }
+  function icon(name) {
+    const glyph = element('mai-icon', 'cw-icon');
+    glyph.name = name;
+    glyph.size = 'sm';
+    return glyph;
+  }
+  function resourceIcon(type, item) {
+    if (type === 'expert' && item.iconUrl) {
+      const avatar = element('img', 'cw-avatar');
+      avatar.alt = '';
+      avatar.src = '../market/' + item.iconUrl;
+      return avatar;
+    }
+    if (type === 'file') {
+      if (/\.pdf$/i.test(item.name)) return icon('wendang-pdf');
+      if (/\.(xlsx?|csv)$/i.test(item.name)) return icon('wendang-xlsx');
+      if (/\.pptx?$/i.test(item.name)) return icon('wendang-PPT');
+      if (item.type.startsWith('image/')) return icon('tupian');
+    }
+    return icon({ skill: 'jineng', connector: 'lianjie', template: 'wendang-PPT',
+      kb: 'wenjian2', tools: 'sousuo' }[type] || 'wendang');
+  }
   function fileLimit(file) {
     if (/\.(css|scss|tsx?|jsx?|mjs|cjs|vue)$/i.test(file.name)) return 2;
     if (/^text\//.test(file.type) || /\.(txt|md|markdown|csv|json|html?)$/i.test(file.name)) return 5;
@@ -51,6 +73,7 @@
     const field = host.querySelector('textarea');
     const send = host.querySelector('.home-send,.composer-send');
     const plus = host.querySelector('.composer-plus');
+    plus.title = '可添加文件、专家、技能、连接器';
     const menu = host.querySelector('.composer-plus-menu');
     const panel = host.querySelector('.home-panel,form');
     const strip = element('div', 'cw-strip');
@@ -61,6 +84,9 @@
     upload.hidden = true;
     status.role = 'status';
     panel.prepend(strip);
+    const resources = element('div', 'cw-bound');
+    plus.parentElement.after(resources);
+    const projectName = element('span', 'cw-project-name');
     host.append(upload, status);
     host.classList.add('cw');
     const picked = new Map();
@@ -83,20 +109,39 @@
     function render() {
       host.hasAttachments = files.size > 0;
       strip.replaceChildren();
-      function chip(key, label, group) {
-        const remove = button('cw-chip', '', () => {
+      resources.replaceChildren();
+      function chip(key, item, group) {
+        const type = group === files ? 'file' : key.split(':')[0];
+        const label = item.title || item.name;
+        const tag = element('span', 'cw-chip cw-' + type);
+        tag.title = label;
+        const mark = element('span', 'cw-mark');
+        const remove = button('cw-remove', '', () => {
           if (group === picked) removePick(key);
           else group.delete(key);
           render();
           field.focus();
         });
-        remove.append(element('span', '', label), ' ×');
-        remove.title = label;
-        remove.setAttribute('aria-label', '移除' + label);
-        strip.append(remove);
+        remove.append(icon('guanbi-xiao'));
+        remove.title = '移除' + label;
+        remove.setAttribute('aria-label', remove.title);
+        mark.append(resourceIcon(type, item), remove);
+        tag.append(mark, element('span', 'cw-label', label));
+        const target = type === 'expert' || type === 'connector' ? resources : strip;
+        if (type === 'expert') target.prepend(tag);
+        else target.append(tag);
       }
-      files.forEach(file => chip(file.name, file.name, files));
-      picked.forEach((item, key) => chip(key, item.title || item.name, picked));
+      files.forEach(file => chip(file.name, file, files));
+      let selected;
+      picked.forEach((item, key) => {
+        if (key.startsWith('project:')) selected = item;
+        else chip(key, item, picked);
+      });
+      if (home) {
+        projectName.textContent = selected?.title || '选择项目';
+        projectName.parentElement.title = projectName.textContent;
+        projectName.parentElement.classList.toggle('is-selected', !!selected);
+      }
       strip.scrollLeft = strip.scrollWidth;
       host.querySelectorAll('[data-cw-key]').forEach(row => {
         row.setAttribute('aria-pressed', String(picked.has(row.dataset.cwKey)));
@@ -154,6 +199,7 @@
     let slash, current = 0;
     function close() {
       slash = null;
+      projectName.parentElement?.setAttribute('aria-expanded', 'false');
       if (popup.matches(':popover-open')) popup.hidePopover();
       if (!menu.hidden) plus.click();
     }
@@ -164,7 +210,9 @@
         field.dispatchEvent(new Event('input', { bubbles: true }));
       }
       close();
-      if (picked.has(key) && !fromSlash) removePick(key);
+      if (type === 'project' && !item) {
+        for (const k of picked.keys()) if (k.startsWith('project:')) picked.delete(k);
+      } else if (picked.has(key) && !fromSlash && type !== 'project') removePick(key);
       else {
         if (type === 'expert' || type === 'connector' || type === 'template' || type === 'project') {
           for (const k of picked.keys()) if (k.startsWith(type + ':')) picked.delete(k);
@@ -201,17 +249,20 @@
             img.src = item.cover;
             row.append(img);
           }
+          if (['expert', 'skill', 'connector'].includes(type)) row.append(resourceIcon(type, item));
           row.append(element('span', '', title));
           row.title = item.description || item.summary || title;
           if (type === 'skill' && query === undefined) {
             const line = element('div', 'cw-skill');
             const active = pinned.has(item.id);
-            const pin = button('cw-pin', active ? '★' : '☆', () => {
+            const pin = button('cw-pin', '', () => {
               if (active) pinned.delete(item.id);
               else pinned.add(item.id);
               try { localStorage.setItem(pinKey, JSON.stringify([...pinned])); } catch { /* In-memory only. */ }
               document.dispatchEvent(new Event('composer-pins-change'));
             });
+            pin.append(icon(active ? 'quxiaozhiding' : 'zhiding'));
+            pin.setAttribute('aria-pressed', String(active));
             pin.title = active ? '取消置顶' : '置顶技能';
             pin.setAttribute('aria-label', pin.title + title);
             line.append(row, pin);
@@ -269,6 +320,7 @@
       if (sources[type]) fill(sub, type, sources[type]);
     }
     function open(type, anchor, items = sources[type], query) {
+      popup.classList.remove('cw-project-menu');
       fill(popup, type, items, query);
       if (!popup.matches(':popover-open')) popup.showPopover();
       const rect = anchor.getBoundingClientRect();
@@ -284,10 +336,21 @@
       if (type === 'template' || type === 'kb') open(type, plus);
     });
     document.addEventListener('pointerdown', e => {
+      if (popup.classList.contains('cw-project-menu') && projectName.parentElement?.contains(e.target)) return;
       if (!popup.contains(e.target) && popup.matches(':popover-open')) close();
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && popup.matches(':popover-open')) { close(); field.focus(); }
+      if (!popup.matches(':popover-open')) return;
+      const projectsOpen = popup.classList.contains('cw-project-menu');
+      if (e.key === 'Escape') {
+        close();
+        (projectsOpen ? projectName.parentElement : field).focus();
+      } else if (projectsOpen && ['ArrowDown', 'ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const options = Array.from(popup.querySelectorAll('button'));
+        const offset = e.key === 'ArrowDown' ? 1 : -1;
+        options[(options.indexOf(document.activeElement) + offset + options.length) % options.length].focus();
+      }
     });
     window.addEventListener('resize', close);
     document.addEventListener('scroll', event => {
@@ -336,9 +399,21 @@
         title: row.querySelector('.nav-text').textContent,
         id: new URL(row.nextElementSibling.querySelector('a').href).searchParams.get('project')
       }));
-      const project = button('cw-project', '选择项目', () => {
-        open('project', project, projects());
-        popup.append(button('cw-more', '＋ 新建项目', () => {
+      const project = button('cw-project', '', () => {
+        if (popup.matches(':popover-open') && popup.classList.contains('cw-project-menu')) return close();
+        close();
+        popup.replaceChildren();
+        popup.classList.add('cw-project-menu');
+        const selected = Array.from(picked.keys()).find(key => key.startsWith('project:'));
+        for (const item of [null, ...projects()]) {
+          const key = item ? 'project:' + item.id : undefined;
+          const row = button('cw-row', '', () => select('project', item, key));
+          row.title = item?.title || '默认';
+          row.append(element('span', '', row.title));
+          row.setAttribute('aria-pressed', String(key === selected));
+          popup.append(row);
+        }
+        const create = button('cw-more', '新建项目', () => {
           close();
           const add = document.querySelector('.sidebar [data-project-add]');
           if (!add) return;
@@ -352,8 +427,24 @@
           };
           sidebar.addEventListener('sidebar-projects-changed', created, { once: true });
           input.addEventListener('blur', () => sidebar.removeEventListener('sidebar-projects-changed', created));
-        }));
+        });
+        create.prepend(icon('jia'));
+        popup.append(element('hr', 'cw-divider'), create);
+        project.setAttribute('aria-expanded', 'true');
+        popup.showPopover();
+        const rect = project.getBoundingClientRect();
+        const above = rect.top >= popup.offsetHeight + 20 || rect.top > innerHeight - rect.bottom;
+        const space = above ? rect.top : innerHeight - rect.bottom;
+        popup.style.maxHeight = 'min(320px, 42vh, ' + (space - 20) + 'px)';
+        popup.style.left = Math.max(12, rect.right - popup.offsetWidth) + 'px';
+        popup.style.top = (above ? rect.top - popup.offsetHeight - 8 : rect.bottom + 8) + 'px';
+        popup.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
       });
+      projectName.textContent = '选择项目';
+      project.title = '选择项目';
+      project.setAttribute('aria-expanded', 'false');
+      project.innerHTML = '<svg class="cw-folder" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1.5 4a1 1 0 0 1 1-1H6l1.5 1.5h6a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1Z"/></svg>';
+      project.append(projectName);
       host.querySelector('.home-speed').before(project);
       const params = new URLSearchParams(location.search);
       const template = templates.find(item => item.id === params.get('template'));
