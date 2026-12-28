@@ -115,14 +115,6 @@
   }
 }
 
-:is([data-inspire-tabs], .market-page mai-tabs) mai-tab > .mai-tab-btn {
-  font-weight: var(--font-weight-medium);
-}
-
-:is([data-inspire-tabs], .market-page mai-tabs) mai-tab:not([selected], .is-on) > .mai-tab-btn:not(:hover, :active) {
-  color: var(--text-color-secondary);
-}
-
 .main-fill :is(.inspire, .market-page) mai-chips[data-glass-host] {
   --track-color: var(--bg-color-secondarycontainer-hover);
   --selected-color: var(--bg-color-container);
