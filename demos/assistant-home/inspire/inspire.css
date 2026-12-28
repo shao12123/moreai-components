@@ -513,6 +513,7 @@ mai-feed-item:hover .inspire-card-fav,
 }
 
 .inspire-empty {
+  --empty-ink: var(--color-black);
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -521,6 +522,10 @@ mai-feed-item:hover .inspire-card-fav,
   min-height: 0;
   padding: 40px 20px;
   text-align: center;
+}
+
+html:is(.dark, .theme-dark) .inspire-empty {
+  --empty-ink: var(--color-white-1);
 }
 
 .inspire-empty-art {
@@ -532,7 +537,7 @@ mai-feed-item:hover .inspire-card-fav,
 
 .inspire-empty-title {
   margin: 16px 0 0;
-  color: var(--mono-ink);
+  color: color-mix(in srgb, var(--empty-ink) 60%, transparent);
   font-size: 20px;
   line-height: 28px;
   font-weight: var(--font-weight-semibold);
@@ -543,7 +548,7 @@ mai-feed-item:hover .inspire-card-fav,
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--mono-muted);
+  color: color-mix(in srgb, var(--empty-ink) 40%, transparent);
   font: inherit;
   font-size: 14px;
   line-height: 22px;
@@ -552,7 +557,7 @@ mai-feed-item:hover .inspire-card-fav,
 }
 
 .inspire-empty-hint:hover {
-  color: var(--mono-ink);
+  color: color-mix(in srgb, var(--empty-ink) 60%, transparent);
 }
 
 .inspire-toast {

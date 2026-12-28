@@ -139,7 +139,19 @@
     "tpl-20": ["","f5f1e6","243664","研究框架","研究问题|实验方法|结果分析","讨论与展望","扩大样本范围，验证研究结论"]
   };
 
-  function deckPages(id, name, deck) {
+  // 其他分类也使用本条目的标题、简介和封面配色生成示例内页。
+  var palettes = [
+    ["b53f29", "fff6df"], ["fff5e4", "a03618"], ["211b16", "f9dfb9"], ["36765c", "fff5dc"],
+    ["faf6f1", "244b34"], ["34483e", "fff9ea"], ["263992", "fff5d5"], ["faecd2", "44251b"]
+  ];
+  var outlines = {
+    doc: ["文档结构", "背景与目标|核心内容|后续安排", "内容摘要"],
+    data: ["分析步骤", "确定统计口径|比较关键指标|解释变化原因", "分析重点"],
+    design: ["设计提案", "视觉主题|色彩与排版|应用场景", "设计思路"],
+    research: ["研究路径", "明确研究问题|收集与核实资料|归纳主要发现", "研究重点"]
+  };
+
+  function deckPages(id, name, deck, image) {
     var [file, paper, ink, section, points, focus, takeaway] = deck;
     function text(x, y, size, value) {
       var safe = value.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -154,22 +166,32 @@
         content + '</g></svg>';
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
-    var cover = file ? new URL("previews/" + file + ".svg", assets).href :
-      page(1, '<circle cx="584" cy="318" r="168" opacity=".14"/>' +
+    var cover = image;
+    if (file) cover = new URL("previews/" + file + ".svg", assets).href;
+    if (!cover) cover = page(1, '<circle cx="584" cy="318" r="168" opacity=".14"/>' +
         text(32, 190, 36, name) + text(34, 245, 15, "PRESENTATION   /   " + id.slice(4)));
     var rows = points.split("|").map(function (point, index) {
       var y = 170 + index * 48;
       return text(34, y, 15, "0" + (index + 1)) + text(96, y, 24, point);
     }).join("");
+    var lines = image ? takeaway.match(/.{1,22}/gu) : [takeaway];
+    var summary = lines.map(function (line, i) {
+      return text(32, 210 + i * 32, 23, line);
+    }).join("");
     return [cover, page(2, text(32, 112, 38, section) + rows),
       page(3, '<circle cx="540" cy="82" r="126" opacity=".13"/>' +
-        text(32, 150, 38, focus) + text(32, 210, 23, takeaway))];
+        text(32, 150, 38, focus) + summary)];
   }
 
   global.INSPIRE_TEMPLATES = rows.map(function (row, i) {
     var deck = decks[row[0]];
-    var pages = deck ? deckPages(row[0], row[2], deck) :
-      [new URL("inspire-" + (i % 8 + 1) + ".png", assets).href];
+    var index = i % palettes.length;
+    var image;
+    if (!deck) {
+      image = new URL("inspire-" + (index + 1) + ".png", assets).href;
+      if (outlines[row[1]]) deck = [null, ...palettes[index], ...outlines[row[1]], row[4]];
+    }
+    var pages = deck ? deckPages(row[0], row[2], deck, image) : [image];
     return {
       id: row[0],
       tab: row[1],

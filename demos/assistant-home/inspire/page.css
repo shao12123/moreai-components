@@ -40,7 +40,6 @@ html:is(.dark, .theme-dark) .main-fill[data-scheme]:not([data-scheme="2"]) {
   --inspire-sticky-bg: var(--bg-color-page);
   background: var(--inspire-sticky-bg);
 }
-.inspire-empty-art { filter: grayscale(1); }
 html:not(.dark, .theme-dark) .mai-feed-cover { box-shadow: none; }
 @media (max-width: 900px) {
   .inspire-dialog-card { height: min(90dvh, 50vw + 310px); overflow-y: auto; }
