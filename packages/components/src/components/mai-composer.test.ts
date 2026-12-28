@@ -53,7 +53,7 @@ describe('mai-composer', () => {
     const send = el.querySelector('.composer-send') as HTMLButtonElement;
     expect(send.disabled).toBe(false);
     send.click();
-    expect(onSubmit).toHaveBeenCalled();
+    expect(onSubmit).toHaveBeenCalledTimes(1);
     expect(onSubmit.mock.calls[0][0].detail.value).toBe('你好');
   });
 
@@ -63,12 +63,12 @@ describe('mai-composer', () => {
     const onMode = vi.fn();
     el.addEventListener('mode-change', onMode);
     const btn = [...el.querySelectorAll('.home-mode')].find((node) =>
-      node.textContent?.includes('制作 PPT'),
+      node.textContent?.includes('PPT 制作'),
     ) as HTMLButtonElement;
     btn.click();
     await el.updateComplete;
-    expect(el.mode).toBe('制作 PPT');
-    expect(onMode.mock.calls[0][0].detail.mode).toBe('制作 PPT');
+    expect(el.mode).toBe('PPT 制作');
+    expect(onMode.mock.calls[0][0].detail.mode).toBe('PPT 制作');
   });
 
   it('credits-hidden 隐藏积分条', async () => {
@@ -76,5 +76,23 @@ describe('mai-composer', () => {
     el.creditsHidden = true;
     await el.updateComplete;
     expect(el.querySelector('.home-credits')).toBeNull();
+  });
+
+  it.each(['home', 'chat'])('%s 支持仅附件发送，忽略输入法确认和换行', async (variant) => {
+    const el = make({ variant, 'has-attachments': '' });
+    await el.updateComplete;
+    const submit = vi.fn();
+    el.addEventListener('submit', submit);
+    const input = el.querySelector('textarea')!;
+    const enter = (options: KeyboardEventInit) =>
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ...options }));
+    enter({ isComposing: true });
+    enter({ keyCode: 229 });
+    enter({ shiftKey: true });
+    expect(submit).not.toHaveBeenCalled();
+    enter({});
+    el.hasAttachments = false;
+    enter({});
+    expect(submit).toHaveBeenCalledTimes(1);
   });
 });

@@ -59,9 +59,10 @@ window.createChatView = function(main,home,composer) {
   if(location.hash==='#conversation')history.replaceState(null,'',location.pathname+location.search);
   let replyTimer, pending;
   const prompts={
-    '创作文档':'这份文档主要写给谁看？我可以先整理一份提纲。',
-    '分析数据':'你希望重点看哪些指标？可以把一小段数据贴在这里。',
-    '制作 PPT':'这次演示面向哪些听众，预计讲多长时间？',
+    '文档写作':'这份文档主要写给谁看？我可以先整理一份提纲。',
+    '数据分析':'你希望重点看哪些指标？可以把一小段数据贴在这里。',
+    'PPT 制作':'这次演示面向哪些听众，预计讲多长时间？',
+    '创意设计':'希望用在哪个场景？可以补充尺寸、风格或参考素材。',
     '深度研究':'你想聚焦哪个时间范围或行业？',
     '定时任务':'希望在什么时候执行，需要重复吗？'
   };
@@ -83,7 +84,14 @@ window.createChatView = function(main,home,composer) {
     pending=answer;
     const scroll=chat.querySelector('.messages');
     scroll.scrollTop=scroll.scrollHeight;
+    follow.setGenerating(()=>{
+      clearTimeout(replyTimer);
+      answer.querySelector('.think-status').textContent='已停止生成';
+      pending=null;
+      follow.setGenerating(null);
+    });
     replyTimer=setTimeout(()=>{
+      follow.setGenerating(null);
       const seconds=Math.round((performance.now()-started)/1000);
       answer.querySelector('.think-status').outerHTML=`
         <details class="chat-progress">
@@ -99,7 +107,7 @@ window.createChatView = function(main,home,composer) {
         '已记录你的补充。当前为交互演示，未连接模型。';
       if(scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<120)scroll.scrollTop=scroll.scrollHeight;
       pending=null;
-    },1800);
+    },3500);
   }
   function resizeInput(){
     const field=follow.querySelector('textarea');
@@ -109,18 +117,8 @@ window.createChatView = function(main,home,composer) {
     field.style.height=Math.min(96,field.scrollHeight)+'px';
   }
   follow.addEventListener('input',resizeInput);
-  const labels={upload:'上传文件',kb:'知识库',template:'灵感社区',tools:'工具',expert:'专家',skill:'技能',connector:'连接器'};
-  customElements.whenDefined('mai-composer').then(()=>follow.updateComplete).then(()=>{
-    for(const item of follow.querySelectorAll('[data-plus]')){
-      const text=item.querySelector('span');
-      if(text && labels[item.dataset.plus])text.textContent=labels[item.dataset.plus];
-    }
-  });
-  follow.addEventListener('plus-select',event=>{
-    if(event.detail.key==='template')location.href='inspire/index.html';
-  });
   follow.addEventListener('submit',event=>{
-    const text=event.detail?.value?.trim();
+    const text=event.detail?.message;
     if(!text || chat.inert)return;
     appendTurn(text);
     follow.value='';
@@ -139,12 +137,12 @@ window.createChatView = function(main,home,composer) {
     chat.inert=true;
     chat.style.visibility='hidden';
     chat.hidden=false;
-    const topic=detail.value.replace(/\s+/g,' ');
+    const topic=detail.message.replace(/\s+/g,' ');
     heading.textContent=topic.length>36 ? Array.from(topic).slice(0,35).join('')+'…' : topic;
     follow.value='';
     follow.updateComplete.then(resizeInput);
     log.replaceChildren();
-    appendTurn(detail.value,detail.mode || '工作助手');
+    appendTurn(detail.message,detail.mode || '工作助手');
   }
   function show(open) {
     main.removeAttribute('data-chat-entering');

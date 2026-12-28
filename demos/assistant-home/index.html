@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/appearance.css?v=2026.12.28-14">
   <link rel="stylesheet" href="page.css?v=2026.12.28-15">
   <link rel="stylesheet" href="css/chat-view.css?v=2026.12.25-4">
+  <link rel="stylesheet" href="../../css/composer-workspace.css?v=20261228-input1">
 </head>
 <body data-demo-nav="assistant-home">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -47,11 +48,6 @@
         <div class="home-intro">
           <h1 class="home-title">今天我可以帮你什么？</h1>
           <div class="home-composer-mount">
-            <span class="home-chip" id="home-chip" hidden>
-              <img src="assets/icon-ppt.svg" width="16" height="16" alt="">
-              <span class="home-chip-name">粗野PPT模板</span>
-              <button type="button" aria-label="移除模板"><img src="assets/icon-close.svg" width="14" height="14" alt=""></button>
-            </span>
             <mai-composer
               id="home-composer"
               variant="home"
@@ -85,24 +81,6 @@
       </section>
     </main>
   </div>
-  <div class="home-dialog" id="picker" hidden>
-    <div class="home-dialog-card" role="dialog" aria-labelledby="picker-title">
-      <header>
-        <h2 id="picker-title">选择模板</h2>
-        <button type="button" class="home-icon-btn" data-close aria-label="关闭">×</button>
-      </header>
-          <div class="home-grid">
-            <button type="button" class="home-card"><img src="assets/inspire-1.png" alt="Nook"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-2.png" alt="Youth Calm Kit"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-3.png" alt="Luxury Product Intro"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-4.png" alt="Life in the layers"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-5.png" alt="spring"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-6.png" alt="214 Birchwood Lane"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-7.png" alt="Around the World in Eighty Days"></button>
-            <button type="button" class="home-card"><img src="assets/inspire-8.png" alt="warm"></button>
-          </div>
-    </div>
-  </div>
   <script src="../../js/partial-sources.js?v=20261228-nav1"></script>
   <script src="assets/ascii-light.js?v=2026.12.23-7"></script>
   <script src="assets/spectrum-light.js"></script>
@@ -112,12 +90,12 @@
   <script src="assets/hands.js?v=2026.12.22-50" data-breakup-only></script>
   <script src="assets/wave-profile.js?v=2026.12.22-56"></script>
   <script src="assets/spectrum.js?v=2026.12.24-1"></script>
-  <script src="js/chat-view.js?v=20261228-nav1"></script>
-  <script src="assets/send-wave.js?v=2026.12.22-65"></script>
+  <script src="js/chat-view.js?v=20261228-input1"></script>
+  <script src="assets/send-wave.js?v=20261228-input1"></script>
   <script src="../../js/partials.js"></script>
   <script src="inspire/data.js?v=2026.12.28-6"></script>
-  <script src="packages/components/dist/mai.iife.js"></script>
-  <script src="../../js/sidebar.js?v=20261228-nav1"></script>
+  <script src="../../packages/components/dist/mai.iife.js?v=20261228-input1"></script>
+
   <script>
     (function () {
       const modes = {
@@ -125,20 +103,24 @@
           placeholder: "描述你想处理的工作或问题",
           examples: ["帮我写一份方案", "总结这件事的要点", "做一个清晰的结构提纲", "给出下一步建议"]
         },
-        "创作文档": {
-          placeholder: "描述你想创作的文档主题",
+        "文档写作": {
+          placeholder: "想写什么文档？可以补充用途、读者和关键内容。",
           examples: ["写一份产品介绍文档", "起草一份品牌风格的方案说明", "整理一份会议纪要", "写一封客户合作邮件"]
         },
-        "分析数据": {
-          placeholder: "描述要分析的数据或问题",
+        "数据分析": {
+          placeholder: "想通过数据了解什么？请描述问题，并提供相关数据。",
           examples: ["分析最近的销售数据并给出结论", "对比两个季度的关键指标", "找出转化率下降的原因", "用图表总结用户增长趋势"]
         },
-        "制作 PPT": {
-          placeholder: "描述您的演示主题",
+        "PPT 制作": {
+          placeholder: "描述你的目标，AI 将其转化为逻辑清晰、结构完整的演示文稿。",
           examples: ["制作您品牌风格的演示文稿", "新社交媒体平台的宣传材料", "芯片行业投融资ppt", "ai人才招聘趋势报告"]
         },
+        "创意设计": {
+          placeholder: "想做什么样的设计？请描述你的需求，也可以补充风格偏好或参考素材。",
+          examples: ["设计一张活动海报", "制作品牌视觉提案", "设计产品详情页", "生成社交媒体配图"]
+        },
         "深度研究": {
-          placeholder: "描述你想深度研究的课题",
+          placeholder: "你想研究什么？可以补充关注范围、时间和用途。",
           examples: ["调研 ai人才招聘趋势并整理结论", "梳理竞品功能与定价差异", "总结行业政策对业务的影响", "研究目标用户的使用场景"]
         },
         "定时任务": {
@@ -147,9 +129,6 @@
         }
       };
       const composer = document.getElementById("home-composer");
-      const chip = document.getElementById("home-chip");
-      const mount = document.querySelector(".home-composer-mount");
-
       function syncModeUi(label) {
         const data = modes[label] || modes["工作助手"];
         composer.placeholder = data.placeholder;
@@ -157,66 +136,14 @@
         composer.mode = label;
       }
 
-      function openTemplatePicker() {
-        const picker = document.querySelector("#picker");
-        const grid = picker.querySelector(".home-grid");
-        grid.onclick = (event) => {
-          const card = event.target.closest(".home-card");
-          if (!card) return;
-          useTemplate(card.querySelector("img").alt);
-          closeDialog(picker);
-        };
-        picker.hidden = false;
-      }
-
-      const tabModeMap = {
-        doc: "创作文档",
-        data: "分析数据",
-        ppt: "制作 PPT",
-        design: "工作助手",
-        research: "深度研究"
-      };
-
-      function useTemplate(name, tab) {
-        chip.hidden = false;
-        chip.querySelector(".home-chip-name").textContent = name;
-        if (mount) mount.classList.add("has-chip");
-        syncModeUi(tabModeMap[tab] || "制作 PPT");
-      }
-
-      function closeDialog(dialog) {
-        dialog.hidden = true;
-      }
-
-      chip.querySelector("button").addEventListener("click", () => {
-        chip.hidden = true;
-        if (mount) mount.classList.remove("has-chip");
-      });
-
       composer.addEventListener("mode-change", (event) => {
         syncModeUi(event.detail.mode);
-      });
-      composer.addEventListener("plus-select", (event) => {
-        if (event.detail.key === "template") openTemplatePicker();
       });
       composer.addEventListener("upgrade", () => {
         location.hash = "pro";
       });
 
-      document.querySelectorAll(".home-dialog").forEach((dialog) => {
-        dialog.addEventListener("click", (event) => {
-          if (event.target === dialog || event.target.closest("[data-close]")) closeDialog(dialog);
-        });
-      });
       syncModeUi(composer.mode || "工作助手");
-      const templateId = new URLSearchParams(location.search).get("template");
-      const selected = window.INSPIRE_TEMPLATES.find(item => item.id === templateId);
-      if (selected) {
-        useTemplate(selected.name, selected.tab);
-        const url = new URL(location.href);
-        url.searchParams.delete("template");
-        history.replaceState(history.state, "", url);
-      }
     })();
   </script>
   <script src="js/inspiration-data.js"></script>
@@ -224,5 +151,7 @@
   <script src="js/inspiration.js?v=2026.12.28-2"></script>
   <script src="assets/cover-luma.js?v=2026.12.28-8"></script>
   <script src="assets/composer-glass.js?v=2026.12.28-12"></script>
+  <script src="../market/data.js"></script>
+  <script src="../../js/composer-workspace.js?v=20261228-input1"></script>
 </body>
 </html>

@@ -385,6 +385,7 @@
   });
 
   document.querySelectorAll(".composer").forEach((form) => {
+    if (form.closest("mai-composer")) return;
     const field = form.querySelector("textarea, input");
     const send = form.querySelector(".composer-send");
     if (!field || !send) return;

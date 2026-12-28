@@ -10,9 +10,10 @@ const VARIANTS = new Set<ComposerVariant>(['home', 'chat']);
 
 const MODE_KEYS: Array<[string, string]> = [
   ['工作助手', 'composer.mode.assistant'],
-  ['创作文档', 'composer.mode.doc'],
-  ['分析数据', 'composer.mode.data'],
-  ['制作 PPT', 'composer.mode.ppt'],
+  ['文档写作', 'composer.mode.doc'],
+  ['数据分析', 'composer.mode.data'],
+  ['PPT 制作', 'composer.mode.ppt'],
+  ['创意设计', 'composer.mode.design'],
   ['深度研究', 'composer.mode.research'],
   ['定时任务', 'composer.mode.schedule'],
 ];
@@ -80,6 +81,9 @@ export class MaiComposer extends MaiElement {
   @property({ type: Boolean, reflect: true })
   disabled = false;
 
+  @property({ type: Boolean, attribute: 'has-attachments' })
+  hasAttachments = false;
+
   @property({ reflect: true })
   mode = '工作助手';
 
@@ -92,7 +96,7 @@ export class MaiComposer extends MaiElement {
   @property({ type: Boolean, attribute: 'credits-hidden', reflect: true })
   creditsHidden = false;
 
-  /** JSON 字符串数组，如 `["工作助手","创作文档"]` */
+  /** JSON 字符串数组，如 `["工作助手","文档写作"]` */
   @property()
   modes = '';
 
@@ -142,7 +146,8 @@ export class MaiComposer extends MaiElement {
   /** 默认模式不在当前语言列表里时，只用于高亮，不写回属性。 */
   #shownMode(): string {
     if (this.modes.trim()) return this.mode;
-    const hit = MODE_KEYS.find(([raw]) => raw === this.mode);
+    const legacy: Record<string, string> = { '制作 PPT': 'PPT 制作', 创作文档: '文档写作', 分析数据: '数据分析' };
+    const hit = MODE_KEYS.find(([raw]) => raw === (legacy[this.mode] ?? this.mode));
     return hit ? this.maiText(hit[1]) : this.mode;
   }
 
@@ -158,7 +163,7 @@ export class MaiComposer extends MaiElement {
   }
 
   #canSubmit(): boolean {
-    return !this.disabled && this.value.trim().length > 0;
+    return !this.disabled && (this.hasAttachments || this.value.trim().length > 0);
   }
 
   #placeholder(): string {
@@ -200,6 +205,7 @@ export class MaiComposer extends MaiElement {
   }
 
   #onKeydown(event: KeyboardEvent): void {
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
       this.#submit();
@@ -327,7 +333,12 @@ export class MaiComposer extends MaiElement {
                       </button>
                     </span>
                   `}
-              <div class="home-speed">
+              <div class="home-speed" @keydown=${(event: KeyboardEvent) => {
+                if (event.key === 'Escape') {
+                  this.#closeMenus();
+                  this.querySelector<HTMLButtonElement>('.home-speed-btn')?.focus();
+                }
+              }}>
                 <button
                   type="button"
                   class="home-speed-btn"
@@ -405,6 +416,7 @@ export class MaiComposer extends MaiElement {
         aria-label=${this.maiText('composer.aria.root')}
         @submit=${(event: Event) => {
           event.preventDefault();
+          event.stopPropagation();
           this.#submit();
         }}
       >
@@ -421,7 +433,7 @@ export class MaiComposer extends MaiElement {
           @keydown=${this.#onKeydown}
         ></textarea>
         <div class="composer-tools">
-          <div class="composer-plus-wrap" data-composer-plus>
+          <div class="composer-plus-wrap" data-composer-plus data-composer-plus-manual>
             <button
               type="button"
               class="composer-plus"

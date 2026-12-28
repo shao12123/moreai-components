@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="../../css/chat-stage.css">
   <link rel="stylesheet" href="../../packages/components/dist/ui.css">
   <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="../../css/composer-workspace.css?v=20261228-input1">
 </head>
 <body data-demo-nav="conversation-detail">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -158,7 +159,7 @@
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.00308 3.33301C8.37113 3.33318 8.66909 3.63191 8.66909 4V10.3877L11.5285 7.52832C11.7888 7.26802 12.2115 7.26799 12.4718 7.52832C12.7321 7.78866 12.7321 8.21135 12.4718 8.47168L8.47183 12.4717C8.2115 12.732 7.78882 12.732 7.52847 12.4717L3.52847 8.47168C3.26812 8.21133 3.26812 7.78867 3.52847 7.52832C3.78882 7.26802 4.2115 7.26799 4.47183 7.52832L7.33609 10.3926V4C7.33609 3.63181 7.63489 3.33301 8.00308 3.33301Z" fill="currentColor"/></svg>
           </button>
           <div class="composer-wrap">
-            <mai-composer id="chat-composer" variant="chat" placeholder="Ask me anything" data-composer></mai-composer>
+            <mai-composer id="chat-composer" variant="chat" placeholder="有什么想问的" data-composer></mai-composer>
           </div>
         </div>
       </section>
@@ -203,7 +204,7 @@
     </div>
   </mai-app-shell>
   <script src="../../js/partial-sources.js?v=20261228-nav1"></script>
-  <script src="../../packages/components/dist/mai.iife.js?v=20261228-nav1"></script>
+  <script src="../../packages/components/dist/mai.iife.js?v=20261228-input1"></script>
   <script src="../../js/ai-face.js"></script>
   <script src="../../js/thinking.js"></script>
   <script src="../../js/chat-stage.js"></script>
@@ -398,12 +399,11 @@
         }
       });
 
-      var composer = document.getElementById("chat-composer") || document.querySelector("[data-composer]");
-      if (!composer) return;
-      composer.addEventListener("submit", function () {
-        composer.value = "";
-      });
     })();
   </script>
+  <script src="../assistant-home/inspire/data.js"></script>
+  <script src="../market/data.js"></script>
+  <script src="../../js/composer-workspace.js?v=20261228-input1"></script>
+  <script src="../../js/composer-demo-chat.js"></script>
 </body>
 </html>

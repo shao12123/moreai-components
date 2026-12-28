@@ -27,6 +27,8 @@ mai-composer[hidden] {
 
 .home-modes {
   display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
   align-items: center;
   gap: 6px;
   height: 28px;
@@ -34,6 +36,8 @@ mai-composer[hidden] {
 }
 
 .home-mode {
+  flex: none;
+  white-space: nowrap;
   height: 28px;
   padding: 0 12px;
   border: 0;
