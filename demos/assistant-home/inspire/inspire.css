@@ -6,6 +6,7 @@
   min-height: 0;
   height: 100%;
   overflow: auto;
+  scroll-padding-top: var(--inspire-header-height, 0px);
   padding: 0 20px 22px;
   background: transparent;
   font-family: var(--font-inspire);
@@ -17,9 +18,19 @@
   z-index: 10;
   flex-shrink: 0;
   margin: 0 -20px;
-  padding: 20px 20px 12px;
+  --header-inset: 20px;
+  padding: var(--header-inset) 20px 12px;
   --edge-depth: 0px;
   --edge-color: var(--inspire-sticky-bg, var(--bg-color-page));
+}
+
+/* Sticky positioning lets the first row scroll away without resizing the grid. */
+.inspire-header.is-condensed:not(:has(.inspire-top :is(input:focus, :focus-visible))) {
+  top: calc(0px - var(--header-inset) - var(--inspire-top-height));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inspire-header { transition: top 180ms cubic-bezier(.2, .7, .2, 1); }
 }
 
 /* Both blur layers sit behind the controls, with a soft falloff over the cards. */

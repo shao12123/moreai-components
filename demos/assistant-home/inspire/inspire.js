@@ -203,11 +203,32 @@
       }
     }
 
+    var topRow = header && header.querySelector(".inspire-top");
+    if (topRow) {
+      // The search and favorites controls wrap to a second line on narrow screens.
+      var headerSize = new ResizeObserver(function () {
+        header.style.setProperty("--inspire-top-height", topRow.offsetHeight + "px");
+        root.style.setProperty("--inspire-header-height", header.offsetHeight + "px");
+      });
+      headerSize.observe(topRow);
+      headerSize.observe(header);
+    }
+
     var edgeDepth = 0;
+    var previousY = 0;
+    var revealY = 0;
     function syncScrollEdge() {
       if (!header) return;
-      // Extend the fade only as cards scroll under the header.
-      var depth = Math.min(44, Math.max(0, root.scrollTop));
+      // Ignore elastic overscroll. Reveal on reversal, with a small buffer before hiding again.
+      var y = Math.max(0, Math.min(root.scrollTop, root.scrollHeight - root.clientHeight));
+      if (y === 0 || y < previousY) {
+        header.classList.remove("is-condensed");
+        revealY = y;
+      } else if (y - revealY >= 6) {
+        header.classList.add("is-condensed");
+      }
+      previousY = y;
+      var depth = Math.min(44, y);
       if (depth === edgeDepth) return;
       edgeDepth = depth;
       header.style.setProperty("--edge-depth", depth + "px");
