@@ -14,7 +14,8 @@
 .app { height: 100dvh; min-height: 0; }
 /* Use the same palette as the assistant for the library and preview controls. */
 .main-fill {
-  background: var(--mono-paper);
+  --inspire-sticky-bg: var(--mono-paper);
+  background: var(--inspire-sticky-bg);
   color: var(--mono-ink);
   --text-color-primary: var(--mono-ink);
   --text-color-secondary: var(--mono-muted);
@@ -35,6 +36,10 @@
   --btn-outline-active-bg: var(--sidebar-accent-active);
   --ring: var(--mono-ink);
 }
+html:is(.dark, .theme-dark) .main-fill[data-scheme]:not([data-scheme="2"]) {
+  --inspire-sticky-bg: var(--bg-color-page);
+  background: var(--inspire-sticky-bg);
+}
 .inspire-empty-art { filter: grayscale(1); }
 html:not(.dark, .theme-dark) .mai-feed-cover { box-shadow: none; }
 @media (max-width: 900px) {
@@ -54,4 +59,6 @@ html:not(.dark, .theme-dark) .mai-feed-cover { box-shadow: none; }
     margin-top: 0;
   }
   .inspire-top { flex-wrap: wrap; }
+  .inspire-tools { width: 100%; }
+  .inspire-tools mai-search { flex: 1; min-width: 0; width: auto; }
 }

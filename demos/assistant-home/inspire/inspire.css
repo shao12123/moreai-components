@@ -6,9 +6,24 @@
   min-height: 0;
   height: 100%;
   overflow: auto;
-  padding: 20px 20px 22px;
+  padding: 0 20px 22px;
   background: transparent;
   font-family: "PingFang SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+}
+
+.inspire-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+  margin: 0 -20px;
+  padding: 20px 20px 12px;
+  background: var(--inspire-sticky-bg, var(--bg-color-page));
+  transition: box-shadow 0.16s ease;
+}
+
+.inspire-header.is-stuck {
+  box-shadow: 0 1px 0 var(--component-border);
 }
 
 .inspire-top {
@@ -16,7 +31,103 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  min-height: 32px;
   flex-shrink: 0;
+}
+
+.inspire-top mai-tabs {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.inspire-top mai-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.inspire-top mai-tabs[hidden],
+.inspire-back[hidden],
+.inspire-fav-btn[hidden] {
+  display: none !important;
+}
+
+.inspire-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-color-primary);
+  font: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.inspire-back:hover {
+  opacity: 0.72;
+}
+
+.inspire-back svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.inspire-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.inspire-tools mai-search {
+  width: min(200px, 100%);
+}
+
+.inspire-fav-btn {
+  flex: none;
+}
+
+.inspire-fav-btn > .mai-btn-outline {
+  height: var(--field-height, 32px);
+  padding: 0 12px;
+  border-color: var(--component-border);
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+  font-size: var(--text-body-medium-size, 14px);
+  line-height: var(--text-body-medium-line, 22px);
+  font-weight: var(--font-weight-regular);
+}
+
+.inspire-fav-btn > .mai-btn-outline:hover:not(:disabled) {
+  border-color: var(--btn-outline-hover-border);
+  background: var(--bg-color-container-hover);
+  color: var(--text-color-primary);
+}
+
+.inspire-fav-btn > .mai-btn-outline:active:not(:disabled) {
+  border-color: var(--btn-outline-hover-border);
+  background: var(--btn-outline-active-bg);
+  color: var(--text-color-primary);
+}
+
+.inspire-fav-btn .mai-btn__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inspire-fav-btn mai-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  flex: none;
 }
 
 .inspire-tabs {
@@ -284,7 +395,7 @@ mai-feeds.inspire-grid {
   width: 100%;
   min-width: 0;
   --card-gap: 18px;
-  margin-top: var(--card-gap);
+  margin-top: 6px;
   gap: var(--card-gap);
   align-content: start;
   grid-template-columns: repeat(
@@ -294,7 +405,7 @@ mai-feeds.inspire-grid {
 }
 
 .inspire-grid.is-fav {
-  margin-top: 20px;
+  margin-top: 6px;
 }
 
 /* Match the home wall's 12% short-side radius and hover caption. */

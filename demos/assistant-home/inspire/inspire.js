@@ -1,15 +1,69 @@
-/* MoreAI inspire community: tabs, filters, favorites, preview dialog. */
+/* MoreAI inspire community: tabs, filters, favorites, sticky header, preview dialog. */
 (function (global) {
   var STORAGE_KEY = "desktop-inspire-favorites";
   var AUTOPLAY_MS = 1400;
-  var CATEGORIES = [
-    { id: "", label: "全部" },
-    { id: "funding-proposal", label: "融资与提案" },
-    { id: "strategy-analysis", label: "策略与分析" },
-    { id: "org-ops", label: "组织与运营" },
-    { id: "brand-work", label: "品牌与作品" },
-    { id: "go-to-market", label: "发布与推广" },
+  var TABS = [
+    { id: "doc", label: "文档写作" },
+    { id: "data", label: "数据分析" },
+    { id: "ppt", label: "PPT 制作" },
+    { id: "design", label: "创意设计" },
+    { id: "research", label: "深度研究" },
   ];
+  var CATEGORIES_BY_TAB = {
+    doc: [
+      { id: "", label: "全部" },
+      { id: "work-report", label: "工作报告" },
+      { id: "project-plan", label: "项目方案" },
+      { id: "meeting-notes", label: "会议纪要" },
+      { id: "email", label: "电子邮件" },
+      { id: "official-notice", label: "公文通知" },
+      { id: "research-report", label: "调研报告" },
+      { id: "speech", label: "演讲稿" },
+      { id: "product-copy", label: "产品文案" },
+    ],
+    data: [
+      { id: "", label: "全部" },
+      { id: "trend-analysis", label: "趋势分析" },
+      { id: "comparison-analysis", label: "对比分析" },
+      { id: "anomaly-detection", label: "异常检测" },
+      { id: "funnel-conversion", label: "漏斗转化" },
+      { id: "retention-analysis", label: "留存分析" },
+      { id: "structure-ratio", label: "结构占比" },
+      { id: "correlation-analysis", label: "相关性分析" },
+      { id: "trend-forecast", label: "趋势预测" },
+    ],
+    ppt: [
+      { id: "", label: "全部" },
+      { id: "funding-proposal", label: "融资与提案" },
+      { id: "strategy-analysis", label: "策略与分析" },
+      { id: "org-ops", label: "组织与运营" },
+      { id: "brand-work", label: "品牌与作品" },
+      { id: "go-to-market", label: "发布与推广" },
+      { id: "training-teaching", label: "培训与教学" },
+      { id: "life-celebration", label: "生活与庆典" },
+    ],
+    design: [
+      { id: "", label: "全部" },
+      { id: "brand-visual", label: "品牌视觉设计" },
+      { id: "poster-graphic", label: "海报与平面设计" },
+      { id: "social-visual", label: "社媒视觉设计" },
+      { id: "ui-ux", label: "UI/UX 界面设计" },
+      { id: "product-packaging", label: "产品与包装设计" },
+      { id: "ad-creative", label: "广告创意设计" },
+      { id: "infographic", label: "信息图与可视化" },
+      { id: "illustration-art", label: "插画与艺术创作" },
+    ],
+    research: [
+      { id: "", label: "全部" },
+      { id: "industry-research", label: "行业研究" },
+      { id: "company-research", label: "公司研究" },
+      { id: "competitor-analysis", label: "竞品分析" },
+      { id: "user-insights", label: "用户洞察" },
+      { id: "tech-evaluation", label: "技术评估" },
+      { id: "business-evaluation", label: "商业评估" },
+    ],
+  };
+  var FAVORITES_CATEGORIES = [{ id: "", label: "全部" }].concat(TABS);
 
   /* 预览侧栏圆形钮：mai-icon / 线稿，槽内尺寸由 mai-button[round] 锁 12.6 */
   var ICON_STAR = '<mai-icon name="xingxing"></mai-icon>';
@@ -63,7 +117,12 @@
 
   function mount(root, templates, useTemplate) {
     if (!root || !templates || !templates.length) return null;
+    var defaultTabEl = root.querySelector("[data-inspire-tab][selected]") || root.querySelector("[data-inspire-tab]");
+    var defaultTab = (defaultTabEl && defaultTabEl.getAttribute("data-inspire-tab")) || "doc";
+    if (!CATEGORIES_BY_TAB[defaultTab]) defaultTab = "doc";
+
     var state = {
+      tab: defaultTab,
       favoritesOnly: false,
       category: "",
       query: "",
@@ -75,6 +134,10 @@
     var flipTimers = {};
     var downloadTimer = 0;
 
+    var header = root.querySelector("[data-inspire-header]");
+    var tabsEl = root.querySelector("[data-inspire-tabs]");
+    var backBtn = root.querySelector("[data-inspire-back]");
+    var favEntryBtn = root.querySelector("[data-inspire-favorites]");
     var grid = root.querySelector("[data-inspire-grid]");
     var chips = root.querySelector("[data-inspire-chips]");
     var empty = root.querySelector("[data-inspire-empty]");
@@ -85,6 +148,10 @@
     function byId(id) {
       for (var i = 0; i < templates.length; i++) if (templates[i].id === id) return templates[i];
       return null;
+    }
+
+    function tabOf(t) {
+      return t.tab || "ppt";
     }
 
     function isFav(id) {
@@ -141,11 +208,21 @@
       toast(root, i >= 0 ? "已取消收藏" : "收藏成功");
     }
 
+    function activeCategories() {
+      if (state.favoritesOnly) return FAVORITES_CATEGORIES;
+      return CATEGORIES_BY_TAB[state.tab] || CATEGORIES_BY_TAB.doc;
+    }
+
     function filtered() {
       var q = state.query.trim().toLowerCase();
       return templates.filter(function (t) {
-        if (state.favoritesOnly && !isFav(t.id)) return false;
-        if (!state.favoritesOnly && state.category && t.category !== state.category) return false;
+        if (state.favoritesOnly) {
+          if (!isFav(t.id)) return false;
+          if (state.category && tabOf(t) !== state.category) return false;
+        } else {
+          if (tabOf(t) !== state.tab) return false;
+          if (state.category && t.category !== state.category) return false;
+        }
         if (!q) return true;
         return (t.name + " " + (t.description || "")).toLowerCase().indexOf(q) >= 0;
       });
@@ -154,27 +231,29 @@
     function syncSearchUi() {
       if (search && search.value !== state.query) search.value = state.query;
       if (search) {
-        search.placeholder = state.favoritesOnly ? "搜索灵感" : "搜索模板";
+        search.placeholder = state.favoritesOnly ? "搜索灵感关键词" : "搜索灵感";
         if (search.setAttribute) search.setAttribute("aria-label", search.placeholder);
       }
     }
 
+    function syncStuck() {
+      if (!header) return;
+      header.classList.toggle("is-stuck", root.scrollTop > 0);
+    }
+
     var lens, highlight;
+    var renderedGroup = null;
+    var chipRenderToken = 0;
     var reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
     if (chips) {
       highlight = document.createElement("span");
       highlight.setAttribute("data-glass-highlight", "");
       highlight.setAttribute("aria-hidden", "true");
-      CATEGORIES.forEach(function (category) {
-        var item = document.createElement("mai-chip");
-        item.dataset.cat = category.id;
-        item.textContent = category.label;
-        chips.appendChild(item);
-      });
       // The renderer caches its backdrop colour when it measures the pill.
       new MutationObserver(function () {
         if (lens && !chips.hidden) lens.sync(false);
-      }).observe(document.documentElement, {attributes:true, attributeFilter:["class"]});
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
       chips.addEventListener("keydown", function (event) {
         var buttons = Array.from(chips.querySelectorAll("button"));
         var index = buttons.indexOf(event.target);
@@ -185,7 +264,7 @@
         else if (event.key === "End") index = buttons.length - 1;
         else return;
         event.preventDefault();
-        buttons[index].focus({preventScroll:true});
+        buttons[index].focus({ preventScroll: true });
         buttons[index].click();
       });
     }
@@ -193,44 +272,93 @@
     function renderChips() {
       if (!chips) return;
       var viewport = chips.parentElement;
+      var hideForEmptyFav = state.favoritesOnly && state.favIds.length === 0 && !state.query.trim();
       var wasHidden = viewport.hidden;
-      viewport.hidden = chips.hidden = state.favoritesOnly;
+      viewport.hidden = chips.hidden = hideForEmptyFav;
       if (chips.hidden) return;
-      var previous = chips.querySelector("mai-chip[selected]");
-      if (!wasHidden && previous && previous.dataset.cat === state.category) return;
-      var selected;
+
+      var groupKey = state.favoritesOnly ? "favorites" : state.tab;
+      var groupChanged = renderedGroup !== groupKey;
+      var previous = groupChanged ? null : chips.querySelector("mai-chip[selected]");
+
+      if (groupChanged) {
+        if (highlight.parentNode) highlight.parentNode.removeChild(highlight);
+        Array.from(chips.querySelectorAll("mai-chip")).forEach(function (node) {
+          node.remove();
+        });
+        activeCategories().forEach(function (category) {
+          var item = document.createElement("mai-chip");
+          item.dataset.cat = category.id;
+          item.textContent = category.label;
+          chips.appendChild(item);
+        });
+        renderedGroup = groupKey;
+        viewport.scrollLeft = 0;
+      } else if (!wasHidden && previous && previous.dataset.cat === state.category) {
+        return;
+      }
+
+      var selected = null;
       chips.querySelectorAll("mai-chip").forEach(function (item) {
-        item.toggleAttribute("selected", item.dataset.cat === state.category);
-        if (item.hasAttribute("selected")) selected = item;
+        var match = item.dataset.cat === state.category;
+        item.toggleAttribute("selected", match);
+        if (match) selected = item;
       });
-      selected.updateComplete.then(function () {
-        if (chips.hidden || !selected.selected) return;
+      if (!selected) {
+        selected = chips.querySelector("mai-chip");
+        if (selected) {
+          state.category = selected.dataset.cat || "";
+          selected.setAttribute("selected", "");
+        }
+      }
+      if (!selected) return;
+
+      var token = ++chipRenderToken;
+      Promise.resolve(selected.updateComplete).then(function () {
+        if (token !== chipRenderToken || chips.hidden || !selected.selected) return;
         var button = selected.querySelector("button");
+        if (!button) return;
         var old = highlight.getBoundingClientRect();
         button.prepend(highlight);
-        var animate = !!previous && !wasHidden && !reducedMotion.matches;
+        var animate = !!previous && !wasHidden && !groupChanged && !reducedMotion.matches;
         if (lens === undefined) {
           lens = global.CategoryGlass?.attach(chips.querySelector("canvas")) || null;
-        } else if (lens) lens.sync(animate);
+        } else if (lens) {
+          lens.sync(animate);
+        }
         if (!lens && animate && old.width) {
           var rect = button.getBoundingClientRect();
-          highlight.animate([{transform:"translateX("+(old.left-rect.left)+"px)",width:old.width+"px"},
-            {transform:"translateX(0)",width:rect.width+"px"}],{duration:300,easing:"ease-out"});
+          highlight.animate(
+            [
+              { transform: "translateX(" + (old.left - rect.left) + "px)", width: old.width + "px" },
+              { transform: "translateX(0)", width: rect.width + "px" },
+            ],
+            { duration: 300, easing: "ease-out" }
+          );
         }
-        var x = selected.offsetLeft, left = viewport.scrollLeft;
-        var gutter = parseFloat(getComputedStyle(viewport).paddingLeft);
+        var x = selected.offsetLeft;
+        var left = viewport.scrollLeft;
+        var gutter = parseFloat(getComputedStyle(viewport).paddingLeft) || 0;
         var visibleWidth = viewport.clientWidth - 2 * gutter;
         var target = Math.max(x + selected.offsetWidth + 4 - visibleWidth, Math.min(left, x - 4));
-        viewport.scrollTo({left:target,behavior:animate ? "smooth" : "instant"});
+        viewport.scrollTo({ left: Math.max(0, target), behavior: animate ? "smooth" : "instant" });
       });
     }
 
     function renderGrid() {
       stopAllFlips();
       var items = filtered();
-      var favEmpty = state.favoritesOnly && !state.query.trim() && items.length === 0;
+      var favEmpty = state.favoritesOnly && !state.query.trim() && state.favIds.length === 0;
       if (empty) empty.hidden = !favEmpty;
-      if (miss) miss.hidden = favEmpty || items.length > 0;
+      if (miss) {
+        miss.hidden = favEmpty || items.length > 0;
+        if (!miss.hidden) {
+          miss.textContent =
+            state.favoritesOnly && !state.query.trim()
+              ? "该分类下暂无收藏"
+              : "没有找到相关灵感";
+        }
+      }
       if (grid) {
         grid.hidden = favEmpty || items.length === 0;
         grid.classList.toggle("is-fav", state.favoritesOnly);
@@ -292,7 +420,7 @@
       var prev = dialog.querySelector("[data-inspire-prev]");
       var next = dialog.querySelector("[data-inspire-next]");
       if (title) title.textContent = t.name;
-      if (desc) desc.textContent = t.description || "这个模板还没有简介";
+      if (desc) desc.textContent = t.description || "这个灵感还没有简介";
       if (main) main.innerHTML = '<img src="' + slides[state.page] + '" alt="">';
       if (thumbs) {
         thumbs.innerHTML = slides
@@ -362,9 +490,13 @@
     }
 
     function render() {
+      if (tabsEl) tabsEl.hidden = state.favoritesOnly;
+      if (backBtn) backBtn.hidden = !state.favoritesOnly;
+      if (favEntryBtn) favEntryBtn.hidden = state.favoritesOnly;
+
       root.querySelectorAll("[data-inspire-tab]").forEach(function (btn) {
-        var fav = btn.getAttribute("data-inspire-tab") === "favorites";
-        var on = state.favoritesOnly === fav;
+        var key = btn.getAttribute("data-inspire-tab");
+        var on = !state.favoritesOnly && state.tab === key;
         btn.classList.toggle("is-on", on);
         if ("selected" in btn) btn.selected = on;
         else btn.setAttribute("aria-selected", on ? "true" : "false");
@@ -372,19 +504,43 @@
       syncSearchUi();
       renderChips();
       renderGrid();
+      syncStuck();
     }
+
+    root.addEventListener("scroll", syncStuck, { passive: true });
 
     root.addEventListener("click", function (e) {
       var tab = e.target.closest("[data-inspire-tab]");
       if (tab && root.contains(tab)) {
-        state.favoritesOnly = tab.getAttribute("data-inspire-tab") === "favorites";
-        if (state.favoritesOnly) state.category = "";
+        var nextTab = tab.getAttribute("data-inspire-tab");
+        if (nextTab === "favorites") {
+          state.favoritesOnly = true;
+          state.category = "";
+        } else if (CATEGORIES_BY_TAB[nextTab]) {
+          state.favoritesOnly = false;
+          state.tab = nextTab;
+          state.category = "";
+        }
+        root.scrollTop = 0;
+        render();
+        return;
+      }
+      if (e.target.closest("[data-inspire-favorites]")) {
+        state.favoritesOnly = true;
+        state.category = "";
+        root.scrollTop = 0;
+        render();
+        return;
+      }
+      if (e.target.closest("[data-inspire-back]")) {
+        state.favoritesOnly = false;
+        state.category = "";
+        root.scrollTop = 0;
         render();
         return;
       }
       var chip = e.target.closest("[data-cat]");
       if (chip && root.contains(chip)) {
-        state.favoritesOnly = false;
         state.category = chip.getAttribute("data-cat") || "";
         root.scrollTop = 0;
         render();
@@ -400,6 +556,8 @@
       var browse = e.target.closest("[data-inspire-browse]");
       if (browse) {
         state.favoritesOnly = false;
+        state.category = "";
+        root.scrollTop = 0;
         render();
         return;
       }
@@ -462,5 +620,10 @@
     return { render: render, openPreview: openPreview };
   }
 
-  global.MoreAIInspire = { mount: mount, CATEGORIES: CATEGORIES };
+  global.MoreAIInspire = {
+    mount: mount,
+    TABS: TABS,
+    CATEGORIES_BY_TAB: CATEGORIES_BY_TAB,
+    CATEGORIES: CATEGORIES_BY_TAB.doc,
+  };
 })(typeof window !== "undefined" ? window : this);

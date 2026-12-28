@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="packages/components/dist/ui.css">
   <link rel="stylesheet" href="css/inspiration-wall.css?v=2026.12.22-26">
   <link rel="stylesheet" href="css/appearance.css?v=2026.12.25-2">
-  <link rel="stylesheet" href="page.css?v=2026.12.25-3">
+  <link rel="stylesheet" href="page.css?v=2026.12.28-1">
   <link rel="stylesheet" href="css/chat-view.css?v=2026.12.25-4">
 </head>
 <body>
@@ -62,8 +62,6 @@
           </div>
         </div>
         <section class="home-inspiration" aria-label="灵感发现">
-          <h2 class="home-section">灵感发现</h2>
-          <a class="home-community" href="inspire/index.html">灵感社区<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a>
           <div class="wall"><div class="lens"></div></div>
           <div class="shade" aria-hidden="true"></div>
         </section>
@@ -117,7 +115,7 @@
   <script src="js/chat-view.js?v=2026.12.22-68"></script>
   <script src="assets/send-wave.js?v=2026.12.22-65"></script>
   <script src="js/partials.js"></script>
-  <script src="inspire/data.js"></script>
+  <script src="inspire/data.js?v=2026.12.28-1"></script>
   <script src="packages/components/dist/mai.iife.js"></script>
   <script>
     (function () {
@@ -170,11 +168,19 @@
         picker.hidden = false;
       }
 
-      function useTemplate(name) {
+      const tabModeMap = {
+        doc: "创作文档",
+        data: "分析数据",
+        ppt: "制作 PPT",
+        design: "工作助手",
+        research: "深度研究"
+      };
+
+      function useTemplate(name, tab) {
         chip.hidden = false;
         chip.querySelector(".home-chip-name").textContent = name;
         if (mount) mount.classList.add("has-chip");
-        syncModeUi("制作 PPT");
+        syncModeUi(tabModeMap[tab] || "制作 PPT");
       }
 
       function closeDialog(dialog) {
@@ -205,7 +211,7 @@
       const templateId = new URLSearchParams(location.search).get("template");
       const selected = window.INSPIRE_TEMPLATES.find(item => item.id === templateId);
       if (selected) {
-        useTemplate(selected.name);
+        useTemplate(selected.name, selected.tab);
         const url = new URL(location.href);
         url.searchParams.delete("template");
         history.replaceState(history.state, "", url);
@@ -214,7 +220,7 @@
   </script>
   <script src="js/inspiration-data.js"></script>
   <script src="js/inspiration-wall.js?v=2026.12.23-38"></script>
-  <script src="js/inspiration.js?v=2026.12.24-1"></script>
+  <script src="js/inspiration.js?v=2026.12.28-1"></script>
   <script src="assets/cover-luma.js"></script>
   <script src="assets/composer-glass.js?v=2026.12.21-17"></script>
 </body>

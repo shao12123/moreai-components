@@ -501,10 +501,15 @@
   function measure(){
     const bounds=main.getBoundingClientRect();
     // Keep the nebula intact behind the page title.
-    const range=document.createRange();
-    range.selectNodeContents(main.querySelector('.home-section'));
-    const r=range.getBoundingClientRect();
-    sectionRect=[r.left-bounds.left-12,r.top-bounds.top-8,r.width+24,r.height+16];
+    const section=main.querySelector('.home-section');
+    if(section){
+      const range=document.createRange();
+      range.selectNodeContents(section);
+      const r=range.getBoundingClientRect();
+      sectionRect=[r.left-bounds.left-12,r.top-bounds.top-8,r.width+24,r.height+16];
+    }else{
+      sectionRect=null;
+    }
     cx=bounds.width/2;
     cy=h*.49;
     // Keep the cloud horizontally centred on the glass shell.
@@ -622,7 +627,7 @@
         ctx.drawImage(bokeh,x-spread,y-spread,2*spread,2*spread);
       }
     }
-    if(progress){
+    if(progress && sectionRect){
       ctx.save();
       ctx.globalCompositeOperation='destination-out';
       ctx.filter='blur(9px)';
