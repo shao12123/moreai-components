@@ -1997,7 +1997,7 @@ mai-feed-expert[menu-open] .mai-feed-expert__actions {
   height: 24px;
   min-width: 42px;
   padding: 0 8px;
-  border: 1px solid var(--color-brand-6);
+  border: 1px solid var(--color-blue-6);
   border-radius: 8px;
   background: var(--market-skill-brand-gradient);
   color: var(--color-white-1);

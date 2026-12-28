@@ -10,7 +10,6 @@
   --market-skill-muted: var(--mono-muted);
   --market-skill-description: var(--mono-muted);
   --market-skill-example-text: var(--mono-ink);
-  --market-skill-brand-gradient: none;
   --market-skill-featured-shadow: var(--mono-shadow);
   --market-skill-dialog-shadow: var(--shadow-3);
   --market-picker-subtitle: var(--mono-muted);
@@ -55,78 +54,26 @@
 
 .market-tools mai-search { width: min(200px, 100%); }
 
-.market-library-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 32px;
-  min-width: 104px;
-  padding: 0 12px;
-  border: 1px solid var(--market-connector-border);
-  border-radius: 8px;
-  background: var(--bg-color-container);
-  color: var(--market-connector-foreground);
-  font: inherit;
-  font-size: 14px;
-  line-height: 22px;
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
+/* Use the library's blue primary palette only for market actions. */
+.market-page mai-button[variant="primary"] {
+  --btn-primary-bg: var(--color-blue-1);
+  --btn-primary-fg: var(--color-white-1);
+  --btn-primary-hover: var(--color-blue-3);
+  --btn-primary-active: var(--color-blue-5);
+  --btn-primary-disabled-bg: var(--color-blue-10);
+  --btn-primary-disabled-fg: var(--color-white-1);
 }
 
-.market-library-btn:hover {
-  background: var(--market-surface-soft);
+html:is(.dark, .theme-dark) .market-page mai-button[variant="primary"] {
+  --btn-primary-bg: var(--color-blue-dark-1);
+  --btn-primary-hover: var(--color-blue-dark-3);
+  --btn-primary-active: var(--color-blue-dark-5);
+  --btn-primary-disabled-bg: var(--color-blue-dark-9);
 }
 
-.market-library-btn svg,
 .market-btn-ico {
-  width: 16px;
-  height: 16px;
-  flex: none;
   fill: currentColor;
-}
-
-.market-page[data-tab="skills"] .market-library-btn {
-  min-width: 90px;
-  font-weight: var(--font-weight-medium);
-}
-
-.market-page[data-tab="skills"] .market-library-btn .market-btn-ico {
-  width: 14px;
-  height: 14px;
-}
-
-.market-page[data-tab="experts"] .market-library-btn {
-  width: 104px;
-  min-width: 104px;
-}
-
-.market-create-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  height: 32px;
-  min-width: 100px;
-  padding: 0 12px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: var(--btn-primary-bg);
-  color: var(--btn-primary-fg);
-  font: inherit;
-  font-size: 14px;
-  line-height: 22px;
-  font-weight: var(--font-weight-medium);
-  cursor: pointer;
-}
-
-.market-create-btn .market-btn-ico {
-  width: 14px;
-  height: 14px;
-}
-
-.market-create-btn:hover {
-  background: var(--btn-primary-hover);
+  flex: none;
 }
 
 .market-scroll {
@@ -294,23 +241,6 @@ html:is(.dark, .theme-dark) .market-scenes::before {
   --market-skill-muted: var(--market-expert-summary);
   --market-surface-soft: var(--market-expert-hover);
 }
-.market-page .mai-feed-card .mai-feed-expert__summon {
-  width: auto;
-  min-width: 42px;
-  height: 24px;
-  padding: 0 8px;
-  border: 1px solid var(--btn-primary-bg);
-  border-radius: 8px;
-  background: var(--btn-primary-bg);
-  color: var(--btn-primary-fg);
-  font-size: 12px;
-  line-height: 22px;
-}
-.market-page .mai-feed-card .mai-feed-expert__summon:hover:not(:disabled) {
-  background: var(--btn-primary-hover);
-  color: var(--btn-primary-fg);
-}
-
 .market-catalog {
   display: flex;
   flex: none;
@@ -656,38 +586,6 @@ html:is(.dark, .theme-dark) .market-scenes::before {
   display: none !important;
 }
 
-.market-custom-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 32px;
-  width: 132px;
-  min-width: 132px;
-  padding: 0 12px;
-  border: 1px solid var(--market-connector-border);
-  border-radius: 8px;
-  background: var(--bg-color-container);
-  color: var(--market-connector-foreground);
-  font: inherit;
-  font-size: 14px;
-  line-height: 22px;
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
-}
-
-.market-custom-btn:hover {
-  background: var(--market-surface-soft);
-}
-
-.market-custom-btn svg,
-.market-custom-btn .market-btn-ico {
-  width: 14px;
-  height: 14px;
-  flex: none;
-  fill: currentColor;
-}
-
 /* 预览弹层 */
 .market-dialog {
   position: fixed;
@@ -989,9 +887,10 @@ html:is(.dark, .theme-dark) .market-scenes::before {
 }
 
 .market-dialog-connect mai-button[data-market-add-preview] {
-  min-width: 120px;
   margin-bottom: 20px;
 }
+
+.market-dialog-connect [data-market-add-preview] > .mai-btn { min-width: 120px; }
 
 .market-dialog-connect .market-dialog-examples {
   width: 100%;
@@ -1060,8 +959,6 @@ html:is(.dark, .theme-dark) .market-page[data-tab="experts"] {
 }
 .market-dialog-card { border: 1px solid var(--mono-line); }
 .market-page .market-tools button { font-weight: var(--font-weight-regular); white-space: nowrap; }
-.market-page .market-tools button:active { background: var(--btn-outline-active-bg); }
-.market-page .market-tools .market-create-btn:active { background: var(--btn-primary-active); }
 
 @media (max-width: 900px) {
   .market-tools { width: 100%; gap: 8px; }
@@ -1071,8 +968,7 @@ html:is(.dark, .theme-dark) .market-page[data-tab="experts"] {
   .market-header { padding: 16px 0; }
   .market-scroll { padding-inline: 16px; }
   .market-filters { margin-inline: -16px; padding-inline: 16px; }
-  .market-tools button { min-width: 0; padding-inline: 8px; }
-  .market-page[data-tab="skills"] .market-library-btn { min-width: 0; }
+  .market-tools mai-button > .mai-btn { min-width: 0; padding-inline: 8px; }
   .market-toolbar { gap: 8px; }
   .market-sort .mai-chip-btn { padding-inline: 8px; }
   .market-category-scroll { margin-inline: -16px; max-width: calc(100% + 32px); padding-inline: 12px; }

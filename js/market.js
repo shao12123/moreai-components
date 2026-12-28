@@ -407,7 +407,7 @@
           '<p class="market-dialog-connect-desc">' +
           escapeHtml(item.description || "") +
           "</p>" +
-          '<mai-button data-market-add-preview size="sm">连接</mai-button>' +
+          '<mai-button variant="primary" data-market-add-preview>连接</mai-button>' +
           examplesHtml(item, "试试这样用", "connector") +
           "</div>";
         return;
@@ -446,7 +446,7 @@
         '<h2 id="market-preview-title">' +
         titleHtml +
         "</h2>" +
-        '<div class="market-dialog-actions"><mai-button data-market-add-preview size="sm">' +
+        '<div class="market-dialog-actions"><mai-button variant="primary" data-market-add-preview>' +
         primaryLabel(kind) +
         "</mai-button></div>" +
         "</div></div>" +
@@ -486,12 +486,8 @@
         libraryBtn.hidden = state.tab === "connectors";
         var libLabel = state.tab === "skills" ? "已安装" : "我的专家";
         var libIcon = state.tab === "skills" ? "icon-renqun" : "icon-zhuanjia";
-        libraryBtn.innerHTML =
-          '<svg class="market-btn-ico" aria-hidden="true"><use href="#' +
-          libIcon +
-          '"></use></svg><span data-market-library-label>' +
-          libLabel +
-          "</span>";
+        libraryBtn.querySelector("use").setAttribute("href", "#" + libIcon);
+        libraryBtn.querySelector("[data-market-library-label]").textContent = libLabel;
       }
       if (createBtn) createBtn.hidden = state.tab !== "skills";
       if (customBtn) customBtn.hidden = state.tab !== "connectors";

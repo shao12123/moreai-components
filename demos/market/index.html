@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="../assistant-home/assets/appearance.js?v=20261228-experts"></script>
   <title>专家·技能·连接器 · MOREAI</title>
-  <link rel="stylesheet" href="../../tokens/tokens.css?v=20261228-tabSpec">
+  <link rel="stylesheet" href="../../tokens/tokens.css?v=20261228-blueActions">
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="../../css/category-switch.css?v=20261228-tabs1">
   <link rel="stylesheet" href="../../css/shell.css?v=20261228-hover1">
-  <link rel="stylesheet" href="../../packages/components/dist/ui.css?v=20261228-tabSpec">
+  <link rel="stylesheet" href="../../packages/components/dist/ui.css?v=20261228-blueActions">
   <link rel="stylesheet" href="../assistant-home/css/appearance.css?v=20261228-palette2">
-  <link rel="stylesheet" href="../../css/market.css?v=20261228-scene2">
+  <link rel="stylesheet" href="../../css/market.css?v=20261228-blueActions">
   <link rel="stylesheet" href="page.css?v=20261228-palette2">
 </head>
 <body data-demo-nav="market">
@@ -47,18 +47,18 @@
             </mai-tabs>
             <div class="market-tools">
               <mai-search data-market-search placeholder="搜索专家职称或描述"></mai-search>
-              <button type="button" class="market-library-btn" data-market-library>
+              <mai-button variant="outline" class="market-library-btn" data-market-library>
                 <svg class="market-btn-ico" aria-hidden="true"><use href="#icon-zhuanjia"></use></svg>
                 <span data-market-library-label>我的专家</span>
-              </button>
-              <button type="button" class="market-custom-btn" data-market-custom hidden>
+              </mai-button>
+              <mai-button variant="outline" class="market-custom-btn" data-market-custom hidden>
                 <svg class="market-btn-ico" aria-hidden="true"><use href="#icon-lianjie"></use></svg>
                 自定义连接器
-              </button>
-              <button type="button" class="market-create-btn" data-market-create hidden>
+              </mai-button>
+              <mai-button variant="primary" class="market-create-btn" data-market-create hidden>
                 <svg class="market-btn-ico" aria-hidden="true"><use href="#icon-jia"></use></svg>
                 添加技能
-              </button>
+              </mai-button>
             </div>
           </header>
           <section class="market-scenes" data-market-scenes aria-label="专家场景"></section>
@@ -100,7 +100,7 @@
   <script src="../../js/partial-sources.js?v=20261228-project2"></script>
   <script src="../../packages/components/dist/mai.iife.js?v=20261228-navmarket"></script>
   <script src="../../js/category-switch.js?v=20261228-navmarket"></script>
-  <script src="../../js/market.js?v=20261228-project2"></script>
+  <script src="../../js/market.js?v=20261228-blueActions"></script>
   <script src="data.js?v=20261228-input5"></script>
   <script>
     MoreAIMarket.mount(document.querySelector("[data-market]"), window.MARKET_DATA);
