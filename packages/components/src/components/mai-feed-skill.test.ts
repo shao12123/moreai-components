@@ -1,5 +1,6 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MaiFeedSkill } from './mai-feed-skill';
+import type { MaiTooltip } from './mai-tooltip';
 import './mai-feed-skill';
 
 function make(patch: Partial<MaiFeedSkill> = {}): MaiFeedSkill {
@@ -23,12 +24,16 @@ describe('mai-feed-skill', () => {
     document.body.innerHTML = '';
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('目录未添加：只有 24px 加号按钮，点击发 install', async () => {
     const el = make();
     await el.updateComplete;
     const btn = el.querySelector<HTMLButtonElement>('.mai-feed-skill__add');
     expect(btn?.getAttribute('aria-label')).toBe('安装');
-    expect(btn?.getAttribute('title')).toBe('安装');
+    expect(btn?.hasAttribute('title')).toBe(false);
     expect(btn?.textContent?.trim()).toBe('');
     expect(btn?.querySelector('mai-icon')?.getAttribute('name')).toBe('jia');
     expect(el.querySelector('.mai-feed-skill__chat')).toBeNull();
@@ -202,5 +207,132 @@ describe('mai-feed-skill', () => {
     el.source = 'bogus' as MaiFeedSkill['source'];
     await el.updateComplete;
     expect(el.source).toBe('catalog');
+  });
+
+  it('操作提示复用 mai-tooltip：chat 外观、150ms 悬停延迟、移除原生 title', async () => {
+    const el = make();
+    await el.updateComplete;
+    const button = el.querySelector<HTMLButtonElement>('.mai-feed-skill__add');
+    const tooltip = el.querySelector('mai-tooltip');
+    const trigger = button?.closest('.mai-feed-skill__actionwrap');
+    expect(button?.getAttribute('aria-label')).toBe('安装');
+    expect(button?.hasAttribute('title')).toBe(false);
+    expect(tooltip?.content).toBe('安装');
+    expect(tooltip?.getAttribute('delay')).toBe('150');
+    expect(tooltip?.getAttribute('appearance')).toBe('chat');
+
+    vi.useFakeTimers();
+    await tooltip?.updateComplete;
+    const enter = new Event('pointerenter');
+    Object.defineProperty(enter, 'pointerType', { value: 'mouse' });
+    trigger?.dispatchEvent(enter);
+    await vi.advanceTimersByTimeAsync(149);
+    expect(tooltip?.open).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    await tooltip?.updateComplete;
+    expect(tooltip?.open).toBe(true);
+  });
+
+  it('安装中或 disabled：添加按钮禁用但仍可聚焦查看「安装」提示', async () => {
+    for (const patch of [{ state: 'installing' as const }, { disabled: true }]) {
+      document.body.innerHTML = '';
+      const el = make(patch);
+      await el.updateComplete;
+      const button = el.querySelector<HTMLButtonElement>('.mai-feed-skill__add');
+      const tooltip = el.querySelector('mai-tooltip');
+      const wrap = tooltip?.querySelector<HTMLElement>('.mai-feed-skill__actionwrap');
+      expect(button?.disabled).toBe(true);
+      expect(wrap?.getAttribute('tabindex')).toBe('0');
+      expect(wrap?.contains(button ?? null)).toBe(true);
+      expect(tooltip?.content).toBe('安装');
+      wrap?.focus();
+      await tooltip?.updateComplete;
+      expect(tooltip?.open).toBe(true);
+    }
+  });
+
+  it('目录已添加：绿点 / 聊天 / 更多带提示，禁用时聊天外包可聚焦 span，菜单在提示层外', async () => {
+    const el = make({ state: 'installed', disabled: true });
+    el.innerHTML = '<button slot="menu" data-action="edit">编辑</button>';
+    await el.updateComplete;
+    const status = el.querySelector<HTMLElement>('.mai-feed-skill__status');
+    const statusTip = status?.closest('mai-tooltip');
+    expect(statusTip?.content).toBe('已安装');
+    expect(status?.hasAttribute('title')).toBe(false);
+    expect(status?.getAttribute('tabindex')).toBe('0');
+
+    const chat = el.querySelector<HTMLButtonElement>('.mai-feed-skill__chat');
+    const chatTip = chat?.closest('mai-tooltip');
+    expect(chatTip?.content).toBe('使用 PDF 处理 聊天');
+    expect(chatTip?.getAttribute('appearance')).toBe('chat');
+    expect(chat?.hasAttribute('title')).toBe(false);
+    expect(chat?.disabled).toBe(true);
+    const chatWrap = chatTip?.querySelector<HTMLElement>('.mai-feed-skill__actionwrap');
+    expect(chatWrap?.getAttribute('tabindex')).toBe('0');
+    expect(chatWrap?.querySelector('.mai-feed-skill__chat')).toBe(chat);
+    chatWrap?.focus();
+    await chatTip?.updateComplete;
+    expect(chatTip?.open).toBe(true);
+
+    const menuTip = el.querySelector<MaiTooltip>('.mai-feed-menu-anchor > mai-tooltip');
+    expect(menuTip?.content).toBe('更多操作');
+    expect(el.querySelector('[data-feed-menu-trigger]')?.hasAttribute('title')).toBe(false);
+    expect(el.querySelector('.mai-feed-menu')?.closest('mai-tooltip')).toBeNull();
+    expect(el.querySelector('.mai-feed-menu')?.parentElement?.classList.contains('mai-feed-menu-anchor')).toBe(true);
+  });
+
+  it('个人库：置顶 / 启停带提示，禁用与关闭状态仍可聚焦，文案随操作切换', async () => {
+    const el = make({ source: 'personal', state: 'installed', pinnable: true });
+    el.innerHTML = '<button slot="menu" data-action="chat">聊天</button>';
+    await el.updateComplete;
+    const pin = el.querySelector<HTMLButtonElement>('.mai-feed-skill__pin');
+    const pinTip = pin?.closest('mai-tooltip');
+    const pinWrap = pin?.closest<HTMLElement>('.mai-feed-skill__actionwrap');
+    expect(pinTip?.content).toBe('置顶 PDF 处理');
+    expect(pin?.hasAttribute('title')).toBe(false);
+    expect(pinWrap?.hasAttribute('tabindex')).toBe(false);
+    expect(pinWrap?.contains(pin ?? null)).toBe(true);
+    const sw = el.querySelector<HTMLButtonElement>('.mai-feed-switch');
+    const swTip = sw?.closest('mai-tooltip');
+    const swWrap = el.querySelector<HTMLElement>('.mai-feed-skill__switchwrap');
+    expect(sw?.getAttribute('aria-label')).toBe('启停技能 PDF 处理');
+    expect(swTip?.content).toBe('关闭');
+    expect(swWrap?.hasAttribute('tabindex')).toBe(false);
+
+    el.disabled = true;
+    await el.updateComplete;
+    expect(pinWrap?.getAttribute('tabindex')).toBe('0');
+    expect(pinWrap?.querySelector('.mai-feed-skill__pin')).toBe(el.querySelector('.mai-feed-skill__pin'));
+    expect(swWrap?.getAttribute('tabindex')).toBe('0');
+    expect(swTip?.content).toBe('关闭');
+
+    el.pinned = true;
+    el.state = 'disabled';
+    await el.updateComplete;
+    expect(pinTip?.content).toBe('取消置顶 PDF 处理');
+    expect(swTip?.content).toBe('启用');
+    expect(el.querySelector<HTMLButtonElement>('.mai-feed-switch')?.getAttribute('aria-checked')).toBe('false');
+    swWrap?.focus();
+    await swTip?.updateComplete;
+    expect(swTip?.open).toBe(true);
+    swTip?.hide();
+    await swTip?.updateComplete;
+  });
+
+  it('更多菜单打开 / Escape 关闭与回焦不被提示层影响', async () => {
+    const el = make({ state: 'installed' });
+    el.innerHTML = '<button slot="menu" data-action="edit">编辑</button>';
+    await el.updateComplete;
+    const trigger = el.querySelector<HTMLButtonElement>('[data-feed-menu-trigger]');
+    trigger?.click();
+    await el.updateComplete;
+    expect(el.menuOpen).toBe(true);
+    expect(trigger?.getAttribute('aria-expanded')).toBe('true');
+    el.querySelector<HTMLElement>('.mai-feed-menu')?.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+    );
+    await el.updateComplete;
+    expect(el.menuOpen).toBe(false);
+    expect(document.activeElement).toBe(trigger);
   });
 });

@@ -1,7 +1,8 @@
-import { html, nothing, type PropertyValues } from 'lit';
+import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { MaiFeedCardBase } from './mai-feed-card-base';
 import './mai-icon';
+import './mai-tooltip';
 
 export type FeedSkillState = 'available' | 'installing' | 'installed' | 'disabled';
 export type FeedSkillSource = 'catalog' | 'personal';
@@ -147,16 +148,36 @@ export class MaiFeedSkill extends MaiFeedCardBase {
     return this.maiText('feed.preview', { title: this.heading });
   }
 
+  /**
+   * 操作提示复用 mai-tooltip，对齐前端 MarketActionTooltip：hover 延迟 150ms，
+   * 聚焦立即显示，appearance="chat"。不可用 / 禁用的触发元素外包可聚焦 span，
+   * 让键盘与悬停仍能触发提示。
+   *
+   * 可禁用按钮始终渲染同一个 wrapper（未禁用时 display: contents），避免在
+   * 可聚焦与不可聚焦之间切换时重写 tooltip 的子节点模板，拆掉 light DOM 渲染标记。
+   */
+  #withTooltip(
+    label: string,
+    trigger: TemplateResult,
+    options: { wrap?: boolean; focusable?: boolean } = {},
+  ): TemplateResult {
+    const wrapped = options.wrap
+      ? html`<span class="mai-feed-skill__actionwrap" tabindex=${options.focusable ? '0' : nothing}
+          >${trigger}</span
+        >`
+      : trigger;
+    return html`<mai-tooltip content=${label} delay="150" appearance="chat">${wrapped}</mai-tooltip>`;
+  }
+
   #renderAvailable() {
     const busy = this.state === 'installing';
     const label = this.maiText('feed.install');
     const blocked = this.disabled || busy;
-    return html`<button
+    const button = html`<button
       type="button"
       class="mai-feed-actionbtn mai-feed-skill__add${busy ? ' is-busy' : ''}"
       data-feed-add
       aria-label=${label}
-      title=${label}
       aria-disabled=${blocked ? 'true' : nothing}
       ?disabled=${blocked}
       aria-busy=${busy ? 'true' : nothing}
@@ -164,64 +185,60 @@ export class MaiFeedSkill extends MaiFeedCardBase {
     >
       <mai-icon name=${busy ? 'jiazai' : 'jia'} class=${busy ? 'is-spinning' : nothing}></mai-icon>
     </button>`;
+    return this.#withTooltip(label, button, { wrap: true, focusable: blocked });
   }
 
   #renderCatalogAdded() {
     const installedLabel = this.maiText('feed.skill.installed');
     const chat = this.maiText('feed.skill.chat', { title: this.heading });
-    return html`${this.renderMenu({ hoverOnly: true, triggerDisabled: false })}
+    const status = html`<span
+        class="mai-feed-skill__status"
+        role="status"
+        tabindex="0"
+        aria-label=${installedLabel}
+      >
+        <span class="mai-feed-skill__dot" aria-hidden="true"></span>
+      </span>`;
+    const chatButton = html`<button
+      type="button"
+      class="mai-feed-actionbtn mai-feed-skill__chat"
+      data-feed-chat
+      aria-label=${chat}
+      ?disabled=${this.disabled}
+      @click=${this.#onChat}
+    >
+      <mai-icon name="xiaoxi"></mai-icon>
+    </button>`;
+    return html`${this.renderMenu({ hoverOnly: true, triggerDisabled: false, tooltip: true })}
       <span
         class="mai-feed-skill__added"
         data-feed-added
         role="status"
         aria-label=${installedLabel}
       >
-        <span
-          class="mai-feed-skill__status"
-          role="status"
-          tabindex="0"
-          aria-label=${installedLabel}
-          title=${installedLabel}
-        >
-          <span class="mai-feed-skill__dot" aria-hidden="true"></span>
-        </span>
-        <button
-          type="button"
-          class="mai-feed-actionbtn mai-feed-skill__chat"
-          data-feed-chat
-          aria-label=${chat}
-          title=${chat}
-          ?disabled=${this.disabled}
-          @click=${this.#onChat}
-        >
-          <mai-icon name="xiaoxi"></mai-icon>
-        </button>
+        ${this.#withTooltip(installedLabel, status)}
+        ${this.#withTooltip(chat, chatButton, { wrap: true, focusable: this.disabled })}
       </span>`;
   }
 
   #renderPersonal() {
     const on = this.state === 'installed';
     const toggleLabel = this.maiText('feed.skill.toggle', { title: this.heading });
-    return html`${this.renderMenu({ hoverOnly: true, triggerDisabled: false })}
-      ${this.pinnable
-        ? (() => {
-            const pinLabel = this.maiText(this.pinned ? 'feed.skill.unpin' : 'feed.skill.pin', {
-              title: this.heading,
-            });
-            return html`<button
-              type="button"
-              class="mai-feed-actionbtn mai-feed-skill__pin${this.pinned ? ' is-pinned' : ''}"
-              aria-label=${pinLabel}
-              title=${pinLabel}
-              aria-pressed=${this.pinned ? 'true' : 'false'}
-              ?disabled=${this.disabled}
-              @click=${this.#onPin}
-            >
-              <mai-icon name=${this.pinned ? 'quxiaozhiding' : 'zhiding'}></mai-icon>
-            </button>`;
-          })()
-        : nothing}
-      <span class="mai-feed-skill__switchwrap">
+    const toggleTooltip = this.maiText(on ? 'feed.skill.disable' : 'feed.skill.enable');
+    const pinLabel = this.maiText(this.pinned ? 'feed.skill.unpin' : 'feed.skill.pin', {
+      title: this.heading,
+    });
+    const pinButton = html`<button
+      type="button"
+      class="mai-feed-actionbtn mai-feed-skill__pin${this.pinned ? ' is-pinned' : ''}"
+      aria-label=${pinLabel}
+      aria-pressed=${this.pinned ? 'true' : 'false'}
+      ?disabled=${this.disabled}
+      @click=${this.#onPin}
+    >
+      <mai-icon name=${this.pinned ? 'quxiaozhiding' : 'zhiding'}></mai-icon>
+    </button>`;
+    const toggle = html`<span class="mai-feed-skill__switchwrap" tabindex=${this.disabled ? '0' : nothing}>
         <button
           type="button"
           class="mai-feed-switch"
@@ -234,6 +251,9 @@ export class MaiFeedSkill extends MaiFeedCardBase {
           <span class="mai-feed-switch__thumb"></span>
         </button>
       </span>`;
+    return html`${this.renderMenu({ hoverOnly: true, triggerDisabled: false, tooltip: true })}
+      ${this.pinnable ? this.#withTooltip(pinLabel, pinButton, { wrap: true, focusable: this.disabled }) : nothing}
+      ${this.#withTooltip(toggleTooltip, toggle)}`;
   }
 
   #renderActions() {

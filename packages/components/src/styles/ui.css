@@ -1706,6 +1706,16 @@ mai-feed-connector[error] .mai-feed-notice {
   flex: none;
 }
 
+.mai-feed-menu-triggerwrap {
+  display: contents;
+}
+
+.mai-feed-menu-triggerwrap[tabindex] {
+  display: inline-flex;
+  flex: none;
+  border-radius: 8px;
+}
+
 /* hoverOnly 菜单：仅 hover / focus-within / menu-open / 无 hover 设备显示；
    用 opacity 不用 visibility，关闭后触发器仍可聚焦。 */
 .mai-feed-menu-anchor--hover {
@@ -2747,6 +2757,23 @@ html.theme-dark .mai-feed-expert__selected,
   align-items: center;
   gap: 4px;
   height: 28px;
+}
+
+.mai-feed-skill__actionwrap {
+  display: contents;
+}
+
+.mai-feed-skill__actionwrap[tabindex] {
+  display: inline-flex;
+  flex: none;
+  border-radius: 8px;
+}
+
+.mai-feed-menu-triggerwrap:focus-visible,
+.mai-feed-skill__actionwrap:focus-visible,
+.mai-feed-skill__switchwrap:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 2px;
 }
 
 .mai-feed-skill__status {

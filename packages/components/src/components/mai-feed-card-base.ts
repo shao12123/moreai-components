@@ -377,29 +377,40 @@ export abstract class MaiFeedCardBase extends MaiElement {
    * hoverOnly 时触发钮只在 hover / focus-within / menu-open / 无 hover 设备显示；
    * triggerDisabled 默认跟随卡片 disabled（封面卡沿用），三张市场卡按前端不随卡片禁用。
    */
-  protected renderMenu(options: { hoverOnly?: boolean; triggerDisabled?: boolean } = {}): TemplateResult | typeof nothing {
+  protected renderMenu(
+    options: { hoverOnly?: boolean; triggerDisabled?: boolean; tooltip?: boolean } = {},
+  ): TemplateResult | typeof nothing {
     if (!this.hasSlot('menu')) return nothing;
     const label = this.maiText('feed.more');
     const triggerDisabled = options.triggerDisabled ?? this.disabled;
+    const withTooltip = options.tooltip === true;
     const anchorClass = options.hoverOnly
       ? 'mai-feed-menu-anchor mai-feed-menu-anchor--hover'
       : 'mai-feed-menu-anchor';
+    const button = html`<button
+      type="button"
+      class="mai-feed-actionbtn"
+      data-feed-menu-trigger
+      aria-haspopup="menu"
+      aria-expanded=${this.menuOpen ? 'true' : 'false'}
+      aria-controls=${this.menuId}
+      aria-label=${label}
+      title=${withTooltip ? nothing : label}
+      ?disabled=${triggerDisabled}
+      @click=${this.#onMenuTriggerClick}
+      @keydown=${this.#onMenuTriggerKeydown}
+    >
+      <mai-icon name="gengduo"></mai-icon>
+    </button>`;
+    const trigger = withTooltip
+      ? html`<mai-tooltip content=${label} delay="150" appearance="chat"
+          ><span class="mai-feed-menu-triggerwrap" tabindex=${triggerDisabled ? '0' : nothing}
+            >${button}</span
+          ></mai-tooltip
+        >`
+      : button;
     return html`<span class=${anchorClass}>
-      <button
-        type="button"
-        class="mai-feed-actionbtn"
-        data-feed-menu-trigger
-        aria-haspopup="menu"
-        aria-expanded=${this.menuOpen ? 'true' : 'false'}
-        aria-controls=${this.menuId}
-        aria-label=${label}
-        title=${label}
-        ?disabled=${triggerDisabled}
-        @click=${this.#onMenuTriggerClick}
-        @keydown=${this.#onMenuTriggerKeydown}
-      >
-        <mai-icon name="gengduo"></mai-icon>
-      </button>
+      ${trigger}
       <div
         class="mai-feed-menu"
         role="menu"

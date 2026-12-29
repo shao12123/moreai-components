@@ -34,7 +34,7 @@
             <p class="lib-kicker">基础 · Feed · Skill</p>
             <h1 class="text-headlineSmall">技能卡</h1>
           </div>
-          <p class="lib-lead" data-i18n-en="&lt;code&gt;mai-feed-skill&lt;/code&gt; (overlay spec, aligned with the front-end MarketSkillCard and MarketInstalledSkillCard). 20 padding, radius 12, 48px icon (radius 16), title 16 / 22, single-line description; catalog not-added has only a 24px add button, added shows a hoverOnly menu + green status dot + 28px chat icon; personal library has a hoverOnly menu, pin and switch; batch selection uses a leading Checkbox and hides actions."><code>mai-feed-skill</code>（overlay 规格，对齐前端 MarketSkillCard 与 MarketInstalledSkillCard）。20 内边距、圆角 12、48px 图标（圆角 16）、标题 16 / 22、单行描述；目录未添加只有 24px 加号按钮，已添加为 hoverOnly 菜单 + 绿色状态点 + 28px 聊天图标；个人库为 hoverOnly 菜单、置顶、开关；批量勾选用前置 Checkbox 并隐藏动作。</p>
+          <p class="lib-lead" data-i18n-en="&lt;code&gt;mai-feed-skill&lt;/code&gt; (overlay spec, aligned with the front-end MarketSkillCard and MarketInstalledSkillCard). 20 padding, radius 12, 48px icon (radius 16), title 16 / 22, single-line description; catalog not-added has only a 24px add button, added shows a hoverOnly menu + green status dot + 28px chat icon; personal library has a hoverOnly menu, pin and switch; batch selection uses a leading Checkbox and hides actions. Every action and status control reuses &lt;code&gt;mai-tooltip&lt;/code&gt; (hover / focus, 150ms delay, chat appearance); disabled or unavailable triggers keep a focusable wrapper so their tooltip still shows."><code>mai-feed-skill</code>（overlay 规格，对齐前端 MarketSkillCard 与 MarketInstalledSkillCard）。20 内边距、圆角 12、48px 图标（圆角 16）、标题 16 / 22、单行描述；目录未添加只有 24px 加号按钮，已添加为 hoverOnly 菜单 + 绿色状态点 + 28px 聊天图标；个人库为 hoverOnly 菜单、置顶、开关；批量勾选用前置 Checkbox 并隐藏动作。所有操作按钮与状态点自带 <code>mai-tooltip</code> 提示（hover / focus、延迟 150ms、chat 外观）；禁用或不可用的触发元素保留可聚焦 wrapper，仍能悬停 / 聚焦看到提示。</p>
         </header>
 
         <section aria-labelledby="skill-features">
@@ -52,7 +52,7 @@
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">未安装 · 安装中 · 已安装 · 停用</h3>
-              <p data-i18n-en="The catalog flow: click add → installing (loading, button disabled; the front-end has no cancel wording state); added shows the hover-only menu + green dot + 28px chat icon. Catalog disabled only dims the main content, actions stay available.">目录流：点加号 → 安装中（转圈、按钮禁用，前端没有取消文字态）；已添加显示 hoverOnly 菜单 + 绿点 + 28px 聊天图标。目录 disabled 只淡化主内容，动作仍可用。</p>
+              <p data-i18n-en="The catalog flow: click add → installing (loading, button disabled; the front-end has no cancel wording state); added shows the hover-only menu + green dot + 28px chat icon. Catalog disabled only dims the main content, actions stay available. Hover or focus the add button, installed dot, chat icon and more trigger to see their tooltips (install / installed / chat / more); disabled triggers remain focusable through a wrapper so the install tooltip still shows.">目录流：点加号 → 安装中（转圈、按钮禁用，前端没有取消文字态）；已添加显示 hoverOnly 菜单 + 绿点 + 28px 聊天图标。目录 disabled 只淡化主内容，动作仍可用。悬停或聚焦加号、已安装绿点、聊天图标与更多触发器可看到提示（安装 / 已安装 / 聊天 / 更多）；禁用态触发器通过外层 wrapper 仍可聚焦，安装中也能看到「安装」提示。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="compact" label="技能状态演示" style="width:100%">
                   <mai-feed-skill detail-version="1.0"
@@ -88,12 +88,12 @@
                   ></mai-feed-skill>
                 </mai-feeds>
               </div>
-              <p class="lib-hint" data-i18n-en="Try: click add on the first card, hover / focus the added card to reveal its menu, dot and chat icon.">可试：点第一张的加号安装；hover / focus 已添加卡显示其菜单、状态点与聊天图标。</p>
+              <p class="lib-hint" data-i18n-en="Try: click add on the first card, hover / focus the added card to reveal its menu, dot and chat icon; pause on them or Tab to them to read each tooltip.">可试：点第一张的加号安装；hover / focus 已添加卡显示其菜单、状态点与聊天图标；悬停或 Tab 聚焦它们查看各自的 Tooltip。</p>
             </article>
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">个人库 · 菜单 / 置顶 / 启用开关</h3>
-              <p data-i18n-en="&lt;code&gt;source=&quot;personal&quot;&lt;/code&gt; aligns with the front-end MarketInstalledSkillCard. Actions only show on hover / focus / menu-open; pin appears only with &lt;code&gt;pinnable&lt;/code&gt; (hover-only until pinned); the 33×20 switch sits inside a 24px wrapper. There is no standalone chat button — chat lives in the page menu; there is no green dot before the title."><code>source="personal"</code> 对齐前端 MarketInstalledSkillCard。动作只在 hover / focus / 菜单打开时显示；置顶仅 <code>pinnable</code> 时出现（未置顶也 hoverOnly，已置顶常显）；33×20 开关装在 24px 高 wrapper 里。没有独立聊天按钮（聊天在页面菜单里），标题前没有绿点。</p>
+              <p data-i18n-en="&lt;code&gt;source=&quot;personal&quot;&lt;/code&gt; aligns with the front-end MarketInstalledSkillCard. Actions only show on hover / focus / menu-open; pin appears only with &lt;code&gt;pinnable&lt;/code&gt; (hover-only until pinned); the 33×20 switch sits inside a 24px wrapper. There is no standalone chat button — chat lives in the page menu; there is no green dot before the title. The more trigger, pin / unpin and the enable / disable switch all show &lt;code&gt;mai-tooltip&lt;/code&gt; hints; the switch and pin stay reachable by keyboard when disabled."><code>source="personal"</code> 对齐前端 MarketInstalledSkillCard。动作只在 hover / focus / 菜单打开时显示；置顶仅 <code>pinnable</code> 时出现（未置顶也 hoverOnly，已置顶常显）；33×20 开关装在 24px 高 wrapper 里。没有独立聊天按钮（聊天在页面菜单里），标题前没有绿点。更多触发器、置顶 / 取消置顶与启停开关都带 <code>mai-tooltip</code> 提示；置顶与开关禁用后仍可用键盘聚焦查看提示。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="compact" label="个人库技能演示" style="width:100%">
                   <mai-feed-skill id="skill-personal-installed" source="personal" state="installed" pinnable pinned title="表格分析" description="个人库：已启用，已置顶。">
@@ -110,7 +110,7 @@
                   </mai-feed-skill>
                 </mai-feeds>
               </div>
-              <p class="lib-hint" data-i18n-en="Try: hover / focus to reveal actions; toggle the switch, pin / unpin, open the menu.">可试：hover / focus 显示动作；切换开关、置顶 / 取消置顶、打开菜单。</p>
+              <p class="lib-hint" data-i18n-en="Try: hover / focus to reveal actions; toggle the switch, pin / unpin, open the menu. Hover or focus pin and the switch to see 'pin / unpin' and 'enable / disable'; disabled triggers still show their tooltips.">可试：hover / focus 显示动作；切换开关、置顶 / 取消置顶、打开菜单。悬停或聚焦置顶与开关可看到「置顶 / 取消置顶」「启用 / 关闭」；禁用态仍能显示提示。</p>
             </article>
 
             <article class="lib-feature lib-feature--wide">
@@ -290,6 +290,8 @@
               </tbody>
             </table>
           </div>
+          <h3 class="text-titleMedium">操作提示</h3>
+          <p><span data-i18n="" data-i18n-en="Skill card actions and status reuse &lt;code&gt;mai-tooltip&lt;/code&gt; (hover / focus, 150ms delay, &lt;code&gt;appearance=&quot;chat&quot;&lt;/code&gt;), matching the front-end &lt;code&gt;MarketActionTooltip&lt;/code&gt;. Labels follow the current action or state: more, install (including installing), installed, chat, pin / unpin, enable / disable. Each action keeps its &lt;code&gt;aria-label&lt;/code&gt; without a native &lt;code&gt;title&lt;/code&gt;; card title / description truncation titles remain. Disabled or unavailable triggers are wrapped in a focusable span so hover and keyboard focus still reveal the tooltip. Hover-only visibility and the actions width measurement are unchanged. The batch-selection Checkbox has no tooltip.">技能卡的操作与状态复用 <code>mai-tooltip</code>（hover / focus、延迟 150ms、<code>appearance="chat"</code>），对齐前端 <code>MarketActionTooltip</code>。文案跟随当前操作或状态：更多、安装（含安装中）、已安装、聊天、置顶 / 取消置顶、启用 / 关闭。每个操作保留 <code>aria-label</code>，不再使用原生 <code>title</code>；卡片标题 / 描述截断用的 title 保留。禁用或不可用的触发元素外包可聚焦 span，悬停与键盘聚焦仍能显示提示。hoverOnly 显隐与操作区宽度测量保持不变。批量勾选的 Checkbox 不加提示。</span></p>
 <h3 class="text-titleMedium"><span data-i18n="" data-i18n-en="Built-in detail">内置详情</span></h3><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th><span data-i18n="" data-i18n-en="Parameter">参数</span></th><th><span data-i18n="" data-i18n-en="Type">类型</span></th><th><span data-i18n="" data-i18n-en="Default">默认值</span></th><th><span data-i18n="" data-i18n-en="Description">说明</span></th></tr></thead><tbody><tr><td><code>detail-open / detailOpen</code></td><td>boolean</td><td>false</td><td><span data-i18n="" data-i18n-en="Detail visibility; can be controlled directly.">详情开关，可受控写入。</span></td></tr>
                 <tr><td><code>detail-disabled / detailDisabled</code></td><td>boolean</td><td>false</td><td><span data-i18n="" data-i18n-en="Disable automatic detail; activate still fires.">停用默认内置详情，仍发 activate。</span></td></tr>
                 <tr><td><code>detail-description / detailDescription</code></td><td>string</td><td>&#x27;&#x27;</td><td><span data-i18n="" data-i18n-en="Full description, defaults to the card summary.">完整说明，默认使用卡片简介。</span></td></tr>

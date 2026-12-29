@@ -113,6 +113,8 @@ describe('mai-feed-expert', () => {
     const trigger = el.querySelector<HTMLButtonElement>('[data-feed-menu-trigger]');
     expect(trigger?.getAttribute('aria-haspopup')).toBe('menu');
     expect(trigger?.getAttribute('aria-expanded')).toBe('false');
+    expect(trigger?.getAttribute('title')).toBe('更多操作');
+    expect(el.querySelector('mai-tooltip')).toBeNull();
     const menu = el.querySelector<HTMLElement>('.mai-feed-menu');
     expect(menu?.getAttribute('role')).toBe('menu');
     expect(menu?.hidden).toBe(true);
