@@ -73,9 +73,10 @@
 ### Toast
 
 - 现网：灵感 / 市场 / Pricing 底部轻提示
-- 库：`mai-toast`（`show(text, duration?)` / `hide()`；`open` + `message`）；预览 [`library/toast.html`](../library/toast.html)
-- 状态：隐藏、显示（约 1.6s 自动收）
-- 禁止：队列堆叠、操作按钮、角落定位变体；整页再抄一份 toast 样式
+- 库：`mai-toast`（`show(text, duration | options)` / `hide(id?)`；`message` / `open` / `position` / `type` / `duration` / `closable` / `max-visible`）；预览 [`library/toast.html`](../library/toast.html)
+- 状态：隐藏、显示（默认 1.6s 自动收）、堆叠（`max-visible` 上限内同时可见，超出以 `overflow` 淘汰最早一条，不做隐藏排队）、六种位置、五种类型、自定义时长、悬停或聚焦暂停、页面隐藏或宿主断开暂停、`prefers-reduced-motion` 取消出现动画
+- 能力：自定义 `id` 原地更新并重置计时、`action` 操作按钮（可取消 `action` 事件）、`closable` 关闭按钮、`content` 传入任意 `Node` 富内容、Esc 关闭并归还焦点、`open-change` / `action` / `dismiss` 事件
+- 禁止：隐藏队列 / 延迟排队；整页再抄一份 toast 样式
 
 ### 头像 Avatar
 

@@ -8,14 +8,14 @@
 
 ## 落点
 
-底部居中轻提示（操作示意成功等）。
+轻提示：默认底部居中、约 1.6 秒自动收起；可选位置、类型、时长、堆叠（`max-visible`）、操作按钮、关闭按钮与富内容。
 
 ## 我要改成
 
-（写清：触发文案与是否需要自定义时长）
+（写清：触发文案、是否需要自定义时长 / 类型 / 位置 / 操作按钮 / 富内容 / 堆叠上限）
 
 ## 硬约束
 
-1. 用 `mai-toast.show(text)`，不要再抄三页各一份 toast CSS。
+1. 用 `mai-toast.show(text, durationOrOptions)` / `hide(id?)` 或 `open` + `message`，不要再抄三页各一份 toast CSS。
 2. 颜色只写 `var(--…)`。
-3. 不要做队列堆叠、操作钮、角落定位。
+3. 不做隐藏队列：超出 `max-visible` 时直接淘汰最早一条（dismiss reason=`overflow`），文档不要写成排队。

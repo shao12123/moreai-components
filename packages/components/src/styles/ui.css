@@ -1295,28 +1295,189 @@ mai-chip > .mai-chip-btn:disabled {
 
 mai-toast {
   position: fixed;
+  z-index: 60;
+  display: flex;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+mai-toast:not([position]),
+mai-toast[position='bottom-center'] {
   left: 50%;
   bottom: 28px;
-  z-index: 60;
-  display: block;
+  justify-content: center;
   transform: translateX(-50%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
 }
 
-mai-toast[open] {
-  opacity: 1;
+mai-toast[position='bottom-left'] {
+  left: 24px;
+  bottom: 24px;
+  justify-content: flex-start;
 }
 
-mai-toast > .mai-toast__panel {
-  padding: 8px 14px;
+mai-toast[position='bottom-right'] {
+  right: 24px;
+  bottom: 24px;
+  justify-content: flex-end;
+}
+
+mai-toast[position='top-center'] {
+  top: 24px;
+  left: 50%;
+  justify-content: center;
+  transform: translateX(-50%);
+}
+
+mai-toast[position='top-left'] {
+  top: 24px;
+  left: 24px;
+  justify-content: flex-start;
+}
+
+mai-toast[position='top-right'] {
+  top: 24px;
+  right: 24px;
+  justify-content: flex-end;
+}
+
+mai-toast > .mai-toast__region {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-width: 0;
+}
+
+mai-toast[position='top-center'] > .mai-toast__region,
+mai-toast[position='top-left'] > .mai-toast__region,
+mai-toast[position='top-right'] > .mai-toast__region {
+  flex-direction: column-reverse;
+}
+
+.mai-toast__panel {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
   background: var(--text-color-primary);
   color: var(--bg-color-container);
   font-size: 13px;
   line-height: 20px;
-  white-space: nowrap;
+  text-align: left;
+  pointer-events: auto;
+  animation: mai-toast-in 0.18s ease;
+}
+
+.mai-toast__panel[data-type='neutral']::before {
+  display: none;
+}
+
+.mai-toast__panel::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-color);
+}
+
+.mai-toast__panel[data-type='success']::before {
+  background: var(--success-color);
+}
+
+.mai-toast__panel[data-type='warning']::before {
+  background: var(--warning-color);
+}
+
+.mai-toast__panel[data-type='error']::before {
+  background: var(--error-color);
+}
+
+.mai-toast__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mai-toast__content > * {
+  max-width: 100%;
+}
+
+.mai-toast__content img {
+  height: auto;
+}
+
+.mai-toast__action,
+.mai-toast__close {
+  flex: none;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mai-toast__action {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mai-toast__action:hover {
+  text-decoration-thickness: 2px;
+}
+
+.mai-toast__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+
+.mai-toast__close svg {
+  display: block;
+}
+
+.mai-toast__close:hover {
+  background: var(--bg-color-container);
+  color: var(--text-color-primary);
+}
+
+.mai-toast__action:focus-visible,
+.mai-toast__close:focus-visible {
+  outline: 2px solid var(--color-brand-6);
+  outline-offset: 2px;
+}
+
+@keyframes mai-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mai-toast__panel {
+    animation: none;
+  }
 }
 
 /* —— 资源流 Feeds —— */

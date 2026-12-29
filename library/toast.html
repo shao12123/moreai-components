@@ -34,34 +34,125 @@
             <p class="lib-kicker">基础 · Toast</p>
             <h1 class="text-headlineSmall">Toast</h1>
           </div>
-          <p class="lib-lead"><code>mai-toast</code>。底部居中轻提示。调用 <code>show(text)</code>。不做队列堆叠、操作钮、角落定位。</p>
+          <p class="lib-lead" data-i18n="" data-i18n-en="mai-toast. Lightweight notifications that can stack, stay longer, carry actions or rich content, and dismiss automatically after 1.6s by default.">mai-toast。轻量提示，可堆叠、可停留、可带操作与富内容，默认 1.6 秒自动收起。</p>
         </header>
 
         <section aria-labelledby="toast-features">
           <h2 id="toast-features" class="text-titleLarge lib-section-title">特性演示</h2>
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">弹出</h3>
-              <p>点按钮触发；约 1.6s 后自动收起。</p>
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Basic toast and immediate dismiss">基础弹出与立即关闭</h3>
+              <p data-i18n="" data-i18n-en="Click a button to show a toast; the default 1.6s auto-dismiss timer starts immediately. Dismiss now closes all visible toasts through hide().">点按钮弹出提示，默认 1.6 秒后自动收起；「立即关闭」通过 hide() 关闭当前全部提示。</p>
               <div class="lib-stage">
                 <mai-button id="toast-fav" size="sm" data-i18n="" data-i18n-en="Saved">收藏成功</mai-button>
                 <mai-button id="toast-down" variant="outline" size="sm" data-i18n="" data-i18n-en="Download succeeded">下载成功</mai-button>
                 <mai-button id="toast-hide" variant="ghost" size="sm" data-i18n="" data-i18n-en="Dismiss now">立即关闭</mai-button>
               </div>
+              <p class="lib-note" id="toast-status" aria-live="polite">提示可同时堆叠；悬停或聚焦会暂停自动收起。</p>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Types and positions">类型与位置</h3>
+              <p data-i18n="" data-i18n-en="Five semantic types (neutral, info, success, warning, error) color the status dot; error also switches the live region to alert. Position is a host attribute with six anchors.">五种类型（中性、信息、成功、警告、错误）决定状态圆点颜色，错误类型同时使用 alert 告知；位置是宿主属性，提供六个贴边位置。</p>
+              <div class="lib-stage">
+                <mai-button id="toast-type-neutral" variant="outline" size="sm" data-i18n="" data-i18n-en="Neutral">中性</mai-button>
+                <mai-button id="toast-type-info" variant="outline" size="sm" data-i18n="" data-i18n-en="Info">信息</mai-button>
+                <mai-button id="toast-type-success" variant="outline" size="sm" data-i18n="" data-i18n-en="Success">成功</mai-button>
+                <mai-button id="toast-type-warning" variant="outline" size="sm" data-i18n="" data-i18n-en="Warning">警告</mai-button>
+                <mai-button id="toast-type-error" variant="outline" size="sm" data-i18n="" data-i18n-en="Error">错误</mai-button>
+              </div>
+              <div class="lib-stage">
+                <mai-button id="toast-pos-top-left" variant="ghost" size="sm" data-i18n="" data-i18n-en="Top left">左上</mai-button>
+                <mai-button id="toast-pos-top-center" variant="ghost" size="sm" data-i18n="" data-i18n-en="Top center">顶部居中</mai-button>
+                <mai-button id="toast-pos-top-right" variant="ghost" size="sm" data-i18n="" data-i18n-en="Top right">右上</mai-button>
+                <mai-button id="toast-pos-bottom-left" variant="ghost" size="sm" data-i18n="" data-i18n-en="Bottom left">左下</mai-button>
+                <mai-button id="toast-pos-bottom-center" variant="ghost" size="sm" data-i18n="" data-i18n-en="Bottom center">底部居中</mai-button>
+                <mai-button id="toast-pos-bottom-right" variant="ghost" size="sm" data-i18n="" data-i18n-en="Bottom right">右下</mai-button>
+              </div>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Stacking, same-id updates and overflow">堆叠、同 id 更新与溢出</h3>
+              <p data-i18n="" data-i18n-en="Toasts stack inside one host. max-visible limits visible items: the fourth toast evicts the oldest with dismiss reason overflow, and nothing waits in a hidden queue. Showing an existing id updates that toast in place and resets its timer.">同一条目在一个宿主内堆叠显示。max-visible 限制同时可见的条数：连发 4 条会以 overflow 淘汰最早一条，不做隐藏排队。对已存在的 id 再次 show 会原地更新该条并重置计时。</p>
+              <div class="lib-stage">
+                <mai-button id="toast-stack" size="sm" data-i18n="" data-i18n-en="Show 4 toasts">连续弹 4 条</mai-button>
+                <mai-button id="toast-upsert" variant="outline" size="sm" data-i18n="" data-i18n-en="Save with same id">同 id 更新保存提示</mai-button>
+                <mai-button id="toast-sync-hide" variant="ghost" size="sm" data-i18n="" data-i18n-en="Hide sync toast">关闭 sync 提示</mai-button>
+              </div>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Actions, close button and rich content">操作、关闭按钮与富内容</h3>
+              <p data-i18n="" data-i18n-en="An action button emits a cancelable action event and dismisses the toast by default; preventDefault keeps it open. closable adds a close button, and content accepts any Node such as custom markup with its own buttons or icons.">操作按钮派发可取消的 action 事件并默认关闭提示，preventDefault 可保持打开；closable 显示关闭按钮；content 接受任意 Node，可放带按钮、图标的自定义结构。</p>
+              <div class="lib-stage">
+                <mai-button id="toast-action" size="sm" data-i18n="" data-i18n-en="With action">带操作按钮</mai-button>
+                <mai-button id="toast-closable" variant="outline" size="sm" data-i18n="" data-i18n-en="Closable toast">可关闭提示</mai-button>
+                <mai-button id="toast-rich" variant="outline" size="sm" data-i18n="" data-i18n-en="Rich content (Node)">富内容（Node）</mai-button>
+              </div>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Long text and narrow screens">长文本与窄屏</h3>
+              <p data-i18n="" data-i18n-en="Long text and unbroken strings wrap inside the toast. Its width is capped at the smaller of 420px and the viewport width minus 32px, so it never causes horizontal scrolling.">长文案和连续无空格的字符串会在提示内换行；提示最大宽度为 420px 与视口宽度减 32px 中的较小值，不会撑破页面或产生横向滚动。</p>
+              <div class="lib-stage">
+                <mai-button id="toast-long" size="sm" data-i18n="" data-i18n-en="Show long text">弹出长文本</mai-button>
+              </div>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Pausing, keyboard and reduced motion">停留、键盘与减少动效</h3>
+              <p data-i18n="" data-i18n-en="Hovering or focusing a toast pauses its timer and leaving resumes from the remaining time. While the page is hidden or the host is disconnected the timer is paused too. Escape closes the toast containing focus and returns focus to its trigger when still connected.">悬停或聚焦某条会暂停计时，离开后按剩余时间继续；页面隐藏或宿主断开时也会暂停计时。焦点在提示内时按 Esc 关闭当前条，并把焦点归还给仍在页面中的触发元素。</p>
+              <div class="lib-stage">
+                <mai-button id="toast-stay" size="sm" data-i18n="" data-i18n-en="Show 3s toast">显示 3 秒提示</mai-button>
+              </div>
+              <p class="lib-note" data-i18n="" data-i18n-en="With prefers-reduced-motion: reduce the enter animation is disabled. Non-error toasts use role status and aria-live polite; error toasts use alert and assertive.">系统开启「减少动效」时取消出现动画。非错误提示使用 role=status 与 aria-live=polite，错误提示使用 alert 与 assertive。</p>
             </article>
           </div>
         </section>
 
         <section class="lib-usage" aria-labelledby="toast-usage">
           <h2 id="toast-usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;mai-toast&gt;&lt;/mai-toast&gt;
+          <pre class="lib-code"><code>&lt;mai-toast id="app-toast" position="bottom-center" max-visible="3"&gt;&lt;/mai-toast&gt;
+
 &lt;script&gt;
-  document.querySelector("mai-toast").show("收藏成功");
+  const toast = document.getElementById("app-toast");
+
+  // 基础用法：默认 1.6 秒自动收起
+  toast.show("收藏成功");
+
+  // 位置是宿主属性；类型、时长、关闭按钮可逐条指定
+  toast.position = "top-right";
+  toast.show("导出失败，请重试", { type: "error", duration: 3000, closable: true });
+
+  // 自定义 id：重复 show 会原地更新同一条并重置计时
+  toast.show("正在保存…", { id: "save", duration: 0 });
+  toast.show("已保存", { id: "save", duration: 2000, type: "success", action: { label: "撤销", value: "undo" } });
+  // 只关闭指定条；toast.hide() 关闭全部
+  // toast.hide("save");
+
+  // 富内容：content 接受任意 Node，可放图标、按钮等自定义结构
+  const content = document.createElement("span");
+  content.innerHTML = '&lt;strong&gt;文件已导出&lt;/strong&gt; &lt;button type="button"&gt;查看&lt;/button&gt;';
+  toast.show("", { id: "export", content, duration: 0, closable: true });
+
+  // 事件：action / dismiss / open-change
+  toast.addEventListener("action", (event) =&gt; {
+    console.log("action", event.detail); // { id, message, action }
+  });
+  toast.addEventListener("dismiss", (event) =&gt; {
+    console.log("dismiss", event.detail); // { id, message, reason }
+  });
+  toast.addEventListener("open-change", (event) =&gt; {
+    console.log("open", event.detail.open);
+  });
 &lt;/script&gt;</code></pre>
+          <p class="lib-usage-copy"><button type="button" class="btn btn-outline btn-sm" data-copy-usage>复制用法</button></p>
+          <p data-i18n="" data-i18n-en="Usage notes: position, type, duration, closable and max-visible are host attributes; position applies to the whole host. show returns the toast id, and hide(id) closes one while hide() closes all. An existing id is updated in place with its old timer cleared. Empty text without content is ignored. Toasts beyond max-visible evict the oldest with reason overflow instead of waiting in a hidden queue.">用法说明：position、type、duration、closable、max-visible 是宿主属性，其中 position 作用于整个宿主。show 返回条目 id，hide(id) 只关指定条，hide() 关闭全部。同 id 再次 show 会原地更新并清除旧定时器。文本为空且没有 content 时不会创建。超出 max-visible 的条目以 reason=overflow 淘汰最早一条，不做隐藏排队。</p>
         </section>
 
         <section class="lib-spec" aria-labelledby="toast-spec">
           <h2 id="toast-spec" class="text-titleLarge lib-section-title">规格</h2>
+          <p data-i18n="" data-i18n-en="Tokens used by this page's demo. When the dark value resolves to the same value as the default, the dark column shows 默认.">本页演示实际用到的 token。深色和默认解析结果一样时，深色列写「默认」。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
@@ -73,9 +164,125 @@
                 </tr>
               </thead>
               <tbody>
-                <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>底色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>字色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>提示底色 / 按钮悬停文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>提示文字色 / 关闭按钮悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--brand-color" data-kind="color"><td><code>--brand-color</code></td><td>中性状态圆点</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--success-color" data-kind="color"><td><code>--success-color</code></td><td>成功状态圆点</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--warning-color" data-kind="color"><td><code>--warning-color</code></td><td>警告状态圆点</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--error-color" data-kind="color"><td><code>--error-color</code></td><td>错误状态圆点</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--color-brand-6" data-kind="color"><td><code>--color-brand-6</code></td><td>按钮聚焦描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>提示圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-sm" data-kind="text"><td><code>--radius-sm</code></td><td>关闭按钮圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>状态圆点圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>条目间距 / 纵向内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-3" data-kind="text"><td><code>--space-3</code></td><td>横向内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--font-weight-medium" data-kind="text"><td><code>--font-weight-medium</code></td><td>操作按钮字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="lib-api" aria-labelledby="toast-api">
+          <h2 id="toast-api" class="text-titleLarge lib-section-title">参数与事件</h2>
+          <p>以下只说明接口，不放演示。toast 的堆叠是「同时可见多条」：同一条目不排队，超出 max-visible 时直接淘汰最早一条。</p>
+          <h3 class="text-titleMedium">mai-toast 属性</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">属性</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">默认值</th>
+                  <th scope="col">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>message</code></td><td><code>string</code></td><td><code>""</code></td><td>提示文本。直接赋值会原地更新最新一条（富内容条目不覆盖自定义内容，只更新事件 detail.message）；属性驱动 <code>open=true</code> 时作为弹出文本。</td></tr>
+                <tr><td><code>open</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否有可见条目，反射到 attribute。设为 <code>false</code> 关闭全部（reason 为 <code>api</code>）；设为 <code>true</code> 且当前没有条目时按宿主 duration/type 弹出 <code>message</code>。只反映可见状态，不做隐藏排队。</td></tr>
+                <tr><td><code>position</code></td><td><code>'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'</code></td><td><code>'bottom-center'</code></td><td>整个宿主实例的位置，反射到 attribute；非法值回退 <code>bottom-center</code>。不能按条设置。</td></tr>
+                <tr><td><code>type</code></td><td><code>'neutral' | 'info' | 'success' | 'warning' | 'error'</code></td><td><code>'neutral'</code></td><td>新条目的默认类型，反射到 attribute；单条 options.type 可覆盖，非法值回退 <code>neutral</code>。<code>error</code> 使用 <code>role="alert"</code> / <code>aria-live="assertive"</code>，其余为 <code>status</code> / <code>polite</code>。</td></tr>
+                <tr><td><code>duration</code></td><td><code>number</code></td><td><code>1600</code></td><td>新条目的默认自动收起毫秒数；<code>0</code>、负数与 <code>Infinity</code> 视为常驻。非法值或 <code>NaN</code> 回退 <code>1600</code>。单条 options.duration 优先。</td></tr>
+                <tr><td><code>closable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否为新条目显示关闭按钮，反射到 attribute；单条 options.closable 可覆盖。关闭按钮和 Esc 关闭当前条，reason 为 <code>close</code>。</td></tr>
+                <tr><td><code>max-visible</code></td><td><code>number</code></td><td><code>3</code></td><td>同时可见的最大条数（≥1 的整数）。超出时立即淘汰最早一条并派发 reason=<code>overflow</code> 的 dismiss，不保留隐藏队列；调小上限会立即按溢出淘汰。非法值回退 <code>3</code>。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-titleMedium">mai-toast 方法</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">方法</th>
+                  <th scope="col">签名</th>
+                  <th scope="col">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>show</code></td><td><code>show(text: string, durationOrOptions?: number | MaiToastOptions): string</code></td><td>弹出或更新一条提示。第二参可传毫秒数（等价 <code>{ duration }</code>）或选项对象。返回条目 id（显式 id 或自动生成的 <code>mai-toast-N</code>）；text 为空或纯空白且没有 content 时返回 <code>""</code> 且不创建条目。</td></tr>
+                <tr><td><code>hide</code></td><td><code>hide(id?: string): boolean</code></td><td>不传参关闭全部可见条目；传 id 只关闭匹配条目；返回是否关闭了至少一条。被关闭条目的 dismiss reason 为 <code>api</code>。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-titleMedium">show 的选项 MaiToastOptions</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">字段</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">默认值</th>
+                  <th scope="col">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>id</code></td><td><code>string</code></td><td>自动生成</td><td>指定条目 id。已存在同 id 时原地更新内容与选项并重置计时（清除旧 timer）；相同 id 不会产生重复条目。</td></tr>
+                <tr><td><code>duration</code></td><td><code>number</code></td><td>继承宿主 <code>duration</code></td><td>本条自动收起毫秒数；<code>0</code>、负数与 <code>Infinity</code> 常驻；非法值回退宿主值。</td></tr>
+                <tr><td><code>type</code></td><td><code>MaiToastType</code></td><td>继承宿主 <code>type</code></td><td>本条的语义类型；非法值回退宿主值。</td></tr>
+                <tr><td><code>action</code></td><td><code>string | { label: string; value?: string }</code></td><td>无</td><td>显示操作按钮。字符串等价于只带 <code>label</code>；点击派发可取消的 <code>action</code> 事件，默认随后关闭（reason=<code>action</code>），<code>preventDefault()</code> 可保持打开。</td></tr>
+                <tr><td><code>closable</code></td><td><code>boolean</code></td><td>继承宿主 <code>closable</code></td><td>本条是否显示关闭按钮。</td></tr>
+                <tr><td><code>content</code></td><td><code>Node</code></td><td>无</td><td>自定义内容（HTMLElement、文本节点等 Node）。提供后替代文本渲染，可放图标、按钮等任意结构；与 text 同时提供时 text 只用于事件 detail.message。建议配合 <code>duration: 0</code> 常驻。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-titleMedium">事件</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">事件</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">detail</th>
+                  <th scope="col">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>open-change</code></td><td><code>CustomEvent</code>（冒泡、composed）</td><td><code>{ open: boolean }</code></td><td>可见状态在有/无条目之间切换时触发；同一状态内新增或更新条目不重复触发。</td></tr>
+                <tr><td><code>action</code></td><td><code>CustomEvent</code>（冒泡、composed、cancelable）</td><td><code>{ id: string; message: string; action: { label: string; value?: string } }</code></td><td>点击操作按钮时触发。调用 <code>preventDefault()</code> 可阻止默认关闭；否则随后关闭并派发 dismiss（reason=<code>action</code>）。</td></tr>
+                <tr><td><code>dismiss</code></td><td><code>CustomEvent</code>（冒泡、composed）</td><td><code>{ id: string; message: string; reason: 'timeout' | 'close' | 'action' | 'api' | 'overflow' }</code></td><td>任一条目被移除时触发一次：<code>timeout</code> 自动收起、<code>close</code> 关闭按钮或 Esc、<code>action</code> 操作按钮、<code>api</code> show/hide/open 属性、<code>overflow</code> 超出 max-visible。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-titleMedium">行为与边界</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">场景</th>
+                  <th scope="col">行为</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>堆叠与溢出</td><td>同一宿主内同时显示多条，按出现先后排列；超出 max-visible 立即淘汰最早一条（dismiss reason=<code>overflow</code>），不保留隐藏队列。position 由宿主统一控制。</td></tr>
+                <tr><td>暂停与恢复</td><td>鼠标悬停或焦点进入某条时暂停该条计时，离开或失焦后按剩余时间继续；页面不可见（<code>document.hidden</code>）时暂停所有条，重新可见后继续；宿主从 DOM 断开时暂停，重新连接后继续。暂停期间不会到期。</td></tr>
+                <tr><td>同 id 更新</td><td>对已存在的 id 再次 show 会原地替换内容、类型、操作、关闭按钮与时长，并清除旧定时器、按新时长重新计时；不会新增条目，也不会被旧 timer 误关。</td></tr>
+                <tr><td>键盘与焦点</td><td>提示内的操作按钮、关闭按钮或 content 中的可聚焦控件可用 Tab 聚焦并用 Enter / Space 触发；焦点在提示内时按 Esc 关闭当前条。关闭时若原先的触发元素仍在页面中且当前焦点在提示内，焦点回到该元素。</td></tr>
+                <tr><td>清理</td><td>条目关闭或宿主断开时清除对应定时器，宿主断开时解绑页面可见性监听；重连不丢条目并从剩余时间继续。页面隐藏或宿主断开期间不会超时关闭。</td></tr>
+                <tr><td>动效</td><td>出现动画 0.18s；系统启用 <code>prefers-reduced-motion: reduce</code> 时取消该动画。</td></tr>
+                <tr><td>无障碍</td><td>非 error 条目 <code>role="status"</code> / <code>aria-live="polite"</code>，error 为 <code>alert</code> / <code>assertive</code>；区域容器 <code>role="region"</code> 并带本地化 aria-label（通知 / Notifications）；关闭按钮 aria-label 为「关闭提示 / Dismiss notification」，随组件语言切换。</td></tr>
               </tbody>
             </table>
           </div>
@@ -83,22 +290,186 @@
       </div>
     </main>
   </div>
-  <mai-toast id="demo-toast"></mai-toast>
+  <mai-toast id="demo-toast" max-visible="3"></mai-toast>
   <script src="../packages/components/dist/mai.iife.js"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
+  <script src="copy-usage.js"></script>
   <script>
-    var toast = document.getElementById("demo-toast");
-    document.getElementById("toast-fav")?.addEventListener("click", function () {
-      toast.show("收藏成功");
-    });
-    document.getElementById("toast-down")?.addEventListener("click", function () {
-      toast.show("下载成功");
-    });
-    document.getElementById("toast-hide")?.addEventListener("click", function () {
-      toast.hide();
-    });
+    (function () {
+      /* 只拿本页这一个 mai-toast 的局部引用来调用 show / hide。 */
+      var toast = document.getElementById("demo-toast");
+      if (!toast) return;
+      var status = document.getElementById("toast-status");
+      var lastDismiss = null;
+      var syncTimer = 0;
+
+      function isEn() {
+        return !!(window.MoreAI && window.MoreAI.getLocale && window.MoreAI.getLocale() === "en-US");
+      }
+
+      function tr(zh, en) {
+        return isEn() ? en : zh;
+      }
+
+      var REASONS = {
+        timeout: ["自动收起", "auto hide"],
+        close: ["关闭按钮或 Esc", "close button or Esc"],
+        action: ["操作按钮", "action"],
+        api: ["hide() 调用", "hide() call"],
+        overflow: ["超出 max-visible", "over stack limit"],
+      };
+
+      function renderStatus() {
+        if (!status) return;
+        if (!lastDismiss) {
+          status.textContent = tr("提示可同时堆叠；悬停或聚焦会暂停自动收起。", "Toasts stack; hovering or focusing pauses the timer.");
+          return;
+        }
+        var reason = REASONS[lastDismiss.reason] || [lastDismiss.reason, lastDismiss.reason];
+        status.textContent = tr("最近关闭：", "Last dismissed: ") + reason[isEn() ? 1 : 0] + " · " + lastDismiss.message;
+      }
+
+      toast.addEventListener("dismiss", function (event) {
+        lastDismiss = event.detail;
+        renderStatus();
+      });
+      toast.addEventListener("action", function (event) {
+        if (event.detail.id === "trash") {
+          toast.show(tr("已撤销", "Undone"), { type: "success", duration: 1600 });
+        }
+      });
+      document.addEventListener("mai-locale", renderStatus);
+      renderStatus();
+
+      function on(id, handler) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("click", handler);
+      }
+
+      function showAtBase(text, options) {
+        toast.position = "bottom-center";
+        return toast.show(text, options);
+      }
+
+      /* 基础弹出与立即关闭 */
+      on("toast-fav", function () {
+        showAtBase(tr("收藏成功", "Saved"));
+      });
+      on("toast-down", function () {
+        showAtBase(tr("下载成功", "Download succeeded"));
+      });
+      on("toast-hide", function () {
+        toast.hide();
+      });
+
+      /* 类型 */
+      var TYPES = [
+        { key: "neutral", zh: "这是一条普通提示", en: "A neutral toast" },
+        { key: "info", zh: "这是一条信息提示", en: "An informational toast" },
+        { key: "success", zh: "操作成功", en: "Saved successfully" },
+        { key: "warning", zh: "请注意检查输入", en: "Please check your input" },
+        { key: "error", zh: "操作失败，请重试", en: "Something went wrong. Try again." },
+      ];
+      TYPES.forEach(function (item) {
+        on("toast-type-" + item.key, function () {
+          showAtBase(tr(item.zh, item.en), { type: item.key });
+        });
+      });
+
+      /* 位置（宿主属性） */
+      var POSITIONS = [
+        { key: "top-left", zh: "左上", en: "Top left" },
+        { key: "top-center", zh: "顶部居中", en: "Top center" },
+        { key: "top-right", zh: "右上", en: "Top right" },
+        { key: "bottom-left", zh: "左下", en: "Bottom left" },
+        { key: "bottom-center", zh: "底部居中", en: "Bottom center" },
+        { key: "bottom-right", zh: "右下", en: "Bottom right" },
+      ];
+      POSITIONS.forEach(function (item) {
+        on("toast-pos-" + item.key, function () {
+          toast.position = item.key;
+          toast.show(tr("位置：" + item.zh, "Position: " + item.en), { duration: 1600 });
+        });
+      });
+
+      /* 堆叠与溢出：4 条、上限 3，最早一条以 overflow 淘汰 */
+      on("toast-stack", function () {
+        toast.position = "bottom-center";
+        var messages = isEn()
+          ? ["Toast 1", "Toast 2", "Toast 3", "Toast 4"]
+          : ["第 1 条提示", "第 2 条提示", "第 3 条提示", "第 4 条提示"];
+        messages.forEach(function (text) {
+          toast.show(text, { duration: 3200 });
+        });
+      });
+
+      /* 同 id 更新：先保存中，再替换为已保存并重置计时 */
+      on("toast-upsert", function () {
+        toast.position = "bottom-center";
+        window.clearTimeout(syncTimer);
+        toast.show(tr("正在保存…", "Saving…"), { id: "sync", duration: 0 });
+        syncTimer = window.setTimeout(function () {
+          syncTimer = 0;
+          toast.show(tr("已保存", "Saved"), { id: "sync", duration: 2000, type: "success", closable: true });
+        }, 1000);
+      });
+      on("toast-sync-hide", function () {
+        window.clearTimeout(syncTimer);
+        syncTimer = 0;
+        toast.hide("sync");
+      });
+
+      /* 操作、关闭按钮与富内容 */
+      on("toast-action", function () {
+        showAtBase(tr("已移到回收站", "Moved to trash"), {
+          id: "trash",
+          duration: 4000,
+          action: { label: tr("撤销", "Undo"), value: "undo" },
+          closable: true,
+        });
+      });
+      on("toast-closable", function () {
+        showAtBase(tr("这条提示带关闭按钮，可点击关闭", "This toast has a close button"), { duration: 0, closable: true });
+      });
+      on("toast-rich", function () {
+        var content = document.createElement("span");
+        var title = document.createElement("strong");
+        title.textContent = tr("文件已导出", "Files exported");
+        var view = document.createElement("button");
+        view.type = "button";
+        view.textContent = tr("查看", "View");
+        view.addEventListener("click", function () {
+          toast.hide("demo-rich");
+          toast.position = "bottom-center";
+          toast.show(tr("已打开导出详情", "Export details opened"), { type: "success", duration: 1600 });
+        });
+        content.appendChild(title);
+        content.appendChild(document.createTextNode(" "));
+        content.appendChild(view);
+        toast.position = "bottom-center";
+        toast.show("", { id: "demo-rich", content: content, duration: 0, closable: true });
+      });
+
+      /* 长文本与窄屏换行 */
+      on("toast-long", function () {
+        var text = tr(
+          "导出完成：这是一条比较长的提示，用来检查窄屏与长文案下的换行效果，内容不会撑破提示条，也不会导致页面横向滚动。文件名 report_2026_12_final_final_v2_with_a_long_unbroken_identifier_0123456789abcdef.pdf 很长，但同样会换行。",
+          "Export complete: this is a long toast used to check wrapping on narrow screens. It never overflows the toast or causes horizontal scrolling. The filename report_2026_12_final_final_v2_with_a_long_unbroken_identifier_0123456789abcdef.pdf is long and still wraps."
+        );
+        showAtBase(text, { duration: 4000, closable: true });
+      });
+
+      /* 停留与键盘 */
+      on("toast-stay", function () {
+        showAtBase(tr("停留 3 秒：悬停或聚焦会暂停计时", "3 second toast: hover or focus to pause"), {
+          duration: 3000,
+          action: tr("知道了", "Got it"),
+          closable: true,
+        });
+      });
+    })();
   </script>
 </body>
 </html>

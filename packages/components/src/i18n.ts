@@ -30,6 +30,9 @@ const ZH: LocaleTable = {
   'errorCard.retry': '重试',
   'errorCard.close': '关闭',
 
+  'toast.region': '通知',
+  'toast.close': '关闭提示',
+
   'search.clear': '清空搜索',
 
   'fileCard.name': 'file',
@@ -189,6 +192,9 @@ const EN: LocaleTable = {
 
   'errorCard.retry': 'Retry',
   'errorCard.close': 'Close',
+
+  'toast.region': 'Notifications',
+  'toast.close': 'Dismiss notification',
 
   'search.clear': 'Clear search',
 
