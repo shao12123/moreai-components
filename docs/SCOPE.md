@@ -226,6 +226,8 @@
 - 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格（`mai-feeds preset="cover"` 配 `mai-feed-cover`，收藏用 `favoritable` / `favorited` 受控）、收藏空态插画、卡片内置预览弹层（按工作类型分为 PPT 横向翻页、文档 / 数据纵向慢滚、创意 / 研究媒体铺满；收藏 / 下载 / 使用模板）。顶栏 / chip / toast 挂 `mai-tabs`（`mai-icon`）/`mai-search`/`mai-chips`/`mai-toast`
 - 禁止：做成 PPT 编辑器或落地页编辑器；接真实模板下载 / 上架接口
 
+灵感封面卡内置预览沿用视口居中布局与缓入缓出的长页滚动（8–16s）；下载中显示转圈状态，中文主操作为「做同款」。这些行为由组件库统一提供，应用侧只接业务事件。
+
 ### Pricing 套餐弹层（成品页）
 
 - 现网：`src/pages/ppt-ai-landing/components/landing-pricing-modal.tsx` + `pricing-plans.tsx`（本地对照 `moreai-electron`）

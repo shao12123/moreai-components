@@ -1,6 +1,6 @@
 /**
  * 内部文档预览滚动，移植前端 document-scroll-motion / documentPreviewZoom。
- * 图片解码后用内容层位移匀速滚到底；用户接管时把进度折回原生滚动。
+ * 图片解码后用内容层位移缓入缓出滚到底；用户接管时把进度折回原生滚动。
  * 不注册公共组件，也不依赖 React 或页面脚本。
  */
 export interface FeedPreviewScroll {
@@ -73,7 +73,8 @@ export function playFeedPreviewScroll(scroller: HTMLElement, layout: 'document' 
     animation = strip.animate([
       { transform: 'translate3d(0,0,0)' },
       { transform: `translate3d(0,${-distance}px,0)` },
-    ], { duration: Math.max(10000, Math.round(distance * 15)), easing: 'linear', fill: 'forwards' });
+    // 恢复原预览节奏：慢起步后加速，短页至少 8s，长页最多 16s。
+    ], { duration: Math.min(16000, Math.max(8000, Math.round(distance * 10))), easing: 'ease-in-out', fill: 'forwards' });
     animation.onfinish = () => {
       if (stopped) return;
       stop();

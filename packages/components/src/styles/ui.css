@@ -612,6 +612,9 @@ mai-dialog {
 }
 
 mai-dialog > .dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
   width: min(420px, calc(100vw - 32px));
   padding: 0;
   border: 0;
@@ -1689,12 +1692,14 @@ mai-feed-connector[error] .mai-feed-notice {
   }
 }
 
-.mai-feed-card .is-spinning {
+.mai-feed-card .is-spinning,
+.mai-feed-detail .is-spinning {
   animation: mai-feed-spin 1s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mai-feed-card .is-spinning {
+  .mai-feed-card .is-spinning,
+  .mai-feed-detail .is-spinning {
     animation: none;
   }
 }

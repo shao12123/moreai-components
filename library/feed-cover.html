@@ -68,7 +68,7 @@
 
             <article class="lib-feature lib-feature--wide" id="document-previews">
               <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Documents / demo data · automatic vertical preview">文档 / 演示数据 · 自动纵向预览</h3>
-              <p data-i18n="" data-i18n-en="Open a card to slowly scroll its full report to the bottom. Scrolling manually takes over at the current position. The demo-data badge stays at the top-left of the preview.">打开卡片后，完整报告会缓慢滚到底部并停留；手动滚动可接管当前位置。演示数据标签固定显示在预览左上角。</p>
+              <p data-i18n="" data-i18n-en="Open a card to scroll its full report with a slow start, acceleration, and a gentle stop in 8–16 seconds. Scrolling manually takes over at the current position. The demo-data badge stays at the top-left of the preview.">打开卡片后，完整报告会先慢后快、临近底部减速，在 8–16 秒内滚到底部并停留；手动滚动可接管当前位置。演示数据标签固定显示在预览左上角。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="cover" style="max-width:720px">
                   <mai-feed-cover id="cover-data-scroll" title="松果生活 · 年度经营数据报告"
@@ -341,7 +341,7 @@
                 <tr><td><code>surface</code></td><td><code>chat | inspire</code></td><td><code>chat</code></td><td>对齐前端两种卡片：Chat 阈值 0.55、PPT / 文档 / 数据卡悬停上浮；Inspire 阈值 0.35、不上浮。</td></tr>
                 <tr><td><code>work-type / workType</code></td><td>doc-writing | data-analysis | ppt-making | creative-design | deep-research</td><td>—</td><td data-i18n="" data-i18n-en="Documents and data scroll vertically; PPT uses slides; design and research use one video, GIF or still. Empty values keep legacy media detection.">文档、数据纵向预览；PPT 横向翻页；创意、研究展示一张视频 / GIF / 静图。空值兼容原有媒体识别。</td></tr>
                 <tr><td><code>detailPages</code></td><td>readonly string[]</td><td>[]</td><td data-i18n="" data-i18n-en="JS-only full detail pages, independent from the card poster. Each entry may be a data: URI; commas inside it are not split. Empty values reuse cover + slides.">仅 JS 属性；完整预览页，与卡片封面独立。元素可含 <code>data:</code> URI（内部逗号不拆分）。为空时复用 cover + slides。</td></tr>
-                <tr><td><code>preview-only</code></td><td>boolean</td><td>false</td><td data-i18n="" data-i18n-en="Disables Use template while keeping preview, favorite and download available.">只禁用「使用该模板」，不禁用预览、收藏和下载。</td></tr>
+                <tr><td><code>preview-only</code></td><td>boolean</td><td>false</td><td data-i18n="" data-i18n-en="Disables Use template while keeping preview, favorite and download available.">只禁用「做同款」，不禁用预览、收藏和下载。</td></tr>
                 <tr><td><code>badge</code></td><td><code>string</code></td><td>—</td><td>卡片左下角深色胶囊文案；打开弹窗后显示在封面左上角，静图、视频和无封面均支持。</td></tr>
                 <tr><td><code>favoritable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否显示收藏入口。</td></tr>
                 <tr><td><code>favorited</code></td><td><code>boolean</code></td><td><code>false</code></td><td>已收藏（受控），反映为属性。</td></tr>

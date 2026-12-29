@@ -121,7 +121,7 @@ const ZH: LocaleTable = {
   'feed.detail.previous': '上一页',
   'feed.detail.next': '下一页',
   'feed.detail.page': '第 {n} 页',
-  'feed.detail.use': '使用该模板',
+  'feed.detail.use': '做同款',
   'feed.detail.previewOnly': '仅供预览',
   'feed.detail.noDescription': '这个灵感还没有简介',
   'feed.detail.demoData': '演示数据',
