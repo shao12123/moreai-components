@@ -34,26 +34,38 @@
             <p class="lib-kicker">基础 · Toast</p>
             <h1 class="text-headlineSmall">Toast</h1>
           </div>
-          <p class="lib-lead" data-i18n="" data-i18n-en="mai-toast. Lightweight notifications that can stack, stay longer, carry actions or rich content, and dismiss automatically after 1.6s by default.">mai-toast。轻量提示，可堆叠、可停留、可带操作与富内容，默认 1.6 秒自动收起。</p>
+          <p class="lib-lead" data-i18n="" data-i18n-en="mai-toast. Lightweight notifications that can stack, stay longer, carry actions or rich content, and dismiss automatically after 1.6s by default. Day-to-day use is just MoreAI.toast.show() — no tag to place and no DOM id to maintain.">mai-toast。轻量提示，可堆叠、可停留、可带操作与富内容，默认 1.6 秒自动收起；常规使用只需调用 MoreAI.toast.show()，无需手动放标签或维护 DOM id。</p>
         </header>
 
         <section aria-labelledby="toast-features">
           <h2 id="toast-features" class="text-titleLarge lib-section-title">特性演示</h2>
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="No id: call it and a managed host appears">不用 id：调用即弹出，共用一个托管宿主</h3>
+              <p data-i18n="" data-i18n-en="The first toast.show() creates one managed &lt;mai-toast&gt; in document.body and reuses it afterwards. It carries data-mai-toast-managed, has no id attribute, and never needs getElementById or querySelector. Explicit &lt;mai-toast&gt; instances you create yourself keep their own state and are unaffected by the managed toast.hide().">第一次调用 MoreAI.toast.show() 时会在 document.body 懒创建一个托管 &lt;mai-toast&gt; 宿主，之后一直复用；它带 data-mai-toast-managed 标记、不设置 id，也不需要 getElementById 或 querySelector。你手动创建的 &lt;mai-toast&gt; 实例仍各自独立，不会被托管入口的 toast.hide() 关闭。</p>
+              <div class="lib-stage">
+                <mai-button id="toast-auto-first" size="sm" data-i18n="" data-i18n-en="Call once">调用一次</mai-button>
+                <mai-button id="toast-auto-again" variant="outline" size="sm" data-i18n="" data-i18n-en="Call again (same host)">再次调用（复用宿主）</mai-button>
+                <mai-button id="toast-manual-demo" variant="outline" size="sm" data-i18n="" data-i18n-en="2 manual + 1 managed">2 个手动实例 + 1 条托管</mai-button>
+                <mai-button id="toast-manual-hide-a" variant="ghost" size="sm" data-i18n="" data-i18n-en="Hide manual A only">只关闭手动 A</mai-button>
+              </div>
+              <p class="lib-note" id="toast-host-status" aria-live="polite">还没有托管宿主；点击任一按钮，第一次 show() 会自动创建。</p>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Basic toast and immediate dismiss">基础弹出与立即关闭</h3>
-              <p data-i18n="" data-i18n-en="Click a button to show a toast; the default 1.6s auto-dismiss timer starts immediately. Dismiss now closes all visible toasts through hide().">点按钮弹出提示，默认 1.6 秒后自动收起；「立即关闭」通过 hide() 关闭当前全部提示。</p>
+              <p data-i18n="" data-i18n-en="Click a button to show a toast; the default 1.6s auto-dismiss timer starts immediately. Dismiss now calls toast.hide() to close all managed toasts, without touching explicit instances.">点按钮弹出提示，默认 1.6 秒后自动收起；「立即关闭」通过 toast.hide() 关闭托管入口的全部提示，不影响手动实例。</p>
               <div class="lib-stage">
                 <mai-button id="toast-fav" size="sm" data-i18n="" data-i18n-en="Saved">收藏成功</mai-button>
                 <mai-button id="toast-down" variant="outline" size="sm" data-i18n="" data-i18n-en="Download succeeded">下载成功</mai-button>
                 <mai-button id="toast-hide" variant="ghost" size="sm" data-i18n="" data-i18n-en="Dismiss now">立即关闭</mai-button>
               </div>
-              <p class="lib-note" id="toast-status" aria-live="polite">提示可同时堆叠；悬停或聚焦会暂停自动收起。</p>
+              <p class="lib-note" id="toast-status" aria-live="polite">提示可同时堆叠；悬停或聚焦会暂停自动收起；首次 show() 会自动创建托管宿主。</p>
             </article>
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Types and positions">类型与位置</h3>
-              <p data-i18n="" data-i18n-en="Five semantic types (neutral, info, success, warning, error) color the status dot; error also switches the live region to alert. Position is a host attribute with six anchors.">五种类型（中性、信息、成功、警告、错误）决定状态圆点颜色，错误类型同时使用 alert 告知；位置是宿主属性，提供六个贴边位置。</p>
+              <p data-i18n="" data-i18n-en="Five semantic types (neutral, info, success, warning, error) color the status dot; error also switches the live region to alert. Position is a host setting with six anchors; the managed toast configures it through toast.configure({ position }).">五种类型（中性、信息、成功、警告、错误）决定状态圆点颜色，错误类型同时使用 alert 告知；位置由宿主统一控制，提供六个贴边位置；托管入口通过 toast.configure({ position }) 设置。</p>
               <div class="lib-stage">
                 <mai-button id="toast-type-neutral" variant="outline" size="sm" data-i18n="" data-i18n-en="Neutral">中性</mai-button>
                 <mai-button id="toast-type-info" variant="outline" size="sm" data-i18n="" data-i18n-en="Info">信息</mai-button>
@@ -73,7 +85,7 @@
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Stacking, same-id updates and overflow">堆叠、同 id 更新与溢出</h3>
-              <p data-i18n="" data-i18n-en="Toasts stack inside one host. max-visible limits visible items: the fourth toast evicts the oldest with dismiss reason overflow, and nothing waits in a hidden queue. Showing an existing id updates that toast in place and resets its timer.">同一条目在一个宿主内堆叠显示。max-visible 限制同时可见的条数：连发 4 条会以 overflow 淘汰最早一条，不做隐藏排队。对已存在的 id 再次 show 会原地更新该条并重置计时。</p>
+              <p data-i18n="" data-i18n-en="Toasts stack inside one host. maxVisible (host attribute max-visible) limits visible items: the fourth toast evicts the oldest with dismiss reason overflow, and nothing waits in a hidden queue. Showing an existing item id again updates that toast in place and resets its timer; it is an item id, not a DOM id.">同一个宿主内堆叠显示。maxVisible（宿主属性 max-visible）限制同时可见的条数：连发 4 条会以 overflow 淘汰最早一条，不做隐藏排队。对已存在的条目 id 再次 show 会原地更新该条并重置计时；这里的 id 只是条目 id，不是 DOM id。</p>
               <div class="lib-stage">
                 <mai-button id="toast-stack" size="sm" data-i18n="" data-i18n-en="Show 4 toasts">连续弹 4 条</mai-button>
                 <mai-button id="toast-upsert" variant="outline" size="sm" data-i18n="" data-i18n-en="Save with same id">同 id 更新保存提示</mai-button>
@@ -112,42 +124,46 @@
 
         <section class="lib-usage" aria-labelledby="toast-usage">
           <h2 id="toast-usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;mai-toast id="app-toast" position="bottom-center" max-visible="3"&gt;&lt;/mai-toast&gt;
+          <p data-i18n="" data-i18n-en="Use the module-level toast by default: no &lt;mai-toast&gt; tag in the page and no host lookup. The main entry, @moreai-carry/ui/mai-toast and the IIFE MoreAI.toast share the same implementation.">默认使用模块级 toast：页面里不用放 &lt;mai-toast&gt; 标签，也不用查找宿主；主入口、@moreai-carry/ui/mai-toast 与 IIFE 的 MoreAI.toast 共用同一实现。</p>
+          <pre class="lib-code"><code>import { toast } from "@moreai-carry/ui";
+// 也可以只引组件入口：import { toast } from "@moreai-carry/ui/mai-toast";
+// IIFE: const toast = window.MoreAI.toast;
 
-&lt;script&gt;
-  const toast = document.getElementById("app-toast");
+// 无需在页面放 &lt;mai-toast&gt;，也不用 getElementById / querySelector
+toast.show("收藏成功");
 
-  // 基础用法：默认 1.6 秒自动收起
-  toast.show("收藏成功");
+// 托管宿主的全局默认值：位置、默认类型/时长/可关闭、同时可见上限
+toast.configure({ position: "top-right", maxVisible: 3, duration: 1600, type: "neutral", closable: false });
 
-  // 位置是宿主属性；类型、时长、关闭按钮可逐条指定
-  toast.position = "top-right";
-  toast.show("导出失败，请重试", { type: "error", duration: 3000, closable: true });
+// 单条覆盖：类型、时长、关闭按钮、操作、富内容
+toast.show("导出失败，请重试", { type: "error", duration: 3000, closable: true });
 
-  // 自定义 id：重复 show 会原地更新同一条并重置计时
-  toast.show("正在保存…", { id: "save", duration: 0 });
-  toast.show("已保存", { id: "save", duration: 2000, type: "success", action: { label: "撤销", value: "undo" } });
-  // 只关闭指定条；toast.hide() 关闭全部
-  // toast.hide("save");
+// 条目 id 只用于更新同一条，不是 DOM id；重复 show 原地更新并重置计时
+toast.show("正在保存…", { id: "save", duration: 0 });
+toast.show("已保存", { id: "save", duration: 2000, type: "success", action: { label: "撤销", value: "undo" } });
+// toast.hide("save");  // 只关指定条目
+// toast.hide();        // 关闭全部托管提示
 
-  // 富内容：content 接受任意 Node，可放图标、按钮等自定义结构
-  const content = document.createElement("span");
-  content.innerHTML = '&lt;strong&gt;文件已导出&lt;/strong&gt; &lt;button type="button"&gt;查看&lt;/button&gt;';
-  toast.show("", { id: "export", content, duration: 0, closable: true });
+// 富内容：content 接受任意 Node，可放图标、按钮等自定义结构
+const content = document.createElement("span");
+content.innerHTML = '&lt;strong&gt;文件已导出&lt;/strong&gt; &lt;button type="button"&gt;查看&lt;/button&gt;';
+toast.show("", { id: "export", content, duration: 0, closable: true });
 
-  // 事件：action / dismiss / open-change
-  toast.addEventListener("action", (event) =&gt; {
-    console.log("action", event.detail); // { id, message, action }
-  });
-  toast.addEventListener("dismiss", (event) =&gt; {
-    console.log("dismiss", event.detail); // { id, message, reason }
-  });
-  toast.addEventListener("open-change", (event) =&gt; {
-    console.log("open", event.detail.open);
-  });
-&lt;/script&gt;</code></pre>
+// 事件仍来自宿主；通过 toast.host() 访问，不需要自己查找 DOM
+toast.host().addEventListener("action", (event) =&gt; console.log("action", event.detail));
+toast.host().addEventListener("dismiss", (event) =&gt; console.log("dismiss", event.detail));
+toast.host().addEventListener("open-change", (event) =&gt; console.log("open", event.detail.open));
+
+// 其他 document（例如 iframe）：每个 document 各有一个懒创建宿主
+// toast.in(iframe.contentDocument).show("已保存");
+
+// 显式 &lt;mai-toast&gt; 仍可用：自己持有引用即可，与托管宿主互不影响
+const manual = document.createElement("mai-toast");
+manual.position = "top-left";
+document.body.append(manual);
+manual.show("只在这个手动实例里显示");</code></pre>
           <p class="lib-usage-copy"><button type="button" class="btn btn-outline btn-sm" data-copy-usage>复制用法</button></p>
-          <p data-i18n="" data-i18n-en="Usage notes: position, type, duration, closable and max-visible are host attributes; position applies to the whole host. show returns the toast id, and hide(id) closes one while hide() closes all. An existing id is updated in place with its old timer cleared. Empty text without content is ignored. Toasts beyond max-visible evict the oldest with reason overflow instead of waiting in a hidden queue.">用法说明：position、type、duration、closable、max-visible 是宿主属性，其中 position 作用于整个宿主。show 返回条目 id，hide(id) 只关指定条，hide() 关闭全部。同 id 再次 show 会原地更新并清除旧定时器。文本为空且没有 content 时不会创建。超出 max-visible 的条目以 reason=overflow 淘汰最早一条，不做隐藏排队。</p>
+          <p data-i18n="" data-i18n-en="Usage notes: the first toast.show() lazily creates one managed &lt;mai-toast&gt; in document.body with data-mai-toast-managed and no id attribute; every later call reuses it, with no DOM id dependency. toast.hide() closes all managed items and toast.hide(id) closes one. toast.host() accesses the host (for events and properties). toast.configure() sets managed defaults (position, type, duration, closable, maxVisible); position applies to the whole host, lowering maxVisible immediately evicts overflow items, and the other defaults apply to later show calls while existing items keep their own options. toast.in(doc) provides the same API for another document. If the managed host is removed, the next call rebuilds it. Explicit &lt;mai-toast&gt; instances remain independent. show returns an item id; showing an existing item id updates it in place and clears its old timer. Empty text without content is ignored. Toasts beyond maxVisible evict the oldest with reason overflow instead of waiting in a hidden queue.">用法说明：第一次 toast.show() 会在 document.body 懒创建一个带 data-mai-toast-managed、无 id 属性的托管 &lt;mai-toast&gt; 宿主，之后所有调用复用同一宿主，不依赖 DOM id。toast.hide() 关闭托管宿主的全部条目，toast.hide(id) 只关闭指定条目；toast.host() 可访问宿主（事件、属性）；toast.configure() 配置托管默认值（position、type、duration、closable、maxVisible），其中 position 作用于整个宿主，maxVisible 调小会立即淘汰溢出条目，其余默认值作用于后续 show，已存在条目保持自身选项；toast.in(doc) 为其他 document 提供同形入口。托管宿主被移除后，下一次调用会重建。显式 &lt;mai-toast&gt; 实例仍与托管宿主互相独立。show 返回条目 id，同一条目 id 再次 show 会原地更新并清除旧定时器；文本为空且没有 content 时不会创建；超出 maxVisible 的条目以 reason=overflow 淘汰最早一条，不做隐藏排队。</p>
         </section>
 
         <section class="lib-spec" aria-labelledby="toast-spec">
@@ -184,7 +200,49 @@
 
         <section class="lib-api" aria-labelledby="toast-api">
           <h2 id="toast-api" class="text-titleLarge lib-section-title">参数与事件</h2>
-          <p>以下只说明接口，不放演示。toast 的堆叠是「同时可见多条」：同一条目不排队，超出 max-visible 时直接淘汰最早一条。</p>
+          <p>以下只说明接口，不放演示。toast 的堆叠是「同时可见多条」：同一条目不排队，超出 max-visible 时直接淘汰最早一条。常规使用模块级 <code>toast</code>：它从 <code>@moreai-carry/ui</code> 主入口、<code>@moreai-carry/ui/mai-toast</code> 入口导出，IIFE 下为 <code>MoreAI.toast</code>；<code>toast.in(doc)</code> 返回绑定到指定 Document 的同形入口。</p>
+
+          <h3 class="text-titleMedium">模块级 toast 方法</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">方法</th>
+                  <th scope="col">签名</th>
+                  <th scope="col">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>show</code></td><td><code>show(text: string, durationOrOptions?: number | MaiToastOptions): string</code></td><td>在托管宿主上弹出或更新一条提示，参数与返回值同 <code>MaiToast.show</code>；首次调用会在 <code>document.body</code> 懒创建托管宿主，之后复用同一宿主。</td></tr>
+                <tr><td><code>hide</code></td><td><code>hide(id?: string): boolean</code></td><td>不传参关闭托管宿主的全部条目，传 id 只关闭匹配条目；不影响显式 <code>&lt;mai-toast&gt;</code> 实例。</td></tr>
+                <tr><td><code>configure</code></td><td><code>configure(config: MaiToastConfig): void</code></td><td>合并托管宿主的全局默认配置；已有宿主会立即应用本次传入的配置，之后重建的宿主沿用已保存的配置。</td></tr>
+                <tr><td><code>host</code></td><td><code>host(): MaiToast | null</code></td><td>返回当前的托管宿主 <code>&lt;mai-toast&gt;</code>（首次调用会创建）；在宿主上绑定 <code>action</code> / <code>dismiss</code> / <code>open-change</code> 事件或读取状态。没有 <code>document</code> 的环境返回 <code>null</code>。</td></tr>
+                <tr><td><code>in</code></td><td><code>in(doc: Document): MaiToastScope</code></td><td>返回绑定到指定 <code>Document</code> 的入口 <code>{ show, hide, configure, host }</code>；每个 Document 各自懒创建一个托管宿主，互不共享（例如 iframe / 独立文档）。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-titleMedium">toast.configure 配置 MaiToastConfig</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr>
+                  <th scope="col">字段</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">默认值</th>
+                  <th scope="col">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>position</code></td><td><code>MaiToastPosition</code></td><td><code>'bottom-center'</code></td><td>整个托管宿主的位置，立即生效；对应当前宿主的 <code>position</code>。</td></tr>
+                <tr><td><code>type</code></td><td><code>MaiToastType</code></td><td><code>'neutral'</code></td><td>后续托管 <code>show</code> 的默认类型；已存在条目保持自己的类型。</td></tr>
+                <tr><td><code>duration</code></td><td><code>number</code></td><td><code>1600</code></td><td>后续托管 <code>show</code> 的默认时长；<code>0</code>、负数与 <code>Infinity</code> 常驻；已存在条目保持自己的时长。</td></tr>
+                <tr><td><code>closable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>后续托管 <code>show</code> 是否默认显示关闭按钮；已存在条目保持自己的设置。</td></tr>
+                <tr><td><code>maxVisible</code></td><td><code>number</code></td><td><code>3</code></td><td>同时可见的最大条数（≥1 的整数）；对应宿主的 <code>max-visible</code>，调小会立即按溢出淘汰最早条目。非法值回退 <code>3</code>。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
           <h3 class="text-titleMedium">mai-toast 属性</h3>
           <div class="lib-table-wrap">
             <table class="lib-table">
@@ -276,6 +334,10 @@
                 </tr>
               </thead>
               <tbody>
+                <tr><td>托管宿主（免 id）</td><td>模块级 <code>toast</code> 首次 <code>show()</code> 时在 <code>document.body</code> 懒创建一个 <code>&lt;mai-toast&gt;</code> 宿主，并打上 <code>data-mai-toast-managed</code> 标记，不设置 <code>id</code> 属性；之后所有调用复用同一个宿主，不依赖 <code>getElementById</code> 或 <code>querySelector</code>。每个 <code>Document</code> 在模块内用 <code>WeakMap</code> 各记一个宿主，<code>toast.in(doc)</code> 提供该文档的同形入口。</td></tr>
+                <tr><td>宿主移除后重建</td><td>托管宿主一旦从文档断开，下一次 <code>show()</code> / <code>host()</code> 会重新创建并接回 <code>document.body</code>，沿用已保存的 <code>toast.configure()</code> 配置；重复调用始终只保留一个托管宿主。</td></tr>
+                <tr><td>与显式实例的关系</td><td>手动创建、挂载的 <code>&lt;mai-toast&gt;</code> 仍各自独立，属性、条目与事件互不影响；托管入口的 <code>toast.hide()</code> 只关闭托管宿主内的条目，不会关闭手动实例。显式实例也不要求设置 <code>id</code>，自己持有引用即可。</td></tr>
+                <tr><td>无 document 环境</td><td>没有全局 <code>document</code> 时（例如 SSR），模块导入不抛错，<code>toast.show()</code> 返回空字符串、<code>hide()</code> 返回 <code>false</code>、<code>configure()</code> 为无操作、<code>host()</code> 返回 <code>null</code>。</td></tr>
                 <tr><td>堆叠与溢出</td><td>同一宿主内同时显示多条，按出现先后排列；超出 max-visible 立即淘汰最早一条（dismiss reason=<code>overflow</code>），不保留隐藏队列。position 由宿主统一控制。</td></tr>
                 <tr><td>暂停与恢复</td><td>鼠标悬停或焦点进入某条时暂停该条计时，离开或失焦后按剩余时间继续；页面不可见（<code>document.hidden</code>）时暂停所有条，重新可见后继续；宿主从 DOM 断开时暂停，重新连接后继续。暂停期间不会到期。</td></tr>
                 <tr><td>同 id 更新</td><td>对已存在的 id 再次 show 会原地替换内容、类型、操作、关闭按钮与时长，并清除旧定时器、按新时长重新计时；不会新增条目，也不会被旧 timer 误关。</td></tr>
@@ -290,7 +352,6 @@
       </div>
     </main>
   </div>
-  <mai-toast id="demo-toast" max-visible="3"></mai-toast>
   <script src="../packages/components/dist/mai.iife.js"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
@@ -298,12 +359,16 @@
   <script src="copy-usage.js"></script>
   <script>
     (function () {
-      /* 只拿本页这一个 mai-toast 的局部引用来调用 show / hide。 */
-      var toast = document.getElementById("demo-toast");
+      /* 免 id：直接用模块级 toast，页面里不再放 <mai-toast id="demo-toast">。 */
+      var toast = window.MoreAI && window.MoreAI.toast;
       if (!toast) return;
       var status = document.getElementById("toast-status");
+      var hostStatus = document.getElementById("toast-host-status");
       var lastDismiss = null;
       var syncTimer = 0;
+      var managedCalls = 0;
+      var manualA = null;
+      var manualB = null;
 
       function isEn() {
         return !!(window.MoreAI && window.MoreAI.getLocale && window.MoreAI.getLocale() === "en-US");
@@ -324,34 +389,145 @@
       function renderStatus() {
         if (!status) return;
         if (!lastDismiss) {
-          status.textContent = tr("提示可同时堆叠；悬停或聚焦会暂停自动收起。", "Toasts stack; hovering or focusing pauses the timer.");
+          status.textContent = tr(
+            "提示可同时堆叠；悬停或聚焦会暂停自动收起；首次 show() 会自动创建托管宿主。",
+            "Toasts stack; hovering or focusing pauses the timer. The first show() creates the managed host."
+          );
           return;
         }
         var reason = REASONS[lastDismiss.reason] || [lastDismiss.reason, lastDismiss.reason];
         status.textContent = tr("最近关闭：", "Last dismissed: ") + reason[isEn() ? 1 : 0] + " · " + lastDismiss.message;
       }
 
-      toast.addEventListener("dismiss", function (event) {
+      /*
+       * 事件从宿主冒泡到 document，按 data-mai-toast-managed 过滤即可；
+       * 这样不用先创建宿主，宿主被移除重建后监听也不会丢。
+       */
+      function isManagedEvent(event) {
+        var target = event.target;
+        return !!(target && target.hasAttribute && target.hasAttribute("data-mai-toast-managed"));
+      }
+
+      document.addEventListener("dismiss", function (event) {
+        if (!isManagedEvent(event)) return;
         lastDismiss = event.detail;
         renderStatus();
       });
-      toast.addEventListener("action", function (event) {
+      document.addEventListener("action", function (event) {
+        if (!isManagedEvent(event)) return;
         if (event.detail.id === "trash") {
-          toast.show(tr("已撤销", "Undone"), { type: "success", duration: 1600 });
+          showToast(tr("已撤销", "Undone"), { type: "success", duration: 1600 });
         }
       });
-      document.addEventListener("mai-locale", renderStatus);
+
+      /* 仅用于演示里计数，业务调用不需要查找宿主；也不要按 id / querySelector 取第一个。 */
+      function countHosts() {
+        var result = { managed: 0, manual: 0, withId: 0 };
+        var nodes = document.getElementsByTagName("mai-toast");
+        for (var i = 0; i < nodes.length; i++) {
+          if (nodes[i].hasAttribute("data-mai-toast-managed")) {
+            result.managed += 1;
+            if (nodes[i].hasAttribute("id")) result.withId += 1;
+          } else {
+            result.manual += 1;
+          }
+        }
+        return result;
+      }
+
+      function renderHostStatus() {
+        if (!hostStatus) return;
+        if (managedCalls === 0) {
+          hostStatus.textContent = tr(
+            "还没有托管宿主；点击任一按钮，第一次 show() 会自动创建。",
+            "No managed host yet; click any button and the first show() creates it lazily."
+          );
+          return;
+        }
+        var counts = countHosts();
+        if (counts.managed === 0) {
+          hostStatus.textContent = tr(
+            "托管宿主当前不在文档中；下一次 show() 会安全重建。",
+            "The managed host is not in the document right now; the next show() rebuilds it safely."
+          );
+          return;
+        }
+        var text = tr(
+          "已调用 " + managedCalls + " 次 · 托管宿主 " + counts.managed + " 个（document.body 下，" + (counts.withId ? "有 id" : "无 id") + "）",
+          "Called " + managedCalls + " time(s) · " + counts.managed + " managed host(s) (in document.body, " + (counts.withId ? "has an id" : "no id") + ")"
+        );
+        if (counts.manual > 0) {
+          text += tr(
+            " · 手动实例 " + counts.manual + " 个，与托管宿主独立",
+            " · " + counts.manual + " manual instance(s), independent of the managed host"
+          );
+        }
+        hostStatus.textContent = text;
+      }
+
+      document.addEventListener("mai-locale", function () {
+        renderStatus();
+        renderHostStatus();
+      });
       renderStatus();
+      renderHostStatus();
 
       function on(id, handler) {
         var el = document.getElementById(id);
         if (el) el.addEventListener("click", handler);
       }
 
-      function showAtBase(text, options) {
-        toast.position = "bottom-center";
-        return toast.show(text, options);
+      function showToast(text, options) {
+        managedCalls += 1;
+        var id = toast.show(text, options);
+        renderHostStatus();
+        return id;
       }
+
+      function showAtBase(text, options) {
+        toast.configure({ position: "bottom-center" });
+        return showToast(text, options);
+      }
+
+      /* 免 id 自动托管：调用即弹出；多次调用始终复用同一个托管宿主 */
+      on("toast-auto-first", function () {
+        showToast(tr("调用即弹出：托管宿主已就绪", "Called: the managed host is ready"));
+      });
+      on("toast-auto-again", function () {
+        showAtBase(tr("再次调用：仍然复用同一个托管宿主", "Called again: still the same managed host"), { type: "success" });
+      });
+
+      function ensureManualHosts() {
+        if (!manualA || !manualA.isConnected) {
+          manualA = document.createElement("mai-toast");
+          manualA.position = "top-left";
+          document.body.appendChild(manualA);
+        }
+        if (!manualB || !manualB.isConnected) {
+          manualB = document.createElement("mai-toast");
+          manualB.position = "top-right";
+          document.body.appendChild(manualB);
+        }
+      }
+      on("toast-manual-demo", function () {
+        ensureManualHosts();
+        manualA.show(tr("手动 A：独立实例，只有 A.hide() 能关闭它", "Manual A: an independent instance; only A.hide() closes it"), {
+          id: "manual-a",
+          duration: 0,
+          closable: true,
+        });
+        manualB.show(tr("手动 B：同样独立于托管入口", "Manual B: likewise independent of the managed entry"), {
+          id: "manual-b",
+          duration: 0,
+          closable: true,
+        });
+        showToast(tr("托管提示：与手动实例互不影响", "Managed toast: unaffected by the manual instances"), { duration: 3000, closable: true });
+        renderHostStatus();
+      });
+      on("toast-manual-hide-a", function () {
+        if (manualA && manualA.isConnected) manualA.hide();
+        renderHostStatus();
+      });
 
       /* 基础弹出与立即关闭 */
       on("toast-fav", function () {
@@ -378,7 +554,7 @@
         });
       });
 
-      /* 位置（宿主属性） */
+      /* 位置（托管宿主的全局配置） */
       var POSITIONS = [
         { key: "top-left", zh: "左上", en: "Top left" },
         { key: "top-center", zh: "顶部居中", en: "Top center" },
@@ -389,30 +565,30 @@
       ];
       POSITIONS.forEach(function (item) {
         on("toast-pos-" + item.key, function () {
-          toast.position = item.key;
-          toast.show(tr("位置：" + item.zh, "Position: " + item.en), { duration: 1600 });
+          toast.configure({ position: item.key });
+          showToast(tr("位置：" + item.zh, "Position: " + item.en), { duration: 1600 });
         });
       });
 
       /* 堆叠与溢出：4 条、上限 3，最早一条以 overflow 淘汰 */
       on("toast-stack", function () {
-        toast.position = "bottom-center";
+        toast.configure({ position: "bottom-center" });
         var messages = isEn()
           ? ["Toast 1", "Toast 2", "Toast 3", "Toast 4"]
           : ["第 1 条提示", "第 2 条提示", "第 3 条提示", "第 4 条提示"];
         messages.forEach(function (text) {
-          toast.show(text, { duration: 3200 });
+          showToast(text, { duration: 3200 });
         });
       });
 
       /* 同 id 更新：先保存中，再替换为已保存并重置计时 */
       on("toast-upsert", function () {
-        toast.position = "bottom-center";
+        toast.configure({ position: "bottom-center" });
         window.clearTimeout(syncTimer);
-        toast.show(tr("正在保存…", "Saving…"), { id: "sync", duration: 0 });
+        showToast(tr("正在保存…", "Saving…"), { id: "sync", duration: 0 });
         syncTimer = window.setTimeout(function () {
           syncTimer = 0;
-          toast.show(tr("已保存", "Saved"), { id: "sync", duration: 2000, type: "success", closable: true });
+          showToast(tr("已保存", "Saved"), { id: "sync", duration: 2000, type: "success", closable: true });
         }, 1000);
       });
       on("toast-sync-hide", function () {
@@ -442,14 +618,14 @@
         view.textContent = tr("查看", "View");
         view.addEventListener("click", function () {
           toast.hide("demo-rich");
-          toast.position = "bottom-center";
-          toast.show(tr("已打开导出详情", "Export details opened"), { type: "success", duration: 1600 });
+          toast.configure({ position: "bottom-center" });
+          showToast(tr("已打开导出详情", "Export details opened"), { type: "success", duration: 1600 });
         });
         content.appendChild(title);
         content.appendChild(document.createTextNode(" "));
         content.appendChild(view);
-        toast.position = "bottom-center";
-        toast.show("", { id: "demo-rich", content: content, duration: 0, closable: true });
+        toast.configure({ position: "bottom-center" });
+        showToast("", { id: "demo-rich", content: content, duration: 0, closable: true });
       });
 
       /* 长文本与窄屏换行 */

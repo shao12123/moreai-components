@@ -1,5 +1,5 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { property } from 'lit/decorators.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { MaiElement } from '../mai-element';
 
@@ -45,6 +45,15 @@ export type MaiToastDismissDetail = {
 
 export type MaiToastOpenChangeDetail = {
   open: boolean;
+};
+
+/** 托管宿主的全局默认配置；单条仍可用 MaiToastOptions 覆盖。 */
+export type MaiToastConfig = {
+  position?: MaiToastPosition;
+  type?: MaiToastType;
+  duration?: number;
+  closable?: boolean;
+  maxVisible?: number;
 };
 
 type ToastItem = {
@@ -113,8 +122,10 @@ function normalizeAction(value: unknown): { label: string; value?: string } | nu
  * 默认堆叠最多 3 条（max-visible），超出时最早的以 reason 'overflow' 退出。
  * 悬停/聚焦暂停计时；页面隐藏或宿主断开时暂停，恢复后从剩余时间继续。
  * 事件：open-change / dismiss / action（cancelable，未取消时关闭该条）。
+ *
+ * 常规使用不需要手写或查找宿主：直接用模块级 `toast.show(...)`，首次调用会在
+ * document.body 懒创建一个托管宿主。显式 `<mai-toast>` 实例仍与托管宿主互不影响。
  */
-@customElement('mai-toast')
 export class MaiToast extends MaiElement {
   /** 最新一条可见提示的文案；直接赋值会更新最新一条。 */
   @property()
@@ -147,7 +158,7 @@ export class MaiToast extends MaiElement {
   #seq = 0;
   #openState = false;
   #focusReturn: HTMLElement | null = null;
-  #visibilityBound = false;
+  #visibilityDoc: Document | null = null;
 
   protected override contentSelector(): string | null {
     return null;
@@ -180,9 +191,11 @@ export class MaiToast extends MaiElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    if (!this.#visibilityBound) {
-      document.addEventListener('visibilitychange', this.#onVisibilityChange);
-      this.#visibilityBound = true;
+    const doc = this.ownerDocument;
+    if (this.#visibilityDoc !== doc) {
+      this.#visibilityDoc?.removeEventListener('visibilitychange', this.#onVisibilityChange);
+      doc.addEventListener('visibilitychange', this.#onVisibilityChange);
+      this.#visibilityDoc = doc;
     }
     if (this.#items.length) {
       for (const item of this.#items) {
@@ -195,9 +208,9 @@ export class MaiToast extends MaiElement {
 
   override disconnectedCallback(): void {
     for (const item of this.#items) this.#stopTimer(item, true);
-    if (this.#visibilityBound) {
-      document.removeEventListener('visibilitychange', this.#onVisibilityChange);
-      this.#visibilityBound = false;
+    if (this.#visibilityDoc) {
+      this.#visibilityDoc.removeEventListener('visibilitychange', this.#onVisibilityChange);
+      this.#visibilityDoc = null;
     }
     this.#focusReturn = null;
     super.disconnectedCallback();
@@ -398,7 +411,15 @@ export class MaiToast extends MaiElement {
 
   #startTimer(item: ToastItem): void {
     if (!this.#items.includes(item) || item.timer != null) return;
-    if (item.duration <= 0 || item.hovered || item.focused || !this.isConnected || document.hidden) return;
+    if (
+      item.duration <= 0 ||
+      item.hovered ||
+      item.focused ||
+      !this.isConnected ||
+      this.ownerDocument.hidden
+    ) {
+      return;
+    }
     if (item.remaining <= 0) {
       this.#dismiss(item.id, 'timeout');
       return;
@@ -438,7 +459,7 @@ export class MaiToast extends MaiElement {
     this.#stopTimer(item, false);
 
     const panel = this.#findItemElement(id);
-    const active = document.activeElement;
+    const active = this.ownerDocument.activeElement;
     const focusTarget =
       panel &&
       active instanceof Node &&
@@ -516,7 +537,7 @@ export class MaiToast extends MaiElement {
   };
 
   #onVisibilityChange = (): void => {
-    if (document.hidden) {
+    if (this.ownerDocument.hidden) {
       for (const item of this.#items) this.#stopTimer(item, true);
       return;
     }
@@ -526,8 +547,162 @@ export class MaiToast extends MaiElement {
   };
 }
 
+const MANAGED_HOST_ATTRIBUTE = 'data-mai-toast-managed';
+const managedHosts = new WeakMap<Document, MaiToast>();
+const managedConfigs = new WeakMap<Document, MaiToastConfig>();
+const scopes = new WeakMap<Document, MaiToastScope>();
+
+function currentDocument(): Document | null {
+  return typeof document === 'undefined' ? null : document;
+}
+
+function mergeConfig(previous: MaiToastConfig | undefined, patch: MaiToastConfig): MaiToastConfig {
+  const next: MaiToastConfig = { ...previous };
+  if (patch.position !== undefined) next.position = patch.position;
+  if (patch.type !== undefined) next.type = patch.type;
+  if (patch.duration !== undefined) next.duration = patch.duration;
+  if (patch.closable !== undefined) next.closable = patch.closable;
+  if (patch.maxVisible !== undefined) next.maxVisible = patch.maxVisible;
+  return next;
+}
+
+function applyConfig(host: MaiToast, config: MaiToastConfig): void {
+  if (config.position !== undefined) host.position = config.position;
+  if (config.type !== undefined) host.type = config.type;
+  if (config.duration !== undefined) host.duration = config.duration;
+  if (config.closable !== undefined) host.closable = config.closable;
+  if (config.maxVisible !== undefined) host.maxVisible = config.maxVisible;
+}
+
+function createManagedHost(doc: Document): MaiToast | null {
+  const container = doc.body ?? doc.documentElement;
+  if (!container) return null;
+  const candidate: Element = doc.createElement('mai-toast');
+  let host = candidate instanceof MaiToast ? candidate : null;
+  if (!host) {
+    // 独立窗口的自定义元素注册表不同：在主文档创建，再 adopt 到目标文档。
+    const origin = currentDocument();
+    if (!origin) return null;
+    const created = origin.createElement('mai-toast');
+    if (!(created instanceof MaiToast)) return null;
+    host = doc.adoptNode(created) as MaiToast;
+  }
+  host.setAttribute(MANAGED_HOST_ATTRIBUTE, '');
+  applyConfig(host, managedConfigs.get(doc) ?? {});
+  container.appendChild(host);
+  // 无 browsing context 的 Document（例如 createHTMLDocument）不会自动触发自定义元素
+  // 生命周期；浏览器里的正常插入已同步完成 connectedCallback，此处只补齐缺失的一次。
+  if (!host.renderRoot) host.connectedCallback();
+  return host;
+}
+
+function ensureManagedHost(doc: Document): MaiToast | null {
+  const existing = managedHosts.get(doc);
+  if (existing && existing.isConnected && existing.ownerDocument === doc) return existing;
+  const host = createManagedHost(doc);
+  if (!host) return null;
+  managedHosts.set(doc, host);
+  return host;
+}
+
+function configureManaged(doc: Document, config: MaiToastConfig): void {
+  const next = mergeConfig(managedConfigs.get(doc), config);
+  managedConfigs.set(doc, next);
+  const host = managedHosts.get(doc);
+  if (host && host.isConnected && host.ownerDocument === doc) applyConfig(host, config);
+}
+
+function showManaged(doc: Document, text: string, durationOrOptions?: number | MaiToastOptions): string {
+  const host = ensureManagedHost(doc);
+  return host ? host.show(text, durationOrOptions) : '';
+}
+
+function hideManaged(doc: Document, id?: string): boolean {
+  const host = managedHosts.get(doc);
+  if (!host || !host.isConnected || host.ownerDocument !== doc) return false;
+  return host.hide(id);
+}
+
+/** 某个 Document 的托管 toast 入口；每个 Document 独占一个懒创建宿主。 */
+export interface MaiToastScope {
+  show(text: string, durationOrOptions?: number | MaiToastOptions): string;
+  hide(id?: string): boolean;
+  configure(config: MaiToastConfig): void;
+  host(): MaiToast;
+}
+
+/** 模块级 toast 入口；不传文档时使用当前全局 document。 */
+export interface MaiToastApi {
+  show(text: string, durationOrOptions?: number | MaiToastOptions): string;
+  hide(id?: string): boolean;
+  configure(config: MaiToastConfig): void;
+  host(): MaiToast | null;
+  in(doc: Document): MaiToastScope;
+}
+
+function scopeFor(doc: Document): MaiToastScope {
+  const cached = scopes.get(doc);
+  if (cached) return cached;
+  const scope: MaiToastScope = {
+    show: (text, durationOrOptions) => showManaged(doc, text, durationOrOptions),
+    hide: (id) => hideManaged(doc, id),
+    configure: (config) => configureManaged(doc, config),
+    host: () => {
+      const host = ensureManagedHost(doc);
+      if (!host) throw new Error('mai-toast: cannot create a managed host in this document.');
+      return host;
+    },
+  };
+  scopes.set(doc, scope);
+  return scope;
+}
+
+/**
+ * 免 id 的模块级入口。首次调用会在 document.body 懒创建一个 `<mai-toast>` 托管宿主，
+ * 后续调用始终复用；不设置 id，不依赖 getElementById / querySelector。
+ *
+ *   import { toast } from '@moreai-carry/ui';
+ *   // 或 import { toast } from '@moreai-carry/ui/mai-toast';
+ *   // IIFE：MoreAI.toast.show(...)
+ *
+ *   toast.show('收藏成功');
+ *   toast.show('已更新', { id: 'sync', duration: 3000, type: 'success' });
+ *   toast.hide('sync'); // 只关指定条；toast.hide() 关闭全部托管提示
+ *   toast.configure({ position: 'top-right', maxVisible: 2 });
+ *   toast.host().addEventListener('dismiss', (event) => console.log(event.detail));
+ *   // 多文档：toast.in(iframe.contentDocument).show('...');
+ *
+ * 托管宿主被移除后，下一次调用会安全重建；显式 `<mai-toast>` 实例与托管宿主互不影响。
+ * 没有 document 的环境（SSR）里 show / hide 安全空操作，host() 返回 null。
+ */
+export const toast: MaiToastApi = {
+  show(text, durationOrOptions) {
+    const doc = currentDocument();
+    return doc ? showManaged(doc, text, durationOrOptions) : '';
+  },
+  hide(id) {
+    const doc = currentDocument();
+    return doc ? hideManaged(doc, id) : false;
+  },
+  configure(config) {
+    const doc = currentDocument();
+    if (doc) configureManaged(doc, config);
+  },
+  host() {
+    const doc = currentDocument();
+    return doc ? ensureManagedHost(doc) : null;
+  },
+  in(doc) {
+    return scopeFor(doc);
+  },
+};
+
 declare global {
   interface HTMLElementTagNameMap {
     'mai-toast': MaiToast;
   }
+}
+
+if (typeof customElements !== 'undefined' && !customElements.get('mai-toast')) {
+  customElements.define('mai-toast', MaiToast);
 }

@@ -73,10 +73,10 @@
 ### Toast
 
 - 现网：灵感 / 市场 / Pricing 底部轻提示
-- 库：`mai-toast`（`show(text, duration | options)` / `hide(id?)`；`message` / `open` / `position` / `type` / `duration` / `closable` / `max-visible`）；预览 [`library/toast.html`](../library/toast.html)
+- 库：`mai-toast`（`show(text, duration | options)` / `hide(id?)`；`message` / `open` / `position` / `type` / `duration` / `closable` / `max-visible`）；免 id 便捷入口模块级 `toast`（首次 `toast.show` 懒创建托管宿主并复用，`toast.configure` 配置 `position` / `type` / `duration` / `closable` / `maxVisible`，`toast.host()` 访问宿主，`toast.in(doc)` 支持其他 `Document`）；预览 [`library/toast.html`](../library/toast.html)
 - 状态：隐藏、显示（默认 1.6s 自动收）、堆叠（`max-visible` 上限内同时可见，超出以 `overflow` 淘汰最早一条，不做隐藏排队）、六种位置、五种类型、自定义时长、悬停或聚焦暂停、页面隐藏或宿主断开暂停、`prefers-reduced-motion` 取消出现动画
-- 能力：自定义 `id` 原地更新并重置计时、`action` 操作按钮（可取消 `action` 事件）、`closable` 关闭按钮、`content` 传入任意 `Node` 富内容、Esc 关闭并归还焦点、`open-change` / `action` / `dismiss` 事件
-- 禁止：隐藏队列 / 延迟排队；整页再抄一份 toast 样式
+- 能力：模块级 `toast` 免手动放 `<mai-toast>` / 免维护 DOM id，首次调用在 `document.body` 懒创建带 `data-mai-toast-managed`、无 `id` 的单个托管宿主并持续复用，宿主移除后下一次调用安全重建，SSR 无 `document` 安全空操作；显式 `<mai-toast>` 多实例与托管宿主相互独立；自定义条目 `id` 原地更新并重置计时、`action` 操作按钮（可取消 `action` 事件）、`closable` 关闭按钮、`content` 传入任意 `Node` 富内容、Esc 关闭并归还焦点、`open-change` / `action` / `dismiss` 事件
+- 禁止：隐藏队列 / 延迟排队；整页再抄一份 toast 样式；用 `getElementById` / `querySelector` 取第一个 toast 宿主（常规调用用模块级 `toast`，要独立实例就自己持有显式组件的引用）
 
 ### 头像 Avatar
 

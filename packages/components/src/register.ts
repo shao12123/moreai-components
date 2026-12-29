@@ -76,13 +76,17 @@ export { MaiChip } from './components/mai-chip';
 export { MaiChips } from './components/mai-chips';
 export {
   MaiToast,
+  toast,
   type MaiToastAction,
   type MaiToastActionDetail,
+  type MaiToastApi,
+  type MaiToastConfig,
   type MaiToastDismissDetail,
   type MaiToastDismissReason,
   type MaiToastOpenChangeDetail,
   type MaiToastOptions,
   type MaiToastPosition,
+  type MaiToastScope,
   type MaiToastType,
 } from './components/mai-toast';
 export { MaiFeeds, type CoverSize, type FeedsPreset } from './components/mai-feeds';
