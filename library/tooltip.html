@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tooltip · 组件 · MOREAI</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens-legacy.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body data-lib-page="tooltip">
+  <header class="kit-bar">
+    <nav aria-label="站点">
+      <a href="../index.html">整页</a>
+      <a href="../catalog/components.html" aria-current="page">组件</a>
+      <a href="../catalog/rules.html">规范</a>
+      <a href="../catalog/tokens.html">颜色与字阶</a>
+    </nav>
+    <div class="kit-actions">
+      <span>v0.2.2</span>
+      <button type="button" class="btn btn-outline btn-sm" data-theme-toggle>浅色 / 深色</button>
+    </div>
+  </header>
+  <div class="lib-app">
+    <nav class="lib-side" data-lib-side aria-label="组件演示"></nav>
+    <main class="lib-main">
+      <div class="lib-page">
+        <header class="lib-head">
+          <div>
+            <p class="lib-kicker">基础 · Tooltip</p>
+            <h1 class="text-headlineSmall">Tooltip</h1>
+          </div>
+          <p class="lib-lead" data-i18n="" data-i18n-en="mai-tooltip. A hover / focus hint built on top of any trigger element, without global ids or extra dependencies. Default is the popover surface; appearance=&quot;chat&quot; is the dark bubble with an arrow.">mai-tooltip。包装任意触发元素的气泡提示，无需给触发器设置全局 id，也没有额外定位依赖。默认 popover 外观，appearance=&quot;chat&quot; 为深色带箭头外观。</p>
+        </header>
+
+        <section aria-labelledby="tooltip-features">
+          <h2 id="tooltip-features" class="text-titleLarge lib-section-title">特性演示</h2>
+          <div class="lib-features">
+            <article class="lib-feature">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Hover &amp; focus">悬停与聚焦</h3>
+              <p data-i18n="" data-i18n-en="Put any element inside mai-tooltip and it becomes the trigger. Hover opens after delay (200ms by default); keyboard focus opens immediately. Leaving or blurring closes after close-delay.">把任意元素放进 mai-tooltip，子元素就是触发元素。悬停按 delay 延迟打开（默认 200ms），键盘聚焦立即打开；移出或失焦后按 close-delay 收起。</p>
+              <div class="lib-stage tt-row">
+                <mai-tooltip content="复制到剪贴板" data-i18n="" data-i18n-content-en="Copy to clipboard">
+                  <mai-button size="sm">悬停或聚焦</mai-button>
+                </mai-tooltip>
+                <mai-tooltip content="发送消息" data-i18n="" data-i18n-content-en="Send message" side="right" delay="0">
+                  <button type="button" class="btn btn-outline btn-sm">原生 button 也可用</button>
+                </mai-tooltip>
+              </div>
+              <p class="lib-note" data-i18n="" data-i18n-en="Tab into the first button to open on focus; Tab away to close. Pointer clicks focus the trigger without bypassing the hover delay.">用 Tab 聚焦第一个按钮会立即打开，失焦后关闭；鼠标点击触发的聚焦不会绕过悬停延迟直接弹出。</p>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Sides &amp; alignment">方向与对齐</h3>
+              <p data-i18n="" data-i18n-en="side supports top / right / bottom / left, align supports start / center / end. Space near the viewport edge flips to the opposite side and clamps inside the viewport (8px padding).">side 支持 top / right / bottom / left，align 支持 start / center / end。靠近视口边缘空间不足时会翻到反向并 clamp 在视口内（安全边距 8px）。</p>
+              <div class="lib-stage tt-grid">
+                <mai-tooltip content="top · start" side="top" align="start" delay="0"><button type="button" class="btn btn-outline btn-sm">top / start</button></mai-tooltip>
+                <mai-tooltip content="top · center" side="top" align="center" delay="0"><button type="button" class="btn btn-outline btn-sm">top / center</button></mai-tooltip>
+                <mai-tooltip content="top · end" side="top" align="end" delay="0"><button type="button" class="btn btn-outline btn-sm">top / end</button></mai-tooltip>
+                <mai-tooltip content="right · start" side="right" align="start" delay="0"><button type="button" class="btn btn-outline btn-sm">right / start</button></mai-tooltip>
+                <mai-tooltip content="right · center" side="right" align="center" delay="0"><button type="button" class="btn btn-outline btn-sm">right / center</button></mai-tooltip>
+                <mai-tooltip content="right · end" side="right" align="end" delay="0"><button type="button" class="btn btn-outline btn-sm">right / end</button></mai-tooltip>
+                <mai-tooltip content="bottom · start" side="bottom" align="start" delay="0"><button type="button" class="btn btn-outline btn-sm">bottom / start</button></mai-tooltip>
+                <mai-tooltip content="bottom · center" side="bottom" align="center" delay="0"><button type="button" class="btn btn-outline btn-sm">bottom / center</button></mai-tooltip>
+                <mai-tooltip content="bottom · end" side="bottom" align="end" delay="0"><button type="button" class="btn btn-outline btn-sm">bottom / end</button></mai-tooltip>
+                <mai-tooltip content="left · start" side="left" align="start" delay="0"><button type="button" class="btn btn-outline btn-sm">left / start</button></mai-tooltip>
+                <mai-tooltip content="left · center" side="left" align="center" delay="0"><button type="button" class="btn btn-outline btn-sm">left / center</button></mai-tooltip>
+                <mai-tooltip content="left · end" side="left" align="end" delay="0"><button type="button" class="btn btn-outline btn-sm">left / end</button></mai-tooltip>
+                <mai-tooltip content="offset = 16px" side="bottom" align="start" offset="16" delay="0"><button type="button" class="btn btn-outline btn-sm">offset 16</button></mai-tooltip>
+              </div>
+            </article>
+
+            <article class="lib-feature">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Delay &amp; close timing">延迟与离开</h3>
+              <p data-i18n="" data-i18n-en="delay only affects hover; close-delay sets how long the tooltip stays after the pointer leaves or focus is lost. Both accept 0.">delay 只作用于悬停；close-delay 决定移出或失焦后停留多久再收起。两者都可设为 0。</p>
+              <div class="lib-stage tt-row">
+                <mai-tooltip content="delay = 0ms：立即出现" data-i18n="" data-i18n-content-en="delay = 0ms: instant" delay="0">
+                  <mai-button size="sm" variant="outline">delay 0</mai-button>
+                </mai-tooltip>
+                <mai-tooltip content="delay = 300ms" data-i18n="" data-i18n-content-en="delay = 300ms" delay="300">
+                  <mai-button size="sm" variant="outline">delay 300</mai-button>
+                </mai-tooltip>
+                <mai-tooltip content="delay = 600ms：悬停一会儿才出现" data-i18n="" data-i18n-content-en="delay = 600ms: wait for it" delay="600">
+                  <mai-button size="sm" variant="outline">delay 600</mai-button>
+                </mai-tooltip>
+                <mai-tooltip content="close-delay = 600ms：移出后再停留一会儿" data-i18n="" data-i18n-content-en="close-delay = 600ms: lingers after leaving" close-delay="600" delay="0">
+                  <mai-button size="sm" variant="outline">close-delay 600</mai-button>
+                </mai-tooltip>
+              </div>
+            </article>
+
+            <article class="lib-feature">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Appearances">两种外观</h3>
+              <p data-i18n="" data-i18n-en="default is the popover surface: light background, light border, radius 8, 12/20, px12 py2, soft shadow, z 90. chat is the dark chat bubble: 14/22, radius 6, px12 py8, no border, drop-shadow filter, z 100, with a 12x6 arrow.">default 是 popover 气泡：浅色背景、浅色边框、圆角 8、12/20、px12 py2、柔和阴影、z 90。chat 是深色聊天气泡：14/22、圆角 6、px12 py8、无边框、drop-shadow、z 100，带 12×6 箭头。</p>
+              <div class="lib-stage tt-row">
+                <mai-tooltip content="默认 popover 外观" data-i18n="" data-i18n-content-en="Default popover appearance" side="bottom">
+                  <mai-button size="sm" variant="outline">default</mai-button>
+                </mai-tooltip>
+                <mai-tooltip appearance="chat" content="深色 chat 外观，带填充箭头" data-i18n="" data-i18n-content-en="Dark chat appearance with a filled arrow" side="bottom" delay="0">
+                  <mai-button size="sm" variant="outline">chat</mai-button>
+                </mai-tooltip>
+                <mai-tooltip appearance="chat" side="right" delay="0">
+                  <mai-button size="sm" variant="outline">chat · 两行</mai-button>
+                  <div slot="content">
+                    <strong data-i18n="" data-i18n-en="Deep chat bubble">深色聊天气泡</strong>
+                    <div data-i18n="" data-i18n-en="Rich content keeps the same 14/22 typography and wraps inside max-width.">富内容沿用 14/22 的字阶，在最大宽度内自动换行。</div>
+                  </div>
+                </mai-tooltip>
+              </div>
+              <p class="lib-note" data-i18n="" data-i18n-en="Switch the page theme in the top-right corner: both appearances read their colors from light / dark tokens.">右上角可切换页面主题：两种外观都从浅色 / 深色 token 取色。</p>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Long text &amp; rich content">长文本与富内容</h3>
+              <p data-i18n="" data-i18n-en="content accepts plain text; slot=&quot;content&quot; accepts any elements. The default max width is min(320px, 100vw - 16px) and long unbroken text wraps anywhere.">content 接受纯文本；slot=&quot;content&quot; 可放任意元素。默认最大宽度为 min(320px, 100vw - 16px)，长串无空格文本会任意位置换行。</p>
+              <div class="lib-stage tt-row">
+                <mai-tooltip side="top" offset="8">
+                  <mai-button size="sm" variant="outline">长文本自动换行</mai-button>
+                  <span slot="content" data-i18n="" data-i18n-en="Export finished. This tooltip checks how longer copy wraps inside the default max width of 320px without breaking the page or being clipped by a scroll container. A very long identifier report_2026_12_final_v2_0123456789abcdef.pdf wraps too.">导出完成：这是一段较长的说明，用来检查默认最大宽度 320px 下的换行效果，不会撑破页面，也不会被滚动容器裁切。很长的文件名 report_2026_12_final_v2_0123456789abcdef.pdf 同样会换行。</span>
+                </mai-tooltip>
+                <mai-tooltip side="bottom" align="start" offset="8">
+                  <mai-button size="sm" variant="outline">富内容</mai-button>
+                  <div slot="content">
+                    <strong data-i18n="" data-i18n-en="Export complete">导出完成</strong>
+                    <p data-i18n="" data-i18n-en="Saved to Downloads. Open the folder from the top-right corner; a long file name wraps automatically.">已保存到「下载」，可在右上角打开文件夹；文件名较长时会自动换行。</p>
+                  </div>
+                </mai-tooltip>
+                <mai-tooltip side="top" align="end">
+                  <mai-button size="sm" variant="outline">多行与代码</mai-button>
+                  <div slot="content">
+                    <div data-i18n="" data-i18n-en="Shortcut">快捷键</div>
+                    <div><code>⌘</code> + <code>Enter</code> <span data-i18n="" data-i18n-en="to send a message">发送消息</span></div>
+                  </div>
+                </mai-tooltip>
+              </div>
+            </article>
+
+            <article class="lib-feature">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Controlled &amp; events">受控与事件</h3>
+              <p data-i18n="" data-i18n-en="Write open directly from outside (no event), or call show() / hide() and let the tooltip emit a cancelable open-change. Check “Intercept close” and press hide() to see preventDefault() keep it open.">外部可直接写 open 属性（不派发事件），也可调用 show() / hide() 并监听可取消的 open-change。勾选「拦截关闭」后点 hide()，preventDefault() 会让它保持打开。</p>
+              <div class="lib-stage tt-row">
+                <mai-tooltip id="tt-controlled" appearance="chat" side="top" content="受控提示：悬停或聚焦打开" data-i18n="" data-i18n-content-en="Controlled tooltip: hover or focus to open">
+                  <mai-button size="sm" variant="outline">受控提示</mai-button>
+                </mai-tooltip>
+                <mai-button size="sm" id="tt-show">show()</mai-button>
+                <mai-button size="sm" id="tt-hide">hide()</mai-button>
+                <mai-button size="sm" variant="outline" id="tt-direct" data-i18n="" data-i18n-en="Toggle open directly">直接切换 open</mai-button>
+                <label class="tt-check"><input type="checkbox" id="tt-cancel"> <span data-i18n="" data-i18n-en="Intercept close (preventDefault)">拦截关闭（preventDefault）</span></label>
+              </div>
+              <p class="lib-note" id="tt-log" aria-live="polite">尚未收到 open-change 事件。</p>
+            </article>
+
+            <article class="lib-feature">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Keyboard, Esc &amp; focus guard">键盘、Esc 与回焦抑制</h3>
+              <p data-i18n="" data-i18n-en="Esc closes the open tooltip and leaves focus on the trigger. An element carrying data-tooltip-suppress-focus does not open when code refocuses it (e.g. when a menu returns focus).">Esc 关闭当前打开的提示，焦点留在触发元素上。触发元素带 data-tooltip-suppress-focus 时，由菜单回焦之类的代码聚焦不会弹出提示。</p>
+              <div class="lib-stage tt-row">
+                <mai-tooltip content="按 Esc 关闭，焦点留在触发元素上" data-i18n="" data-i18n-content-en="Press Esc to close; focus stays on the trigger">
+                  <button type="button" class="btn btn-outline btn-sm">聚焦后按 Esc</button>
+                </mai-tooltip>
+                <mai-tooltip content="回焦时不会弹出" data-i18n="" data-i18n-content-en="Does not open on refocus">
+                  <button type="button" id="tt-suppressed" class="btn btn-outline btn-sm" data-tooltip-suppress-focus>回焦抑制</button>
+                </mai-tooltip>
+                <mai-button size="sm" variant="outline" id="tt-refocus" data-i18n="" data-i18n-en="Simulate menu refocus">模拟菜单回焦</mai-button>
+              </div>
+              <p class="lib-note" data-i18n="" data-i18n-en="“Simulate menu refocus” calls focus() on the suppressed trigger: the browser focus ring moves there, but no tooltip opens. On touch devices a tap toggles the tooltip; an outside tap or Esc closes it.">「模拟菜单回焦」会对带抑制标记的触发元素调用 focus()：焦点环会移过去，但提示不弹出。触屏上点按切换开关，点外部或 Esc 关闭。</p>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Scroll &amp; viewport reposition">滚动与视口重定位</h3>
+              <p data-i18n="" data-i18n-en="The popup is attached to body with fixed positioning, so it is never clipped by an ancestor overflow. Scrolling a container (or the page) and resizing the window recompute its position while open.">浮层挂在 body 下并用 fixed 定位，不会被祖先 overflow 裁切。打开期间滚动容器（或页面）与窗口缩放都会重新计算位置。</p>
+              <div class="lib-stage">
+                <div class="tt-scroll" tabindex="0" aria-label="可滚动容器">
+                  <div class="tt-scroll-inner">
+                    <mai-tooltip content="滚动时跟随触发元素，不被容器裁切" data-i18n="" data-i18n-content-en="Follows the trigger while scrolling and is never clipped by the container" side="right" offset="10" delay="0" close-delay="500">
+                      <mai-button size="sm" variant="outline">在滚动容器中展开，然后滚动</mai-button>
+                    </mai-tooltip>
+                  </div>
+                </div>
+              </div>
+              <p class="lib-note" data-i18n="" data-i18n-en="Hover or focus the button, then scroll the box with the wheel / trackpad (or focus the box and use arrow keys). The bubble keeps following the button.">悬停或聚焦按钮后，用滚轮 / 触控板滚动这个框（或聚焦框后用方向键），气泡会持续跟随按钮。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="lib-usage" aria-labelledby="tooltip-usage">
+          <h2 id="tooltip-usage" class="text-titleLarge lib-section-title">用法</h2>
+          <pre class="lib-code"><code>&lt;!-- 纯文本：子元素即触发元素，无需给触发器设置 id --&gt;
+&lt;mai-tooltip content="复制到剪贴板" side="top" align="center" delay="200"&gt;
+  &lt;mai-button size="sm"&gt;复制&lt;/mai-button&gt;
+&lt;/mai-tooltip&gt;
+
+&lt;!-- 富内容：slot="content"，多行、换行、任意元素都可以 --&gt;
+&lt;mai-tooltip appearance="chat" side="right" align="start" offset="8" delay="300"&gt;
+  &lt;button type="button" class="btn btn-outline btn-sm"&gt;详情&lt;/button&gt;
+  &lt;div slot="content"&gt;
+    &lt;strong&gt;导出完成&lt;/strong&gt;
+    &lt;p&gt;文件已保存到「下载」，可在右上角打开文件夹。&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/mai-tooltip&gt;
+
+&lt;script&gt;
+  const tip = document.querySelector("mai-tooltip");
+  tip.show();               // 编程打开，派发可取消的 open-change
+  tip.hide();               // 编程关闭
+  tip.addEventListener("open-change", (event) =&gt; {
+    console.log(event.detail.open, event.detail.reason);
+    // event.preventDefault();   // 拒绝这次状态变化
+  });
+&lt;/script&gt;</code></pre>
+          <p class="lib-usage-copy"><button type="button" class="btn btn-outline btn-sm" data-copy-usage>复制用法</button></p>
+          <p data-i18n="" data-i18n-en="Only light DOM and the tokens stylesheet are required; no positioning library or global trigger id. Existing text in the trigger's aria-describedby is preserved; the tooltip adds its own generated id while open and restores the original value on close.">只需要 light DOM 与 token 样式，不引入定位库，也不需要全局触发 id。触发元素原有的 aria-describedby 会保留，打开时追加自动生成的 tooltip id，关闭时恢复原值。</p>
+        </section>
+
+        <section class="lib-spec" aria-labelledby="tooltip-spec">
+          <h2 id="tooltip-spec" class="text-titleLarge lib-section-title">规格</h2>
+          <p data-i18n="" data-i18n-en="Values below are read live from tokens/tokens.css by library/spec.js; dark values referencing another token resolve through that token.">下表由 library/spec.js 从 tokens/tokens.css 实时读取；深色值引用其他 token 时按该 token 解析。</p>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr><th>token</th><th>名称</th><th>默认值</th><th>深色值</th></tr>
+              </thead>
+              <tbody>
+                <tr data-token="--popover" data-kind="color"><td><code>--popover</code></td><td>default 气泡背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--popover-foreground" data-kind="color"><td><code>--popover-foreground</code></td><td>default 气泡文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tooltip-popover-border" data-kind="color"><td><code>--tooltip-popover-border</code></td><td>default 边框（浅色边框，深色取 --border）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tooltip-popover-shadow" data-kind="text"><td><code>--tooltip-popover-shadow</code></td><td>default 阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--chat-resource-tooltip" data-kind="color"><td><code>--chat-resource-tooltip</code></td><td>chat 气泡背景与箭头填充</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tooltip-chat-fg" data-kind="color"><td><code>--tooltip-chat-fg</code></td><td>chat 气泡文字（white/90）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--chat-resource-tooltip-filter" data-kind="text"><td><code>--chat-resource-tooltip-filter</code></td><td>chat 气泡 drop-shadow</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--border" data-kind="color"><td><code>--border</code></td><td>深色边框来源（经 --tooltip-popover-border 引用）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>default 圆角（8px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-sm" data-kind="text"><td><code>--radius-sm</code></td><td>chat 圆角（6px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-3" data-kind="text"><td><code>--space-3</code></td><td>水平内边距（12px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>chat 垂直内边距（8px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-body-small-size" data-kind="text"><td><code>--text-body-small-size</code></td><td>default 字号（12px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-body-small-line" data-kind="text"><td><code>--text-body-small-line</code></td><td>default 行高（20px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-body-medium-size" data-kind="text"><td><code>--text-body-medium-size</code></td><td>chat 字号（14px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-body-medium-line" data-kind="text"><td><code>--text-body-medium-line</code></td><td>chat 行高（22px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--font-weight-regular" data-kind="text"><td><code>--font-weight-regular</code></td><td>字重（400）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="lib-api" aria-labelledby="tooltip-api">
+          <h2 id="tooltip-api" class="text-titleLarge lib-section-title">参数与事件</h2>
+          <p data-i18n="" data-i18n-en="Attributes are camelCase in JS (closeDelay) and kebab-case in HTML (close-delay). Number attributes accept numeric strings or JS numbers.">属性在 JS 里用驼峰（closeDelay），在 HTML 里用短横线（close-delay）；数字属性接受数字字符串或 JS 数字。</p>
+
+          <h3 class="text-titleMedium">属性</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>content</code></td><td><code>string</code></td><td><code>''</code></td><td>纯文本内容；存在 <code>slot="content"</code> 时以插槽富内容为准。</td></tr>
+                <tr><td><code>side</code></td><td><code>'top' | 'right' | 'bottom' | 'left'</code></td><td><code>'top'</code></td><td>首选方向，反射为属性；空间不足时翻到反向并 clamp 到视口内，非法值回退 top。</td></tr>
+                <tr><td><code>align</code></td><td><code>'start' | 'center' | 'end'</code></td><td><code>'center'</code></td><td>沿触发元素交叉轴对齐（top / bottom 时为水平方向，left / right 时为垂直方向）；非法值回退 center。</td></tr>
+                <tr><td><code>offset</code></td><td><code>number</code></td><td><code>4</code></td><td>与触发元素的间距（px），对应 Radix sideOffset。</td></tr>
+                <tr><td><code>delay</code></td><td><code>number</code></td><td><code>200</code></td><td>悬停打开延迟（ms）；focus 立即打开，不受此值影响。负数 / 非数字回退默认值。</td></tr>
+                <tr><td><code>close-delay</code> / <code>closeDelay</code></td><td><code>number</code></td><td><code>100</code></td><td>移出 / 失焦后的关闭延迟（ms）。</td></tr>
+                <tr><td><code>appearance</code></td><td><code>'default' | 'chat'</code></td><td><code>'default'</code></td><td>default 为 popover 气泡；chat 为深色带 12×6 箭头气泡，非法值回退 default。</td></tr>
+                <tr><td><code>open</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否打开，反射为属性；外部直接写属性 / HTML 属性不派发 open-change。</td></tr>
+                <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>禁用所有交互并强制收起，重新启用后恢复。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-titleMedium">插槽与触发元素</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr><th>写法</th><th>内容</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>默认子元素</td><td>任意元素（通常为按钮 / 可聚焦元素）</td><td>第一个不带 <code>slot</code> 的子元素即触发元素，无需 id；也可用 <code>slot="trigger"</code> 显式指定。</td></tr>
+                <tr><td><code>slot="content"</code></td><td>文本、元素、多段结构</td><td>富内容，优先于 <code>content</code> 属性。节点由组件搬入 body 下的浮层，仍属于 light DOM，事件监听器保留。</td></tr>
+                <tr><td><code>content</code> 属性</td><td>纯文本</td><td>不需要额外节点时的最短写法；空白内容不打开。</td></tr>
+                <tr><td>触发元素上的 <code>data-tooltip-suppress-focus</code></td><td>布尔属性</td><td>由代码回焦（菜单关闭、selection 恢复等）时不弹出 tooltip，对齐前端 Radix 包装的守卫。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-titleMedium">方法</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr><th>方法</th><th>签名</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>show()</code></td><td><code>(): void</code></td><td>编程打开并派发可取消的 <code>open-change</code>（reason='api'）；disabled 或内容为空时不打开。</td></tr>
+                <tr><td><code>hide()</code></td><td><code>(): void</code></td><td>编程关闭并派发可取消的 <code>open-change</code>（reason='api'）。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-titleMedium">事件</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr><th>事件</th><th>类型</th><th>detail</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>open-change</code></td><td><code>CustomEvent</code>（bubbles + composed，cancelable）</td><td><code>{ open: boolean; reason: 'hover' | 'focus' | 'touch' | 'leave' | 'blur' | 'escape' | 'outside' | 'api' }</code></td><td><code>detail.open</code> 为期望状态；<code>preventDefault()</code> 拒绝这次变化，组件保持原状态。外部直接写 <code>open</code> 不派发。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-titleMedium">行为与边界</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr><th>场景</th><th>行为</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>悬停</td><td>指针进入触发元素后按 <code>delay</code> 打开；指针离开后按 <code>close-delay</code> 关闭；期间再次进入会取消关闭计时。</td></tr>
+                <tr><td>聚焦</td><td>键盘 / 程序聚焦触发元素立即打开；失焦后按 <code>close-delay</code> 关闭；指针点击造成的聚焦不绕过悬停延迟。</td></tr>
+                <tr><td>触屏</td><td>点按切换开关；点外部或按 Esc 关闭。</td></tr>
+                <tr><td>Esc</td><td>只处理当前打开的 tooltip；关闭后不移动焦点，也不抢焦点。已经 <code>preventDefault()</code> 的 Esc 不处理。</td></tr>
+                <tr><td>外部点击</td><td>在宿主与浮层之外按下指针即关闭（reason='outside'）。</td></tr>
+                <tr><td>disabled / 空内容</td><td><code>disabled</code> 不响应悬停、聚焦、点按与 show()，并立即收起；内容为空白时不打开。</td></tr>
+                <tr><td>定位</td><td>浮层挂 body，fixed 定位；视口安全边距 8px；首选方向溢出时与反向比较、取溢出更小的一侧并 clamp；滚动（含内部滚动容器）与 resize 时重算。偏移使用 <code>offsetWidth</code> / <code>offsetHeight</code>，不受入场缩放动画影响。</td></tr>
+                <tr><td>可访问性</td><td>浮层 <code>role="tooltip"</code>，id 自动生成且唯一；打开时给触发元素追加 <code>aria-describedby</code>（保留原有值），关闭时恢复原值 / 移除；关闭时浮层 <code>hidden</code>，不被读屏读取也无法聚焦。chat 箭头 <code>aria-hidden="true"</code>。</td></tr>
+                <tr><td>动画</td><td>打开时为淡入 + 轻微位移 / 缩放（0.15s，default 0.95，chat 0.98）；按 side 选择滑动方向；<code>prefers-reduced-motion: reduce</code> 时取消动画。</td></tr>
+                <tr><td>层级</td><td>default <code>z-index: 90</code>；chat <code>z-index: 100</code>；与前端 z-[90] / z-[100] 一致。</td></tr>
+                <tr><td>暗色</td><td>跟随 tokens.css 的深色主题自动切换：default 用 --popover / --popover-foreground / --border 与深色阴影，chat 保持深色气泡与相应文字。</td></tr>
+                <tr><td>多实例</td><td>每个实例独立生成 id 与浮层节点，互不影响；宿主断开时清理计时器、全局监听与浮层，并还原触发元素的 aria。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../js/kit.js"></script>
+  <script src="side-nav.js"></script>
+  <script src="spec.js"></script>
+  <script src="copy-usage.js"></script>
+  <script>
+    (function () {
+      var isEn = function () {
+        return window.MoreAI && typeof MoreAI.getLocale === "function" && MoreAI.getLocale() === "en-US";
+      };
+      var tr = function (zh, en) {
+        return isEn() ? en : zh;
+      };
+
+      var controlled = document.getElementById("tt-controlled");
+      var log = document.getElementById("tt-log");
+      var cancel = document.getElementById("tt-cancel");
+      var last = null;
+
+      function renderLog() {
+        if (!log) return;
+        if (!last) {
+          log.textContent = tr(
+            "尚未收到 open-change 事件。",
+            "No open-change event yet."
+          );
+          return;
+        }
+        if (last.kind === "direct") {
+          log.textContent = tr(
+            "直接写 open 属性不会派发 open-change。",
+            "Setting open directly does not emit open-change."
+          );
+          return;
+        }
+        if (last.kind === "blocked") {
+          log.textContent = tr("已拦截关闭（preventDefault），open 保持 true；reason=", "Close prevented with preventDefault(); open stays true; reason=") + last.reason;
+          return;
+        }
+        log.textContent = tr("open-change：open=", "open-change: open=") + last.open + tr("，reason=", ", reason=") + last.reason + tr("，cancelable=", ", cancelable=") + last.cancelable;
+      }
+
+      if (controlled) {
+        controlled.addEventListener("open-change", function (event) {
+          var detail = event.detail || {};
+          if (detail.open === false && cancel && cancel.checked) {
+            event.preventDefault();
+            last = { kind: "blocked", reason: detail.reason };
+          } else {
+            last = { kind: "change", open: detail.open, reason: detail.reason, cancelable: event.cancelable };
+          }
+          renderLog();
+        });
+      }
+
+      function on(id, handler) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("click", handler);
+      }
+
+      on("tt-show", function () {
+        if (controlled) controlled.show();
+      });
+      on("tt-hide", function () {
+        if (controlled) controlled.hide();
+      });
+      on("tt-direct", function () {
+        if (!controlled) return;
+        controlled.open = !controlled.open;
+        last = { kind: "direct" };
+        renderLog();
+      });
+      on("tt-refocus", function () {
+        var target = document.getElementById("tt-suppressed");
+        if (target) target.focus();
+      });
+
+      document.addEventListener("mai-locale", function () {
+        renderLog();
+      });
+      renderLog();
+    })();
+  </script>
+</body>
+</html>

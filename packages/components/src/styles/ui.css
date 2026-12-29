@@ -3452,3 +3452,162 @@ mai-dialog.mai-feed-detail--cover .mai-dialog__body,
 .mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn { width: 100%; }
 .mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn { height: 36px; border: 1px solid var(--feed-preview-use-border); border-radius: var(--radius-md); background: var(--feed-preview-use-bg); color: var(--color-white-1); font-size: 12px; font-weight: var(--font-weight-semibold); }
 .mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn:hover { background: var(--feed-preview-use-hover); }
+
+/* ----------------------------------------
+   Tooltip（对齐 moreai-electron tooltip.tsx）
+   宿主只做包装，不产生布局盒子；浮层挂在 body 下用 fixed 定位，
+   避免被祖先 overflow 裁切。default = popover 气泡；chat = 深色气泡带 12×6 箭头。
+   ---------------------------------------- */
+mai-tooltip {
+  display: contents;
+}
+
+.mai-tooltip__content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  overflow: hidden;
+  padding: 2px var(--space-3);
+  border: 1px solid var(--tooltip-popover-border);
+  border-radius: var(--radius-md);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-family: inherit;
+  font-size: var(--text-body-small-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--text-body-small-line);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: var(--tooltip-popover-shadow);
+  pointer-events: none;
+}
+
+.mai-tooltip__content[hidden] {
+  display: none;
+}
+
+.mai-tooltip__body {
+  min-width: 0;
+}
+
+.mai-tooltip__content[data-appearance='chat'] {
+  z-index: 100;
+  overflow: visible;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--chat-resource-tooltip);
+  color: var(--tooltip-chat-fg);
+  font-size: var(--text-body-medium-size);
+  line-height: var(--text-body-medium-line);
+  box-shadow: none;
+  filter: var(--chat-resource-tooltip-filter);
+}
+
+.mai-tooltip__arrow {
+  display: none;
+  position: absolute;
+  width: 12px;
+  height: 6px;
+  background: var(--chat-resource-tooltip);
+  pointer-events: none;
+}
+
+.mai-tooltip__content[data-appearance='chat'] .mai-tooltip__arrow {
+  display: block;
+}
+
+.mai-tooltip__content[data-appearance='chat'][data-side='top'] .mai-tooltip__arrow {
+  bottom: -6px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.mai-tooltip__content[data-appearance='chat'][data-side='bottom'] .mai-tooltip__arrow {
+  top: -6px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.mai-tooltip__content[data-appearance='chat'][data-side='left'] .mai-tooltip__arrow {
+  right: -6px;
+  width: 6px;
+  height: 12px;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.mai-tooltip__content[data-appearance='chat'][data-side='right'] .mai-tooltip__arrow {
+  left: -6px;
+  width: 6px;
+  height: 12px;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+.mai-tooltip__content[data-state='open'] {
+  animation: mai-tooltip-in-top 0.15s ease both;
+}
+
+.mai-tooltip__content[data-state='open'][data-side='bottom'] {
+  animation-name: mai-tooltip-in-bottom;
+}
+
+.mai-tooltip__content[data-state='open'][data-side='left'] {
+  animation-name: mai-tooltip-in-left;
+}
+
+.mai-tooltip__content[data-state='open'][data-side='right'] {
+  animation-name: mai-tooltip-in-right;
+}
+
+@keyframes mai-tooltip-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(2px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mai-tooltip-in-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mai-tooltip-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(2px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes mai-tooltip-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(-2px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mai-tooltip__content[data-state='open'] {
+    animation: none;
+  }
+}

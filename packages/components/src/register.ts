@@ -38,6 +38,7 @@ import './components/mai-feed-cover';
 import './components/mai-feed-expert';
 import './components/mai-feed-skill';
 import './components/mai-feed-connector';
+import './components/mai-tooltip';
 
 export { MaiButton, type ButtonSize, type ButtonType, type ButtonVariant } from './components/mai-button';
 export { MaiTag, type TagVariant } from './components/mai-tag';
@@ -94,6 +95,14 @@ export {
 export { MaiFeedExpert } from './components/mai-feed-expert';
 export { MaiFeedSkill, type FeedSkillState } from './components/mai-feed-skill';
 export { MaiFeedConnector, type FeedConnectorState } from './components/mai-feed-connector';
+export {
+  MaiTooltip,
+  type MaiTooltipOpenChangeDetail,
+  type TooltipAlign,
+  type TooltipAppearance,
+  type TooltipOpenReason,
+  type TooltipSide,
+} from './components/mai-tooltip';
 export { ICON_CATALOG, type IconCatalogItem } from './icons/catalog';
 export { ICON_COUNT, ICON_GLYPHS, ICON_PROJECT_ID } from './icons/glyphs';
 export {

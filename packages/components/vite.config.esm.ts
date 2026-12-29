@@ -44,6 +44,7 @@ export default defineConfig({
         'mai-feed-expert': 'src/components/mai-feed-expert.ts',
         'mai-feed-skill': 'src/components/mai-feed-skill.ts',
         'mai-feed-connector': 'src/components/mai-feed-connector.ts',
+        'mai-tooltip': 'src/components/mai-tooltip.ts',
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

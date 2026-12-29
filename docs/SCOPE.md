@@ -78,6 +78,14 @@
 - 能力：自定义 `id` 原地更新并重置计时、`action` 操作按钮（可取消 `action` 事件）、`closable` 关闭按钮、`content` 传入任意 `Node` 富内容、Esc 关闭并归还焦点、`open-change` / `action` / `dismiss` 事件
 - 禁止：隐藏队列 / 延迟排队；整页再抄一份 toast 样式
 
+### Tooltip
+
+- 现网：moreai-electron 基于 Radix Tooltip 的全局气泡（默认 popover 与 `appearance="chat"` 深色带箭头两种外观，覆盖侧栏 / 聊天 / 市场等）
+- 库：`mai-tooltip`（`content` / `slot="content"`、`side` / `align` / `offset` / `delay` / `close-delay` / `appearance` / `open` / `disabled`、`show()` / `hide()`、可取消 `open-change`）；预览 [`library/tooltip.html`](../library/tooltip.html)
+- 状态：隐藏、hover 延迟展示、focus 立即展示、移出 / 失焦延迟收起、触屏点按切换、Esc / 外部点击关闭、受控 `open`、禁用、default / chat 外观、长文本换行、富内容、滚动 / resize 重定位、翻转与视口 clamp
+- 能力：`data-tooltip-suppress-focus` 回焦抑制、`role="tooltip"` 与自动 `aria-describedby`（保留 / 恢复原值）、`prefers-reduced-motion` 取消动画
+- 禁止：引入第三方定位库或依赖浏览器专有锚点定位；用固定深色气泡冒充 default；关闭时抢焦点；整页再抄一份 tooltip 样式
+
 ### 头像 Avatar
 
 - 现网：`src/components/avatar.tsx`；定稿动效 chatdemo「AI形象优化」scheme=2（库内 `assets/moreai-orb.png` + `.ai-face`）

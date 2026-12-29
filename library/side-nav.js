@@ -16,6 +16,7 @@
         { href: "feed-skill.html", id: "feed-skill", name: "技能卡" },
         { href: "feed-connector.html", id: "feed-connector", name: "连接器卡" },
         { href: "toast.html", id: "toast", name: "Toast" },
+        { href: "tooltip.html", id: "tooltip", name: "Tooltip" },
         { href: "icon.html", id: "icon", name: "图标" },
         { href: "avatar.html", id: "avatar", name: "头像" },
         { href: "card.html", id: "card", name: "卡片" },
