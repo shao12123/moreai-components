@@ -111,6 +111,24 @@ export class MaiComposer extends MaiElement {
   @property({ attribute: false })
   speeds?: string[];
 
+  /** 宿主管理的稳定节点；框架可在节点内部渲染，组件不读写其子树。 */
+  @property({ attribute: false })
+  editorContent?: HTMLElement;
+
+  @property({ attribute: false })
+  toolsContent?: HTMLElement;
+
+  /** 首页插在速度和发送之前；chat 插在发送之前。 */
+  @property({ attribute: false })
+  metaContent?: HTMLElement;
+
+  @property({ attribute: false })
+  suggestionsContent?: HTMLElement;
+
+  /** undefined 沿用文字/附件判断；false/true 由宿主控制，disabled 始终优先。 */
+  @property({ attribute: false })
+  submitEnabled?: boolean;
+
   @state()
   private _speedOpen = false;
 
@@ -122,7 +140,7 @@ export class MaiComposer extends MaiElement {
 
   protected override updated(): void {
     super.updated();
-    const ta = this.querySelector('textarea');
+    const ta = this.editorContent ? null : this.querySelector('textarea');
     if (ta && ta.value !== this.value) ta.value = this.value;
     this.#bindPlus();
   }
@@ -170,7 +188,7 @@ export class MaiComposer extends MaiElement {
   }
 
   #canSubmit(): boolean {
-    return !this.disabled && (this.hasAttachments || this.value.trim().length > 0);
+    return !this.disabled && (this.submitEnabled ?? (this.hasAttachments || this.value.trim().length > 0));
   }
 
   #placeholder(): string {
@@ -289,7 +307,7 @@ export class MaiComposer extends MaiElement {
         <div class="home-panel">
           <div class="home-field">
             <slot name="top"></slot>
-            <textarea
+            ${this.editorContent ?? html`<textarea
               rows="2"
               aria-label=${this.maiText('composer.aria.message')}
               placeholder=${this.#placeholder()}
@@ -298,10 +316,10 @@ export class MaiComposer extends MaiElement {
               @input=${this.#onInput}
               @change=${this.#onChange}
               @keydown=${this.#onKeydown}
-            ></textarea>
+            ></textarea>`}
           </div>
           <div class="home-tools">
-            <div class="home-plus" data-composer-plus data-composer-plus-manual>
+            ${this.toolsContent ?? html`<div class="home-plus" data-composer-plus data-composer-plus-manual>
               <button
                 type="button"
                 class="home-icon-btn composer-plus"
@@ -315,8 +333,9 @@ export class MaiComposer extends MaiElement {
               >
                 ${PLUS_ICON}
               </button>
-            </div>
+            </div>`}
             <div class="home-meta">
+              ${this.metaContent ?? nothing}
               ${this.creditsHidden || !this.creditsText.trim()
                 ? nothing
                 : html`
@@ -391,7 +410,7 @@ export class MaiComposer extends MaiElement {
           </div>
         </div>
       </section>
-      ${suggestions.length
+      ${this.suggestionsContent ?? (suggestions.length
         ? html`
             <ul class="home-suggest">
               ${suggestions.map(
@@ -413,7 +432,7 @@ export class MaiComposer extends MaiElement {
               )}
             </ul>
           `
-        : nothing}
+        : nothing)}
     `;
   }
 
@@ -431,7 +450,7 @@ export class MaiComposer extends MaiElement {
         }}
       >
         <slot name="top"></slot>
-        <textarea
+        ${this.editorContent ?? html`<textarea
           rows="2"
           data-composer-input
           aria-label=${this.maiText('composer.aria.message')}
@@ -441,9 +460,9 @@ export class MaiComposer extends MaiElement {
           @input=${this.#onInput}
           @change=${this.#onChange}
           @keydown=${this.#onKeydown}
-        ></textarea>
+        ></textarea>`}
         <div class="composer-tools">
-          <div class="composer-plus-wrap" data-composer-plus data-composer-plus-manual>
+          ${this.toolsContent ?? html`<div class="composer-plus-wrap" data-composer-plus data-composer-plus-manual>
             <button
               type="button"
               class="composer-plus"
@@ -454,8 +473,8 @@ export class MaiComposer extends MaiElement {
             >
               ${PLUS_ICON}
             </button>
-          </div>
-          <slot name="meta"></slot>
+          </div>`}
+          ${this.metaContent ?? html`<slot name="meta"></slot>`}
           <button
             class="composer-send"
             type="submit"

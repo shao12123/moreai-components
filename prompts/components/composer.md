@@ -45,3 +45,12 @@
 首页默认展示工作助手。内置七种模式会联动提示和建议词，将 `suggestions` property 设为 `[]` 可隐藏建议词。标题、项目、附件、技能和连接器由共用的页面脚本管理。玻璃和边缘动效的挂载方式见 `library/composer.html`。
 
 首页创意设计和深度研究的模板由页面按内置模式键 design、research 选取。封面复用灵感社区数据，切换时保留草稿，应用模板前确认替换已有输入。
+
+
+## 业务宿主扩展
+
+`editorContent`、`toolsContent`、`metaContent`、`suggestionsContent` 通过 JS property 接收稳定的 `HTMLElement`。编辑区和加号工具区替换默认内容；meta 插在首页速度和发送按钮之前（chat 为发送之前）；建议区仅 home 有效。不传则保持原行为。
+
+React 等框架可以创建一次容器，用 portal 在容器内部渲染。不要每次更新创建新容器，也不要改写组件内部 HTML；组件只挂载容器，不读写宿主子树。模式、语言、value 更新不重建容器。宿主负责外部编辑器的输入、禁用、粘贴、键盘、焦点与卸载。`disabled` 仍控制组件自身的按钮，不能自动禁用宿主子树。
+
+`submitEnabled` 为可选 boolean property：省略时按文字/附件判断；false/true 接管发送可用状态，disabled 始终优先。外部编辑器的 Enter 由宿主处理；内置发送按钮仍派发 submit，由宿主完成业务校验与提交。真实积分可通过 credits-text 传入；使用自定义积分入口时设 credits-hidden。

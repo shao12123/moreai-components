@@ -212,4 +212,75 @@ describe('mai-composer', () => {
     expect(el.querySelector('.home-suggest')).toBeNull();
     expect(el.querySelector('textarea')!.placeholder).toBe('自定义输入');
   });
+  it('宿主编辑器和工具节点在模式、语言、输入和禁用更新后保持身份与内容', async () => {
+    const el = make({ variant: 'home' });
+    const editor = document.createElement('div');
+    const input = document.createElement('textarea');
+    input.value = '正文与标签';
+    editor.append(input);
+    const tools = document.createElement('button');
+    tools.type = 'button';
+    const pick = vi.fn();
+    tools.addEventListener('click', pick);
+    const meta = document.createElement('div');
+    const suggestions = document.createElement('div');
+    Object.assign(el, { editorContent: editor, toolsContent: tools, metaContent: meta,
+      suggestionsContent: suggestions, value: '同步值' });
+    await el.updateComplete;
+    input.focus();
+    input.setSelectionRange(2, 4);
+    for (const change of [{ mode: '文档写作' }, { locale: 'en-US' }, { value: '新值' }, { disabled: true }]) {
+      Object.assign(el, change);
+      await el.updateComplete;
+      expect(el.querySelector('.home-field')?.contains(editor)).toBe(true);
+      expect(input.value).toBe('正文与标签');
+      expect(input.selectionStart).toBe(2);
+      expect(input.selectionEnd).toBe(4);
+      expect(document.activeElement).toBe(input);
+    }
+    expect(el.querySelector('[data-composer-plus]')).toBeNull();
+    expect(el.querySelector('.home-meta')?.contains(meta)).toBe(true);
+    expect(el.contains(suggestions)).toBe(true);
+    tools.click();
+    expect(pick).toHaveBeenCalledTimes(1);
+  });
+
+  it('宿主独立控制发送条件，disabled 优先，点击只发送一次', async () => {
+    const el = make({ variant: 'home', value: '正文' });
+    const send = vi.fn();
+    el.addEventListener('submit', send);
+    el.submitEnabled = false;
+    await el.updateComplete;
+    el.querySelector<HTMLButtonElement>('.home-send')?.click();
+    expect(send).not.toHaveBeenCalled();
+    el.value = '';
+    el.submitEnabled = true;
+    await el.updateComplete;
+    el.querySelector<HTMLButtonElement>('.home-send')?.click();
+    expect(send).toHaveBeenCalledTimes(1);
+    el.disabled = true;
+    await el.updateComplete;
+    expect(el.querySelector<HTMLButtonElement>('.home-send')?.disabled).toBe(true);
+    el.querySelector<HTMLButtonElement>('.home-send')?.click();
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+
+  it('chat 支持宿主区域，清除扩展后恢复默认输入和工具', async () => {
+    const el = make();
+    const editor = document.createElement('div');
+    const tools = document.createElement('div');
+    const meta = document.createElement('div');
+    Object.assign(el, { editorContent: editor, toolsContent: tools, metaContent: meta });
+    await el.updateComplete;
+    expect(el.querySelector('textarea')).toBeNull();
+    expect(el.contains(editor)).toBe(true);
+    expect(el.contains(tools)).toBe(true);
+    expect(el.contains(meta)).toBe(true);
+    Object.assign(el, { editorContent: undefined, toolsContent: undefined, metaContent: undefined });
+    await el.updateComplete;
+    expect(el.querySelector('textarea')).toBeTruthy();
+    expect(el.querySelector('[data-composer-plus]')).toBeTruthy();
+    expect(el.contains(editor)).toBe(false);
+  });
+
 });
