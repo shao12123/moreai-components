@@ -460,20 +460,129 @@ html.theme-dark .sidebar {
 }
 .sidebar-nav-primary .nav-group-body { margin-top: 2px; gap: 2px; }
 .sidebar-nav-secondary .nav-sub { padding-inline: 12px 6px; }
-.nav-section-head { display: flex; align-items: center; gap: 2px; padding-right: 7px; }
-.nav-section-head .nav-label { flex: 1; min-width: 0; }
+.nav-section-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 34px;
+  padding: 6px 7px 6px 12px;
+  color: var(--toolbar-muted);
+}
+.nav-project-label {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px 0 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+}
+.nav-project-label span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-section-head .nav-add { flex: none; }
+.nav-section-head .nav-chevron { transition: transform .15s ease; }
+.sidebar .nav-section-head .nav-add:is(:hover, :focus-visible) {
+  color: var(--toolbar-ink);
+  background: var(--toolbar-active);
+}
 .sidebar-nav-secondary .nav-label { gap: 2px; padding-right: 7px; }
-.sidebar-nav-secondary .nav-section-head .nav-label { padding-right: 0; }
 .sidebar-nav-secondary .nav-label .nav-chevron { width: 24px; padding: 0 5px; }
 .sidebar .nav-add { width: 24px; height: 24px; border-radius: 6px; }
 .sidebar .nav-calendar { flex: none; width: 34px; height: 34px; border-radius: 8px; }
 .nav-calendar .nav-glyph { width: 16px; height: 16px; }
-.sidebar [data-project-entry] { display: flex; align-items: center; min-width: 0; }
-.sidebar [data-project-entry] > .nav-item { flex: 1; }
-.sidebar [data-project-entry] > .nav-add { margin-right: 6px; opacity: 0; }
-.sidebar [data-project-entry]:is(:hover, :focus-within) > .nav-add { opacity: 1; }
+.sidebar [data-project-entry] {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding-right: 6px;
+  border-radius: 8px;
+  color: var(--sidebar-nav-fg);
+}
+.sidebar [data-project-entry]:is(:hover, :focus-within, :has(.is-active)) {
+  background: var(--sidebar-accent-active);
+  color: var(--toolbar-ink);
+}
+.sidebar [data-project-entry] > .nav-item {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 12px;
+  color: inherit;
+  background: transparent;
+}
+.sidebar [data-project-entry] .nav-glyph { opacity: .75; }
+.sidebar [data-project-entry] .nav-add + .nav-add { margin-left: 2px; }
+.sidebar [data-project-chat] svg { width: 13px; height: 13px; }
+.sidebar [data-project-entry] > .nav-add {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: var(--sidebar-muted-label);
+  flex: none;
+}
+@media (hover: hover) {
+  .sidebar [data-project-entry]:not(:hover, :focus-within) > .nav-add { opacity: 0; }
+}
+.sidebar [data-project-entry] > .nav-add:is(:hover, :focus-visible) {
+  background: var(--color-white-1);
+  color: var(--toolbar-ink);
+}
+:is(.dark, .theme-dark, .scope-dark) .sidebar [data-project-entry] > .nav-add:is(:hover, :focus-visible) {
+  background: var(--color-gray-10);
+}
+.sidebar .nav-project-empty { padding: 8px 12px; }
+.sidebar .nav-project-empty, .sidebar [data-project-chats] { color: var(--text-color-secondary); font-size: 12px; }
+.sidebar [data-project-chats]:not(:has(a)) { padding: 4px 8px 4px 30px; line-height: 18px; }
+.sidebar [data-project-chats] .nav-recent-entry > .nav-add { top: 5px; color: var(--toolbar-muted); }
 .sidebar [data-project-chats] .nav-sub { height: 32px; padding-left: 30px; font-size: 13px; line-height: 20px; }
-.sidebar [data-project-chats][hidden], .sidebar.is-collapsed [data-project-entry] { display: none; }
+.sidebar [data-project-chats][hidden], .sidebar.is-collapsed :is([data-project-entry], [data-project-chats]) { display: none; }
+.sidebar .project-actions { width: 168px; }
+.project-actions [data-project-action] { gap: 8px; font-size: 12px; height: 28px; }
+.project-actions [data-project-action="delete"] { color: var(--error-color); }
+.sidebar-project-dialog {
+  width: min(448px, calc(100vw - 32px));
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--component-stroke);
+  color: var(--text-color-primary);
+  background: var(--popover);
+  box-shadow: var(--shadow-3);
+  overflow-wrap: anywhere;
+}
+.sidebar-project-dialog::backdrop { background: rgb(from var(--color-black) r g b / 40%); }
+.sidebar-project-dialog[data-mode="rename"] { width: min(343px, calc(100vw - 32px)); }
+.sidebar-project-dialog h2 { margin: 0 0 16px; font-size: 16px; }
+.project-fields { display: grid; gap: 12px; }
+.project-fields label, .project-fields p { font-size: 13px; color: var(--text-color-secondary); margin: 0; white-space: pre-wrap; }
+.project-fields :is(input, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--component-border);
+  color: var(--text-color-primary);
+  background: var(--background);
+  font: inherit;
+  padding: 8px 10px;
+}
+.project-fields textarea { min-height: 80px; resize: vertical; }
+.sidebar-project-dialog footer { margin-top: 20px; display: flex; justify-content: flex-end; gap: 8px; }
+.sidebar-project-dialog button {
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.sidebar-project-dialog button:hover { background: var(--toolbar-active); }
+.sidebar-project-dialog [type="submit"] { background: var(--btn-primary-bg); color: var(--btn-primary-fg); }
+.sidebar-project-dialog [type="submit"]:hover { background: var(--btn-primary-hover); }
+.sidebar-project-dialog[data-mode="delete"] [type="submit"] { background: var(--error-color); color: var(--color-white-1); }
+.sidebar-project-dialog button:disabled { opacity: .45; cursor: not-allowed; }
 .sidebar .nav-project-name {
   width: 100%;
   height: 34px;
@@ -505,6 +614,7 @@ html.theme-dark .sidebar {
   .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-parent-main { min-width: max-content; }
   .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-label { width: auto; white-space: nowrap; }
   .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-group.is-closed .nav-group-body { display: none; }
+  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-project-label { flex: none; }
   .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-section-head,
   .app:not(:has(#mobile)) .sidebar[data-sidebar] [data-project-entry] { flex: none; }
 }

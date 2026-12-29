@@ -4,13 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>顶栏 Tab · 组件 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css">
-  <link rel="stylesheet" href="../tokens/tokens-legacy.css">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261228-mode8">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css">
   <link rel="stylesheet" href="../css/preview.css">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css">
-  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261228-mode8">
+  <link rel="stylesheet" href="library.css?v=20261228-mode8">
 </head>
 <body data-lib-page="tabs">
   <header class="kit-bar">
@@ -34,26 +33,39 @@
             <p class="lib-kicker">基础 · Tabs</p>
             <h1 class="text-headlineSmall">顶栏 Tab</h1>
           </div>
-          <p class="lib-lead"><code>mai-tabs</code> + <code>mai-tab</code>。浏览顶栏（default / dense）、专家类型 <code>appearance="line"</code>、排序 / 月年 <code>appearance="segmented"</code>。图标写在 <code>mai-tab</code> 子节点。不含下划线指示条、数量徽标、竖排。</p>
+          <p class="lib-lead" data-i18n data-i18n-en="Use text tabs to switch between views. Hover emphasizes the label. Selection changes the weight without flashing a background.">一级文字 Tab 用于切换同级内容。悬停时文字变亮或变深，选中时加重，点击时背景保持透明。</p>
         </header>
 
         <section aria-labelledby="tabs-features">
           <h2 id="tabs-features" class="text-titleLarge lib-section-title">特性演示</h2>
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">默认间距</h3>
-              <p>对齐灵感社区顶栏。图标写在 <code>mai-tab</code> 子节点（可用 <code>mai-icon</code> 或 SVG）。</p>
+              <h3 class="text-titleMedium" data-i18n data-i18n-en="Primary tabs · Market">一级 Tab · 专家、技能、连接器</h3>
+              <p data-i18n data-i18n-en="Inactive labels use 400 at 60% of the primary text color. Hover restores full color. Selected labels use 500.">未选中用常规字重 400、主文字色 60% 不透明度。悬停恢复完整主文字色，选中用中等字重 500。</p>
               <div class="lib-stage">
-                <mai-tabs id="demo-tabs" label="演示 Tab" data-i18n="" data-i18n-label-en="Demo tab">
-                  <mai-tab value="ppt" selected data-i18n="" data-i18n-en="PPT demo"><mai-icon name="wendang-PPT"></mai-icon>PPT演示</mai-tab>
-                  <mai-tab value="favorites" data-i18n="" data-i18n-en="Favorite"><mai-icon name="xingxing"></mai-icon>收藏</mai-tab>
+                <mai-tabs id="demo-tabs" label="资源市场" data-i18n data-i18n-label-en="Market">
+                  <mai-tab value="experts" selected data-i18n data-i18n-en="Experts">专家</mai-tab>
+                  <mai-tab value="skills" data-i18n data-i18n-en="Skills">技能</mai-tab>
+                  <mai-tab value="connectors" data-i18n data-i18n-en="Connectors">连接器</mai-tab>
                 </mai-tabs>
-                <span class="lib-note"><span data-i18n data-i18n-en="Current">当前</span> <strong id="tabs-value">ppt</strong></span>
+              </div>
+              <span class="lib-note"><span data-i18n data-i18n-en="Current">当前</span> <strong id="tabs-value">experts</strong></span>
+            </article>
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n data-i18n-en="Primary tabs · Inspiration">一级 Tab · 灵感社区</h3>
+              <div class="lib-stage">
+                <mai-tabs label="灵感分类" data-i18n data-i18n-label-en="Inspiration">
+                  <mai-tab value="doc" selected data-i18n data-i18n-en="Writing">文档写作</mai-tab>
+                  <mai-tab value="data" data-i18n data-i18n-en="Data analysis">数据分析</mai-tab>
+                  <mai-tab value="ppt" data-i18n data-i18n-en="Presentations">PPT 制作</mai-tab>
+                  <mai-tab value="design" data-i18n data-i18n-en="Design">创意设计</mai-tab>
+                  <mai-tab value="research" data-i18n data-i18n-en="Research">深度研究</mai-tab>
+                </mai-tabs>
               </div>
             </article>
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">紧凑 dense</h3>
-              <p>对齐技能市场顶栏（更小间距、项内左右内边距）。</p>
+              <p>紧凑布局缩小间距，可在文字前加入图标。</p>
               <div class="lib-stage">
                 <mai-tabs dense label="专家·技能·连接器" data-i18n="" data-i18n-label-en="Experts · Skills · Connectors">
                   <mai-tab value="experts" selected data-i18n="" data-i18n-en="Experts"><mai-icon name="zhuanjia"></mai-icon>专家</mai-tab>
@@ -63,8 +75,8 @@
               </div>
             </article>
             <article class="lib-feature">
-              <h3 class="text-titleMedium">纯文案</h3>
-              <p>不写图标也可以，只投影文字。</p>
+              <h3 class="text-titleMedium">禁用状态</h3>
+              <p>禁用项无法选中。</p>
               <div class="lib-stage">
                 <mai-tabs>
                   <mai-tab value="a" selected data-i18n="" data-i18n-en="Available">可用</mai-tab>
@@ -74,7 +86,7 @@
             </article>
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">line 文案行</h3>
-              <p>对齐市场专家 / 专家团切换。</p>
+              <p>文字状态与默认顶栏一致，项目间距为 24px。</p>
               <div class="lib-stage">
                 <mai-tabs appearance="line" label="专家类型" data-i18n="" data-i18n-label-en="Expert type">
                   <mai-tab value="expert" selected data-i18n="" data-i18n-en="Experts">专家</mai-tab>
@@ -83,12 +95,12 @@
               </div>
             </article>
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">segmented</h3>
-              <p>对齐专家排序与 Pricing 月/年切换。</p>
+              <h3 class="text-titleMedium" data-i18n data-i18n-en="Secondary tabs · segmented">二级 Tab · segmented</h3>
+              <p data-i18n data-i18n-en="Use a 36px glass track with 28px selections for categories and sorting.">用于分类和排序。玻璃底高 36px，选中项高 28px，内边距和项间距均为 4px。</p>
               <div class="lib-stage">
                 <mai-tabs appearance="segmented" label="排序" data-i18n="" data-i18n-label-en="Sort">
-                  <mai-tab value="comprehensive" selected data-i18n="" data-i18n-en="Recommended">推荐</mai-tab>
-                  <mai-tab value="hot" data-i18n="" data-i18n-en="Popular">热门</mai-tab>
+                  <mai-tab value="comprehensive" selected data-i18n="" data-i18n-en="Overall">综合</mai-tab>
+                  <mai-tab value="hot" data-i18n="" data-i18n-en="Popular">最热</mai-tab>
                   <mai-tab value="latest" data-i18n="" data-i18n-en="Latest">最新</mai-tab>
                 </mai-tabs>
               </div>
@@ -98,13 +110,10 @@
 
         <section class="lib-usage" aria-labelledby="tabs-usage">
           <h2 id="tabs-usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;mai-tabs label="PPT演示 收藏"&gt;
-  &lt;mai-tab value="ppt" selected&gt;
-    &lt;mai-icon name="wendang-PPT"&gt;&lt;/mai-icon&gt;PPT演示
-  &lt;/mai-tab&gt;
-  &lt;mai-tab value="favorites"&gt;
-    &lt;mai-icon name="xingxing"&gt;&lt;/mai-icon&gt;收藏
-  &lt;/mai-tab&gt;
+          <pre class="lib-code"><code>&lt;mai-tabs label="资源市场"&gt;
+  &lt;mai-tab value="experts" selected&gt;专家&lt;/mai-tab&gt;
+  &lt;mai-tab value="skills"&gt;技能&lt;/mai-tab&gt;
+  &lt;mai-tab value="connectors"&gt;连接器&lt;/mai-tab&gt;
 &lt;/mai-tabs&gt;
 
 &lt;mai-tabs appearance="line" label="专家类型"&gt;
@@ -113,8 +122,8 @@
 &lt;/mai-tabs&gt;
 
 &lt;mai-tabs appearance="segmented" label="排序"&gt;
-  &lt;mai-tab value="comprehensive" selected&gt;推荐&lt;/mai-tab&gt;
-  &lt;mai-tab value="hot"&gt;热门&lt;/mai-tab&gt;
+  &lt;mai-tab value="comprehensive" selected&gt;综合&lt;/mai-tab&gt;
+  &lt;mai-tab value="hot"&gt;最热&lt;/mai-tab&gt;
   &lt;mai-tab value="latest"&gt;最新&lt;/mai-tab&gt;
 &lt;/mai-tabs&gt;</code></pre>
         </section>
@@ -132,8 +141,38 @@
                 </tr>
               </thead>
               <tbody>
-                <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>选中 / 悬停字色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tab-color-inactive" data-kind="color"><td><code>--tab-color-inactive</code></td><td>未选中文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>悬停及选中文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--font-weight-regular" data-kind="text"><td><code>--font-weight-regular</code></td><td>未选中及悬停字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--font-weight-medium" data-kind="text"><td><code>--font-weight-medium</code></td><td>选中字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-body-large-size" data-kind="text"><td><code>--text-body-large-size</code></td><td>一级 Tab 字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-5" data-kind="text"><td><code>--space-5</code></td><td>默认间距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--opacity-disabled" data-kind="text"><td><code>--opacity-disabled</code></td><td>禁用不透明度</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tab-track-bg" data-kind="color"><td><code>--tab-track-bg</code></td><td>二级 Tab 背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tab-selected-bg" data-kind="color"><td><code>--tab-selected-bg</code></td><td>二级 Tab 选中背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>二级 Tab 未选中文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-body-medium-size" data-kind="text"><td><code>--text-body-medium-size</code></td><td>二级 Tab 字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-1" data-kind="text"><td><code>--space-1</code></td><td>二级 Tab 内边距与间距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>二级 Tab 圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tab-track-shadow" data-kind="text"><td><code>--tab-track-shadow</code></td><td>二级 Tab 描边与阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tab-selected-shadow" data-kind="text"><td><code>--tab-selected-shadow</code></td><td>选中项描边与阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="tabs-api">
+          <h2 id="tabs-api" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="API and events">参数与事件</h2>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead><tr><th>组件</th><th>名称</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>mai-tabs</td><td>label</td><td>string</td><td>空</td><td>标签组的无障碍名称</td></tr>
+                <tr><td>mai-tabs</td><td>appearance</td><td>default | line | segmented</td><td>default</td><td>顶栏、宽间距文字行或分段控件</td></tr>
+                <tr><td>mai-tabs</td><td>dense</td><td>boolean</td><td>false</td><td>使用紧凑间距</td></tr>
+                <tr><td>mai-tab</td><td>value</td><td>string</td><td>空</td><td>组内唯一值，子节点放文字及可选图标</td></tr>
+                <tr><td>mai-tab</td><td>selected / disabled</td><td>boolean</td><td>false</td><td>分别控制选中和禁用</td></tr>
+                <tr><td>mai-tabs</td><td>change</td><td>CustomEvent</td><td>—</td><td>点击可用项时触发，<code>detail.value</code> 为选中值</td></tr>
               </tbody>
             </table>
           </div>
@@ -141,7 +180,7 @@
       </div>
     </main>
   </div>
-  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=20261228-mode8"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>

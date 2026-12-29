@@ -48,7 +48,7 @@
   function refreshSidebarCopy() {
     document.querySelectorAll("[data-sidebar]").forEach(applySidebarLabels);
     document.querySelectorAll("[data-sidebar-empty]").forEach(function (el) {
-      el.textContent = maiText("sidebar.empty", "暂无内容", el);
+      el.textContent = el.closest('[data-flyout-panel="projects"]') ? "暂无项目" : maiText("sidebar.empty", "暂无内容", el);
     });
   }
 
@@ -164,7 +164,7 @@
     var list = document.createElement("ul");
     list.className = "sidebar-flyout-list";
     if (source) {
-      source.querySelectorAll("[data-project], [data-nav-id]").forEach(function (item) {
+      source.querySelectorAll(sourceKey === "projects" ? "[data-project]" : "[data-nav-id]").forEach(function (item) {
         var li = document.createElement("li");
         var btn = document.createElement("button");
         btn.type = "button";
@@ -173,10 +173,7 @@
         btn.textContent = (item.querySelector(".nav-text") || item).textContent.trim();
         btn.addEventListener("click", function () {
           if (item.hasAttribute("data-project")) {
-            setCollapsed(sidebar, false);
-            setGroupOpen(source, true);
-            if (item.getAttribute("aria-expanded") !== "true") item.click();
-            item.focus();
+            item.parentElement.querySelector("[data-project-chat]").click();
           } else {
             item.click();
           }
@@ -191,7 +188,7 @@
       empty.className = "sidebar-flyout-item";
       empty.style.cursor = "default";
       empty.setAttribute("data-sidebar-empty", "");
-      empty.textContent = maiText("sidebar.empty", "暂无内容", sidebar);
+      empty.textContent = sourceKey === "projects" ? "暂无项目" : maiText("sidebar.empty", "暂无内容", sidebar);
       panel.appendChild(empty);
     } else {
       panel.appendChild(list);
@@ -295,8 +292,8 @@
         if (!document.querySelector("[data-chat-open]")) document.querySelector(".home")?.scrollTo({top: 0});
       }
     });
-    initProjects(sidebar, home, notify);
     initRecent(sidebar, notify);
+    initProjects(sidebar, home, notify);
   }
 
   function initRecent(sidebar, notify) {
@@ -322,6 +319,10 @@
     }
     function save(value) {
       var link = active.querySelector("a");
+      active = Array.from(list.querySelectorAll("a")).find(function (a) {
+        return a.dataset.navId === link.dataset.navId;
+      }).parentElement;
+      link = active.querySelector("a");
       edits[link.dataset.navId] = value;
       if (value === null) active.remove();
       else {
@@ -382,17 +383,106 @@
       more.className = "nav-add";
       more.setAttribute("aria-label", link.textContent.trim() + " 更多操作");
       more.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><circle cx="2" cy="7" r="1"/><circle cx="7" cy="7" r="1"/><circle cx="12" cy="7" r="1"/></svg>';
-      more.addEventListener("click", function () {
-        active = row;
-        var box = more.getBoundingClientRect();
-        menu.showPopover();
-        menu.style.left = Math.min(box.right + 4, innerWidth - menu.offsetWidth - 8) + "px";
-        menu.style.top = Math.min(box.top, innerHeight - menu.offsetHeight - 8) + "px";
-      });
       link.before(row);
       row.append(link, more);
     });
+    sidebar.addEventListener("click", function (event) {
+      var more = event.target.closest(".nav-recent-entry > .nav-add");
+      if (!more) return;
+      active = more.parentElement;
+      var box = more.getBoundingClientRect();
+      menu.showPopover();
+      menu.style.left = Math.min(box.right + 4, innerWidth - menu.offsetWidth - 8) + "px";
+      menu.style.top = Math.min(box.top, innerHeight - menu.offsetHeight - 8) + "px";
+    });
     sync();
+  }
+
+  // Keep stable project IDs across edits, including projects saved by older demos.
+  function projectStore(sample) {
+    var key = "moreai.demo.projects";
+    var items = Array.from(sample.querySelectorAll("[data-project] .nav-text"), function (label, index) {
+      return { id: String(index), title: label.textContent, description: "" };
+    });
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (Array.isArray(saved)) {
+        var offset = items.length;
+        saved.forEach(function (name, i) {
+          if (typeof name === "string") items.unshift({ id: String(offset + i), title: name, description: "" });
+        });
+      } else if (Array.isArray(saved?.items)) {
+        items = saved.items;
+      }
+    } catch (_) {}
+    return {
+      items: items,
+      save: function () {
+        try { sessionStorage.setItem(key, JSON.stringify({items: items})); } catch (_) {}
+      }
+    };
+  }
+
+  function projectDialog(mode, project, confirm) {
+    var dialog = document.createElement("dialog");
+    dialog.className = "sidebar-project-dialog";
+    dialog.dataset.mode = mode;
+    var labels = {
+      create: ["新建项目", "创建并进入"],
+      rename: ["编辑标题", "确认"],
+      delete: ["删除项目", "确认删除"],
+      detail: ["项目详情", "新建对话"]
+    }[mode];
+    dialog.setAttribute("aria-label", labels[0]);
+    dialog.innerHTML = '<form><h2></h2><div class="project-fields"></div><footer><button type="button">取消</button><button type="submit"></button></footer></form>';
+    var form = dialog.querySelector("form");
+    var fields = form.querySelector(".project-fields");
+    var submit = form.querySelector('[type="submit"]');
+    form.querySelector("h2").textContent = labels[0];
+    submit.textContent = labels[1];
+    form.querySelector('[type="button"]').onclick = function () { dialog.close(); };
+    var input;
+    var description;
+    if (mode === "create" || mode === "rename") {
+      var label = document.createElement("label");
+      label.textContent = mode === "create" ? "项目名称" : "请输入新标题";
+      input = document.createElement("input");
+      input.className = "nav-project-name";
+      input.placeholder = "例如：Q4 增长方案";
+      input.value = project?.title || "";
+      input.maxLength = 50;
+      input.autofocus = true;
+      label.append(input);
+      fields.append(label);
+      if (mode === "create") {
+        var desc = document.createElement("label");
+        desc.textContent = "说明（可选）";
+        description = document.createElement("textarea");
+        description.placeholder = "项目用途说明";
+        desc.append(description);
+        fields.append(desc);
+      }
+      input.oninput = function () {
+        submit.disabled = !input.value.trim() || input.value.trim() === project?.title;
+      };
+      input.oninput();
+    } else {
+      var title = document.createElement("strong");
+      title.textContent = project.title;
+      var info = document.createElement("p");
+      info.textContent = mode === "delete" ? "此操作将删除当前演示项目，且无法撤销。请确认以继续。" : project.description || "暂无项目说明";
+      fields.append(title, info);
+    }
+    form.onsubmit = function (event) {
+      event.preventDefault();
+      if (submit.disabled) return;
+      dialog.close();
+      confirm(input?.value.trim(), description?.value.trim());
+    };
+    dialog.addEventListener("close", function () { dialog.remove(); }, { once: true });
+    document.body.append(dialog);
+    dialog.showModal();
+    input?.select();
   }
 
   function initProjects(sidebar, home, notify) {
@@ -402,84 +492,157 @@
     var add = group.querySelector("[data-project-add]");
     var sample = list.querySelector("[data-project]");
     if (!add || !sample) return;
-    // Keep preview projects local to this browser tab.
-    var key = "moreai.demo.projects";
-    var names = [];
-    try {
-      var saved = JSON.parse(sessionStorage.getItem(key) || "[]");
-      if (Array.isArray(saved)) names = saved.filter(function (name) { return typeof name === "string"; });
-    } catch (_) {}
-    function mountProject(button, index) {
-      var name = button.querySelector(".nav-text").textContent;
-      button.title = name;
-      var row = document.createElement("div");
-      row.dataset.projectEntry = "";
-      var chats = document.createElement("div");
-      chats.dataset.projectChats = "";
-      chats.hidden = true;
-      var link = document.createElement("a");
+    var store = projectStore(list);
+    var items = store.items;
+    var current = document.body.dataset.demoNav;
+    var active = current === "assistant-home" ? new URLSearchParams(location.search).get("project") : null;
+    var historyList = sidebar.querySelector('[data-flyout-source="history"] .nav-group-body');
+    var expanded = new Set([active ?? items[0]?.id]);
+    var liveChat;
+    var projectTrigger = sidebar.querySelector('[data-collapsed-flyout="projects"]');
+    projectTrigger?.classList.toggle("is-active", items.some(function (item) { return item.id === active; }));
+    var menu = document.createElement("div");
+    menu.className = "sidebar-recent-menu project-actions";
+    menu.setAttribute("popover", "auto");
+    sidebar.append(menu);
+
+    function enter(project) {
       var destination = new URL(home.href);
-      destination.searchParams.set("project", String(index));
-      link.href = destination.href;
-      link.className = "nav-item nav-sub";
-      link.textContent = "新建对话";
-      chats.append(link);
-      var start = add.cloneNode(true);
-      start.removeAttribute("data-project-add");
-      start.title = "新建对话";
-      start.setAttribute("aria-label", name + " · 新建对话");
-      start.addEventListener("click", function () { link.click(); });
-      button.before(row);
-      row.append(button, start);
-      row.after(chats);
-      if (document.body.dataset.demoNav === "assistant-home" &&
-          new URLSearchParams(location.search).get("project") === String(index)) {
-        button.classList.add("is-active");
-        chats.hidden = false;
-        var heading = document.querySelector(".home-title");
-        if (heading) heading.textContent = name;
+      destination.searchParams.set("project", project.id);
+      location.assign(destination.href);
+    }
+
+    function actionButton(label, path) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "nav-add";
+      button.title = label;
+      button.setAttribute("aria-label", label);
+      button.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+      return button;
+    }
+
+    function openMenu(button, project) {
+      menu.replaceChildren();
+      function option(label, mode, path) {
+        var item = actionButton(label, path);
+        item.className = "user-menu-sub-item";
+        item.dataset.projectAction = mode;
+        item.append(label);
+        item.onclick = function () {
+          menu.hidePopover();
+          projectDialog(mode, project, function (title) {
+            if (mode === "detail") return enter(project);
+            if (mode === "rename") project.title = title;
+            else items.splice(items.indexOf(project), 1);
+            store.save();
+            if (mode === "delete" && active === project.id) return location.assign(home.href);
+            render();
+            notify(mode === "rename" ? "已修改项目名称" : "已删除项目");
+          });
+        };
+        menu.append(item);
       }
-      button.setAttribute("aria-expanded", String(!chats.hidden));
-      button.addEventListener("click", function () {
-        chats.hidden = !chats.hidden;
-        button.setAttribute("aria-expanded", String(!chats.hidden));
-      });
+      option("项目详情", "detail", "M7 3H2v11h11V9M9 2h5v5M14 2 7 9");
+      option("重命名", "rename", "M2 14l3-1 9-9-2-2-9 9-1 3ZM10 4l2 2");
+      option("删除", "delete", "M2 4h12M6 4V2h4v2M4 4l1 10h6l1-10M7 7v4M9 7v4");
+      var rect = button.getBoundingClientRect();
+      menu.showPopover();
+      menu.style.left = Math.max(8, Math.min(rect.left - menu.offsetWidth / 2, innerWidth - menu.offsetWidth - 8)) + "px";
+      menu.style.top = (rect.bottom + menu.offsetHeight + 8 > innerHeight ? rect.top - menu.offsetHeight - 2 : rect.bottom + 2) + "px";
+      menu.querySelector("button").focus();
     }
-    function insert(name) {
-      var button = sample.cloneNode(true);
-      button.querySelector(".nav-text").textContent = name;
-      list.prepend(button);
-      mountProject(button, list.querySelectorAll("[data-project]").length - 1);
-      group.querySelector("[data-project-count]").textContent = "项目列表(" + list.querySelectorAll("[data-project]").length + ")";
-    }
-    list.querySelectorAll("[data-project]").forEach(mountProject);
-    names.forEach(insert);
-    add.addEventListener("click", function () {
-      setGroupOpen(group, true);
-      var existing = list.querySelector("input");
-      if (existing) return existing.focus();
-      var input = document.createElement("input");
-      input.className = "nav-project-name";
-      input.placeholder = "项目名称，回车创建";
-      input.setAttribute("aria-label", "项目名称");
-      input.maxLength = 50;
-      list.prepend(input);
-      input.focus();
-      input.addEventListener("blur", function () { input.remove(); });
-      input.addEventListener("keydown", function (e) {
-        if (e.isComposing) return;
-        if (e.key === "Escape") return add.focus();
-        var name = input.value.trim();
-        if (e.key !== "Enter" || !name) return;
-        e.preventDefault();
-        insert(name);
-        sidebar.dispatchEvent(new Event("sidebar-projects-changed"));
-        names.push(name);
-        try { sessionStorage.setItem(key, JSON.stringify(names)); } catch (_) {}
-        add.focus();
-        notify("已创建演示项目");
+
+    function render() {
+      list.replaceChildren();
+      group.querySelector("[data-project-count]").textContent = "项目列表(" + items.length + ")";
+      if (!items.length) {
+        var empty = document.createElement("div");
+        empty.className = "nav-project-empty";
+        empty.textContent = "暂无项目";
+        list.append(empty);
+      }
+      items.forEach(function (project) {
+        var row = document.createElement("div");
+        row.dataset.projectEntry = project.id;
+        var button = sample.cloneNode(true);
+        button.title = project.title;
+        button.querySelector(".nav-text").textContent = project.title;
+        var chats = document.createElement("div");
+        chats.dataset.projectChats = "";
+        if (liveChat && liveChat.id === project.id) {
+          var session = document.createElement("button");
+          session.type = "button";
+          session.className = "nav-item nav-sub";
+          var label = document.createElement("span");
+          label.className = "nav-text";
+          label.textContent = liveChat.title;
+          session.append(label);
+          session.onclick = liveChat.open;
+          chats.append(session);
+        }
+        // The two demo conversations belong to the first fixture.
+        if (project.id === "0" && historyList) {
+          historyList.querySelectorAll(".nav-recent-entry").forEach(function (source) {
+            var copy = source.cloneNode(true);
+            chats.append(copy);
+            if (copy.querySelector('[aria-current="page"]')) expanded.add(project.id);
+          });
+        }
+        if (!chats.childElementCount) chats.textContent = "还没有对话";
+        function sync() {
+          chats.hidden = !expanded.has(project.id);
+          button.setAttribute("aria-expanded", String(!chats.hidden));
+        }
+        button.onclick = function () {
+          if (expanded.has(project.id)) expanded.delete(project.id);
+          else expanded.add(project.id);
+          sync();
+        };
+        sync();
+        var start = actionButton("新建对话", "M8 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V8M6 10l.5-2.5 6-6 2 2-6 6L6 10Z");
+        start.dataset.projectChat = "";
+        start.setAttribute("aria-label", project.title + " 新建对话");
+        start.onclick = function () { enter(project); };
+        var more = actionButton("更多操作", "M3 8h.1M8 8h.1M13 8h.1");
+        more.querySelector("svg").setAttribute("stroke-width", "2.4");
+        more.setAttribute("aria-label", project.title + " 更多操作");
+        more.setAttribute("aria-haspopup", "true");
+        more.onclick = function () { openMenu(more, project); };
+        if (project.id === active) {
+          home.classList.remove("is-active");
+          home.removeAttribute("aria-current");
+          button.classList.add("is-active");
+          button.setAttribute("aria-current", "page");
+          var heading = document.querySelector(".home-title");
+          if (heading) heading.textContent = project.title;
+        }
+        row.append(button, start, more);
+        list.append(row, chats);
       });
+      sidebar.dispatchEvent(new CustomEvent("sidebar-projects-changed", { bubbles: true, detail: items }));
+    }
+    sidebar.addEventListener("sidebar-history-changed", render);
+    sidebar.addEventListener("sidebar-project-chat", function (event) {
+      liveChat = event.detail;
+      if (liveChat) expanded.add(liveChat.id);
+      render();
     });
+    function createProject(onCreated) {
+      projectDialog("create", null, function (title, description) {
+        var project = { id: crypto.randomUUID(), title: title, description: description };
+        items.unshift(project);
+        store.save();
+        expanded.add(project.id);
+        setGroupOpen(group, true);
+        render();
+        if (onCreated) onCreated(project);
+        else if (current) enter(project);
+      });
+    }
+    add.onclick = function () { createProject(); };
+    sidebar.addEventListener("sidebar-create-project", function (event) { createProject(event.detail); });
+    render();
   }
 
   function initSidebar(sidebar) {
@@ -630,6 +793,8 @@
 
   window.MoreAISidebar = {
     init: initSidebar,
+    projectStore: projectStore,
+    projectDialog: projectDialog,
     setCollapsed: setCollapsed,
     bindNavGroups: bindNavGroups,
     closeUserMenus: closeUserMenus,

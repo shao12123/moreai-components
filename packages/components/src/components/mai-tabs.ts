@@ -11,7 +11,7 @@ const APPEARANCES = new Set<TabsAppearance>(['default', 'line', 'segmented']);
 /**
  * 顶栏 Tab 列表。子节点为 `mai-tab`。
  *
- * <mai-tabs label="专家·技能·连接器" dense>
+ * <mai-tabs label="专家·技能·连接器">
  *   <mai-tab value="experts" selected>专家</mai-tab>
  * </mai-tabs>
  * <mai-tabs appearance="line">…</mai-tabs>
@@ -19,8 +19,8 @@ const APPEARANCES = new Set<TabsAppearance>(['default', 'line', 'segmented']);
  *
  * 点击项会同步 `selected`，并冒泡可取消的 `change`（`detail.value`）。
  * 页面若用 `data-*` + `closest` 自己管状态，也可只改 DOM，不必听 `change`。
- * `dense`：更紧的间距（技能市场顶栏）。
- * `appearance`：`default` 顶栏 / `line` 文案行（专家类型）/ `segmented` 灰底白滑块（排序、月年）。
+ * `dense`：更紧的间距。
+ * `appearance`：`default` 顶栏 / `line` 宽间距文案行/ `segmented` 二级玻璃胶囊（排序、分类）。
  */
 @customElement('mai-tabs')
 export class MaiTabs extends MaiElement {
@@ -28,7 +28,7 @@ export class MaiTabs extends MaiElement {
   @property()
   label = '';
 
-  /** 紧凑间距（市场顶栏） */
+  /** 紧凑间距 */
   @property({ type: Boolean, reflect: true })
   dense = false;
 

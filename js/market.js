@@ -54,6 +54,20 @@
     if (["experts", "skills", "connectors"].indexOf(state.tab) < 0) state.tab = "experts";
 
     var grid = root.querySelector("[data-market-grid]");
+    var scroll = root.querySelector("[data-market-scroll]");
+    var filters = root.querySelector(".market-filters");
+    function syncSticky() {
+      if (filters.hidden) return;
+      var viewportTop = scroll.getBoundingClientRect().top;
+      filters.classList.toggle("is-scrolled", scroll.scrollTop > 0 && filters.getBoundingClientRect().top <= viewportTop);
+    }
+    scroll.addEventListener("scroll", syncSticky, { passive: true });
+    new ResizeObserver(syncSticky).observe(scroll);
+    function resetResults() {
+      if (!filters.classList.contains("is-scrolled")) return;
+      scroll.scrollTop += filters.parentElement.getBoundingClientRect().top
+        - scroll.getBoundingClientRect().top + parseFloat(getComputedStyle(filters).marginTop);
+    }
     var scenes = root.querySelector("[data-market-scenes]");
     var featured = root.querySelector("[data-market-featured]");
     var recommend = root.querySelector("[data-market-recommend]");
@@ -337,17 +351,11 @@
         libraryBtn.hidden = state.tab === "connectors";
         var libLabel = state.tab === "skills" ? "已安装" : "我的专家";
         var libIcon = state.tab === "skills" ? "icon-renqun" : "icon-zhuanjia";
-        libraryBtn.innerHTML =
-          '<svg class="market-btn-ico" aria-hidden="true"><use href="#' +
-          libIcon +
-          '"></use></svg><span data-market-library-label>' +
-          libLabel +
-          "</span>";
+        libraryBtn.querySelector("use").setAttribute("href", "#" + libIcon);
+        libraryBtn.querySelector("[data-market-library-label]").textContent = libLabel;
       }
       if (createBtn) createBtn.hidden = state.tab !== "skills";
       if (customBtn) customBtn.hidden = state.tab !== "connectors";
-      var catalog = root.querySelector("[data-expert-catalog-surface]");
-      if (catalog) catalog.classList.toggle("is-skills", state.tab === "skills");
     }
 
     function syncUrl() {
@@ -369,8 +377,10 @@
       renderRecommendHead();
       renderToolbar();
       renderCategories();
+      filters.hidden = categories.parentElement.hidden;
       renderGrid();
       syncCardDetails(root);
+      syncSticky();
       syncUrl();
     }
 
@@ -389,11 +399,13 @@
         if (state.tab === tab.getAttribute("data-market-tab")) return;
         state.tab = tab.getAttribute("data-market-tab");
         state.query = "";
-        root.querySelector("[data-market-scroll]").scrollTop = 0;
+        scroll.scrollTop = 0;
         state.category = "";
         state.skillCategory = "";
         state.kind = "expert";
-        closePreview();
+        root.querySelectorAll("mai-feed-expert, mai-feed-skill, mai-feed-connector").forEach(function (card) {
+          if (card.detailOpen) card.closeDetail();
+        });
         render();
         return;
       }
@@ -413,10 +425,8 @@
       var cat = e.target.closest("[data-cat]");
       if (cat && root.contains(cat)) {
         if (state.tab === "skills") state.skillCategory = cat.getAttribute("data-cat") || "";
-        else {
-          state.category = cat.getAttribute("data-cat") || "";
-          root.querySelector("[data-market-scroll]").scrollTop = 0;
-        }
+        else state.category = cat.getAttribute("data-cat") || "";
+        resetResults();
         render();
         return;
       }
@@ -474,7 +484,7 @@
       search.addEventListener("input", function () {
         state.query = search.value || "";
         if (state.query.trim()) state.category = "";
-        root.querySelector("[data-market-scroll]").scrollTop = 0;
+        scroll.scrollTop = 0;
         render();
       });
     }

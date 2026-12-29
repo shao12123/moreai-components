@@ -226,7 +226,7 @@
     }
     let timer, previousMode;
     function activate(label) {
-      const tab = Array.from(host.querySelectorAll('.home-mode')).find(t => t.textContent.trim() === label);
+      const tab = Array.from(host.querySelectorAll('.home-mode')).find(t => t.textContent.trim() === label || modes[t.dataset.modeKey] === label);
       tab?.click();
     }
     host.addEventListener('mode-change', () => previousMode = null);
@@ -342,6 +342,37 @@
       if (popup.matches(':popover-open')) popup.hidePopover();
       if (!menu.hidden) plus.click();
     }
+    // Visual briefs use a prompt and a local HTML slide reference, just like the landing catalog.
+    let briefFile;
+    function applyBrief(item) {
+      const apply = () => {
+        const doc = document.implementation.createHTMLDocument(item.name);
+        const meta = doc.createElement('meta');
+        meta.setAttribute('charset', 'utf-8');
+        doc.head.prepend(meta);
+        doc.documentElement.lang = 'zh-CN';
+        for (const [index, src] of item.previews.entries()) {
+          const slide = doc.createElement('img');
+          slide.src = src;
+          slide.alt = item.name + ' / ' + (index + 1);
+          slide.style.cssText = 'display:block;width:100%;max-width:1280px;margin:0 auto 16px;break-after:page';
+          doc.body.append(slide);
+        }
+        const filename = item.name + '.html';
+        if (files.has(filename) && files.get(filename) !== briefFile) return notify('请先移除同名附件');
+        const reference = new File(['<!doctype html>', doc.documentElement.outerHTML], filename, { type: 'text/html' });
+        if (briefFile && files.get(briefFile.name) === briefFile) files.delete(briefFile.name);
+        briefFile = reference;
+        for (const k of picked.keys()) if (k.startsWith('template:')) picked.delete(k);
+        activate(modes[item.tab]);
+        const task = item.tab === 'design' ? '制作设计提案' : '撰写研究报告，并注明数据来源';
+        host.value = '请参考附件《' + item.name + '》的内容和版式，' + task + '。' + item.description;
+        addFiles([reference]);
+        host.updateComplete.then(() => field.focus({preventScroll: true}));
+      };
+      if (!host.value.trim()) return apply();
+      confirmAction('替换当前输入？', '将使用模板提示词和参考文件，保留其他附件。', '取消', '替换', apply);
+    }
     function select(type, item, key) {
       const fromSlash = !!slash;
       if (slash) {
@@ -349,6 +380,9 @@
         field.dispatchEvent(new Event('input', { bubbles: true }));
       }
       close();
+      if (home && type === 'template' && ['design', 'research'].includes(item.tab)) {
+        return applyBrief(item);
+      }
       if (type === 'project' && !item) {
         for (const k of picked.keys()) if (k.startsWith('project:')) picked.delete(k);
       } else if (picked.has(key) && !fromSlash && type !== 'project') removePick(key);
@@ -634,13 +668,24 @@
           bar.scrollLeft += item.left - bounds.left - (bounds.width - item.width) / 2;
         }
         if (!heading || new URLSearchParams(location.search).has('project')) return;
-        const active = tab.textContent.trim();
+        const active = modes[tab.dataset.modeKey] || tab.textContent.trim();
         if (heading.dataset.mode === active) return;
         heading.dataset.mode = active;
         const headline = headlines[active] || active;
         heading.replaceChildren(...headline.split('**').map((text, index) =>
           index % 2 ? element('strong', '', text) : text));
       }
+      const stage = host.closest('.home-stage');
+      function useCover(event) {
+        const tile = event.target.closest('[data-template-id]');
+        if (!tile || host.disabled) return;
+        const item = templates.find(t => t.id === tile.dataset.templateId);
+        if (item) select('template', item, 'template:' + item.id);
+      }
+      stage?.addEventListener('click', event => {
+        if (event.target.closest('.tile')) useCover(event);
+      });
+      stage?.addEventListener('activate', useCover);
       const refreshHeading = () => host.updateComplete.then(syncHeading);
       host.addEventListener('mode-change', refreshHeading);
       document.addEventListener('mai-locale', refreshHeading);
@@ -661,25 +706,18 @@
       // The component gallery has no live sidebar. Use the same project fixtures
       // and session data, without mounting a second navigation tree.
       const sample = document.createElement('template');
-      if (!document.querySelector('.sidebar [data-project-add]')) {
-        sample.innerHTML = window.MoreAIPartialSources?.toolbar || '';
-      }
-      const defaults = Array.from(sample.content.querySelectorAll('[data-project] .nav-text'), el => el.textContent);
-      const local = [];
-      const projectKey = 'moreai.demo.projects';
-      try {
-        const saved = JSON.parse(sessionStorage.getItem(projectKey));
-        if (Array.isArray(saved)) local.push(...saved.filter(name => typeof name === 'string'));
-      } catch { /* Keep session projects in memory. */ }
-      const projects = () => defaults.length
-        ? [
-            ...local.map((title, index) => ({ title, id: String(defaults.length + index) })).reverse(),
-            ...defaults.map((title, id) => ({ title, id: String(id) }))
-          ]
-        : Array.from(document.querySelectorAll('.sidebar [data-project-entry]'), row => ({
-        title: row.querySelector('.nav-text').textContent,
-        id: new URL(row.nextElementSibling.querySelector('a').href).searchParams.get('project')
-      }));
+      sample.innerHTML = window.MoreAIPartialSources?.toolbar || '';
+      const store = window.MoreAISidebar.projectStore(sample.content);
+      const projects = () => store.items;
+      document.addEventListener('sidebar-projects-changed', event => {
+        store.items = event.detail;
+        const key = Array.from(picked.keys()).find(k => k.startsWith('project:'));
+        if (!key) return;
+        const item = projects().find(p => key === 'project:' + p.id);
+        if (item) picked.set(key, item);
+        else picked.delete(key);
+        render();
+      });
       const project = button('cw-project', '', () => {
         if (popup.matches(':popover-open') && popup.classList.contains('cw-project-menu')) return close();
         close();
@@ -696,36 +734,20 @@
           popup.append(row);
         }
         const create = button('cw-more', '新建项目', () => {
-          const add = document.querySelector('.sidebar [data-project-add]');
-          if (!add) {
-            const input = element('input', 'cw-project-input');
-            input.placeholder = '项目名称，回车创建';
-            input.setAttribute('aria-label', '项目名称');
-            input.maxLength = 50;
-            input.onkeydown = event => {
-              if (event.isComposing || event.key !== 'Enter') return;
-              event.preventDefault();
-              if (!input.value.trim()) return;
-              local.push(input.value.trim());
-              try { sessionStorage.setItem(projectKey, JSON.stringify(local)); } catch {}
-              const item = projects()[0];
-              select('project', item, 'project:' + item.id);
-            };
-            create.replaceWith(input);
-            input.focus();
+          close();
+          const sidebar = document.querySelector('.sidebar[data-sidebar-ready]');
+          if (sidebar) {
+            sidebar.dispatchEvent(new CustomEvent('sidebar-create-project', {
+              detail: item => select('project', item, 'project:' + item.id)
+            }));
             return;
           }
-          close();
-          const sidebar = add.closest('.sidebar');
-          add.click();
-          const input = sidebar.querySelector('.nav-project-name');
-          if (!input) return;
-          const created = () => {
-            const item = projects()[0];
+          window.MoreAISidebar.projectDialog('create', null, (title, description) => {
+            const item = { id: crypto.randomUUID(), title, description };
+            store.items.unshift(item);
+            store.save();
             select('project', item, 'project:' + item.id);
-          };
-          sidebar.addEventListener('sidebar-projects-changed', created, { once: true });
-          input.addEventListener('blur', () => sidebar.removeEventListener('sidebar-projects-changed', created));
+          });
         });
         create.prepend(icon('jia'));
         popup.append(element('hr', 'cw-divider'), create);
@@ -785,10 +807,14 @@
       detail.tools = tools.map(tool => tool.name).filter(name => !disabledTools.has(name));
       detail.connectors = enabled.list();
       detail.files = Array.from(files.values());
+      detail.projectId = Array.from(picked.keys()).find(key => key.startsWith('project:'))?.slice(8);
       detail.resources = Array.from(picked.values());
       detail.message = [...detail.resources.map(r => r.title || r.name), ...files.keys(), detail.value].filter(Boolean).join('\n');
       files.clear();
+      briefFile = null;
+      const project = picked.get('project:' + detail.projectId);
       picked.clear();
+      if (project) picked.set('project:' + detail.projectId, project);
       previousMode = null;
       render();
     }, true);

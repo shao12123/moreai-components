@@ -51,9 +51,9 @@
 
 ### 顶栏 Tab Tabs
 
-- 现网：灵感 / 市场浏览顶栏；专家类型 line；专家排序 / Pricing 月年 segmented（均同源 Tabs）
+- 现网：灵感社区、市场和专家类型使用默认文字顶栏。未选中为 400 字重和 60% 主文字色，悬停为完整主文字色，选中为 500 字重。
 - 库：`mai-tabs`（`label`、`dense`、`appearance`：default / line / segmented）+ `mai-tab`（`value` / `selected` / `disabled`）；预览 [`library/tabs.html`](../library/tabs.html)
-- 状态：默认、悬停、选中、禁用；紧凑 `dense`；line 文案行；segmented 灰底白滑块
+- 状态：默认、悬停、选中、禁用；紧凑 `dense`；line 文案行；segmented 二级玻璃胶囊（36px 底、28px 选中项）
 - 禁止：下划线指示条、数量徽标、竖排；另开独立「segmented」标签；整页再抄一份 Tab 样式
 
 ### 搜索壳 Search
@@ -141,7 +141,7 @@
 
 - 现网：首页 `AssistantPptLanding`；内页 `ConversationInput variant=figma` + `MessageInputBase`；加号 `composer-plus-menu.tsx` / `assistant-plus-menu.tsx`
 - 库：`mai-composer`（`variant` home|chat；展示页 [library/composer.html](../library/composer.html)）。样式 `css/composer.css` + `css/conversation.css`（figma 壳 / 加号）打进 `@moreai-carry/ui`；加号脚本 `js/composer-plus.js`
-- home：首页默认工作助手，内置七种模式的输入提示和建议词。`modes` / `speeds` / `suggestions` 只用 JS property 传 `string[]`，不从 HTML attribute 解析 JSON 字符串；建议词 property 传 `[]` 可隐藏。浅色选中 Tab 底 `--bg-color-secondarycontainer-hover`，外壳为半透明玻璃，内面板描边 `--composer-home-panel-rim`。组件页和整页共用 `js/composer-workspace.js`、`css/composer-workspace.css` 和首页玻璃、边缘动效脚本。chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
+- home：首页默认工作助手，内置七种模式的输入提示和建议词。创意设计和深度研究各有 8 个本地示例，页面按模式加载，选择后填入提示词和 HTML 参考文件。`modes` / `speeds` / `suggestions` 只用 JS property 传 `string[]`，不从 HTML attribute 解析 JSON 字符串；建议词 property 传 `[]` 可隐藏。浅色选中 Tab 底 `--bg-color-secondarycontainer-hover`，外壳为半透明玻璃，内面板描边 `--composer-home-panel-rim`。组件页和整页共用 `js/composer-workspace.js`、`css/composer-workspace.css` 和首页玻璃、边缘动效脚本。chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
 - 状态：空 / 可发送、禁用、加号开合、home 模式与速度切换、建议词填入
 - 禁止：与 `mai-input` 混用；灵感网格 / 提及 / 技能面板 / 流式停止塞进本标签；library 与 demo 各抄半套输入框
 
@@ -201,6 +201,7 @@
 ### 资源流封面 Feeds
 
 - 市场卡详情与市场页原布局一致：专家 / 团队示例标题、技能版本区、连接器双标识连接界面均内置于卡片，展示页提供完整市场数据标本。
+- 内置详情迁入远端浮层配色：浮层使用 `--popover`，暗色内容与操作分层使用中性色；保留详情数据同步及市场分类吸顶。
 - 封面自动播放标本使用 30 fps、90 帧连续环绕运动的 3 秒静音视频和同源首帧封面；打开详情后同一视频自动播放，弹窗提供收藏和下载，关闭后停止详情播放；演示数据标签在详情封面左上角显示。
 
 - 封面卡展示页包含「3 秒视频 · 自动播放」案例：本地静音 MP4，复用卡片的视口播放与离开暂停行为。

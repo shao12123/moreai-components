@@ -861,7 +861,7 @@ html.theme-dark,
   --market-skill-action: #f1f2f4;
   --market-skill-example: #f4f5f7;
   --market-skill-example-text: #383d47;
-  --market-skill-brand-gradient: linear-gradient(to bottom, var(--color-brand-1), var(--color-brand-1));
+  --market-skill-brand-gradient: linear-gradient(to bottom, var(--color-blue-1), var(--color-blue-1));
   --market-skill-featured-shadow: var(--shadow-1);
   --market-skill-dialog-shadow: var(--shadow-3);
   /* Figma Shadow @td-shadow-2：市场资源操作菜单。 */
@@ -1668,6 +1668,33 @@ html.theme-dark,
   --feed-cover-title: #ffffff;
 }
 
+/* 顶栏文字 Tab 在各主题作用域内跟随主文字色。 */
+:root, .scope-light, .dark, .theme-dark, .scope-dark {
+  --tab-color-inactive: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+  --tab-track-bg: rgb(from var(--bg-color-secondarycontainer-hover) r g b / 64%);
+  --tab-selected-bg: rgb(from var(--bg-color-container) r g b / 78%);
+  --tab-track-shadow:
+    inset 0 0 0 1px rgb(from var(--text-color-primary) r g b / 5%),
+    inset 0 1px rgb(from var(--color-white-1) r g b / 18%),
+    0 1px 3px rgb(from var(--color-black) r g b / 4%);
+  --tab-selected-shadow:
+    inset 0 0 0 1px rgb(from var(--text-color-primary) r g b / 3%),
+    inset 0 1px rgb(from var(--color-white-1) r g b / 14%),
+    0 1px 2px rgb(from var(--color-black) r g b / 6%);
+  --tab-track-filter: saturate(145%) blur(14px);
+}
+.dark, .theme-dark, .scope-dark {
+  --tab-selected-bg: rgb(from var(--color-gray-9) r g b / 78%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root, .scope-light, .dark, .theme-dark, .scope-dark {
+    --tab-track-bg: var(--bg-color-secondarycontainer-hover);
+    --tab-selected-bg: var(--bg-color-container);
+    --tab-track-filter: none;
+  }
+  .dark, .theme-dark, .scope-dark { --tab-selected-bg: var(--color-gray-9); }
+}
+
 /* 工具栏沿用助手首页的中性色，独立于旧版画廊的品牌蓝和灰阶覆盖。 */
 :root, .scope-light {
   --toolbar-ink: var(--color-gray-12);
@@ -1726,7 +1753,7 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --feed-preview-canvas-radius: 18px;
   --feed-preview-slide-radius: 11px;
   --feed-preview-thumb-radius: 7px;
-  --feed-preview-surface: var(--color-white-1);
+  --feed-preview-surface: var(--popover);
   --feed-preview-heading: var(--color-black);
   --feed-preview-description: rgb(0 0 0 / 40%);
   --feed-preview-canvas: #F4F5F7;
@@ -1748,16 +1775,16 @@ html.dark, html.theme-dark, .dark, .scope-dark {
 }
 .dark,
 .scope-dark {
-  --feed-preview-surface: #1B1D22;
+  --feed-preview-surface: var(--popover);
   --feed-preview-heading: var(--color-white-1);
   --feed-preview-description: rgb(255 255 255 / 45%);
-  --feed-preview-canvas: #2A2D33;
-  --feed-preview-page: #2A2D33;
-  --feed-preview-document: #1F2228;
+  --feed-preview-canvas: var(--muted);
+  --feed-preview-page: var(--btn-secondary-bg);
+  --feed-preview-document: var(--popover);
   --feed-preview-border: rgb(255 255 255 / 8%);
   --feed-preview-icon-border: rgb(255 255 255 / 15%);
   --feed-preview-icon: #cbd5e1;
-  --feed-preview-icon-hover: rgb(255 255 255 / 6%);
+  --feed-preview-icon-hover: var(--btn-secondary-hover);
   --feed-preview-favorite-bg: rgb(10 89 247 / 20%);
   --feed-preview-favorite: #4a9bff;
   --feed-preview-favorite-hover: rgb(10 89 247 / 28%);

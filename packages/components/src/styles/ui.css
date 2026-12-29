@@ -816,6 +816,13 @@ mai-dialog.mai-feed-detail--market .dialog-card {
   display: block;
   padding: 0 0 var(--space-6);
   border: 1px solid var(--market-skill-border);
+  background: var(--popover);
+}
+:is(.dark, .theme-dark, .scope-dark) mai-dialog.mai-feed-detail--market {
+  --market-surface-soft: var(--muted);
+  --badge-severity-default-bg: var(--muted);
+  --market-library-hover: var(--btn-secondary-hover);
+  --bg-color-secondarycontainer: var(--btn-secondary-bg);
 }
 mai-dialog.mai-feed-detail--market .dialog-head { display: contents; }
 mai-dialog.mai-feed-detail--market .dialog-head > h2 { display: none; }
@@ -872,13 +879,6 @@ mai-dialog.mai-feed-detail--market .mai-dialog__close {
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 10px;
-}
-.mai-feed-detail--market .mai-feed-detail__actions mai-button > .mai-btn {
-  height: 24px;
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-body-small-size);
-  line-height: var(--text-body-small-line);
 }
 .mai-feed-detail--market .mai-feed-detail__market-body { padding: 20px var(--space-6) 0; }
 .mai-feed-detail--market .mai-feed-detail__description {
@@ -997,7 +997,7 @@ mai-tabs {
 mai-tabs > .mai-tabs__list {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: var(--space-5);
   min-width: 0;
   height: 28px;
 }
@@ -1006,55 +1006,47 @@ mai-tabs[dense] > .mai-tabs__list {
   gap: 4px;
 }
 
-/* line：专家 / 专家团等纯文案行 */
+/* line 只调整间距，文字状态由普通顶栏统一控制。 */
 mai-tabs[appearance='line'] > .mai-tabs__list {
   gap: 24px;
-  height: 28px;
 }
 
-mai-tabs[appearance='line'] mai-tab > .mai-tab-btn {
-  padding: 0;
-  font-size: var(--text-body-large-size, 16px);
-  line-height: 28px;
-  font-weight: var(--font-weight-regular);
-  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
-}
-
-mai-tabs[appearance='line'] mai-tab[selected] > .mai-tab-btn,
-mai-tabs[appearance='line'] mai-tab.is-on > .mai-tab-btn {
-  font-weight: var(--font-weight-semibold);
-  color: var(--text-color-primary);
-}
-
-/* segmented：推荐排序 / 月年切换 */
+/* 二级分类与排序使用和整页筛选条相同的玻璃表面。 */
 mai-tabs[appearance='segmented'] {
   flex: none;
+  font-family: var(--font-inspire);
 }
 
 mai-tabs[appearance='segmented'] > .mai-tabs__list {
-  gap: 2px;
-  height: 34px;
-  padding: 2px;
-  border-radius: var(--radius-md);
-  background: var(--bg-color-secondarycontainer);
+  box-sizing: border-box;
+  gap: var(--space-1);
+  height: 36px;
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--tab-track-bg);
+  box-shadow: var(--tab-track-shadow);
+  -webkit-backdrop-filter: var(--tab-track-filter);
+  backdrop-filter: var(--tab-track-filter);
 }
 
 mai-tabs[appearance='segmented'] mai-tab > .mai-tab-btn {
-  height: 30px;
+  height: 28px;
   padding: 0 10px;
-  border-radius: 6px;
-  font-size: var(--text-body-small-size);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-body-medium-size);
   line-height: var(--text-body-small-line);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-medium);
   color: var(--text-color-secondary);
 }
 
-mai-tabs[appearance='segmented'] mai-tab[selected] > .mai-tab-btn,
-mai-tabs[appearance='segmented'] mai-tab.is-on > .mai-tab-btn {
-  background: var(--bg-color-container);
+mai-tabs[appearance='segmented'] mai-tab > .mai-tab-btn:hover:not(:disabled) {
   color: var(--text-color-primary);
-  font-weight: var(--font-weight-semibold);
-  box-shadow: var(--shadow-1);
+}
+
+mai-tabs[appearance='segmented'] mai-tab:is([selected], .is-on) > .mai-tab-btn {
+  background: var(--tab-selected-bg);
+  color: var(--text-color-primary);
+  box-shadow: var(--tab-selected-shadow);
 }
 
 mai-tabs[appearance='segmented'] mai-tab .mai-tab__content {
@@ -1067,6 +1059,7 @@ mai-tab {
 }
 
 mai-tab > .mai-tab-btn {
+  -webkit-tap-highlight-color: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1075,9 +1068,9 @@ mai-tab > .mai-tab-btn {
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: color-mix(in srgb, var(--text-color-primary) 60%, transparent);
+  color: var(--tab-color-inactive);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--text-body-large-size);
   line-height: 1;
   font-weight: var(--font-weight-regular);
   white-space: nowrap;
@@ -1104,7 +1097,6 @@ mai-tab > .mai-tab-btn:hover {
 }
 
 mai-tab > .mai-tab-btn:active:not(:disabled) {
-  background: var(--bg-color-secondarycontainer-active);
   color: var(--text-color-primary);
 }
 
@@ -1112,11 +1104,6 @@ mai-tab[selected] > .mai-tab-btn,
 mai-tab.is-on > .mai-tab-btn {
   color: var(--text-color-primary);
   font-weight: var(--font-weight-medium);
-}
-
-mai-tabs[dense] mai-tab[selected] > .mai-tab-btn,
-mai-tabs[dense] mai-tab.is-on > .mai-tab-btn {
-  font-weight: var(--font-weight-semibold);
 }
 
 mai-tab > .mai-tab-btn:disabled {
@@ -2296,7 +2283,7 @@ mai-feed-expert[menu-open] .mai-feed-expert__actions {
   height: 24px;
   min-width: 42px;
   padding: 0 8px;
-  border: 1px solid var(--color-brand-6);
+  border: 1px solid var(--color-blue-6);
   border-radius: 8px;
   background: var(--market-skill-brand-gradient);
   color: var(--color-white-1);

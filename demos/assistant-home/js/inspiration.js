@@ -135,6 +135,9 @@
   const observer = new ResizeObserver(position);
   observer.observe(stage);
   observer.observe(dock);
-  composer.addEventListener('mode-change', event => changeMode(event.detail.mode));
-  changeMode(composer.mode);
+  function syncMode() {
+    changeMode(composer.querySelector('.home-mode.is-on')?.dataset.modeKey || composer.mode);
+  }
+  composer.addEventListener('mode-change', () => composer.updateComplete.then(syncMode));
+  syncMode();
 })();

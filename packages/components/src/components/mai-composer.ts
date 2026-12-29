@@ -136,10 +136,6 @@ export class MaiComposer extends MaiElement {
     return SPEED_KEYS.map(([, key]) => this.maiText(key));
   }
 
-  #modeList(): string[] {
-    return customList(this.modes) ?? this.#builtinModes();
-  }
-
   #speedList(): string[] {
     return customList(this.speeds) ?? this.#builtinSpeeds();
   }
@@ -260,7 +256,8 @@ export class MaiComposer extends MaiElement {
   }
 
   #renderHome() {
-    const modes = this.#modeList();
+    const customModes = customList(this.modes);
+    const modes = customModes ?? this.#builtinModes();
     const speeds = this.#speedList();
     const suggestions = this.#suggestList();
     const ready = this.#canSubmit();
@@ -274,9 +271,10 @@ export class MaiComposer extends MaiElement {
       <section class="home-composer" aria-label=${this.maiText('composer.aria.root')}>
         <div class="home-modes" role="tablist" aria-label=${this.maiText('composer.aria.mode')}>
           ${modes.map(
-            (item) => html`
+            (item, index) => html`
               <button
                 type="button"
+                data-mode-key=${customModes ? nothing : MODE_KEYS[index][1].split('.').pop()}
                 class="home-mode ${item === activeMode ? 'is-on' : ''}"
                 role="tab"
                 aria-selected=${item === activeMode ? 'true' : 'false'}

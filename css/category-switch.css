@@ -26,7 +26,7 @@
   user-select: none;
   -webkit-user-select: none;
 }
-html:is(.dark,.theme-dark) .main-fill mai-chips[data-glass-host] {
+:where(html.dark, html.theme-dark) .main-fill mai-chips[data-glass-host] {
   --pill-fill: color-mix(in srgb, var(--color-white-1) 26.3%, var(--color-black));
   background: color-mix(in srgb, var(--color-white-1) 11%, transparent);
 }
@@ -74,9 +74,53 @@ html:is(.dark,.theme-dark) .main-fill mai-chips[data-glass-host] {
 }
 [data-glass-host][data-glass-moving]::after,
 [data-glass-host] [data-glass-highlight] {
-  box-shadow: 0 1px 3px rgb(0 0 0 / 12%), inset 0 1px 0 rgb(255 255 255 / 14%);
+  box-shadow: var(--tab-selected-shadow);
 }
 [data-glass-host][data-glass-moving] [data-glass-highlight] {opacity: 0;}
 @media (forced-colors: active) {
   [data-glass-host] mai-chip[selected] .mai-chip-btn {outline: 2px solid Highlight;}
+}
+
+/* A separate glass layer lets the tabs filter the surface behind them. */
+:is(.inspire-header, .market-filters)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background: var(--edge-color);
+  box-shadow: inset 0 -1px rgb(from var(--mono-ink) r g b / 5%);
+}
+
+:is(.inspire-header, .market-filters).is-scrolled::before { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.inspire-header, .market-filters)::before { transition: opacity 120ms ease-out; }
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :is(.inspire-header, .market-filters)::before {
+    background: linear-gradient(to bottom,
+      rgb(from var(--edge-color) r g b / 96%),
+      rgb(from var(--edge-color) r g b / 86%) 58%,
+      rgb(from var(--edge-color) r g b / 67%));
+    -webkit-backdrop-filter: saturate(135%) blur(6px);
+    backdrop-filter: saturate(135%) blur(6px);
+  }
+}
+
+.main-fill :is(.inspire, .market-page) mai-chips[data-glass-host] {
+  --suggest-filter: var(--tab-track-filter);
+  --pill-fill: var(--tab-selected-bg);
+  background: var(--tab-track-bg);
+  box-shadow: var(--tab-track-shadow);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :is(.inspire-header, .market-filters)::before {
+    background: var(--edge-color);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

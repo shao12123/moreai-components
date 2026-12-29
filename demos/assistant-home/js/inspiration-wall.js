@@ -57,6 +57,7 @@
     btn.type = "button";
     btn.className = "tile";
     btn.setAttribute("aria-label", `${item.eyebrow} ${item.title}`);
+    if (item.id) btn.dataset.templateId = item.id;
     btn._layout = layout;
 
     btn.innerHTML = `
@@ -195,7 +196,9 @@
       vx = 0;
       vy = 0;
       wall.classList.add("dragging");
-      wall.setPointerCapture?.(e.pointerId);
+      // Capture on the tile so a click still selects it when the wall is expanded.
+      const captureTarget = e.target.closest(".tile") || wall;
+      captureTarget.setPointerCapture?.(e.pointerId);
     };
 
     const onPointerMove = (e) => {
@@ -220,11 +223,6 @@
       dragging = false;
       wall.classList.remove("dragging");
       if (e.type === "pointercancel") vx = vy = 0;
-      try {
-        wall.releasePointerCapture?.(e.pointerId);
-      } catch (_) {
-        /* ignore */
-      }
       if (!reduce.matches && moved && (Math.abs(vx) > 0.4 || Math.abs(vy) > 0.4)) {
         raf = requestAnimationFrame(inertia);
       } else {
