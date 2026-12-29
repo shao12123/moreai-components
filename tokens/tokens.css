@@ -1790,3 +1790,21 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --feed-preview-favorite-hover: rgb(10 89 247 / 28%);
   --feed-preview-shadow: 0 24px 80px rgb(0 0 0 / 55%);
 }
+
+/* 气泡提示：对齐现网 tooltip.tsx 的 popover（default）与深色 chat 两种外观。 */
+:root {
+  --tooltip-popover-border: #e3e4e7;
+  --tooltip-popover-shadow: 0 4px 16px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 2%);
+  --tooltip-chat-fg: rgb(255 255 255 / 90%);
+}
+html.dark,
+html.theme-dark,
+.dark,
+.scope-dark {
+  --tooltip-popover-border: var(--border);
+  --tooltip-popover-shadow: 0 4px 16px rgb(0 0 0 / 35%), 0 2px 4px rgb(0 0 0 / 20%);
+}
+.scope-light {
+  --tooltip-popover-border: #e3e4e7;
+  --tooltip-popover-shadow: 0 4px 16px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 2%);
+}

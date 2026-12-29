@@ -126,6 +126,10 @@
       "types": "./dist/types/components/mai-feed-connector.d.ts",
       "default": "./dist/mai-feed-connector.js"
     },
+    "./mai-tooltip": {
+      "types": "./dist/types/components/mai-tooltip.d.ts",
+      "default": "./dist/mai-tooltip.js"
+    },
     "./iife": "./dist/mai.iife.js",
     "./ui.css": "./dist/ui.css",
     "./package.json": "./package.json"

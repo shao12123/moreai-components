@@ -407,3 +407,37 @@ body[data-lib-page="tabs"] .lib-feature { min-width: 0; }
 @media (max-width: 700px) {
   #home-briefs:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Tooltip 展示页：演示布局（只用 token） */
+body[data-lib-page="tooltip"] .tt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+body[data-lib-page="tooltip"] .tt-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+body[data-lib-page="tooltip"] .tt-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-body-small-size);
+  color: var(--text-color-secondary);
+}
+body[data-lib-page="tooltip"] .tt-scroll {
+  height: 132px;
+  overflow: auto;
+  padding: var(--space-3);
+  border: 1px dashed var(--component-border);
+  border-radius: var(--radius-md);
+  background: var(--bg-color-container);
+}
+body[data-lib-page="tooltip"] .tt-scroll-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+}
