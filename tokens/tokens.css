@@ -1716,3 +1716,50 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --badge-severity-p2-bg: var(--color-brand-12);
   --badge-severity-p2-fg: var(--color-brand-1);
 }
+
+/* 灵感社区详情：与前端 1060 × 550 预览壳一致。 */
+:root {
+  --feed-preview-width: 1060px;
+  --feed-preview-height: 550px;
+  --feed-preview-sidebar: 275px;
+  --feed-preview-radius: 21px;
+  --feed-preview-canvas-radius: 18px;
+  --feed-preview-slide-radius: 11px;
+  --feed-preview-thumb-radius: 7px;
+  --feed-preview-surface: var(--color-white-1);
+  --feed-preview-heading: var(--color-black);
+  --feed-preview-description: rgb(0 0 0 / 40%);
+  --feed-preview-canvas: #F4F5F7;
+  --feed-preview-page: #FCFCFC;
+  --feed-preview-document: var(--color-white-1);
+  --feed-preview-border: rgb(0 0 0 / 6%);
+  --feed-preview-icon-border: #D5DDE9;
+  --feed-preview-icon: #0A1F44;
+  --feed-preview-icon-hover: #F4F5F7;
+  --feed-preview-favorite-bg: #e8f0fe;
+  --feed-preview-favorite: #0a59f7;
+  --feed-preview-favorite-hover: #d9e7fd;
+  --feed-preview-accent: #2388FF;
+  --feed-preview-use-border: #84acfb;
+  --feed-preview-use-bg: linear-gradient(to bottom, #4a85ff, #3370ff);
+  --feed-preview-use-hover: linear-gradient(to bottom, #3d7aff, #2b68f5);
+  --feed-preview-success: #2BA471;
+  --feed-preview-shadow: 0 14px 28px -4px rgb(0 0 0 / 12%);
+}
+.dark,
+.scope-dark {
+  --feed-preview-surface: #1B1D22;
+  --feed-preview-heading: var(--color-white-1);
+  --feed-preview-description: rgb(255 255 255 / 45%);
+  --feed-preview-canvas: #2A2D33;
+  --feed-preview-page: #2A2D33;
+  --feed-preview-document: #1F2228;
+  --feed-preview-border: rgb(255 255 255 / 8%);
+  --feed-preview-icon-border: rgb(255 255 255 / 15%);
+  --feed-preview-icon: #cbd5e1;
+  --feed-preview-icon-hover: rgb(255 255 255 / 6%);
+  --feed-preview-favorite-bg: rgb(10 89 247 / 20%);
+  --feed-preview-favorite: #4a9bff;
+  --feed-preview-favorite-hover: rgb(10 89 247 / 28%);
+  --feed-preview-shadow: 0 24px 80px rgb(0 0 0 / 55%);
+}

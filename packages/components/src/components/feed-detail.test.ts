@@ -152,11 +152,11 @@ describe('资源卡内置详情', () => {
     await flush(card);
     expect(card.querySelector('img.mai-feed-detail__preview')?.getAttribute('src')).toBe('third.png');
     const favorite = vi.fn(); card.addEventListener('favorite', favorite);
-    card.querySelector<HTMLButtonElement>('.mai-feed-detail__actions button')!.click();
+    card.querySelector<HTMLButtonElement>('.mai-feed-detail__cover-tools button')!.click();
     expect(favorite.mock.calls[0][0].detail.favorited).toBe(true);
     expect(card.favorited).toBe(false);
     card.favorited = true; await flush(card);
-    expect(card.querySelector('.mai-feed-detail__actions button')?.getAttribute('aria-label')).toBe('取消收藏');
+    expect(card.querySelector('.mai-feed-detail__cover-tools button')?.getAttribute('aria-label')).toBe('取消收藏');
   });
 
   it('未打开详情时，作者提供的详情节点不会漏到卡片外', async () => {

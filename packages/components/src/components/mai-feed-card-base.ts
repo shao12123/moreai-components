@@ -8,6 +8,8 @@ import './mai-button';
 let feedMenuSeq = 0;
 
 interface FeedDetailOptions {
+  cover?: boolean;
+  tools?: TemplateResult | typeof nothing;
   layout?: 'expert' | 'skill' | 'connector';
   heading?: string;
   alias?: string;
@@ -134,7 +136,7 @@ export abstract class MaiFeedCardBase extends MaiElement {
     if (!this.detailOpen) return nothing;
     const description = this.detailDescription || options.description || '';
     return html`<mai-dialog
-      class=${options.layout ? 'mai-feed-detail mai-feed-detail--market' : 'mai-feed-detail'}
+      class=${options.layout ? 'mai-feed-detail mai-feed-detail--market' : options.cover ? 'mai-feed-detail mai-feed-detail--cover' : 'mai-feed-detail'}
       data-feed-detail-layout=${options.layout || nothing}
       .heading=${options.heading || this.heading || this.maiText('feed.untitled')}
       .locale=${this.locale}
@@ -144,7 +146,23 @@ export abstract class MaiFeedCardBase extends MaiElement {
       @click=${this.#onDetailBackdrop}
     >
       <div class="mai-feed-detail__layout">
-        ${options.layout ? this.#renderMarketDetail(options, description) : html`
+        ${options.layout ? this.#renderMarketDetail(options, description) : options.cover ? html`
+          <div class="mai-feed-detail__cover-layout">
+            ${options.media}
+            <aside class="mai-feed-detail__side">
+              <div class="mai-feed-detail__side-content">
+                <h2 data-feed-detail-title>${this.heading || this.maiText('feed.untitled')}</h2>
+                <p class="mai-feed-detail__description">${description || this.maiText('feed.detail.noDescription')}</p>
+                ${options.tools}
+                ${options.content}
+                <div data-feed-slot="detail"></div>
+              </div>
+              <div class="mai-feed-detail__actions">
+                ${this.hasSlot('detail-actions') ? html`<div data-feed-slot="detail-actions"></div>` : options.actions}
+              </div>
+            </aside>
+          </div>
+        ` : html`
         ${options.media}
         <div class="mai-feed-detail__content">
         ${options.content}
@@ -162,7 +180,7 @@ export abstract class MaiFeedCardBase extends MaiElement {
         </div>
         `}
       </div>
-      ${options.layout ? nothing : html`<div slot="actions" class="mai-feed-detail__actions">
+      ${options.layout || options.cover ? nothing : html`<div slot="actions" class="mai-feed-detail__actions">
         ${this.hasSlot('detail-actions') ? html`<div data-feed-slot="detail-actions"></div>` : options.actions}
       </div>`}
     </mai-dialog>`;

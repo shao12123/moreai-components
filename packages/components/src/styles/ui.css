@@ -706,9 +706,6 @@ mai-dialog.mai-feed-detail > .dialog {
   border-radius: var(--radius-xl);
   font-family: var(--font-sans);
 }
-mai-feed-cover > mai-dialog.mai-feed-detail > .dialog {
-  width: min(960px, calc(100vw - 32px));
-}
 mai-dialog.mai-feed-detail .dialog-card {
   padding: var(--space-6);
   border-radius: var(--radius-xl);
@@ -774,7 +771,19 @@ mai-dialog.mai-feed-detail .dialog-card {
 .mai-feed-detail__example { overflow-wrap: anywhere; }
 .mai-feed-detail button:disabled { cursor: default; opacity: var(--opacity-disabled); }
 .mai-feed-detail button:focus-visible { outline: 2px solid var(--color-brand-6); outline-offset: 2px; }
-.mai-feed-detail__preview { width: 100%; max-height: 55dvh; object-fit: contain; }
+.mai-feed-detail__media { position: relative; }
+.mai-feed-detail__preview { display: block; width: 100%; max-height: 55dvh; object-fit: contain; }
+.mai-feed-detail__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  box-sizing: border-box;
+  padding: var(--space-6);
+  background: var(--feed-cover-surface);
+  color: var(--text-color-primary);
+  overflow-wrap: anywhere;
+}
 .mai-feed-detail__pages { margin-block: var(--space-3); }
 .mai-feed-detail__thumbs { display: flex; gap: var(--space-2); overflow-x: auto; padding: var(--space-1); }
 .mai-feed-detail__thumbs button { flex: 0 0 80px; }
@@ -794,20 +803,6 @@ mai-dialog.mai-feed-detail .dialog-card {
   cursor: pointer;
 }
 .mai-feed-detail__icon-action[aria-pressed="true"] { color: var(--inspire-favorite); }
-@media (min-width: 720px) {
-  mai-feed-cover .mai-feed-detail .dialog-card {
-    grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
-    grid-template-rows: auto 1fr auto;
-    column-gap: var(--space-6);
-  }
-  mai-feed-cover .mai-feed-detail .dialog-head { grid-column: 2; grid-row: 1; }
-  mai-feed-cover .mai-feed-detail .mai-dialog__body,
-  mai-feed-cover .mai-feed-detail__layout { display: contents; }
-  mai-feed-cover .mai-feed-detail__gallery { grid-column: 1; grid-row: 1 / 4; min-width: 0; }
-  mai-feed-cover .mai-feed-detail__content { grid-column: 2; grid-row: 2; align-content: start; }
-  mai-feed-cover .mai-feed-detail .dialog-actions { grid-column: 2; grid-row: 3; justify-content: start; }
-}
-
 /* 市场详情：专家 / 技能为头像标题操作 + 正文；连接器为居中双标识连接界面。 */
 mai-dialog.mai-feed-detail--market > .dialog {
   width: min(628px, calc(100vw - 32px));
@@ -1774,9 +1769,9 @@ video.mai-feed-cover__motion.is-playing {
 }
 
 /* 仅数据卡出现：左下黑色胶囊。 */
-.mai-feed-cover__badge {
+.mai-feed-cover__badge,
+.mai-feed-detail__badge {
   position: absolute;
-  bottom: var(--space-2);
   left: var(--space-2);
   z-index: 2;
   display: inline-block;
@@ -1793,6 +1788,9 @@ video.mai-feed-cover__motion.is-playing {
   text-overflow: ellipsis;
   pointer-events: none;
 }
+
+.mai-feed-cover__badge { bottom: var(--space-2); }
+.mai-feed-detail__badge { top: var(--space-3); left: var(--space-3); }
 
 .mai-feed-cover__fav {
   position: absolute;
@@ -3222,3 +3220,87 @@ mai-image-grid .image-grid-more-label {
 mai-image-grid .image-grid-collapse {
   display: inline-flex;
 }
+
+/* 封面详情沿用前端灵感社区的固定画布与右侧栏。 */
+mai-dialog.mai-feed-detail--cover > .dialog {
+  width: min(var(--feed-preview-width), calc(100vw - 48px));
+  max-width: calc(100vw - 48px);
+  height: min(var(--feed-preview-height), calc(100dvh - 48px), calc(min(var(--feed-preview-width), 100vw - 48px) * 550 / 1060));
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
+  border-radius: var(--feed-preview-radius);
+  box-shadow: var(--feed-preview-shadow);
+}
+mai-dialog.mai-feed-detail--cover > .dialog::backdrop { background: color-mix(in srgb, var(--color-black) 60%, transparent); }
+mai-dialog.mai-feed-detail--cover .dialog-card {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 10px 0 10px 10px;
+  border: 0;
+  border-radius: var(--feed-preview-radius);
+  background: var(--feed-preview-surface);
+  box-shadow: none;
+  overflow: hidden;
+}
+mai-dialog.mai-feed-detail--cover .dialog-head { display: contents; }
+mai-dialog.mai-feed-detail--cover .dialog-head > h2 { display: none; }
+mai-dialog.mai-feed-detail--cover .mai-dialog__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  color: var(--feed-preview-icon);
+}
+mai-dialog.mai-feed-detail--cover .mai-dialog__body,
+.mai-feed-detail--cover .mai-feed-detail__layout { height: 100%; min-height: 0; }
+.mai-feed-detail--cover .mai-feed-detail__cover-layout { display: flex; flex-direction: row; height: 100%; min-width: 0; min-height: 0; }
+.mai-feed-detail--cover .mai-feed-detail__gallery { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid var(--feed-preview-border); border-radius: var(--feed-preview-canvas-radius); background: var(--feed-preview-canvas); }
+.mai-feed-detail--cover .mai-feed-detail__gallery--slides { padding: 14px; gap: 11px; }
+.mai-feed-detail--cover .mai-feed-detail__media { min-height: 0; min-width: 0; flex: 1; overflow: hidden; }
+.mai-feed-detail--cover .mai-feed-detail__gallery--slides .mai-feed-detail__media { border-radius: var(--feed-preview-slide-radius); background: var(--feed-preview-page); }
+.mai-feed-detail--cover .mai-feed-detail__preview { display: block; width: 100%; height: 100%; max-height: none; object-fit: fill; }
+.mai-feed-detail--cover .mai-feed-detail__placeholder { height: 100%; aspect-ratio: auto; background: var(--feed-preview-canvas); }
+.mai-feed-detail--cover .mai-feed-detail__badge { font-size: 11px; line-height: 16px; padding: 2px var(--space-2); }
+.mai-feed-detail--cover .mai-feed-detail__document { position: absolute; inset: 0; overflow-x: hidden; overflow-y: scroll; overscroll-behavior: contain; background: var(--feed-preview-canvas); }
+.mai-feed-detail--cover .mai-feed-detail__document-strip { width: 100%; background: var(--feed-preview-document); }
+.mai-feed-detail--cover .mai-feed-detail__document-strip img { display: block; width: 100%; height: auto; max-width: none; object-fit: contain; contain: layout paint; background: var(--feed-preview-document); }
+.mai-feed-detail--cover .mai-feed-detail__slide-track { display: flex; height: 100%; width: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; user-select: none; }
+.mai-feed-detail--cover .mai-feed-detail__slide-track::-webkit-scrollbar { display: none; }
+.mai-feed-detail--cover .mai-feed-detail__slide-track[data-dragging='true'] { cursor: grabbing; scroll-snap-type: none; }
+.mai-feed-detail--cover .mai-feed-detail__slide { flex: 0 0 100%; min-width: 0; height: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.mai-feed-detail--cover .mai-feed-detail__slide-image { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.mai-feed-detail--cover .mai-feed-detail__pages { position: relative; display: block; flex: none; height: 80px; width: calc(100% + 28px); margin: 0 -14px; }
+.mai-feed-detail--cover .mai-feed-detail__thumbs { box-sizing: border-box; height: 80px; display: flex; align-items: center; gap: 11px; padding: 0 14px; scroll-behavior: smooth; scrollbar-width: none; }
+.mai-feed-detail--cover .mai-feed-detail__thumbs::-webkit-scrollbar { display: none; }
+.mai-feed-detail--cover .mai-feed-detail__thumbs button { position: relative; flex: 0 0 132.5px; height: 74px; padding: 0; border: 0; border-radius: var(--feed-preview-thumb-radius); background: transparent; }
+.mai-feed-detail--cover .mai-feed-detail__thumbs button::after { content: ''; position: absolute; inset: -3px; border: 1.5px solid transparent; border-radius: calc(var(--feed-preview-thumb-radius) + 2px); pointer-events: none; }
+.mai-feed-detail--cover .mai-feed-detail__thumbs button:hover::after,
+.mai-feed-detail--cover .mai-feed-detail__thumbs button:focus-visible::after,
+.mai-feed-detail--cover .mai-feed-detail__thumbs button[aria-current='true']::after { border-color: var(--feed-preview-accent); }
+.mai-feed-detail--cover .mai-feed-detail__thumbs button > span { box-sizing: border-box; display: block; width: 100%; height: 100%; overflow: hidden; border: 1px solid var(--feed-preview-border); border-radius: var(--feed-preview-thumb-radius); background: var(--feed-preview-page); }
+.mai-feed-detail--cover .mai-feed-detail__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.mai-feed-detail--cover .mai-feed-detail__pages .mai-feed-detail__nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--feed-preview-icon-border); border-radius: var(--radius-pill); background: var(--feed-preview-surface); color: var(--feed-preview-icon); }
+.mai-feed-detail--cover .mai-feed-detail__nav--prev { left: 2px; }
+.mai-feed-detail--cover .mai-feed-detail__nav--next { right: 2px; }
+.mai-feed-detail--cover .mai-feed-detail__side { display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; flex: 0 0 var(--feed-preview-sidebar); width: var(--feed-preview-sidebar); max-width: var(--feed-preview-sidebar); min-width: 0; overflow: hidden; padding: 10px; background: var(--feed-preview-surface); }
+.mai-feed-detail--cover .mai-feed-detail__side-content { display: flex; flex: 1; flex-direction: column; min-height: 0; gap: 10px; overflow-y: auto; padding: var(--space-2); }
+.mai-feed-detail--cover [data-feed-detail-title] { margin: 0; padding-right: var(--space-8); color: var(--feed-preview-heading); font-size: 16px; line-height: 22px; font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.mai-feed-detail--cover .mai-feed-detail__description { margin: 0; color: var(--feed-preview-description); font-size: 12px; line-height: 20px; overflow-wrap: anywhere; }
+.mai-feed-detail--cover .mai-feed-detail__cover-tools { display: flex; justify-content: flex-end; width: 100%; gap: var(--space-2); }
+.mai-feed-detail--cover .mai-feed-detail__icon-action { flex: none; box-sizing: border-box; width: 36px; height: 36px; padding: 0; border: 1px solid var(--feed-preview-icon-border); background: var(--feed-preview-surface); color: var(--feed-preview-icon); transition: color .2s, background-color .2s, transform .2s; }
+.mai-feed-detail--cover .mai-feed-detail__icon-action:hover { background: var(--feed-preview-icon-hover); }
+.mai-feed-detail--cover .mai-feed-detail__icon-action:active { transform: scale(.95); }
+.mai-feed-detail--cover .mai-feed-detail__icon-action mai-icon { width: 12.6px; height: 12.6px; font-size: 12.6px; }
+.mai-feed-detail--cover .mai-feed-detail__icon-action[aria-pressed='true'] { background: var(--feed-preview-favorite-bg); color: var(--feed-preview-favorite); }
+.mai-feed-detail--cover .mai-feed-detail__icon-action[aria-pressed='true']:hover { background: var(--feed-preview-favorite-hover); }
+.mai-feed-detail--cover .mai-feed-detail__icon-action .is-success { color: var(--feed-preview-success); }
+.mai-feed-detail--cover .mai-feed-detail__actions { display: block; flex: none; box-sizing: border-box; width: 100%; padding: 0 var(--space-1); }
+.mai-feed-detail--cover .mai-feed-detail__actions > mai-button,
+.mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn { width: 100%; }
+.mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn { height: 36px; border: 1px solid var(--feed-preview-use-border); border-radius: var(--radius-md); background: var(--feed-preview-use-bg); color: var(--color-white-1); font-size: 12px; font-weight: var(--font-weight-semibold); }
+.mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn:hover { background: var(--feed-preview-use-hover); }

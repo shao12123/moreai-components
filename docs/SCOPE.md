@@ -201,7 +201,7 @@
 ### 资源流封面 Feeds
 
 - 市场卡详情与市场页原布局一致：专家 / 团队示例标题、技能版本区、连接器双标识连接界面均内置于卡片，展示页提供完整市场数据标本。
-- 封面自动播放标本使用 30 fps、90 帧连续环绕运动的 3 秒静音视频和同源首帧封面。
+- 封面自动播放标本使用 30 fps、90 帧连续环绕运动的 3 秒静音视频和同源首帧封面；打开详情后同一视频自动播放，弹窗提供收藏和下载，关闭后停止详情播放；演示数据标签在详情封面左上角显示。
 
 - 封面卡展示页包含「3 秒视频 · 自动播放」案例：本地静音 MP4，复用卡片的视口播放与离开暂停行为。
 
@@ -212,7 +212,7 @@
 
 - 现网：`src/pages/Dashboard/Inspire/index.tsx` + `ppt-templates/*`（预览弹层）
 - 成品：[`demos/inspire/`](../demos/inspire/) 挂首页灵感社区同一套样式和脚本，见 [`demos/assistant-home/inspire/`](../demos/assistant-home/inspire/)。两处共用 [场景数据](../demos/assistant-home/inspire/data.js)
-- 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格（`mai-feeds preset="cover"` 配 `mai-feed-cover`，收藏用 `favoritable` / `favorited` 受控）、收藏空态插画、卡片内置预览弹层（缩略轨、翻页、收藏 / 下载 / 使用模板）。顶栏 / chip / toast 挂 `mai-tabs`（`mai-icon`）/`mai-search`/`mai-chips`/`mai-toast`
+- 状态：PPT演示 / 收藏、分类 chips、搜索、模板网格（`mai-feeds preset="cover"` 配 `mai-feed-cover`，收藏用 `favoritable` / `favorited` 受控）、收藏空态插画、卡片内置预览弹层（按工作类型分为 PPT 横向翻页、文档 / 数据纵向慢滚、创意 / 研究媒体铺满；收藏 / 下载 / 使用模板）。顶栏 / chip / toast 挂 `mai-tabs`（`mai-icon`）/`mai-search`/`mai-chips`/`mai-toast`
 - 禁止：做成 PPT 编辑器或落地页编辑器；接真实模板下载 / 上架接口
 
 ### Pricing 套餐弹层（成品页）

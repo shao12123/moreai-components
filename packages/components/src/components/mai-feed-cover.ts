@@ -1,6 +1,7 @@
 import { html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { MaiFeedCardBase } from './mai-feed-card-base';
+import { playFeedPreviewScroll, type FeedPreviewScroll } from './feed-preview-scroll';
 import './mai-icon';
 
 /** 多图悬停翻页间隔（与前端 PptSlideTrack 的 AUTOPLAY_MS 一致）。 */
@@ -105,6 +106,17 @@ export class MaiFeedCover extends MaiFeedCardBase {
   @property()
   slides: string | readonly string[] = '';
 
+  /** 对齐灵感社区工作类型；空值兼容既有用法，按 motion-src / slides 选择媒体或幻灯片。 */
+  @property({ attribute: 'work-type' })
+  workType: '' | 'doc-writing' | 'data-analysis' | 'ppt-making' | 'creative-design' | 'deep-research' = '';
+
+  /** 详情分页可独立于列表封面；为空时复用 cover + slides。 */
+  @property({ attribute: false })
+  detailPages: readonly string[] = [];
+
+  @property({ type: Boolean, attribute: 'preview-only' })
+  previewOnly = false;
+
   /** 显式动效地址（GIF 或 mp4 / webm / mov 视频）；优先于 `motion-auto`。 */
   @property({ attribute: 'motion-src' })
   motionSrc = '';
@@ -162,14 +174,26 @@ export class MaiFeedCover extends MaiFeedCardBase {
   private observedThreshold: number | null = null;
   private probeToken = 0;
   private probeKey = '';
+  private detailVideo: HTMLVideoElement | null = null;
+  private detailVideoSource = '';
+  private detailScroller: HTMLElement | null = null;
+  private detailScrollKey = '';
+  private detailScroll: FeedPreviewScroll | null = null;
+  private detailScrollGeneration = 0;
+  private detailFromScroll = false;
+  private detailDrag: { id: number; x: number; left: number; page: number } | null = null;
 
   override connectedCallback(): void {
     super.connectedCallback();
+    this.addEventListener('keydown', this.#onDetailKeys);
     this.#syncObserver();
     if (this.hasUpdated) this.#syncAutoMotion();
   }
 
   override disconnectedCallback(): void {
+    this.removeEventListener('keydown', this.#onDetailKeys);
+    this.#stopDetailVideo();
+    this.#stopDetailScroll();
     this.#stopTimer();
     this.probeToken += 1;
     if (!this.autoMotion) this.probeKey = '';
@@ -190,6 +214,9 @@ export class MaiFeedCover extends MaiFeedCardBase {
     this.#syncObserver();
     this.#syncAutoMotion();
     this.#syncVideo();
+    this.#syncDetailVideo();
+    this.#syncDetailScroll();
+    this.#syncDetailSlides();
     this.#syncTimer();
   }
 
@@ -210,6 +237,24 @@ export class MaiFeedCover extends MaiFeedCardBase {
     return out;
   }
 
+  #detailSlides(): string[] {
+    return this.detailPages.length
+      ? Array.from(new Set(this.detailPages.map(src => src.trim()).filter(Boolean)))
+      : this.#allSlides();
+  }
+
+  #detailKind(): 'slides' | 'document' | 'wide' | 'media' {
+    if (this.workType === 'doc-writing') return 'document';
+    if (this.workType === 'data-analysis') return 'wide';
+    if (this.workType === 'ppt-making') return 'slides';
+    if (this.workType === 'creative-design' || this.workType === 'deep-research' || this.#motionUrl()) return 'media';
+    return 'slides';
+  }
+
+  #badgeText(): string {
+    return this.badge || (this.workType === 'data-analysis' ? this.maiText('feed.detail.demoData') : '');
+  }
+
   /** 实际使用的动效地址：显式 motion-src 优先，否则用自动探测结果。 */
   #motionUrl(): string {
     const explicit = this.motionSrc.trim();
@@ -222,6 +267,7 @@ export class MaiFeedCover extends MaiFeedCardBase {
   }
 
   #motionPlaying(): boolean {
+    if (this.detailOpen) return false;
     const src = this.#motionUrl();
     if (!src) return false;
     return this.motion === 'view' ? this.inView || this.hovering : this.hovering;
@@ -277,7 +323,7 @@ export class MaiFeedCover extends MaiFeedCardBase {
   }
 
   #syncTimer(): void {
-    const should = this.hovering && !this.#motionUrl() && this.#allSlides().length > 1;
+    const should = this.hovering && !this.detailOpen && this.#detailKind() === 'slides' && !this.#motionUrl() && this.#allSlides().length > 1;
     if (!should) {
       this.#stopTimer();
       return;
@@ -308,6 +354,143 @@ export class MaiFeedCover extends MaiFeedCardBase {
     }
     if (!video.paused) video.pause();
   }
+
+  #stopDetailVideo(): void {
+    this.detailVideo?.pause();
+    this.detailVideo = null;
+    this.detailVideoSource = '';
+  }
+
+  /** 详情使用独立播放器；只在打开或换源时播放，保留用户通过 controls 暂停的状态。 */
+  #syncDetailVideo(): void {
+    const video = this.detailOpen
+      ? this.querySelector<HTMLVideoElement>('video.mai-feed-detail__video')
+      : null;
+    const source = video?.getAttribute('src') || '';
+    if (video === this.detailVideo && source === this.detailVideoSource) return;
+    this.#stopDetailVideo();
+    if (!video) return;
+    this.detailVideo = video;
+    this.detailVideoSource = source;
+    video.muted = true;
+    try {
+      const playing = video.play();
+      if (playing && typeof playing.catch === 'function') void playing.catch(() => undefined);
+    } catch {
+      // 与前端一致：自动播放被拦截时保留封面，不打断详情。
+    }
+  }
+
+  #stopDetailScroll(): void {
+    this.detailScrollGeneration += 1;
+    this.detailScroll?.stop();
+    this.detailScroll = null;
+    this.detailScroller = null;
+    this.detailScrollKey = '';
+  }
+
+  #syncDetailScroll(): void {
+    const node = this.detailOpen ? this.querySelector<HTMLElement>('.mai-feed-detail__document') : null;
+    const kind = this.#detailKind();
+    const key = node ? JSON.stringify([kind, this.#detailSlides()]) : '';
+    if (node === this.detailScroller && key === this.detailScrollKey) return;
+    this.#stopDetailScroll();
+    if (!node || (kind !== 'document' && kind !== 'wide')) return;
+    this.detailScroller = node;
+    this.detailScrollKey = key;
+    const generation = this.detailScrollGeneration;
+    const dialog = this.querySelector('mai-dialog');
+    void dialog?.updateComplete.then(() => {
+      if (!this.detailOpen || !node.isConnected || generation !== this.detailScrollGeneration) return;
+      this.detailScroll = playFeedPreviewScroll(node, kind);
+    });
+  }
+
+  #onDocumentWheel = (event: WheelEvent): void => {
+    this.detailScroll?.settle();
+    event.stopPropagation();
+  };
+
+  #onDocumentPointer = (event: PointerEvent): void => {
+    const node = event.currentTarget as HTMLElement;
+    if (event.pointerType === 'touch' || event.clientX > node.getBoundingClientRect().right - 16) this.detailScroll?.settle();
+  };
+
+  #setDetailPage(page: number): void {
+    this.detailPage = Math.max(0, Math.min(this.#detailSlides().length - 1, page));
+  }
+
+  #syncDetailSlides(): void {
+    if (!this.detailOpen) { this.detailDrag = null; return; }
+    const track = this.querySelector<HTMLElement>('.mai-feed-detail__slide-track');
+    if (!track || this.detailDrag) return;
+    const page = Math.min(this.detailPage, Math.max(0, this.#detailSlides().length - 1));
+    if (this.detailFromScroll) this.detailFromScroll = false;
+    else if (track.clientWidth > 0 && Math.abs(track.scrollLeft - page * track.clientWidth) > 1) {
+      track.scrollLeft = page * track.clientWidth;
+    }
+    const strip = this.querySelector<HTMLElement>('.mai-feed-detail__thumbs');
+    const thumb = strip?.children[page] as HTMLElement | undefined;
+    if (!strip || !thumb) return;
+    const pad = 20;
+    if (thumb.offsetLeft < strip.scrollLeft + pad) strip.scrollLeft = Math.max(0, thumb.offsetLeft - pad);
+    else if (thumb.offsetLeft + thumb.offsetWidth > strip.scrollLeft + strip.clientWidth - pad) {
+      strip.scrollLeft = thumb.offsetLeft + thumb.offsetWidth - strip.clientWidth + pad;
+    }
+  }
+
+  #onDetailSlideScroll = (event: Event): void => {
+    if (this.detailDrag) return;
+    const track = event.currentTarget as HTMLElement;
+    if (!track.clientWidth) return;
+    const page = Math.round(track.scrollLeft / track.clientWidth);
+    if (page === this.detailPage) return;
+    this.detailFromScroll = true;
+    this.#setDetailPage(page);
+  };
+
+  #onDetailDragStart = (event: PointerEvent): void => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || this.#detailSlides().length < 2) return;
+    const track = event.currentTarget as HTMLElement;
+    this.detailDrag = { id: event.pointerId, x: event.clientX, left: track.scrollLeft, page: this.detailPage };
+    track.setPointerCapture?.(event.pointerId);
+    track.dataset.dragging = 'true';
+  };
+
+  #onDetailDragMove = (event: PointerEvent): void => {
+    if (!this.detailDrag || this.detailDrag.id !== event.pointerId) return;
+    (event.currentTarget as HTMLElement).scrollLeft = this.detailDrag.left + this.detailDrag.x - event.clientX;
+  };
+
+  #onDetailDragEnd = (event: PointerEvent): void => {
+    const drag = this.detailDrag;
+    if (!drag || drag.id !== event.pointerId) return;
+    const track = event.currentTarget as HTMLElement;
+    const delta = drag.x - event.clientX;
+    const step = event.type === 'pointerup' && Math.abs(delta) >= 35 ? Math.sign(delta) : 0;
+    this.detailDrag = null;
+    delete track.dataset.dragging;
+    if (track.hasPointerCapture?.(event.pointerId)) track.releasePointerCapture(event.pointerId);
+    this.#setDetailPage(drag.page + step);
+    this.#syncDetailSlides();
+  };
+
+  #onDetailKeys = (event: KeyboardEvent): void => {
+    if (!this.detailOpen || event.defaultPrevented) return;
+    const target = event.target as Element;
+    if (!target.closest('mai-dialog') || target.closest('input,textarea,[contenteditable="true"]')) return;
+    if (this.#detailKind() === 'document' || this.#detailKind() === 'wide') {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) this.detailScroll?.settle();
+      return;
+    }
+    if (this.#detailKind() !== 'slides' || this.#detailSlides().length < 2) return;
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? this.#detailSlides().length - 1
+      : ['ArrowDown', 'ArrowRight'].includes(event.key) ? this.detailPage + 1
+      : ['ArrowUp', 'ArrowLeft'].includes(event.key) ? this.detailPage - 1 : null;
+    if (next == null) return;
+    event.preventDefault();
+    this.#setDetailPage(next);
+  };
 
   #beginHover = (): void => {
     this.hovering = true;
@@ -353,22 +536,52 @@ export class MaiFeedCover extends MaiFeedCardBase {
   }
 
   private renderCardDetail() {
-    const slides = this.#allSlides();
+    const slides = this.#detailSlides();
     const page = Math.min(this.detailPage, Math.max(0, slides.length - 1));
+    const motionSrc = this.#motionUrl();
+    const kind = this.#detailKind();
+    const document = kind === 'document' || kind === 'wide';
+    const badge = this.#badgeText();
     return this.renderDetail({
-      media: slides.length ? html`<div class="mai-feed-detail__gallery">
-        <img class="mai-feed-detail__preview" src=${slides[page]} alt=${this.#titleText()} />
-        ${slides.length > 1 ? html`<div class="mai-feed-detail__pages">
-          <button type="button" ?disabled=${page === 0} @click=${() => { this.detailPage = page - 1; }}
-            aria-label=${this.maiText('feed.detail.previous')}><mai-icon name="zuo"></mai-icon></button>
-          <span aria-live="polite">${page + 1} / ${slides.length}</span>
-          <button type="button" ?disabled=${page === slides.length - 1} @click=${() => { this.detailPage = page + 1; }}
-            aria-label=${this.maiText('feed.detail.next')}><mai-icon name="you"></mai-icon></button>
-        </div><div class="mai-feed-detail__thumbs">${slides.map((src, index) => html`<button type="button"
-          aria-label=${this.maiText('feed.detail.page', { n: index + 1 })} aria-pressed=${index === page}
-          @click=${() => { this.detailPage = index; }}><img src=${src} alt="" loading="lazy" /></button>`)}</div>` : nothing}
-      </div>` : nothing,
-      actions: html`<div class="mai-feed-detail__cover-tools">
+      cover: true,
+      media: html`<div class="mai-feed-detail__gallery mai-feed-detail__gallery--${kind}">
+        <div class="mai-feed-detail__media">
+          ${document && slides.length ? html`<div class="mai-feed-detail__document" tabindex="0"
+            aria-label=${this.maiText('feed.preview', { title: this.#titleText() })}
+            @wheel=${this.#onDocumentWheel} @pointerdown=${this.#onDocumentPointer}>
+            <div class="mai-feed-detail__document-strip" style="opacity:0">
+              ${slides.map(src => html`<img src=${src} alt="" decoding="async" />`)}
+            </div>
+          </div>` : kind === 'media' && motionSrc && this.#isVideo(motionSrc)
+            ? html`<video class="mai-feed-detail__preview mai-feed-detail__video"
+                src=${motionSrc} poster=${this.cover.trim() || nothing}
+                autoplay muted .muted=${true} loop playsinline disablepictureinpicture preload="auto"
+                aria-label=${this.maiText('feed.preview', { title: this.#titleText() })}
+              ></video>`
+            : kind === 'slides' && slides.length ? html`<div class="mai-feed-detail__slide-track"
+                @scroll=${this.#onDetailSlideScroll} @pointerdown=${this.#onDetailDragStart}
+                @pointermove=${this.#onDetailDragMove} @pointerup=${this.#onDetailDragEnd}
+                @pointercancel=${this.#onDetailDragEnd} @lostpointercapture=${this.#onDetailDragEnd}>
+                ${slides.map((src, index) => html`<div class="mai-feed-detail__slide">
+                  ${Math.abs(index - page) <= 2 ? html`<img class="mai-feed-detail__slide-image ${index === page ? 'mai-feed-detail__preview' : ''}"
+                    src=${src} alt=${this.maiText('feed.detail.page', { n: index + 1 })} draggable="false" decoding="async" />` : nothing}
+                </div>`)}
+              </div>` : kind === 'media' && (motionSrc || this.cover)
+                ? html`<img class="mai-feed-detail__preview" src=${motionSrc || this.cover} alt=${this.#titleText()} />`
+                : html`<div class="mai-feed-detail__placeholder">${this.#titleText()}</div>`}
+          ${badge ? html`<span class="mai-feed-detail__badge">${badge}</span>` : nothing}
+        </div>
+        ${kind === 'slides' && slides.length ? html`<div class="mai-feed-detail__pages">
+          ${page > 0 ? html`<button type="button" class="mai-feed-detail__nav mai-feed-detail__nav--prev"
+            @click=${() => this.#setDetailPage(page - 1)} aria-label=${this.maiText('feed.detail.previous')}><mai-icon name="zuo"></mai-icon></button>` : nothing}
+          ${page < slides.length - 1 ? html`<button type="button" class="mai-feed-detail__nav mai-feed-detail__nav--next"
+            @click=${() => this.#setDetailPage(page + 1)} aria-label=${this.maiText('feed.detail.next')}><mai-icon name="you"></mai-icon></button>` : nothing}
+          <div class="mai-feed-detail__thumbs">${slides.map((src, index) => html`<button type="button"
+            aria-label=${this.maiText('feed.detail.page', { n: index + 1 })} aria-current=${index === page ? 'true' : nothing} aria-pressed=${index === page}
+            @click=${() => this.#setDetailPage(index)}><span><img src=${src} alt="" loading=${Math.abs(index - page) <= 1 ? 'eager' : 'lazy'} /></span></button>`)}</div>
+        </div>` : nothing}
+      </div>`,
+      tools: html`<div class="mai-feed-detail__cover-tools">
         ${this.favoritable ? html`<button type="button" class="mai-feed-detail__icon-action"
           aria-label=${this.maiText(this.favorited ? 'feed.favorited' : 'feed.favorite')}
           title=${this.maiText(this.favorited ? 'feed.favorited' : 'feed.favorite')}
@@ -377,12 +590,14 @@ export class MaiFeedCover extends MaiFeedCardBase {
         ${this.downloadable ? html`<button type="button" class="mai-feed-detail__icon-action"
           aria-label=${this.maiText(`feed.detail.download.${this.downloadState}`)}
           title=${this.maiText(`feed.detail.download.${this.downloadState}`)}
+          aria-busy=${this.downloadState === 'busy'}
           ?disabled=${this.disabled || this.downloadState === 'busy'}
           @click=${() => this.emit('download')}><mai-icon
+            class=${this.downloadState === 'busy' ? 'is-spinning' : this.downloadState === 'success' ? 'is-success' : ''}
             name=${this.downloadState === 'busy' ? 'jiazai' : this.downloadState === 'success' ? 'xiaoyan-xiao' : 'xiazai'}
           ></mai-icon></button>` : nothing}
-        </div>
-        ${this.detailAction(this.maiText('feed.detail.use'), () => this.emit('use'))}`,
+        </div>`,
+      actions: this.detailAction(this.maiText(this.previewOnly ? 'feed.detail.previewOnly' : 'feed.detail.use'), () => this.emit('use'), this.disabled || this.previewOnly),
     });
   }
 
@@ -395,7 +610,7 @@ export class MaiFeedCover extends MaiFeedCardBase {
     const playing = motionSrc ? this.#motionPlaying() : false;
     const videoMotion = motionSrc ? this.#isVideo(motionSrc) : false;
     const coverSrc = this.cover.trim();
-    const useSlides = !motionSrc && count > 1;
+    const useSlides = this.#detailKind() === 'slides' && !motionSrc && count > 1;
     const preview = this.maiText('feed.preview', { title });
     const favLabel = this.maiText(this.favorited ? 'feed.favorited' : 'feed.favorite');
     const showStill = Boolean(motionSrc && coverSrc);
@@ -483,7 +698,7 @@ export class MaiFeedCover extends MaiFeedCardBase {
                     ? html`<span class="mai-feed-cover__fallback">${title}</span>`
                     : nothing}
           </button>
-          ${this.badge ? html`<span class="mai-feed-cover__badge">${this.badge}</span>` : nothing}
+          ${this.#badgeText() ? html`<span class="mai-feed-cover__badge">${this.#badgeText()}</span>` : nothing}
           ${this.favoritable
             ? html`<button
                 type="button"

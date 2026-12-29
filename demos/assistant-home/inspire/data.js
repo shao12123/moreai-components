@@ -1,6 +1,7 @@
 /* 灵感社区场景数据：按五大一级 Tab 组织，封面复用 assistant-home inspire 图。 */
 (function (global) {
   var assets = new URL("../assets/", document.currentScript.src);
+  var reportAssets = new URL("../../../assets/feed-cover-preview/", document.currentScript.src);
   // [id, tab, name, category, description]
   var rows = [
     // 文档写作 (20)
@@ -194,6 +195,8 @@
       if (outlines[row[1]]) deck = [null, ...palettes[index], ...outlines[row[1]], row[4]];
     }
     var pages = deck ? deckPages(row[0], row[2], deck, image) : [image];
+    if (row[0] === 'data-1') pages = [new URL('data-report.svg', reportAssets).href];
+    if (row[0] === 'doc-1') pages = [new URL('document-report.svg', reportAssets).href];
     return {
       id: row[0],
       tab: row[1],

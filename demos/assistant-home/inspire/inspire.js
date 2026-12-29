@@ -266,7 +266,9 @@
         grid.querySelectorAll("mai-feed-cover").forEach(function (card, index) {
           // 用 JS 数组传 slides：data: URI 自带逗号，走属性逗号串会被拆坏。
           card.heading = items[index].name;
+          card.workType = { doc: 'doc-writing', data: 'data-analysis', ppt: 'ppt-making', design: 'creative-design', research: 'deep-research' }[items[index].tab] || '';
           card.slides = slidesOf(items[index]);
+          card.detailPages = slidesOf(items[index]);
           card.detailDescription = items[index].description || "这个灵感还没有简介";
           card.downloadable = true;
         });

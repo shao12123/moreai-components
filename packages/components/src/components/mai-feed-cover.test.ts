@@ -301,6 +301,119 @@ describe('mai-feed-cover', () => {
     expect(el.querySelector('img.mai-feed-cover__motion')).toBeNull();
   });
 
+  it('详情打开播放视频，后台卡片暂停；关闭后停止详情并恢复可见卡片', async () => {
+    const el = make({ motionSrc: 'clip.mp4', slides: ['second.png'], favoritable: true, downloadable: true });
+    await el.updateComplete;
+    intersect(el, true); await el.updateComplete;
+    const cardVideo = el.querySelector<HTMLVideoElement>('video.mai-feed-cover__motion')!;
+    expect(cardVideo.paused).toBe(false);
+    el.querySelector<HTMLButtonElement>('.mai-feed-cover__media')!.click();
+    await el.updateComplete;
+    const detail = el.querySelector<HTMLVideoElement>('video.mai-feed-detail__video')!;
+    expect(detail.getAttribute('src')).toBe('clip.mp4');
+    expect(detail.getAttribute('poster')).toBe('cover.png');
+    expect(detail.muted).toBe(true);
+    expect(detail.autoplay).toBe(true);
+    expect(detail.loop).toBe(true);
+    expect(detail.controls).toBe(false);
+    expect(detail.hasAttribute('playsinline')).toBe(true);
+    expect(detail.paused).toBe(false);
+    expect(cardVideo.paused).toBe(true);
+    expect(el.querySelector('.mai-feed-detail__thumbs')).toBeNull();
+    const favorite = vi.fn();
+    const download = vi.fn();
+    el.addEventListener('favorite', favorite);
+    el.addEventListener('download', download);
+    const tools = el.querySelectorAll<HTMLButtonElement>('.mai-feed-detail__cover-tools button');
+    expect(tools).toHaveLength(2);
+    tools[0]!.click(); tools[1]!.click();
+    expect(favorite.mock.calls[0][0].detail.favorited).toBe(true);
+    expect(download).toHaveBeenCalledTimes(1);
+    el.favorited = true; await el.updateComplete;
+    expect(tools[0]!.getAttribute('aria-pressed')).toBe('true');
+    expect(detail.paused).toBe(false);
+    el.closeDetail(); await el.updateComplete;
+    expect(detail.paused).toBe(true);
+    expect(el.querySelector('.mai-feed-detail__video')).toBeNull();
+    expect(cardVideo.paused).toBe(false);
+    el.showDetail(); await el.updateComplete;
+    const reopened = el.querySelector<HTMLVideoElement>('.mai-feed-detail__video')!;
+    expect(reopened).not.toBe(detail);
+    expect(reopened.paused).toBe(false);
+    el.remove();
+    expect(reopened.paused).toBe(true);
+  });
+
+  it('详情自动播放不依赖卡片悬停或封面，播放状态不会被无关属性更新重置', async () => {
+    const el = make({ cover: '', motionSrc: 'first.webm', motion: 'hover' });
+    await el.updateComplete;
+    el.detailOpen = true; await el.updateComplete;
+    const detail = el.querySelector<HTMLVideoElement>('.mai-feed-detail__video')!;
+    expect(detail.paused).toBe(false);
+    detail.pause();
+    el.favorited = true; await el.updateComplete;
+    expect(detail.paused).toBe(true);
+    el.motionSrc = 'second.mp4'; await el.updateComplete;
+    expect(detail.getAttribute('src')).toBe('second.mp4');
+    expect(detail.paused).toBe(false);
+    el.motionSrc = 'cover.gif'; await el.updateComplete;
+    expect(detail.paused).toBe(true);
+    expect(el.querySelector('.mai-feed-detail__video')).toBeNull();
+    expect(el.querySelector('.mai-feed-detail__preview')?.getAttribute('src')).toBe('cover.gif');
+  });
+
+  it('详情视频自动播放被浏览器拒绝时保留播放器与封面，不产生未处理的异常', async () => {
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockRejectedValue(new Error('NotAllowedError'));
+    const el = make({ motionSrc: 'clip.mp4', motion: 'hover' });
+    await el.updateComplete;
+    el.showDetail(); await el.updateComplete;
+    expect(el.querySelector<HTMLVideoElement>('.mai-feed-detail__video')?.getAttribute('poster')).toBe('cover.png');
+  });
+
+  it.each([
+    { cover: 'cover.png', motionSrc: '' },
+    { cover: 'cover.png', motionSrc: 'clip.mp4' },
+    { cover: '', motionSrc: '' },
+  ])('详情媒体区域保留演示数据标签，支持静图、视频和无封面：%o', async patch => {
+    const el = make({ ...patch, badge: '演示数据' });
+    await el.updateComplete;
+    el.showDetail(); await el.updateComplete;
+    expect(el.querySelector('.mai-feed-detail__media > .mai-feed-detail__badge')?.textContent).toBe('演示数据');
+    expect(el.querySelector('.mai-feed-cover__badge')?.textContent).toBe('演示数据');
+    el.badge = ''; await el.updateComplete;
+    expect(el.querySelector('.mai-feed-detail__badge')).toBeNull();
+  });
+
+  it('数据详情使用独立完整分页，内置标签支持中英文', async () => {
+    const el = make({ workType: 'data-analysis', cover: 'poster.png', detailPages: ['report.png', 'appendix.png'] });
+    await el.updateComplete;
+    el.showDetail(); await el.updateComplete;
+    expect(Array.from(el.querySelectorAll('.mai-feed-detail__document img')).map(image => image.getAttribute('src'))).toEqual(['report.png', 'appendix.png']);
+    expect(el.querySelector('.mai-feed-detail__thumbs')).toBeNull();
+    expect(el.querySelector('.mai-feed-detail__badge')?.textContent).toBe('演示数据');
+    el.locale = 'en-US'; await el.updateComplete;
+    expect(el.querySelector('.mai-feed-detail__badge')?.textContent).toBe('Demo data');
+    el.workType = 'doc-writing'; await el.updateComplete;
+    expect(el.querySelector('.mai-feed-detail__badge')).toBeNull();
+  });
+
+  it('PPT 使用缩略图与键盘翻页，切换为仅预览只禁用使用按钮', async () => {
+    const el = make({ workType: 'ppt-making', slides: ['second.png', 'third.png'], favoritable: true, downloadable: true });
+    await el.updateComplete;
+    el.showDetail(); await el.updateComplete;
+    const dialog = el.querySelector('mai-dialog')!;
+    await dialog.updateComplete;
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    await el.updateComplete;
+    expect(el.querySelector('.mai-feed-detail__thumbs [aria-current="true"]')?.getAttribute('aria-label')).toBe('第 3 页');
+    el.previewOnly = true; await el.updateComplete;
+    await el.querySelector('mai-button')?.updateComplete;
+    expect(el.querySelector<HTMLButtonElement>('.mai-feed-detail__actions button')?.disabled).toBe(true);
+    const tools = Array.from(el.querySelectorAll<HTMLButtonElement>('.mai-feed-detail__cover-tools button'));
+    expect(tools).toHaveLength(2);
+    expect(tools.map(button => button.disabled)).toEqual([false, false]);
+  });
+
   it('视频：进视口 play，离开 pause，并切换 is-playing', async () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play');
     const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause');

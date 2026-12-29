@@ -66,9 +66,28 @@
               </div>
             </article>
 
+            <article class="lib-feature lib-feature--wide" id="document-previews">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Documents / demo data · automatic vertical preview">文档 / 演示数据 · 自动纵向预览</h3>
+              <p data-i18n="" data-i18n-en="Open a card to slowly scroll its full report to the bottom. Scrolling manually takes over at the current position. The demo-data badge stays at the top-left of the preview.">打开卡片后，完整报告会缓慢滚到底部并停留；手动滚动可接管当前位置。演示数据标签固定显示在预览左上角。</p>
+              <div class="lib-stage" style="align-items:stretch;width:100%">
+                <mai-feeds preset="cover" style="max-width:720px">
+                  <mai-feed-cover id="cover-data-scroll" title="松果生活 · 年度经营数据报告"
+                    work-type="data-analysis" cover="../assets/feed-cover-preview/data-report.svg"
+                    detail-description="完整数据报告预览，所有数字仅用于演示。" favoritable downloadable surface="inspire"
+                    data-i18n="" data-i18n-title-en="Pinecone Living · annual business report"
+                    data-i18n-detail-description-en="Full report preview. All figures are demonstration data."></mai-feed-cover>
+                  <mai-feed-cover id="cover-document-scroll" title="季度工作总结与计划"
+                    work-type="doc-writing" cover="../assets/feed-cover-preview/document-report.svg"
+                    detail-description="原比例文档长页，打开后自动慢滚，手动滚动即可接管。" favoritable downloadable surface="inspire"
+                    data-i18n="" data-i18n-title-en="Quarterly work summary and plan"
+                    data-i18n-detail-description-en="Full-length document preview with automatic scrolling and manual takeover."></mai-feed-cover>
+                </mai-feeds>
+              </div>
+            </article>
+
             <article class="lib-feature lib-feature--wide" id="video-autoplay">
               <h3 class="text-titleMedium" data-i18n="" data-i18n-en="3-second video · autoplay">3 秒视频 · 自动播放</h3>
-              <p data-i18n="" data-i18n-en="A 3-second silent MP4 with smooth orbital motion at 30 fps. It starts playing and loops when the card enters the viewport; scroll it out of view to pause. No click or hover is needed.">一段 30 帧/秒的 3 秒静音 MP4，展示小球连续环绕运动。卡片进入视口后自动循环播放，滚出视口后暂停，无需点击或悬停。</p>
+              <p data-i18n="" data-i18n-en="A 3-second silent MP4 with smooth orbital motion at 30 fps. It starts playing and loops when the card enters the viewport; scroll it out of view to pause. No click or hover is needed. Open the card to autoplay in the dialog, with favorite and download actions.">一段 30 帧/秒的 3 秒静音 MP4，展示小球连续环绕运动。卡片进入视口后自动循环播放，滚出视口后暂停，无需点击或悬停。打开卡片后，弹窗内也会自动播放，并提供收藏和下载入口。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="cover" label="3 秒视频自动播放" style="max-width:360px"
                   data-i18n="" data-i18n-label-en="3-second video autoplay">
@@ -78,6 +97,9 @@
                     cover="../assets/feed-cover-motion/autoplay-poster.jpg"
                     motion-src="../assets/feed-cover-motion/autoplay-3s.mp4?v=orbit-30fps"
                     motion="view"
+                    work-type="creative-design"
+                    favoritable
+                    downloadable
                     surface="inspire"
                     data-i18n=""
                     data-i18n-title-en="3-second video autoplay"
@@ -129,7 +151,7 @@
 
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">兜底封面 / 左下角标 / 禁用（库扩展）</h3>
-              <p data-i18n="" data-i18n-en="Without a cover the title is the fallback, left aligned at 13px; a broken still image stays broken — no frame swap and no fallback title. The badge sits at the bottom-left as on the front end's data-analysis card. The front end has no disabled state: &lt;code&gt;disabled&lt;/code&gt; is a library-only extension kept for existing callers and off by default.">没有封面时标题左对齐 13px 兜底；静图加载失败保持原样，不换帧也不回退标题。角标在左下角，对应前端 data-analysis 卡片的胶囊。前端没有禁用态：<code>disabled</code> 只是组件库里为已有调用方保留的扩展，默认关闭。</p>
+              <p data-i18n="" data-i18n-en="Without a cover the title is the fallback, left aligned at 13px; a broken still image stays broken — no frame swap and no fallback title. The badge sits at the bottom-left of the card and at the top-left of its detail preview. The front end has no disabled state: &lt;code&gt;disabled&lt;/code&gt; is a library-only extension kept for existing callers and off by default.">没有封面时标题左对齐 13px 兜底；静图加载失败保持原样，不换帧也不回退标题。卡片角标在左下角；打开详情后，同一标签显示在封面左上角。前端没有禁用态：<code>disabled</code> 只是组件库里为已有调用方保留的扩展，默认关闭。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="cover" label="封面兜底与扩展" style="max-width:900px">
                   <mai-feed-cover
@@ -177,6 +199,8 @@
   cover="../assets/feed-cover-motion/autoplay-poster.jpg"
   motion-src="../assets/feed-cover-motion/autoplay-3s.mp4?v=orbit-30fps"
   motion="view"
+  favoritable
+  downloadable
   surface="inspire"
 &gt;&lt;/mai-feed-cover&gt;
 
@@ -192,6 +216,14 @@
   title="显式动效"
   cover="cover.jpg"
   motion-src="cover.gif"
+&gt;&lt;/mai-feed-cover&gt;
+
+&lt;!-- 文档 / 演示数据：打开后慢滚到底，手动滚动接管 --&gt;
+&lt;mai-feed-cover
+  title="年度数据报告"
+  work-type="data-analysis"
+  cover="../assets/feed-cover-preview/data-report.svg"
+  favoritable downloadable
 &gt;&lt;/mai-feed-cover&gt;
 
 &lt;!-- 没有封面：标题左对齐兜底；badge 对应 data-analysis 的左下角标 --&gt;
@@ -230,6 +262,32 @@
 <tr data-token="--space-6" data-kind="text"><td><code>--space-6</code></td><td>详情内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--market-expert-detail-heading" data-kind="text"><td><code>--market-expert-detail-heading</code></td><td>详情标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--text-title-large-size" data-kind="text"><td><code>--text-title-large-size</code></td><td>详情字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-accent" data-kind="text"><td><code>--feed-preview-accent</code></td><td>灵感预览 · accent</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-border" data-kind="text"><td><code>--feed-preview-border</code></td><td>灵感预览 · border</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-canvas" data-kind="text"><td><code>--feed-preview-canvas</code></td><td>灵感预览 · canvas</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-canvas-radius" data-kind="text"><td><code>--feed-preview-canvas-radius</code></td><td>灵感预览 · canvas-radius</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-description" data-kind="text"><td><code>--feed-preview-description</code></td><td>灵感预览 · description</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-document" data-kind="text"><td><code>--feed-preview-document</code></td><td>灵感预览 · document</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-favorite" data-kind="text"><td><code>--feed-preview-favorite</code></td><td>灵感预览 · favorite</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-favorite-bg" data-kind="text"><td><code>--feed-preview-favorite-bg</code></td><td>灵感预览 · favorite-bg</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-favorite-hover" data-kind="text"><td><code>--feed-preview-favorite-hover</code></td><td>灵感预览 · favorite-hover</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-heading" data-kind="text"><td><code>--feed-preview-heading</code></td><td>灵感预览 · heading</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-height" data-kind="text"><td><code>--feed-preview-height</code></td><td>灵感预览 · height</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-icon" data-kind="text"><td><code>--feed-preview-icon</code></td><td>灵感预览 · icon</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-icon-border" data-kind="text"><td><code>--feed-preview-icon-border</code></td><td>灵感预览 · icon-border</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-icon-hover" data-kind="text"><td><code>--feed-preview-icon-hover</code></td><td>灵感预览 · icon-hover</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-page" data-kind="text"><td><code>--feed-preview-page</code></td><td>灵感预览 · page</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-radius" data-kind="text"><td><code>--feed-preview-radius</code></td><td>灵感预览 · radius</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-shadow" data-kind="text"><td><code>--feed-preview-shadow</code></td><td>灵感预览 · shadow</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-sidebar" data-kind="text"><td><code>--feed-preview-sidebar</code></td><td>灵感预览 · sidebar</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-slide-radius" data-kind="text"><td><code>--feed-preview-slide-radius</code></td><td>灵感预览 · slide-radius</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-success" data-kind="text"><td><code>--feed-preview-success</code></td><td>灵感预览 · success</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-surface" data-kind="text"><td><code>--feed-preview-surface</code></td><td>灵感预览 · surface</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-thumb-radius" data-kind="text"><td><code>--feed-preview-thumb-radius</code></td><td>灵感预览 · thumb-radius</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-use-bg" data-kind="text"><td><code>--feed-preview-use-bg</code></td><td>灵感预览 · use-bg</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-use-border" data-kind="text"><td><code>--feed-preview-use-border</code></td><td>灵感预览 · use-border</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-use-hover" data-kind="text"><td><code>--feed-preview-use-hover</code></td><td>灵感预览 · use-hover</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-width" data-kind="text"><td><code>--feed-preview-width</code></td><td>灵感预览 · width</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 </tbody>
             </table>
           </div>
@@ -250,7 +308,10 @@
                 <tr><td><code>motion-auto</code></td><td><code>boolean</code></td><td><code>false</code></td><td>未给 <code>motion-src</code> 时，自动探测封面旁的同名 <code>.mp4</code> / <code>.gif</code>。</td></tr>
                 <tr><td><code>motion</code></td><td><code>hover | view</code></td><td><code>view</code></td><td>触发方式：进入视口播放（离开暂停）或仅悬停播放。</td></tr>
                 <tr><td><code>surface</code></td><td><code>chat | inspire</code></td><td><code>chat</code></td><td>对齐前端两种卡片：Chat 阈值 0.55、PPT / 文档 / 数据卡悬停上浮；Inspire 阈值 0.35、不上浮。</td></tr>
-                <tr><td><code>badge</code></td><td><code>string</code></td><td>—</td><td>左下角深色胶囊文案（对应前端 data-analysis 角标）；库内通用扩展。</td></tr>
+                <tr><td><code>work-type / workType</code></td><td>doc-writing | data-analysis | ppt-making | creative-design | deep-research</td><td>—</td><td data-i18n="" data-i18n-en="Documents and data scroll vertically; PPT uses slides; design and research use one video, GIF or still. Empty values keep legacy media detection.">文档、数据纵向预览；PPT 横向翻页；创意、研究展示一张视频 / GIF / 静图。空值兼容原有媒体识别。</td></tr>
+                <tr><td><code>detailPages</code></td><td>readonly string[]</td><td>[]</td><td data-i18n="" data-i18n-en="JS-only full detail pages, independent from the card poster. Empty values reuse cover + slides.">仅 JS 属性；完整预览页，与卡片封面独立。为空时复用 cover + slides。</td></tr>
+                <tr><td><code>preview-only</code></td><td>boolean</td><td>false</td><td data-i18n="" data-i18n-en="Disables Use template while keeping preview, favorite and download available.">只禁用「使用该模板」，不禁用预览、收藏和下载。</td></tr>
+                <tr><td><code>badge</code></td><td><code>string</code></td><td>—</td><td>卡片左下角深色胶囊文案；打开弹窗后显示在封面左上角，静图、视频和无封面均支持。</td></tr>
                 <tr><td><code>favoritable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否显示收藏入口。</td></tr>
                 <tr><td><code>favorited</code></td><td><code>boolean</code></td><td><code>false</code></td><td>已收藏（受控），反映为属性。</td></tr>
                 <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>整体不可交互；前端没有禁用态，这是库扩展，默认关闭。</td></tr>
@@ -304,6 +365,56 @@
           card.favorited = Boolean(event.detail && event.detail.favorited);
         }
         if (out) out.textContent = "favorite " + (event.detail && event.detail.id) + " → " + (event.detail && event.detail.favorited);
+      });
+      var downloads = new WeakMap();
+      function saveMedia(source, filename) {
+        var link = document.createElement("a");
+        link.href = source;
+        link.download = filename;
+        document.body.append(link);
+        link.click();
+        link.remove();
+      }
+      page.addEventListener("download", function (event) {
+        var card = event.target;
+        if (!card || card.localName !== "mai-feed-cover" || card.downloadState === "busy") return;
+        var preview = card.querySelector(".mai-feed-detail__preview, .mai-feed-detail__document img");
+        var source = (preview && (preview.currentSrc || preview.src)) || card.motionSrc || card.cover;
+        if (!source) return;
+        var filename = new URL(source, document.baseURI).pathname.split("/").pop() || "cover";
+        if (location.protocol === "file:") { saveMedia(source, filename); return; }
+        var generation = (downloads.get(card) || 0) + 1;
+        downloads.set(card, generation);
+        card.downloadState = "busy";
+        fetch(source).then(function (response) {
+          if (!response.ok) throw new Error("Download failed");
+          return response.blob();
+        }).then(function (blob) {
+          var url = URL.createObjectURL(blob);
+          saveMedia(url, filename);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+          if (downloads.get(card) !== generation) return;
+          card.downloadState = "success";
+          setTimeout(function () {
+            if (downloads.get(card) === generation) card.downloadState = "idle";
+          }, 4000);
+        }).catch(function () {
+          if (downloads.get(card) === generation) card.downloadState = "idle";
+        });
+        if (out) out.textContent = "download " + card.id;
+      });
+      page.addEventListener("detail-open-change", function (event) {
+        var card = event.target;
+        if (!event.detail.open && card.localName === "mai-feed-cover") {
+          downloads.set(card, (downloads.get(card) || 0) + 1);
+          card.downloadState = "idle";
+        }
+      });
+      page.addEventListener("use", function (event) {
+        var card = event.target;
+        if (!card || card.localName !== "mai-feed-cover") return;
+        if (out) out.textContent = "use " + card.id;
+        card.closeDetail();
       });
 
       var surfaceButtons = document.querySelectorAll("[data-surface-choice]");

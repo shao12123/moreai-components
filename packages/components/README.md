@@ -108,10 +108,16 @@ t('dialog.close'); // 'Close'
 - `detail-open` / `detailOpen` 可直接控制开关；`showDetail()` / `closeDetail()` 发可取消的 `detail-open-change`（`{ id, title, open }`）。直接赋值不发事件。
 - `detail-description` 覆盖简介，`detail-version` 显示版本，JS 属性 `detailExamples = ['示例']` 提供示例按钮；异步查询后写回即可。
 - `slot="detail"` 追加正文；`slot="detail-actions"` 替换操作区。关闭时不显示这些内容，重开保留原节点和监听器。
-- 封面内置图片翻页与缩略图；收藏发 `favorite`，使用发 `use`；`downloadable` 显示下载入口并发 `download`，`download-state` 接收 idle / busy / success。
+- 封面详情按媒体类型预览：静图使用翻页与缩略图，GIF 展示动图，视频打开后静音循环播放且不显示原生控制条；关闭或卸载时停止详情视频，弹窗打开期间暂停卡片背景视频。详情视频优先于静图，与卡片悬停模式无关；收藏、下载等属性更新不会重新启动播放。`badge` 在详情封面左上角显示；数据类型未传时使用内置「演示数据」词条。收藏发 `favorite`，使用发 `use`；`downloadable` 显示下载入口并发 `download`，`download-state` 接收 idle / busy / success。
 - 专家发 `chat`；技能按状态发 `install` / `chat`；连接器按状态发 `connect` / `reconnect` / `cancel` / `chat`；示例点击发 `example`（含 `prompt`）。业务请求和业务状态仍由页面负责。
 - 旧页面保留外部详情时，须设置 `detail-disabled` 或取消 `activate`，避免重复打开；新页面不再监听 activate 来拼弹窗。
 
 ### 市场详情布局
 
 专家详情按市场页展示头像、标题与别名、标题下方召唤、简介、完整标签、版本和示例；`kind="expert"`（默认）显示「专家帮你做」，`kind="team"` 显示「团队帮你做」。技能详情保留标题下方安装 / 聊天、版本和「试试这样用」。连接器详情使用居中的 MoreAI 与服务双标识、连接标题、说明、连接操作和示例，不显示技能版本区。三类布局均由卡片内部实现，展示页的「市场详情 · 完整示例」复用市场数据。
+
+### 灵感社区预览类型
+
+`work-type` 与前端一致：`doc-writing` 文档和 `data-analysis` 数据报告纵向慢滚到底（每像素 15ms、至少 10s），停在底部，手动滚动接管；只有旧装裱文档做 A4 裁边，数据报告不裁边。`ppt-making` 为横向翻页，支持缩略图、拖动、触控板和方向键 / Home / End；`creative-design`、`deep-research` 只铺一张视频 / GIF / 封面。空类型保留既有 motion-src / slides 识别。
+
+`detailPages`（仅 JS 数组）可传独立于列表封面的完整预览页；为空时用 cover + slides。`preview-only` 仅禁用使用按钮。详情按前端 1060×550 尺寸约束，右侧栏 275px；媒体铺满左侧画布，收藏 / 下载在说明下方，使用按钮在侧栏底部。数据标签固定左上；图片、视频、滚动动画在关闭时清理。减少动态效果时长页直接停到底部。
