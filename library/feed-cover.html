@@ -232,8 +232,9 @@
           <p class="lib-note" data-i18n="" data-i18n-en="Without setting &lt;code&gt;surface&lt;/code&gt; the component behaves like a Chat card (0.55, hover lift). Use &lt;code&gt;surface=&quot;inspire&quot;&lt;/code&gt; for the Inspire list. Motion URLs: .gif is an animated image; .mp4 / .webm / .mov render as video. Probe helpers are exported: MoreAI.feedCoverMotionCandidates(cover, slides) lists candidates, MoreAI.probeFeedCoverMotion(url) checks the first bytes.">不写 <code>surface</code> 时按前端 Chat 卡片处理（阈值 0.55、悬停上浮）；灵感列表传 <code>surface="inspire"</code>。动效地址：<code>.gif</code> 为动图，<code>.mp4 / .webm / .mov</code> 按视频渲染。自动探测的工具函数也随包导出：<code>MoreAI.feedCoverMotionCandidates(cover, slides)</code> 给出候选地址，<code>MoreAI.probeFeedCoverMotion(url)</code> 校验文件头。</p>
         </section>
 
-        <section class="lib-spec" aria-labelledby="spec">
+        <section class="lib-spec lib-api" aria-labelledby="spec">
           <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
+          <h3 class="text-titleMedium">卡片</h3>
           <p data-i18n="" data-i18n-en="Cover 284:160, radius 12, 1px border, shadow tokens; title 14 / 24 in two lines. Colors follow the front end: border #E4E4E7, base #EEE, with dark values from tokens. Fallback is left aligned at 13px; the favorite button is 30×30 at top-right 7 / 9, black translucent with a white icon, visible on hover or keyboard focus when unfavorited, and always visible when favorited (no brand color). The badge is a bottom-left dark pill (data-analysis only). Chat lifts on hover with a deeper shadow; Inspire never lifts.">封面 284:160、圆角 12、1px 描边，阴影走 token；标题 14 / 24 两行。配色对齐前端：边框 #E4E4E7、底 #EEE，深色由 token 给出。兜底左对齐 13px；收藏钮 30×30、右上 7 / 9、黑底半透明白图标，未收藏时悬停或键盘聚焦才出现，已收藏常显（不变品牌色）；角标是左下角深色胶囊（仅 data-analysis）；Chat 悬停上浮且阴影更深，Inspire 不上浮。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
@@ -257,6 +258,17 @@
                 <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>角标圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-title-small-size" data-kind="text"><td><code>--text-title-small-size</code></td><td>标题字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--font-weight-medium" data-kind="text"><td><code>--font-weight-medium</code></td><td>标题 / 角标字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="text-titleMedium">预览</h3>
+          <p data-i18n="" data-i18n-en="Built-in detail dialogs and the Inspire preview share one preview spec set: dialog shadow, radius, padding and title size, plus the Inspire preview's dialog size, radius, shadow, canvas, document, thumbnails, paging, favorite and action buttons. Base tokens shared with the card (border, black/white colors, spacing, radius) are listed in the Card table above.">内置详情弹窗与灵感预览共用一套预览规格：弹窗阴影、圆角、内边距和标题字号，以及灵感预览的弹窗尺寸、圆角、阴影、画布、文档、缩略图、翻页、收藏和操作按钮。卡片与预览共用的描边、黑白底色、间距与圆角等基础 token 见上方「卡片」表。</p>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead>
+                <tr><th scope="col">token</th><th scope="col">名称</th><th scope="col">默认值</th><th scope="col">深色值</th></tr>
+              </thead>
+              <tbody>
               <tr data-token="--market-skill-dialog-shadow" data-kind="text"><td><code>--market-skill-dialog-shadow</code></td><td>弹窗阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--radius-xl" data-kind="text"><td><code>--radius-xl</code></td><td>详情圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--space-6" data-kind="text"><td><code>--space-6</code></td><td>详情内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
