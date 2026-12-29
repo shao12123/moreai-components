@@ -206,6 +206,61 @@ describe('mai-feed-cover', () => {
     expect(srcs).toEqual(['cover.png', page2, page3]);
   });
 
+  it('detailPages 可直接传 URL 数组：data: URI 里的逗号不会被拆成多页', async () => {
+    const page1 = 'data:image/svg+xml;charset=utf-8,%3Csvg%3E%3C/svg%3E';
+    const page2 = 'data:image/svg+xml;charset=utf-8,%3Csvg%3E%3Crect/%3E%3C/svg%3E';
+    const el = make({ detailPages: [page1, page2] });
+    await el.updateComplete;
+    el.showDetail();
+    await el.updateComplete;
+    expect(
+      [...el.querySelectorAll('.mai-feed-detail__thumbs img')].map((img) => img.getAttribute('src')),
+    ).toEqual([page1, page2]);
+    expect(
+      [...el.querySelectorAll('.mai-feed-detail__slide img')].map((img) => img.getAttribute('src')),
+    ).toEqual([page1, page2]);
+  });
+
+  it('detail-disabled 不弹内置详情，但 activate 仍派发可取消事件，供外部详情接管', async () => {
+    const el = make({ detailDisabled: true });
+    await el.updateComplete;
+    const activates: Array<{ detail: unknown; cancelable: boolean }> = [];
+    let detailChanges = 0;
+    el.addEventListener('activate', (event) => {
+      activates.push({ detail: (event as CustomEvent).detail, cancelable: event.cancelable });
+    });
+    el.addEventListener('detail-open-change', () => {
+      detailChanges += 1;
+    });
+
+    el.querySelector<HTMLButtonElement>('.mai-feed-cover__title')?.click();
+    await el.updateComplete;
+    expect(activates).toHaveLength(1);
+    expect(activates[0]!.detail).toEqual({ id: 'tpl-1', title: 'Real Estate' });
+    expect(activates[0]!.cancelable).toBe(true);
+    expect(el.detailOpen).toBe(false);
+    expect(el.querySelector('mai-dialog')).toBeNull();
+    expect(detailChanges).toBe(0);
+
+    el.querySelector<HTMLButtonElement>('.mai-feed-cover__media')?.click();
+    await el.updateComplete;
+    expect(activates).toHaveLength(2);
+    expect(el.detailOpen).toBe(false);
+    expect(el.querySelector('mai-dialog')).toBeNull();
+  });
+
+  it('未设置 detail-disabled 时，外部详情取消 activate 即可阻止内置详情', async () => {
+    const el = make();
+    await el.updateComplete;
+    const activate = vi.fn((event: Event) => event.preventDefault());
+    el.addEventListener('activate', activate);
+    el.querySelector<HTMLButtonElement>('.mai-feed-cover__title')?.click();
+    await el.updateComplete;
+    expect(activate).toHaveBeenCalledTimes(1);
+    expect(el.detailOpen).toBe(false);
+    expect(el.querySelector('mai-dialog')).toBeNull();
+  });
+
   it('键盘聚焦封面不触发翻页或动效，打开 / 收藏仍是可聚焦按钮', async () => {
     vi.useFakeTimers();
     const slides = make({ slides: 'b.png', favoritable: true });

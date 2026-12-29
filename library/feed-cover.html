@@ -227,7 +227,26 @@
 &gt;&lt;/mai-feed-cover&gt;
 
 &lt;!-- 没有封面：标题左对齐兜底；badge 对应 data-analysis 的左下角标 --&gt;
-&lt;mai-feed-cover title="这个模板还没有封面图" badge="演示数据"&gt;&lt;/mai-feed-cover&gt;</code></pre>
+&lt;mai-feed-cover title="这个模板还没有封面图" badge="演示数据"&gt;&lt;/mai-feed-cover&gt;
+
+&lt;!-- JS 数组：data: URI 自带逗号，按数组传入不会被拆成多张 --&gt;
+&lt;mai-feed-cover id="inspire-cover" title="预览页由页面接管"&gt;&lt;/mai-feed-cover&gt;
+&lt;script&gt;
+  const cover = document.getElementById("inspire-cover");
+  cover.slides = [
+    "data:image/svg+xml;charset=utf-8,%3Csvg%3E...",
+    "data:image/svg+xml;charset=utf-8,%3Crect/%3E..."
+  ];
+  cover.detailPages = [
+    "data:image/svg+xml;charset=utf-8,%3Csvg%3E...",
+    "data:image/svg+xml;charset=utf-8,%3Crect/%3E..."
+  ];
+  cover.detailDisabled = true; // 不弹内置详情
+  cover.addEventListener("activate", (event) =&gt; {
+    // detail 为 { id, title }；打开页面自己的预览弹窗
+    openExternalDetail(event.detail);
+  });
+&lt;/script&gt;</code></pre>
           <p class="lib-usage-copy"><button type="button" class="btn btn-outline btn-sm" data-copy-usage>复制用法</button></p>
           <p class="lib-note" data-i18n="" data-i18n-en="Without setting &lt;code&gt;surface&lt;/code&gt; the component behaves like a Chat card (0.55, hover lift). Use &lt;code&gt;surface=&quot;inspire&quot;&lt;/code&gt; for the Inspire list. Motion URLs: .gif is an animated image; .mp4 / .webm / .mov render as video. Probe helpers are exported: MoreAI.feedCoverMotionCandidates(cover, slides) lists candidates, MoreAI.probeFeedCoverMotion(url) checks the first bytes.">不写 <code>surface</code> 时按前端 Chat 卡片处理（阈值 0.55、悬停上浮）；灵感列表传 <code>surface="inspire"</code>。动效地址：<code>.gif</code> 为动图，<code>.mp4 / .webm / .mov</code> 按视频渲染。自动探测的工具函数也随包导出：<code>MoreAI.feedCoverMotionCandidates(cover, slides)</code> 给出候选地址，<code>MoreAI.probeFeedCoverMotion(url)</code> 校验文件头。</p>
         </section>
@@ -321,7 +340,7 @@
                 <tr><td><code>motion</code></td><td><code>hover | view</code></td><td><code>view</code></td><td>触发方式：进入视口播放（离开暂停）或仅悬停播放。</td></tr>
                 <tr><td><code>surface</code></td><td><code>chat | inspire</code></td><td><code>chat</code></td><td>对齐前端两种卡片：Chat 阈值 0.55、PPT / 文档 / 数据卡悬停上浮；Inspire 阈值 0.35、不上浮。</td></tr>
                 <tr><td><code>work-type / workType</code></td><td>doc-writing | data-analysis | ppt-making | creative-design | deep-research</td><td>—</td><td data-i18n="" data-i18n-en="Documents and data scroll vertically; PPT uses slides; design and research use one video, GIF or still. Empty values keep legacy media detection.">文档、数据纵向预览；PPT 横向翻页；创意、研究展示一张视频 / GIF / 静图。空值兼容原有媒体识别。</td></tr>
-                <tr><td><code>detailPages</code></td><td>readonly string[]</td><td>[]</td><td data-i18n="" data-i18n-en="JS-only full detail pages, independent from the card poster. Empty values reuse cover + slides.">仅 JS 属性；完整预览页，与卡片封面独立。为空时复用 cover + slides。</td></tr>
+                <tr><td><code>detailPages</code></td><td>readonly string[]</td><td>[]</td><td data-i18n="" data-i18n-en="JS-only full detail pages, independent from the card poster. Each entry may be a data: URI; commas inside it are not split. Empty values reuse cover + slides.">仅 JS 属性；完整预览页，与卡片封面独立。元素可含 <code>data:</code> URI（内部逗号不拆分）。为空时复用 cover + slides。</td></tr>
                 <tr><td><code>preview-only</code></td><td>boolean</td><td>false</td><td data-i18n="" data-i18n-en="Disables Use template while keeping preview, favorite and download available.">只禁用「使用该模板」，不禁用预览、收藏和下载。</td></tr>
                 <tr><td><code>badge</code></td><td><code>string</code></td><td>—</td><td>卡片左下角深色胶囊文案；打开弹窗后显示在封面左上角，静图、视频和无封面均支持。</td></tr>
                 <tr><td><code>favoritable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否显示收藏入口。</td></tr>
@@ -337,7 +356,7 @@
                 <tr><th scope="col">事件</th><th scope="col">detail</th><th scope="col">说明</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>activate</code></td><td><code>{ id, title }</code></td><td>点封面或标题，默认打开内置详情；可取消。</td></tr>
+                <tr><td><code>activate</code></td><td><code>{ id, title }</code></td><td>点封面或标题时派发，冒泡、可取消；未取消且未设置 <code>detail-disabled</code> 时打开内置详情。</td></tr>
                 <tr><td><code>favorite</code></td><td><code>{ id, title, favorited }</code></td><td>点收藏钮；<code>favorited</code> 是期望的新状态，由页面写回。</td></tr>
               </tbody>
             </table>
@@ -355,6 +374,7 @@
                 <tr><td><code>downloadable</code></td><td>boolean</td><td>false</td><td><span data-i18n="" data-i18n-en="Show download action.">显示下载入口。</span></td></tr>
                 <tr><td><code>download-state / downloadState</code></td><td>idle | busy | success</td><td>idle</td><td><span data-i18n="" data-i18n-en="Page-owned download status.">页面写回下载状态。</span></td></tr></tbody></table></div>
           <p><span data-i18n="" data-i18n-en="detail-open-change: { id, title, open }, cancelable; setting detailOpen does not emit. example: { id, title, prompt }; the page handles the business action.">detail-open-change：{ id, title, open }，可取消；直接写 detailOpen 不发事件。example：{ id, title, prompt }，由页面处理业务。</span></p><p><span data-i18n="" data-i18n-en="use / download: { id, title }, use-template or download intent.">use / download：{ id, title }，使用模板 / 下载意图。</span></p><p><span data-i18n="" data-i18n-en="Load detail data asynchronously after activate. Legacy pages with external dialogs must preventDefault() on activate or set detail-disabled to avoid duplicates.">详情数据可在 activate 后异步写入。旧页面保留外部详情时需取消 activate 或设置 detail-disabled，避免重复弹窗。</span></p>
+          <p><span data-i18n="" data-i18n-en="External detail takeover: with detail-disabled / detailDisabled set, clicking the cover or title still dispatches activate ({ id, title }, cancelable), but no built-in detail opens and detailOpen does not change. The page can open its own preview dialog from the activate listener. Without detail-disabled, call event.preventDefault() on activate to cancel the built-in detail for that click.">外部详情接管：设置 <code>detail-disabled</code>（或 <code>detailDisabled = true</code>）后，点击封面或标题仍派发可取消的 <code>activate</code>（<code>detail</code> 为 <code>{ id, title }</code>），但不会打开内置详情、也不会改变 <code>detailOpen</code>；页面在 <code>activate</code> 监听里打开自己的预览弹窗。未设置 <code>detail-disabled</code> 时，也可在单次 <code>activate</code> 中 <code>preventDefault()</code> 取消内置详情。</span></p>
         </section>
       </div>
     </main>

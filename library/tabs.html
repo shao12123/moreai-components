@@ -43,13 +43,14 @@
               <h3 class="text-titleMedium" data-i18n data-i18n-en="Primary tabs · Market">一级 Tab · 专家、技能、连接器</h3>
               <p data-i18n data-i18n-en="Inactive labels use 400 at 60% of the primary text color. Hover restores full color. Selected labels use 500.">未选中用常规字重 400、主文字色 60% 不透明度。悬停恢复完整主文字色，选中用中等字重 500。</p>
               <div class="lib-stage">
-                <mai-tabs id="demo-tabs" label="资源市场" data-i18n data-i18n-label-en="Market">
+                <mai-tabs id="demo-tabs" value="experts" label="资源市场" data-i18n data-i18n-label-en="Market">
                   <mai-tab value="experts" selected data-i18n data-i18n-en="Experts">专家</mai-tab>
                   <mai-tab value="skills" data-i18n data-i18n-en="Skills">技能</mai-tab>
                   <mai-tab value="connectors" data-i18n data-i18n-en="Connectors">连接器</mai-tab>
                 </mai-tabs>
               </div>
               <span class="lib-note"><span data-i18n data-i18n-en="Current">当前</span> <strong id="tabs-value">experts</strong></span>
+              <p><button type="button" class="btn btn-outline btn-sm" id="tabs-drive" data-i18n data-i18n-en="Set controlled value from outside: Skills">由父级从外部写回受控值：技能</button></p>
             </article>
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium" data-i18n data-i18n-en="Primary tabs · Inspiration">一级 Tab · 灵感社区</h3>
@@ -125,7 +126,22 @@
   &lt;mai-tab value="comprehensive" selected&gt;综合&lt;/mai-tab&gt;
   &lt;mai-tab value="hot"&gt;最热&lt;/mai-tab&gt;
   &lt;mai-tab value="latest"&gt;最新&lt;/mai-tab&gt;
-&lt;/mai-tabs&gt;</code></pre>
+&lt;/mai-tabs&gt;
+
+&lt;!-- 受控值：父级写回 value 即选中对应 mai-tab --&gt;
+&lt;mai-tabs id="tabs" value="experts"&gt;
+  &lt;mai-tab value="experts"&gt;专家&lt;/mai-tab&gt;
+  &lt;mai-tab value="skills"&gt;技能&lt;/mai-tab&gt;
+&lt;/mai-tabs&gt;
+&lt;script&gt;
+  const tabs = document.getElementById("tabs");
+  tabs.addEventListener("change", (e) =&gt; {
+    // 点击先触发可取消的 change；父级决定接受或拒绝。
+    // 接受：写回 detail.value；拒绝：写回旧值即可恢复选中。
+    if (confirm("切换？")) tabs.value = e.detail.value;
+  });
+  tabs.value = "skills"; // 业务状态变化时由父级驱动选中项
+&lt;/script&gt;</code></pre>
         </section>
 
         <section class="lib-spec" aria-labelledby="tabs-spec">
@@ -171,7 +187,8 @@
                 <tr><td><code>label</code></td><td><code>string</code></td><td>空</td><td>标签组的无障碍名称</td></tr>
                 <tr><td><code>appearance</code></td><td><code>default | line | segmented</code></td><td><code>default</code></td><td>顶栏、宽间距文字行或分段控件</td></tr>
                 <tr><td><code>dense</code></td><td><code>boolean</code></td><td><code>false</code></td><td>使用紧凑间距</td></tr>
-                <tr><td><code>change</code></td><td><code>CustomEvent</code>（冒泡、可取消）</td><td>—</td><td>点击可用项时触发，<code>detail.value</code> 为选中值</td></tr>
+                <tr><td><code>value</code></td><td><code>string</code></td><td>空</td><td>受控选中值，反射为同名属性（初始传值即选中对应的 <code>mai-tab</code>）；JS 写回后更新选中态。不传 value 的旧用法继续按子项 <code>selected</code> 与点击切换工作。</td></tr>
+                <tr><td><code>change</code></td><td><code>CustomEvent</code>（冒泡、可取消）</td><td>—</td><td>点击可用项时触发，<code>detail.value</code> 为被点击项的值；点击已先更新 <code>value</code> 与选中态，可 <code>preventDefault()</code>，父级把 <code>value</code> 写回为确认或拒绝。</td></tr>
               </tbody>
             </table>
           </div>
@@ -199,8 +216,17 @@
     var out = document.getElementById("tabs-value");
     if (tabs && out) {
       tabs.addEventListener("change", function (e) {
-        out.textContent = e.detail.value;
+        // 父级接受点击结果：把受控值写回组件。
+        tabs.value = e.detail.value;
+        out.textContent = tabs.value;
       });
+      var drive = document.getElementById("tabs-drive");
+      if (drive) {
+        drive.addEventListener("click", function () {
+          tabs.value = "skills";
+          out.textContent = tabs.value;
+        });
+      }
     }
   </script>
 </body>

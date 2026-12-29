@@ -19,3 +19,4 @@
 1. 用 `mai-tabs` / `mai-tab`，不要再手写一套 Tab CSS。
 2. 颜色只写 `var(--…)`。
 3. 不要加下划线指示条、数量徽标、竖排；图标用 `mai-icon`。
+4. 受控选中：给 `mai-tabs` 传 `value`，点击后在可取消的 `change`（`detail.value`）里把接受的 `value` 写回；业务状态变化时直接写 `tabs.value` 即可驱动选中项。

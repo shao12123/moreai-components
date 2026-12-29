@@ -52,7 +52,7 @@
 ### 顶栏 Tab Tabs
 
 - 现网：灵感社区、市场和专家类型使用默认文字顶栏。未选中为 400 字重和 60% 主文字色，悬停为完整主文字色，选中为 500 字重。
-- 库：`mai-tabs`（`label`、`dense`、`appearance`：default / line / segmented）+ `mai-tab`（`value` / `selected` / `disabled`）；预览 [`library/tabs.html`](../library/tabs.html)
+- 库：`mai-tabs`（`label`、`dense`、`appearance`：default / line / segmented、`value`：受控选中值，写回即选中对应项；点击派发可取消的 `change`（`detail.value`），父级写回 `value` 确认或拒绝；不传时沿用子项 `selected` 旧行为）+ `mai-tab`（`value` / `selected` / `disabled`）；预览 [`library/tabs.html`](../library/tabs.html)
 - 状态：默认、悬停、选中、禁用；紧凑 `dense`；line 文案行；segmented 二级玻璃胶囊（36px 底、28px 选中项）
 - 禁止：下划线指示条、数量徽标、竖排；另开独立「segmented」标签；整页再抄一份 Tab 样式
 
