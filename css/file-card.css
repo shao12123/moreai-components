@@ -1,9 +1,7 @@
 /* 文件卡 FileArtifact — 对话产物 / 输入区 attach。标本 library/file-card.html */
 
 .file-card {
-  --file-card-border: var(--component-border);
   --file-card-hover-bg: var(--bg-color-container-hover);
-  --file-card-selected-border: var(--brand-color);
   --file-card-rail-bg: var(--bg-color-container-hover);
   --file-card-title: var(--text-color-primary);
   --file-card-meta: var(--text-color-secondary);

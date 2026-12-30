@@ -174,7 +174,7 @@
 
 ### 文件卡 File card
 
-- 现网 / 设计：Figma MoreAI 典型场景 FileArtifact（Normal / Hover 下载轨 / Active 蓝边 / Disable）；类型 md/docx/pdf/png/xlsx/pptx
+- 现网 / 设计：Figma MoreAI 典型场景 FileArtifact（Normal / Hover 下载轨 / Active 中性色描边 / Disable）；类型 md/docx/pdf/png/xlsx/pptx
 - 库：`mai-file-card`（`name` / `meta` / `type` / `icon-src`；`variant` artifact\|attach；`selected` / `disabled`；可选 `selectable`）。样式随 `@moreai-carry/ui` 打入 `file-card.css`；下载/关闭用 `mai-icon`（`xiazai` / `guanbi-xiao`）。事件 `activate` / `download` / `remove`
 - 类型 icon：[`assets/file-type/`](../assets/file-type/)（md / docx / pdf / png / xlsx / pptx，Figma 矢量），经 `icon-src` 传入
 - 分层：`library/file-card.html` = 各态标本；`demos/conversation-detail` 挂 `mai-file-card`（舞台侧静态 ppt 摘要仍可用 `.file-card-icon`）

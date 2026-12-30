@@ -477,7 +477,6 @@
   --sidebar: var(--color-gray-1);
   --sidebar-canvas: var(--color-gray-2);
   --menu-selected-bg: var(--color-gray-2);
-  --file-card-selected-bg: var(--menu-selected-bg);
   --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-menu-selected: var(--menu-selected-bg);
   --sidebar-foreground: var(--color-gray-14);
@@ -737,7 +736,6 @@ html.theme-dark,
   --composer-home-mode-fg: var(--text-color-secondary);
   --composer-home-mode-fg-hover: var(--text-color-primary);
   --menu-selected-bg: var(--color-gray-2);
-  --file-card-selected-bg: var(--menu-selected-bg);
   --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-menu-selected: var(--menu-selected-bg);
   --composer-home-mode-on-bg: var(--menu-selected-bg);
@@ -804,7 +802,6 @@ html.theme-dark,
   --composer-home-mode-fg: var(--text-color-secondary);
   --composer-home-mode-fg-hover: var(--text-color-primary);
   --menu-selected-bg: var(--color-gray-10);
-  --file-card-selected-bg: var(--brand-soft);
   --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-menu-selected: var(--composer-home-icon-hover);
   --composer-home-mode-on-bg: var(--sidebar-accent-active);
@@ -1666,6 +1663,18 @@ html.theme-dark,
     --tab-track-filter: none;
   }
   .dark, .theme-dark, .scope-dark { --tab-selected-bg: var(--color-gray-9); }
+}
+
+/* 文件卡独立控制描边和选中底色，避免复用高对比主色。 */
+:root, .scope-light {
+  --file-card-border: var(--color-gray-3);
+  --file-card-selected-border: var(--color-gray-5);
+  --file-card-selected-bg: var(--color-gray-1);
+}
+.dark, .theme-dark, .scope-dark {
+  --file-card-border: var(--color-gray-11);
+  --file-card-selected-border: var(--color-gray-8);
+  --file-card-selected-bg: var(--color-gray-11);
 }
 
 /* Chip 与灵感社区共用二级分类的玻璃底色，包括减少透明度模式。 */

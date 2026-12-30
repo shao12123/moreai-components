@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>文件卡 · 组件 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-nav-unified">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=file-card-soft-1">
   <link rel="stylesheet" href="../css/base.css?v=20261230-tip">
   <link rel="stylesheet" href="../css/shell.css?v=20261230-nav-unified">
   <link rel="stylesheet" href="../css/preview.css">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261230-tip">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=file-card-soft-1">
   <link rel="stylesheet" href="library.css?v=20261230-nav-unified">
 </head>
 <body data-lib-page="file-card">
@@ -33,7 +33,7 @@
             <p class="lib-kicker">对话 · File card</p>
             <h1 class="text-headlineSmall">文件卡</h1>
           </div>
-          <p class="lib-lead"><code>mai-file-card</code>：对话产物卡（约 300 宽、副文案、悬停下载、选中蓝边）与输入区 <code>variant=&quot;attach&quot;</code>（标题 + 关闭）。类型用 <code>type</code> + <code>icon-src</code>（<code>assets/file-type/*.svg</code>）。下载/关闭走 <code>mai-icon</code>。静态 <code>.file-card</code> 仍可供旧页过渡。</p>
+          <p class="lib-lead"><code>mai-file-card</code>：对话产物卡（约 300 宽、副文案、悬停下载、选中描边）与输入区 <code>variant=&quot;attach&quot;</code>（标题 + 关闭）。类型用 <code>type</code> + <code>icon-src</code>（<code>assets/file-type/*.svg</code>）。下载/关闭走 <code>mai-icon</code>。静态 <code>.file-card</code> 仍可供旧页过渡。</p>
         </header>
 
         <section aria-labelledby="features">
@@ -115,7 +115,7 @@
 
         <section class="lib-spec" aria-labelledby="spec">
           <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
-          <p>本页演示实际用到的 token。选中描边用局部变量 <code>--file-card-selected-border</code>，跟 <code>--brand-color</code>；底用 <code>--file-card-selected-bg</code>。</p>
+          <p>默认描边、选中描边和选中底色分别绑定中性色阶，选中后悬停保持原有底色。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
@@ -129,7 +129,8 @@
               <tbody>
                 <tr class="lib-group"><th colspan="4" scope="colgroup">文件卡</th></tr>
                 <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>默认描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--file-card-border" data-kind="color"><td><code>--file-card-border</code></td><td>默认描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--file-card-selected-border" data-kind="color"><td><code>--file-card-selected-border</code></td><td>选中描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>文件名</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>文件信息 / 下载 / 关闭图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--bg-color-container-hover" data-kind="color"><td><code>--bg-color-container-hover</code></td><td>悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
