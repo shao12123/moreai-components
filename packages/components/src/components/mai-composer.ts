@@ -3,6 +3,8 @@ import { customElement, property, state } from 'lit/decorators.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { composerAttachmentTemplate, type ComposerAttachment } from '../composer-attachment';
 export { createComposerAttachment, type ComposerAttachment, type ComposerAttachmentOptions } from '../composer-attachment';
+import { ComposerRichEditor, type ComposerMention, type ComposerEditorSnapshot, type ComposerEditor } from '../composer-rich-editor';
+export type { ComposerMention, ComposerEditorSnapshot, ComposerEditor } from '../composer-rich-editor';
 import { MaiElement } from '../mai-element';
 import './mai-icon';
 import '../../../../js/composer-plus.js';
@@ -75,7 +77,7 @@ const ZAP_ICON = html`<mai-icon name="shandian" size="sm"></mai-icon>`;
  *
  * 事件：`submit` / `input` / `change` / `mode-change` / `speed-change` / `plus-select` /
  * `credits-dismiss` / `upgrade` / `suggest`。
- * 不做灵感网格、提及编辑器、技能面板、流式停止。
+ * 支持内置富文本、标签混排与资源候选；不做灵感网格、业务技能面板、流式停止。
  */
 @customElement('mai-composer')
 export class MaiComposer extends MaiElement {
@@ -117,6 +119,15 @@ export class MaiComposer extends MaiElement {
   /** 速度列表；不传（undefined）时用内置快速 / 深度 */
   @property({ attribute: false })
   speeds?: string[];
+
+  @property({ attribute: 'editor-mode', reflect: true }) editorMode: 'plain' | 'rich' = 'plain';
+  @property({ attribute: false }) mentions: readonly ComposerMention[] = [];
+  @property({ attribute: 'mention-trigger' }) mentionTrigger: '@' | '/' = '/';
+  #rich: ComposerRichEditor | null = null;
+  get editor(): ComposerEditor | null { return this.#rich; }
+  insertAttachment(item: ComposerAttachment) { this.#rich?.insertAttachment(item); }
+  undo() { return this.#rich?.undo() ?? false; }
+  redo() { return this.#rich?.redo() ?? false; }
 
   /** 宿主管理的稳定节点；框架可在节点内部渲染，组件不读写其子树。 */
   @property({ attribute: false })
@@ -161,12 +172,38 @@ export class MaiComposer extends MaiElement {
 
   protected override updated(): void {
     super.updated();
-    const ta = this.editorContent ? null : this.querySelector('textarea');
+    this.#syncRichEditor();
+    const ta = this.editorContent || this.editorMode === 'rich' ? null : this.querySelector('textarea');
     if (ta && ta.value !== this.value) ta.value = this.value;
     this.#bindPlus();
     if (this._projectOpen) this.#positionProjectMenu();
   }
 
+
+  #syncRichEditor() {
+    const mount = this.querySelector<HTMLElement>('[data-composer-editor-mount]');
+    if (this.editorMode !== 'rich' || this.editorContent || !mount) { this.#rich?.destroy(); this.#rich = null; return; }
+    if (this.#rich && this.#rich.element.parentElement !== mount) { this.#rich.destroy(); this.#rich = null; }
+    const options = {
+      value: this.value, attachments: this.attachments, mentions: this.mentions, disabled: this.disabled,
+      placeholder: this.#placeholder(), locale: this.locale || undefined, trigger: this.mentionTrigger,
+      onChange: (snapshot: ComposerEditorSnapshot) => {
+        this.value = snapshot.value; this.attachments = snapshot.attachments;
+        this.#emit('editor-change', { ...snapshot }); this.#emit('input', { value: snapshot.value });
+      },
+      onSelection: (snapshot: ComposerEditorSnapshot) => this.#emit('selection-change', { value: snapshot.value, start: snapshot.selectionStart, end: snapshot.selectionEnd }),
+      onSubmit: (event: KeyboardEvent) => this.handleEditorKeydown(event),
+      onMention: (mention: ComposerMention) => this.dispatchEvent(new CustomEvent('mention-select', { detail: { mention }, bubbles: true, composed: true, cancelable: true })),
+      onQuery: (query: string) => this.#emit('mention-query', { query }),
+      onFiles: (files: File[], source: 'paste' | 'drop') => this.#emit('files-add', { files, source }),
+    };
+    if (!this.#rich) {
+      this.#rich = new ComposerRichEditor(mount, options);
+      this.#emit('editor-ready', {});
+      const snapshot = this.#rich.snapshot();
+      if (snapshot.value !== this.value) options.onChange(snapshot);
+    } else this.#rich.sync(options);
+  }
 
   #builtinModes(): string[] {
     return MODE_KEYS.map(([, key]) => this.maiText(key));
@@ -370,7 +407,7 @@ export class MaiComposer extends MaiElement {
   }
 
   #renderAttachments() {
-    if (this.editorContent || !this.attachments.length) return nothing;
+    if (this.editorContent || this.editorMode === 'rich' || !this.attachments.length) return nothing;
     return html`<div class="mai-composer-attachments">${repeat(this.attachments, item => item.id,
       item => html`<span class="mai-composer-attachment-node">${composerAttachmentTemplate(item, { disabled: this.disabled, locale: this.locale || undefined })}</span>`)}</div>`;
   }
@@ -434,7 +471,7 @@ export class MaiComposer extends MaiElement {
           <div class="home-field">
             <slot name="top"></slot>
             ${this.#renderAttachments()}
-            ${this.editorContent ?? html`<textarea
+            ${this.editorContent ?? (this.editorMode === 'rich' ? html`<div data-composer-editor-mount></div>` : html`<textarea
               rows="2"
               aria-label=${this.maiText('composer.aria.message')}
               placeholder=${this.#placeholder()}
@@ -443,7 +480,7 @@ export class MaiComposer extends MaiElement {
               @input=${this.#onInput}
               @change=${this.#onChange}
               @keydown=${this.#onKeydown}
-            ></textarea>`}
+            ></textarea>`) }
           </div>
           <div class="home-tools">
             ${this.toolsContent ?? html`<div class="home-plus" data-composer-plus data-composer-plus-manual>
@@ -580,7 +617,7 @@ export class MaiComposer extends MaiElement {
       >
         <slot name="top"></slot>
             ${this.#renderAttachments()}
-        ${this.editorContent ?? html`<textarea
+        ${this.editorContent ?? (this.editorMode === 'rich' ? html`<div data-composer-editor-mount></div>` : html`<textarea
           rows="2"
           data-composer-input
           aria-label=${this.maiText('composer.aria.message')}
@@ -590,7 +627,7 @@ export class MaiComposer extends MaiElement {
           @input=${this.#onInput}
           @change=${this.#onChange}
           @keydown=${this.#onKeydown}
-        ></textarea>`}
+        ></textarea>`) }
         <div class="composer-tools">
           ${this.toolsContent ?? html`<div class="composer-plus-wrap" data-composer-plus data-composer-plus-manual>
             <button
@@ -636,6 +673,7 @@ export class MaiComposer extends MaiElement {
   };
 
   override disconnectedCallback(): void {
+    this.#rich?.destroy(); this.#rich = null;
     this.#closeProjectMenu();
     document.removeEventListener('click', this.#onDocClick);
     this.#plusApi = null;

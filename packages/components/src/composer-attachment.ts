@@ -10,6 +10,7 @@ export interface ComposerAttachment {
   iconColor?: string;
   status?: 'ready' | 'uploading' | 'error';
   removable?: boolean;
+  preview?: { type: 'image' | 'video' | 'text'; src?: string; text?: string };
 }
 
 export interface ComposerAttachmentOptions {
@@ -77,5 +78,25 @@ export function createComposerAttachment(item: ComposerAttachment, options: Comp
   };
   const unsubscribe = subscribeLocale(() => { if (!currentOptions.locale) update(current, currentOptions); });
   update(item, options);
-  return { element, update, destroy: () => { disposed = true; unsubscribe(); render(nothing, element); } };
+  const preview = document.createElement('div'); preview.className = 'mai-composer-attachment-preview'; preview.hidden = true;
+  if (typeof preview.showPopover === 'function') preview.popover = 'manual';
+  element.append(preview);
+  const hide = () => { if (preview.hidePopover && preview.matches(':popover-open')) preview.hidePopover(); preview.hidden = true; preview.replaceChildren(); };
+  const show = () => {
+    const data = current.preview; if (!data || current.status === 'uploading' || current.status === 'error') return;
+    preview.replaceChildren();
+    if (data.type === 'text') { const pre = document.createElement('pre'); pre.textContent = (data.text || '').slice(0, 2000); preview.append(pre); }
+    else if (data.src && /^(https?:|blob:|data:image\/)/i.test(data.src)) {
+      const media = document.createElement(data.type === 'video' ? 'video' : 'img'); media.src = data.src;
+      if (media instanceof HTMLVideoElement) { media.muted = true; media.controls = true; media.playsInline = true; }
+      preview.append(media);
+    } else return;
+    preview.hidden = false; if (preview.showPopover) preview.showPopover();
+    const box = element.getBoundingClientRect();
+    preview.style.left = `${Math.max(8, Math.min(box.left, innerWidth - 288))}px`;
+    preview.style.top = `${box.top > 230 ? box.top - Math.min(preview.offsetHeight, 220) - 6 : box.bottom + 6}px`;
+  };
+  element.addEventListener('mouseenter', show); element.addEventListener('mouseleave', hide);
+  element.addEventListener('focusin', show); element.addEventListener('focusout', hide);
+  return { element, update, destroy: () => { disposed = true; unsubscribe(); hide(); element.removeEventListener('mouseenter', show); element.removeEventListener('mouseleave', hide); element.removeEventListener('focusin', show); element.removeEventListener('focusout', hide); preview.remove(); render(nothing, element); } };
 }

@@ -549,3 +549,23 @@ mai-composer .mai-composer-spin { display: inline-block; animation: mai-composer
 @keyframes mai-composer-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { mai-composer .mai-composer-spin { animation: none; } }
 @media (hover: none) { mai-composer .mai-composer-attachment-remove { position: static; opacity: 1; } mai-composer .mai-composer-attachment-mark { display: flex; gap: 4px; } }
+
+mai-composer [data-composer-editor-mount] { min-width: 0; width: 100%; flex: 1; }
+mai-composer .mai-composer-editor {
+  position: relative; width: 100%; min-height: 44px; max-height: 160px; overflow: auto;
+  outline: none; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 22px;
+  color: var(--chat-foreground); caret-color: var(--text-color-primary);
+}
+mai-composer .mai-composer-editor[data-empty=true]::before {
+  content: attr(data-placeholder); position: absolute; pointer-events: none; color: var(--composer-home-placeholder);
+}
+mai-composer .mai-composer-editor > img.ProseMirror-separator { display: inline; vertical-align: middle; }
+mai-composer .mai-composer-mention { display: inline-flex; align-items: center; min-height: 24px; padding: 0 4px; margin: 0 3px; border-radius: var(--radius-pill); background: var(--chat-skill-chip-surface); color: var(--chat-skill-chip-foreground); vertical-align: middle; }
+mai-composer .mai-composer-mentions { position: fixed; inset: auto; display: flex; flex-direction: column; margin: 0; padding: 6px; width: min(320px, calc(100vw - 16px)); max-height: 240px; overflow: auto; z-index: 110; border: 1px solid var(--toolbar-divider); border-radius: var(--radius-xl); background: var(--toolbar-panel); color: var(--text-color-primary); box-shadow: var(--chat-resource-menu-shadow); }
+mai-composer .mai-composer-mentions[hidden] { display: none; }
+mai-composer .mai-composer-mentions button { flex: none; min-height: 32px; text-align: left; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+mai-composer .mai-composer-mentions button:is(:hover,[aria-selected=true]) { background: var(--composer-home-selection-bg); }
+mai-composer .mai-composer-attachment-preview { position: fixed; inset: auto; margin: 0; padding: 10px; z-index: 120; width: 280px; max-height: 220px; overflow: auto; border: 1px solid var(--toolbar-divider); border-radius: var(--radius-xl); background: var(--toolbar-panel); color: var(--text-color-primary); box-shadow: var(--chat-resource-menu-shadow); }
+mai-composer .mai-composer-attachment-preview[hidden] { display: none; }
+mai-composer .mai-composer-attachment-preview :is(img,video) { width: 100%; max-height: 200px; object-fit: contain; }
+mai-composer .mai-composer-attachment-preview pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }

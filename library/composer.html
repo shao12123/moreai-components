@@ -41,6 +41,23 @@
           <h2 id="features" class="text-titleLarge lib-section-title">特性演示</h2>
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n data-i18n-en="Built-in rich editor">内置富文本编辑</h3>
+              <p data-i18n data-i18n-en="Place the caret inside the text and add a reference. Type / to choose a resource. Delete a tag and undo to restore it. Enter submits; Shift+Enter inserts a line break.">在文字中定位光标后添加引用；输入 / 选择资源。删除标签后可撤销恢复。Enter 发送，Shift+Enter 换行，输入法选词不会发送。</p>
+              <div class="lib-stage" style="flex-direction:column;align-items:stretch;max-width:774px">
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="button" class="btn btn-outline btn-sm" id="rich-add" data-i18n data-i18n-en="Add template at caret">在光标处添加模板</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="rich-file" data-i18n data-i18n-en="Add file">添加文件</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="rich-undo" data-i18n data-i18n-en="Undo">撤销</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="rich-redo" data-i18n data-i18n-en="Redo">重做</button>
+                  <label><input type="checkbox" id="rich-disabled"><span data-i18n data-i18n-en="Disabled">禁用编辑</span></label>
+                </div>
+                <mai-composer id="rich-demo" variant="home" editor-mode="rich" value="请结合参考资料，写一份结构清晰的方案。" credits-hidden></mai-composer>
+                <input type="file" id="rich-upload" multiple hidden>
+                <p id="rich-log" class="muted" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+              </div>
+            </article>
+
+            <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">内页 chat</h3>
               <p>没有文字和附件时发送禁用；输入后可点发送或 Enter。点加号开菜单。</p>
               <div class="lib-stage" style="flex-direction:column;align-items:stretch;max-width:640px">
@@ -105,6 +122,20 @@
 
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
+          <p data-i18n data-i18n-en="Set editor-mode=rich to use the built-in editor. Plain textarea remains the default for compatibility. Rich editing includes inline references, atomic deletion, selection, undo/redo and resource suggestions. File uploads and business checks belong to the host.">设置 editor-mode="rich" 使用内置编辑器；默认 plain 文本域保留兼容。富文本支持行内引用、整体删除、光标选区、撤销重做与资源候选，上传和业务校验由宿主提供。</p>
+          <pre class="lib-code"><code>&lt;mai-composer id="editor" variant="home" editor-mode="rich"&gt;&lt;/mai-composer&gt;
+const composer = document.getElementById('editor');
+composer.mentions = [{ id: 'skill:analysis', label: '分析数据', group: '技能' }];
+composer.insertAttachment({ id: 'reference', label: '参考模板', icon: 'wendang-PPT' });
+composer.addEventListener('editor-change', ({ detail }) =&gt; {
+  // 保存 detail.value 与有序 attachmentIds；撤销可恢复已移除的引用。
+});
+composer.addEventListener('mention-select', event =&gt; {
+  // 业务禁止引用时 event.preventDefault()。
+});
+composer.addEventListener('files-add', ({ detail }) =&gt; {
+  // 由宿主检查并上传 detail.files，然后更新 attachments。
+});</code></pre>
           <p>设置 <code>has-attachments</code> 后可只发附件，附件由宿主页面管理。Enter 发送，Shift + Enter 换行，输入法选词时不会发送。</p>
           <p>首页默认显示工作助手。<code>modes</code>、<code>speeds</code>、<code>suggestions</code> 只通过 JS property 传字符串数组，不在 HTML attribute 里写 JSON 字符串；省略时用内置默认，给 <code>suggestions</code> 传 <code>[]</code> 可隐藏建议词。示例通过 <code>js/composer-workspace.js</code> 接入项目、附件和资源菜单，发送后在下方显示事件。</p>
           <p data-i18n data-i18n-en="Framework hosts can pass stable DOM containers to editorContent, toolsContent, metaContent and suggestionsContent. Render with portals inside these containers; do not replace the component's internal HTML. Hosts own editor input, disabled state, keyboard handling and cleanup.">业务框架可向 editorContent、toolsContent、metaContent、suggestionsContent 传稳定 DOM 容器，在容器内部通过 portal 渲染。不要改写组件内部 HTML。宿主负责编辑器输入、禁用、键盘处理和卸载。</p>
@@ -189,6 +220,10 @@ composer.submitEnabled = false; // 按业务状态更新，disabled 优先
             <table class="lib-table">
               <thead><tr><th>名称</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
               <tbody>
+                <tr><td>editor-mode / mentions / mention-trigger</td><td>plain|rich / ComposerMention[] / @|/</td><td>plain / [] / /</td><td>内置编辑模式及资源候选。候选包含 id、label、value、group、disabled。</td></tr>
+                <tr><td>editor-change / selection-change</td><td>CustomEvent</td><td>—</td><td>正文、引用 ID 与附件快照；选区事件含 value/start/end。附件在 value 中以 U+FFFC 占位，按 attachmentIds 顺序对应。</td></tr>
+                <tr><td>mention-select / mention-query / files-add</td><td>CustomEvent</td><td>—</td><td>候选选择可取消；查询只通知宿主；文件事件含 files 和 paste/drop 来源，不上传。</td></tr>
+                <tr><td>editor / insertAttachment / undo / redo</td><td>接口与方法</td><td>—</td><td>editor-ready 后可获取编辑器，支持 focus、选区、replaceValue、snapshot。纯文本与外部编辑器模式无内置编辑实例。</td></tr>
                 <tr><td>variant</td><td>home | chat</td><td>chat</td><td>首页或对话页</td></tr>
                 <tr><td>mode / speed</td><td>string</td><td>工作助手 / 快速</td><td>当前模式与速度</td></tr>
                 <tr><td>modes / speeds / suggestions</td><td>string[]（JS property 传数组）</td><td>内置列表</td><td>自定义模式、速度和建议词。<code>el.suggestions = ["帮我写一份方案"]</code> 这样用 JS property 赋值，不从 HTML attribute 解析 JSON 字符串；省略用内置默认，<code>el.suggestions = []</code> 隐藏建议词。</td></tr>
@@ -221,6 +256,7 @@ composer.submitEnabled = false; // 按业务状态更新，disabled 优先
   <script src="../demos/market/data.js?v=20261228-input5"></script>
   <script src="../js/composer-workspace.js?v=20261228-mode8" data-target="#home-demo"></script>
   <script src="composer-host-demo.js"></script>
+  <script src="composer-rich-demo.js"></script>
   <script src="../js/kit.js"></script>
   <script src="../demos/assistant-home/assets/ascii-light.js"></script>
   <script src="../demos/assistant-home/assets/edge-light.js"></script>

@@ -66,3 +66,16 @@ React 等框架可以创建一次容器，用 portal 在容器内部渲染。不
 - `requestSubmit(): boolean` 统一判断 disabled、sendState 和 submitEnabled（省略则按文字/附件判断），通过后发 submit。`handleEditorKeydown(event): boolean` 供外部编辑器使用：宿主先处理提及候选，已消费事件、输入法选词、Shift+Enter 不发送。积分、只读权限和最终接口校验仍由宿主执行。
 
 组件展示页与 assistant-home / conversation-detail 的共享演示脚本使用同一项目菜单和标签工厂，演示脚本只提供数据、上传示例和预览。
+
+
+## 内置富文本编辑
+
+`editor-mode="rich"` 使用组件内置 ProseMirror 编辑器；默认 plain 继续兼容原 textarea。不要同时传 editorContent，外部编辑节点优先。rich 模式不再单独绘制附件条，附件在正文中作为独立节点。
+
+- `mentions` 为候选数组 `{id,label,value?,group?,disabled?}`，`mention-trigger` 默认 `/`，也可设 `@`。候选支持方向键、Enter、Escape；选择派发可取消的 `mention-select`，宿主可在权限不足时阻止。资源搜索数据由宿主提供，组件通过 `mention-query` 通知当前查询。
+- `editor-change` 包含 value、attachmentIds、attachments、mentionIds、selectionStart、selectionEnd。附件占位为 U+FFFC，按 attachmentIds 顺序对应；引用序列化为 @名称。不要只保存 value 而丢弃引用信息。
+- `editor-ready` 后 `editor` 提供 focus、setSelectionRange、replaceValue、caretCoordinates、snapshot。`insertAttachment` 在当前选区插入，重复 ID 不重复添加。undo/redo 包含文字、附件与资源引用。宿主需要保留业务附件对象以便撤销后恢复（组件只保留展示元数据，不持久化 File）。
+- 文件粘贴/拖放派发 `files-add`（files、source），不上传；普通粘贴按纯文本处理，复制标签时输出可读名称。宿主可以在 paste capture 中拦截超长文本或特殊附件。
+- 输入法组合期间不发送、不重建编辑内容；语言、模式、附件状态更新保留编辑实例。disabled 同时禁止编辑、标签删除和撤销。
+- 附件 preview 元数据支持 image/video/text。组件显示本地预览，URL 的创建、授权和释放仍由宿主负责。
+- 组件不会保存业务草稿、请求知识库或创建会话。

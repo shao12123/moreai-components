@@ -6,6 +6,7 @@
  *   import '@moreai/ui/register';
  */
 import './styles/ui.css';
+import 'prosemirror-view/style/prosemirror.css';
 import '../../../css/ai-face.css';
 import '../../../css/thinking.css';
 import '../../../css/file-card.css';
@@ -66,7 +67,7 @@ export {
   type FileCardVariant,
 } from './components/mai-file-card';
 export { MaiErrorCard, type ErrorCardState } from './components/mai-error-card';
-export { createComposerAttachment, type ComposerAttachment, type ComposerAttachmentOptions, type ComposerProject, type ComposerSendState, MaiComposer, type ComposerVariant } from './components/mai-composer';
+export { createComposerAttachment, type ComposerAttachment, type ComposerAttachmentOptions, type ComposerProject, type ComposerSendState, type ComposerMention, type ComposerEditorSnapshot, type ComposerEditor, MaiComposer, type ComposerVariant } from './components/mai-composer';
 export { MaiChatStage } from './components/mai-chat-stage';
 export { MaiToolbar, type ToolbarState } from './components/mai-toolbar';
 export { MaiAppShell } from './components/mai-app-shell';
