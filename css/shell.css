@@ -783,6 +783,11 @@ html.theme-dark .sidebar {
   border-radius: 16px;
 }
 
+/* 深色菜单与头像同为 Gray-12，保留圆形边界。 */
+:is(.dark, .theme-dark, .scope-dark) .sidebar-user-avatar.is-menu {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
 .sidebar-user-avatar svg {
   width: 14px;
   height: 14px;
