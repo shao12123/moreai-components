@@ -47,7 +47,8 @@ html:not([data-palette="neutral"]) .sidebar-flyout { filter: grayscale(1); }
 }
 :is(.dark, .theme-dark, .scope-dark) .sidebar .home-upgrade-glow { opacity: .35; }
 
-.sidebar {
+.sidebar,
+.sidebar-floating {
   position: relative;
   display: flex;
   flex: none;
@@ -1224,7 +1225,7 @@ html[data-palette="neutral"] {
   padding: 8px 12px;
   align-items: flex-start;
   border-bottom: 1px solid var(--toolbar-divider);
-  background: var(--background);
+  background: var(--bg-color-page);
   transition: none;
 }
 .sidebar-launcher { position: relative; padding-bottom: 6px; }
@@ -1244,49 +1245,25 @@ html[data-palette="neutral"] {
 .sidebar-launcher > [data-mobile-nav]:is(:hover, :focus-visible, [aria-expanded="true"]) {
   background: var(--toolbar-active);
 }
+/* 浮窗共用桌面展开态的宽度、背景和全部子项样式，仅调整定位与视口边界。 */
 .sidebar-floating {
   position: absolute;
   top: 37px;
   left: 0;
-  width: min(280px, 100vw - 24px);
+  max-width: calc(100vw - 24px);
   height: min(578px, 100dvh - 60px);
   border-radius: 16px;
-  border: 1px solid var(--toolbar-divider);
-  background: var(--bg-color-page);
-  color: var(--toolbar-ink);
-  box-shadow: var(--toolbar-flyout-shadow), var(--shadow-2);
-  flex-direction: column;
+  box-shadow: 0 0 0 1px var(--toolbar-divider), var(--toolbar-flyout-shadow), var(--shadow-2);
 }
-.sidebar-floating:not([hidden]) { display: flex; }
-.sidebar-floating .sidebar-org { min-height: 52px; padding: 8px 10px; }
-.sidebar-floating .sidebar-org-name { font-size: 16px; }
-.sidebar-floating .sidebar-toggle, .sidebar-floating .home-upgrade-art,
-.sidebar-floating .home-upgrade-glow, .sidebar-floating .sidebar-user-chevron { display: none; }
-.sidebar-floating nav { overscroll-behavior: contain; padding-block: 0 8px; }
-.sidebar-floating .nav-item.is-active { background: var(--toolbar-panel); box-shadow: 0 2px 6px rgb(from var(--color-black) r g b / 5%); }
-.sidebar-floating .sidebar-user {
-  height: 64px;
-  border-top: 1px solid var(--toolbar-divider);
-  padding: 0 16px;
-}
-.sidebar-floating .sidebar-user-avatar { width: 24px; height: 24px; border-radius: 50%; }
-.sidebar-floating .sidebar-user-trigger { max-width: calc(100% - 96px); }
-.sidebar-floating .home-upgrade-wrap { position: absolute; z-index: 1; right: 16px; bottom: 19px; margin: 0; }
-.sidebar[data-compact] .sidebar-floating .home-upgrade {
-  height: 26px;
-  padding: 0 10px;
-  font-size: 12px;
-  border-radius: var(--radius-pill);
-  color: var(--btn-primary-fg);
-  background: var(--btn-primary-bg);
-  box-shadow: none;
-}
+.sidebar-floating[hidden] { display: none; }
+.sidebar-floating nav { overscroll-behavior: contain; }
 .sidebar-floating .user-menu {
-  inset: auto 8px 100%;
-  width: calc(100% - 16px);
-  max-height: min(490px, 100dvh - 140px);
-  overflow-y: auto;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100dvh - 132px);
   overscroll-behavior: contain;
 }
-.sidebar-floating .user-menu-item.is-open { flex-wrap: wrap; height: auto; }
-.sidebar-floating .user-menu-sub { position: static; width: 100%; box-shadow: none; }
+@media (max-width: 475px), (max-height: 580px) {
+  .sidebar-floating .user-menu { overflow-y: auto; }
+  .sidebar-floating .user-menu-item.is-open { flex-wrap: wrap; height: auto; }
+  .sidebar-floating .user-menu-sub { position: static; width: 100%; box-shadow: none; }
+}

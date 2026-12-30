@@ -64,7 +64,7 @@
     var expand = sidebar.querySelector("[data-sidebar-expand]");
     var collapse = sidebar.querySelector("[data-sidebar-collapse]");
     if (expand) expand.hidden = !collapsed;
-    if (collapse) collapse.hidden = collapsed;
+    if (collapse) collapse.hidden = collapsed && !sidebar.hasAttribute("data-compact");
     applySidebarLabels(sidebar);
     closeUserMenus(sidebar);
     closeAllFlyouts();
@@ -659,14 +659,11 @@
     var org = sidebar.querySelector(".sidebar-org");
     var user = sidebar.querySelector("[data-user-menu-trigger]");
     if (!org || !user || !sidebar.querySelector("nav")) return;
-    var calendar = sidebar.querySelector(".nav-calendar");
     closeUserMenus(sidebar);
     sidebar.toggleAttribute("data-compact", compact);
     if (compact) {
       mountCompact(sidebar);
-      if (calendar) org.append(calendar);
     } else {
-      if (calendar) user.after(calendar);
       var panel = sidebar.querySelector(".sidebar-floating");
       var launcher = panel.parentElement;
       launcher.replaceWith(...panel.childNodes);
@@ -728,6 +725,11 @@
       if (event.relatedTarget && !launcher.contains(event.relatedTarget)) display(false);
     });
     panel.addEventListener("click", function (event) {
+      if (event.target.closest("[data-sidebar-collapse]")) {
+        display(false);
+        toggle.focus({ preventScroll: true });
+        return;
+      }
       if (event.target.closest("a[href], [data-destination], [data-demo-action], [data-project-chat]")) display(false);
     });
   }
@@ -768,7 +770,7 @@
     if (collapseBtn) {
       collapseBtn.addEventListener("click", function () {
         closeAllFlyouts();
-        setCollapsed(sidebar, true);
+        if (!sidebar.hasAttribute("data-compact")) setCollapsed(sidebar, true);
       });
     }
     if (expandBtn) {

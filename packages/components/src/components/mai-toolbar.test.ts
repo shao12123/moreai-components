@@ -112,6 +112,13 @@ describe('整页共用侧栏', () => {
       const trigger = el.querySelector<HTMLButtonElement>('[data-mobile-nav]')!;
       const panel = el.querySelector<HTMLElement>('.sidebar-floating')!;
       expect(panel.hidden).toBe(true);
+      expect(panel.querySelector('.sidebar-user .nav-calendar')).toBeTruthy();
+      expect(panel.querySelector('.home-upgrade-wrap')).toBeTruthy();
+      const collapse = panel.querySelector<HTMLButtonElement>('[data-sidebar-collapse]')!;
+      expect(collapse.hidden).toBe(false);
+      trigger.click();
+      collapse.click();
+      expect(panel.hidden).toBe(true);
       trigger.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
       expect(panel.hidden).toBe(false);
       expect(trigger.getAttribute('aria-expanded')).toBe('true');
