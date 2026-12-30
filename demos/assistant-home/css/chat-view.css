@@ -6,19 +6,18 @@
   overflow: hidden;
   --surface: var(--color-white-1);
   --chat-accent: var(--brand-color);
-  --chat-arrow: var(--color-brand-12);
+  --chat-arrow: var(--btn-primary-fg);
   --chat-label: var(--text-color-tertiary);
   --chat-stroke: var(--component-stroke);
   --chat-inset: var(--bg-color-secondarycontainer);
   font-family: Inter, "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   color: var(--text-color-primary);
-  background: var(--color-gray-2);
+  background: var(--bg-color-page);
   padding: 8px;
 }
 html:is(.dark,.theme-dark) .chat-view {
   --surface: var(--color-gray-13);
   --chat-accent: var(--mono-ink);
-  --chat-arrow: var(--color-gray-13);
   --chat-label: var(--text-color-tertiary);
   --chat-stroke: var(--mono-line);
   --chat-inset: var(--mono-panel);
@@ -126,9 +125,9 @@ html:is(.dark,.theme-dark) .chat-view .think-name {color: var(--mono-ink);}
   gap: 2px;
   padding: 12px;
   background: var(--color-white-1);
-  border: 1px solid #f0f0f0;
+  border: 1px solid var(--component-border);
   border-radius: 20px;
-  box-shadow: 0 2px 4px rgb(0 0 0 / 4%);
+  box-shadow: 0 2px 4px rgb(from var(--color-black) r g b / 4%);
 }
 html:is(.dark,.theme-dark) .chat-view .composer.composer-figma {
   background: var(--mono-panel);
@@ -152,11 +151,7 @@ html:is(.dark,.theme-dark) .chat-view .composer.composer-figma {
 .chat-view .composer.composer-figma .composer-send {width: 32px; height: 32px; background: var(--chat-accent); color: var(--chat-arrow);}
 .chat-view .composer.composer-figma .composer-send:disabled {opacity: .5;}
 .chat-view .composer.composer-figma .composer-send svg {color: var(--chat-arrow);}
-html:is(.dark,.theme-dark) .chat-view {
-  --chat-arrow: var(--color-brand-dark-12);
-}
-html:is(.dark,.theme-dark) .chat-view .composer-send:hover:not(:disabled) {background: var(--mono-ink);}
-html:is(.dark,.theme-dark) .chat-view .exec-bar svg [stroke] {stroke: var(--mono-ink);}
+.chat-view .composer.composer-figma .composer-send:hover:not(:disabled) {background: var(--btn-primary-hover);}
 
 .main[data-chat-entering] .home-inspiration::after,
 .main[data-chat-entering] .home-inspiration .shade,

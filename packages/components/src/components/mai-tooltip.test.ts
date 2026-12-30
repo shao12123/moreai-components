@@ -343,17 +343,15 @@ describe('mai-tooltip', () => {
     expect(popup.style.top).toBe('66px');
   });
 
-  it('chat 外观渲染箭头并随 side 调整方向属性', async () => {
-    const { el, trigger, popup } = await mount({ content: '提示', appearance: 'chat', side: 'left', delay: 0 });
+  it.each(['default', 'chat'] as const)('%s 使用无箭头气泡并保留方向属性', async (appearance) => {
+    const { el, trigger, popup } = await mount({ content: '提示', appearance, side: 'left', delay: 0 });
     vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue(rect(300, 100, 40, 20));
     sizePopup(popup, 120, 40);
     trigger.dispatchEvent(pointer('pointerenter'));
     await vi.advanceTimersByTimeAsync(0);
     await el.updateComplete;
-    expect(popup.getAttribute('data-appearance')).toBe('chat');
-    const arrow = popup.querySelector('.mai-tooltip__arrow') as HTMLElement;
-    expect(arrow.getAttribute('aria-hidden')).toBe('true');
+    expect(popup.getAttribute('data-appearance')).toBe(appearance);
+    expect(popup.querySelector('.mai-tooltip__arrow')).toBeNull();
     expect(popup.getAttribute('data-side')).toBe('left');
-    expect(arrow.style.top).toBeTruthy();
   });
 });

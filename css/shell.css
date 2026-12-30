@@ -29,7 +29,7 @@ body:has(> .kit-bar) .app {
   --sidebar-foreground: var(--toolbar-foreground);
   --sidebar-nav-fg: var(--toolbar-nav);
   --sidebar-muted-label: var(--toolbar-muted);
-  --sidebar-accent-active: var(--toolbar-active);
+  --sidebar-accent-active: var(--toolbar-selected);
   --sidebar-border: var(--toolbar-divider);
   --brand-color: var(--toolbar-ink);
   --avatar-fallback: var(--toolbar-active);
@@ -153,7 +153,7 @@ html.theme-dark .sidebar {
 }
 
 .sidebar-toggle:hover {
-  background: var(--sidebar-accent-active);
+  background: var(--toolbar-active);
   color: var(--brand-color);
 }
 
@@ -179,7 +179,7 @@ html.theme-dark .sidebar {
 
 .sidebar.is-collapsed .sidebar-org-main:hover,
 .sidebar.is-collapsed.is-hover .sidebar-org-main {
-  background: var(--sidebar-accent-active);
+  background: var(--toolbar-active);
   color: var(--brand-color);
 }
 
@@ -305,9 +305,8 @@ html.theme-dark .sidebar {
   transform: rotate(180deg);
 }
 
-.nav-item:hover,
-.nav-item.is-active {
-  background: var(--sidebar-accent-active);
+.nav-item:hover:where(:not(.is-active, [aria-current="page"])) {
+  background: var(--toolbar-active);
   color: var(--brand-color);
 }
 
@@ -452,10 +451,15 @@ html.theme-dark .sidebar {
 .sidebar.is-collapsed .nav-disclosure,
 .sidebar.is-collapsed .nav-section-head { display: none; }
 .sidebar.is-collapsed .nav-parent-main { height: 34px; }
-.sidebar .nav-group.is-closed:has([aria-current="page"]) .nav-parent,
-.sidebar.is-collapsed .nav-group:has([aria-current="page"]) .nav-parent,
+/* 一级导航、应用子项和折叠分组共用选中底色。 */
+.nav-item:is(.is-active, [aria-current="page"]),
+.sidebar .nav-group.is-closed:has(.nav-sub:is(.is-active, [aria-current="page"])) .nav-parent,
+.sidebar.is-collapsed .nav-group:has(.nav-sub:is(.is-active, [aria-current="page"])) .nav-parent {
+  background: var(--toolbar-selected);
+  color: var(--brand-color);
+}
 .sidebar .nav-add:hover, .sidebar .nav-calendar:hover {
-  background: var(--sidebar-accent-active);
+  background: var(--toolbar-active);
   color: var(--brand-color);
 }
 .sidebar-nav-primary .nav-group-body { margin-top: 2px; gap: 2px; }
@@ -502,9 +506,11 @@ html.theme-dark .sidebar {
   color: var(--sidebar-nav-fg);
 }
 .sidebar [data-project-entry]:is(:hover, :focus-within, :has(.is-active)) {
-  background: var(--sidebar-accent-active);
+  background: var(--toolbar-active);
   color: var(--toolbar-ink);
 }
+.sidebar [data-project-entry]:has(.is-active) { background: var(--toolbar-selected); }
+:is(.dark, .theme-dark, .scope-dark) .sidebar [data-project-entry]:has(.is-active) > .nav-add:is(:hover, :focus-visible) { background: var(--color-gray-9); }
 .sidebar [data-project-entry] > .nav-item {
   flex: 1;
   min-width: 0;
@@ -665,18 +671,21 @@ html.theme-dark .sidebar {
 }
 
 .sidebar-flyout-item:hover {
-  background: var(--sidebar-accent-active);
-  color: var(--brand-color);
-}
-
-.sidebar-flyout-item.is-on {
-  background: var(--sidebar-accent-active);
+  background: var(--toolbar-active);
   color: var(--brand-color);
 }
 
 .sidebar.is-collapsed .nav-item.nav-collapsed-only.is-flyout-open,
 .sidebar.is-collapsed .nav-item.nav-collapsed-only:hover {
-  background: var(--sidebar-accent-active);
+  background: var(--toolbar-active);
+  color: var(--brand-color);
+}
+
+/* 收起时，当前对话对应的入口和浮层行也保持导航选中态。 */
+.sidebar-flyout-item.is-on,
+.sidebar.is-collapsed .nav-item.nav-collapsed-only.is-active,
+.sidebar.is-collapsed [data-collapsed-flyout="history"]:has(~ [data-flyout-source="history"] [aria-current="page"]) {
+  background: var(--toolbar-selected);
   color: var(--brand-color);
 }
 
@@ -1189,7 +1198,14 @@ html.theme-dark .user-menu-cta.is-buy:hover {
   box-shadow: var(--shadow-2);
 }
 
-/* 新版工具栏与收起浮层共用规范色，旧版蓝色页面沿用原有样式。 */
+/* 整页画布与工具栏、收起浮层使用同一套明暗主题。 */
+html[data-palette="neutral"] .app {
+  color: var(--text-color-primary);
+}
+html[data-palette="neutral"] .main:not(.chat-pane-card) {
+  background: var(--bg-color-page);
+}
+
 html[data-palette="neutral"] {
   & .sidebar-flyout-item:not(:hover, .is-on) { color: var(--toolbar-nav); }
   & .sidebar-user-chevron { color: var(--toolbar-muted); }
@@ -1202,10 +1218,13 @@ html[data-palette="neutral"] {
     border-color: var(--component-border);
     color: var(--toolbar-ink);
   }
-  & :is(.sidebar-org-main, .nav-label, .user-menu-cta.is-buy, .user-menu-item, .user-menu-sub-item):hover,
+  & :is(.sidebar-org-main, .nav-label, .user-menu-cta.is-buy, .user-menu-item, .user-menu-sub-item):hover {
+    background: var(--toolbar-active);
+    color: var(--toolbar-ink);
+  }
   & .user-menu-item.is-active,
   & .user-menu-sub-item.is-on {
-    background: var(--toolbar-active);
+    background: var(--menu-selected-bg);
     color: var(--toolbar-ink);
   }
   & .sidebar-user-avatar:has(img.is-light)::before {

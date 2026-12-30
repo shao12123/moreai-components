@@ -1,9 +1,4 @@
-/**
- * 组件画廊暂用的旧色彩。
- * 除对话输入外，主色回到修改主色之前的品牌蓝。
- * 对话输入页不加载本文件。发送钮仍钉在当前中性主色，避免画廊里的对话输入跟着变蓝。
- * 页面仍只写语义 token，色值只留在 tokens 目录。
- */
+/* 仅供未迁移的整页保留旧版品牌蓝。组件目录、预览与规格表使用 tokens.css。 */
 
 :root {
   --color-brand-12: var(--color-blue-12);
@@ -33,9 +28,9 @@
 
   --color-gray-1: #eef0f3;
   --color-gray-2: #e9ebee;
-  --color-gray-3: #e3e4e7;
+  --color-gray-3: var(--palette-legacy-gray-3);
   --color-gray-4: #d8d9dd;
-  --color-gray-4-border: #dcdcdc;
+  --color-gray-4-border: var(--palette-legacy-gray-4-border);
   --color-gray-5: #c1c3c6;
   --color-gray-6: #a3a4a8;
   --color-gray-7: #888a8d;
@@ -43,7 +38,7 @@
   --color-gray-9: #5e6063;
   --color-gray-10: #434448;
   --color-gray-11: #292b2e;
-  --color-gray-12: #191a1d;
+  --color-gray-12: var(--palette-legacy-gray-12);
   --color-gray-13: #111216;
   --color-gray-14: #090b0e;
 
@@ -76,7 +71,7 @@ html.dark,
 html.theme-dark,
 .dark,
 .scope-dark {
-  --brand-color: color-mix(in srgb, var(--color-brand-dark-1) 85%, var(--color-white-1));
+  --brand-color: var(--palette-legacy-focus-dark);
   --text-color-link: var(--brand-color);
   --icon-color-sub-emphasize: var(--muted-foreground);
 
@@ -123,10 +118,10 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --text-color-secondary: #66686c;
   --text-color-tertiary: #98a2b3;
   --text-color-fourth: #b0b3b8;
-  --text-color-placeholder: #8b8e93;
+  --text-color-placeholder: var(--palette-legacy-placeholder);
   --text-color-disabled: #b0b3b8;
   --icon-color-secondary: #66686c;
-  --icon-color-tertiary: #8b8e93;
+  --icon-color-tertiary: var(--palette-legacy-placeholder);
   --icon-color-fourth: #b0b3b8;
 }
 :root {
@@ -152,9 +147,9 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --toolbar-paper: color-mix(in srgb, var(--color-white-1) 48%, var(--color-blue-12));
 }
 html.dark, html.theme-dark, .dark, .scope-dark {
-  --muted-foreground: #c5c8ce;
+  --muted-foreground: var(--palette-legacy-muted-dark);
   --border: #2a2d33;
-  --input: #34383f;
+  --input: var(--palette-legacy-border-dark);
   --sidebar: #171717;
   --sidebar-accent-active: #2a2a2a;
   --sidebar-nav-fg: #b8bcc4;
@@ -162,7 +157,7 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --brand-color-disabled: color-mix(in srgb, var(--color-brand-dark-1) 30%, transparent);
   --bg-color-page: #171717;
   --component-stroke: #2a2d33;
-  --component-border: #34383f;
+  --component-border: var(--palette-legacy-border-dark);
   --chat-user-msg-bg: #2a2a2a;
   --composer-home-mode-on-bg: #2a2a2a;
   --composer-home-mode-fg: rgb(255 255 255 / 60%);

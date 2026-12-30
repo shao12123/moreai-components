@@ -4,13 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>组件画廊 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css?v=20261228-palette1">
-  <link rel="stylesheet" href="../tokens/tokens-legacy.css?v=20261228-palette1">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-nav-unified">
+  <link rel="stylesheet" href="../css/base.css?v=20261230-tip">
+  <link rel="stylesheet" href="../css/shell.css?v=20261230-nav-unified">
   <link rel="stylesheet" href="../css/conversation.css">
   <link rel="stylesheet" href="../css/settings.css">
-  <link rel="stylesheet" href="../css/preview.css">
+  <link rel="stylesheet" href="../css/preview.css?v=20261230-nav-unified">
 </head>
 <body>
   <header class="kit-bar">
@@ -210,13 +209,13 @@
         <article class="page-card">
           <a class="page-card-thumb cmp-thumb" href="../library/tooltip.html">
             <div class="cmp-thumb-stage">
-              <span class="tag" style="background:var(--text-color-primary);color:var(--bg-color-container)">提示文案</span>
+              <span class="tooltip-sample">立即执行</span>
             </div>
           </a>
           <div class="page-card-body">
             <span class="gallery-meta">基础 · Tooltip</span>
             <strong>Tooltip</strong>
-            <span>mai-tooltip。包装任意触发元素的气泡提示，default / chat 两种外观。</span>
+            <span>mai-tooltip。包装任意触发元素的气泡提示，自动适配浅色和深色主题。</span>
           </div>
           <div class="page-card-actions">
             <a class="btn btn-outline btn-sm" href="../library/tooltip.html">打开预览</a>
@@ -361,9 +360,9 @@
         <article class="page-card">
           <a class="page-card-thumb cmp-thumb" href="../library/composer.html">
             <div class="cmp-thumb-stage" style="align-items:stretch;padding:12px">
-              <div style="flex:1;min-height:72px;border-radius:16px;background:var(--chat-surface,#fff);box-shadow:var(--chat-figma-composer-shadow);display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px">
+              <div style="flex:1;min-height:72px;border-radius:16px;background:var(--chat-surface);box-shadow:var(--chat-figma-composer-shadow);display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px">
                 <span style="color:var(--chat-figma-placeholder);font-size:12px">有什么想问的</span>
-                <span style="display:flex;justify-content:space-between;align-items:center"><span style="width:18px;height:18px;border-radius:9px;background:var(--chat-menu-hover,#f2f2f2)"></span><span style="width:22px;height:22px;border-radius:999px;background:var(--chat-figma-send)"></span></span>
+                <span style="display:flex;justify-content:space-between;align-items:center"><span style="width:18px;height:18px;border-radius:9px;background:var(--chat-menu-hover)"></span><span style="width:22px;height:22px;border-radius:999px;background:var(--chat-figma-send)"></span></span>
               </div>
             </div>
           </a>
@@ -422,8 +421,8 @@
         <article class="page-card">
           <a class="page-card-thumb cmp-thumb" href="../library/file-card.html">
             <div class="cmp-thumb-stage" style="align-items:flex-start">
-              <div style="display:flex;align-items:center;gap:10px;width:240px;padding:8px 12px;border:1px solid #eef0f3;border-radius:12px;background:var(--bg-color-container)">
-                <span style="width:32px;height:32px;border-radius:8px;background:#fdece8"></span>
+              <div style="display:flex;align-items:center;gap:10px;width:240px;padding:8px 12px;border:1px solid var(--component-border);border-radius:12px;background:var(--bg-color-container)">
+                <span style="width:32px;height:32px;border-radius:8px;background:var(--color-red-11)"></span>
                 <span style="display:flex;flex-direction:column;min-width:0"><strong style="font-size:13px">deck.pptx</strong><small style="color:var(--text-color-secondary)">10 pages</small></span>
               </div>
             </div>
@@ -462,7 +461,7 @@
             <div class="cmp-thumb-stage">
               <div class="net-wrap" style="max-width:300px">
                 <div class="net-card failed">
-                  <p class="net-main"><i class="msg-tone" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.33" fill="currentColor"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg></i><span>生成失败，请重试。</span></p>
+                  <p class="net-main"><i class="msg-tone" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.33" fill="currentColor"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="var(--color-white-1)" stroke-width="1.4" stroke-linecap="round"/></svg></i><span>生成失败，请重试。</span></p>
                   <div class="net-actions">
                     <button type="button" class="act-primary" tabindex="-1">重试</button>
                     <button type="button" class="net-x" tabindex="-1" aria-label="关闭"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
@@ -518,7 +517,7 @@
       </div>
     </section>
   </main>
-  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=20261230-tip"></script>
   <script src="../js/kit.js"></script>
 </body>
 </html>

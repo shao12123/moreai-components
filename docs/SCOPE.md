@@ -2,7 +2,7 @@
 
 组件库服务一件事：同学不找设计，也能搭出和 MOREAI 桌面端同一套视觉的 demo，再交给开发实现。第一期不替换 Electron 里的生产组件，也不接真实接口。
 
-颜色以 `tokens/tokens.css` 为准：主色和中性色共用 `--color-gray-*`，`--color-brand-*` 挂到这套灰阶。此前品牌蓝保留为 `--color-blue-*` / `--color-blue-dark-*`，关键链接浅色取蓝 1、深色取深色蓝 1。组件画廊除对话输入外先加载 `tokens/tokens-legacy.css`，主色回到修改主色前的品牌蓝；对话输入页不加载这份覆盖，发送钮仍用当前灰阶主色。整页画廊除助理首页、首页里的灵感社区，以及整页画廊的灵感社区外，加载同一份旧色，并再加载 `tokens/tokens-legacy-pages.css`，发送钮回到修改主色前的蓝色。助理首页和两处灵感社区保持当前灰阶主色。字阶以 Figma「Typography · Inter / 平方简」为准（与 Electron `text-styles.css` 冲突时跟 Figma）。对话结构以 `chatdemo` 已定稿的思考过程、错误卡、输入框为准，不另画一套。
+颜色以 `tokens/tokens.css` 为准：主色和中性色共用 `--color-gray-*`，`--color-brand-*` 挂到这套灰阶。此前品牌蓝保留为 `--color-blue-*` / `--color-blue-dark-*`，关键链接浅色取蓝 1、深色取深色蓝 1。组件目录、组件预览与规格表都直接使用当前色彩规范。整页画廊与成品页也使用同一份规范。字阶以 Figma「Typography · Inter / 平方简」为准（与 Electron `text-styles.css` 冲突时跟 Figma）。对话结构以 `chatdemo` 已定稿的思考过程、错误卡、输入框为准，不另画一套。
 
 ## 第一期做这些
 
@@ -14,7 +14,7 @@
 - 字阶设计：Figma `yqXDOTr2jDco9DVso8EVXs` node `14786:418`（Inter + 平方简；中文同档 -2px）
 - 投影设计：Figma 同文件 node `5002:476` → `--shadow-1` / `--shadow-2` / `--shadow-3`（@td-shadow-1/2/3）
 - 应用壳：侧栏展开 210 / 收起 64 + 一块主区（占满剩余宽）；对话内页主区内的产物列属工作台分栏，不算壳第三栏
-- 库：`tokens/tokens.css`；画廊旧色覆盖：`tokens/tokens-legacy.css`（组件画廊除对话输入外，主色回到品牌蓝）；整页旧色：`tokens/tokens-legacy-pages.css`（首页、首页灵感社区和整页画廊灵感社区以外的成品页，发送钮回到修改主色前的蓝色）
+- 组件库统一读取 `tokens/tokens.css`。整页不再加载旧配色覆盖文件。
 - 状态：浅色、深色（`html.dark` 与 `html.theme-dark` 同一套值）
 - 禁止：页面、组件、demo 里写死色值或投影；禁止飞书灰和品牌色字面量；字阶不要回退成 Electron 的 76 行高或 HarmonyOS 优先
 
@@ -80,7 +80,7 @@
 
 ### Tooltip
 
-- 现网：moreai-electron 基于 Radix Tooltip 的全局气泡（默认 popover 与 `appearance="chat"` 深色带箭头两种外观，覆盖侧栏 / 聊天 / 市场等）
+- Figma「MoreAI 典型场景」652:1134（浅色）、1221:2250（深色）。default 和 chat 共用无箭头气泡，圆角 8px，字号 12px，行高 20px，内边距上下 2px、左右 12px，描边 1px。
 - 库：`mai-tooltip`（`content` / `slot="content"`、`side` / `align` / `offset` / `delay` / `close-delay` / `appearance` / `open` / `disabled`、`show()` / `hide()`、可取消 `open-change`）；预览 [`library/tooltip.html`](../library/tooltip.html)
 - 状态：隐藏、hover 延迟展示、focus 立即展示、移出 / 失焦延迟收起、触屏点按切换、Esc / 外部点击关闭、受控 `open`、禁用、default / chat 外观、长文本换行、富内容、滚动 / resize 重定位、翻转与视口 clamp
 - 能力：`data-tooltip-suppress-focus` 回焦抑制、`role="tooltip"` 与自动 `aria-describedby`（保留 / 恢复原值）、`prefers-reduced-motion` 取消动画

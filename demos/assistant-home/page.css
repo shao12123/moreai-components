@@ -427,8 +427,8 @@ html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-composer {
 
   html:not(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-composer {
     --glass-base: rgb(from var(--glass-surface) r g b / 68%);
-    --glass-sheen: rgb(255 255 255 / 48%);
-    --composer-home-shell-shadow: 0 0 0 1px rgb(16 24 40 / 5%);
+    --glass-sheen: rgb(from var(--color-white-1) r g b / 48%);
+    --composer-home-shell-shadow: 0 0 0 1px rgb(from var(--color-shadow-slate) r g b / 5%);
   }
 
   html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-composer::after { content: none; }
@@ -441,9 +441,9 @@ html:is(.dark, .theme-dark) :where(.main[data-scheme]) .home .home-composer {
     padding: 1px;
     opacity: .42;
     background:
-      radial-gradient(165px 140px at var(--shine-x) var(--shine-y), rgb(255 255 255 / 78%), transparent),
-      linear-gradient(153deg, #fff9, #fff2 22%, #fff1 58%, #fff7 89%, #fff2);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      radial-gradient(165px 140px at var(--shine-x) var(--shine-y), rgb(from var(--color-white-1) r g b / 78%), transparent),
+      linear-gradient(153deg, rgb(from var(--color-white-1) r g b / 0.6), rgb(from var(--color-white-1) r g b / 0.13333) 22%, rgb(from var(--color-white-1) r g b / 0.06667) 58%, rgb(from var(--color-white-1) r g b / 0.46667) 89%, rgb(from var(--color-white-1) r g b / 0.13333));
+    -webkit-mask: linear-gradient(var(--color-black) 0 0) content-box, linear-gradient(var(--color-black) 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
@@ -478,7 +478,7 @@ html:not(.dark, .theme-dark) .main {
 .home-stage .home-suggest { opacity: var(--suggest-opacity, 1); }
 .home-stage.hide-suggestions .home-suggest { visibility: hidden; pointer-events: none; }
 .home-stage .composer-lens {
-  mask-image: linear-gradient(black 0 var(--shell-height), rgb(0 0 0 / var(--suggest-opacity, 1)) var(--shell-height));
+  mask-image: linear-gradient(var(--color-black) 0 var(--shell-height), rgb(from var(--color-black) r g b / var(--suggest-opacity, 1)) var(--shell-height));
 }
 .home .home-composer.has-lens { position: relative; isolation: isolate; }
 /* Keep mode labels legible over the moving templates without tinting the shell. */

@@ -11,10 +11,7 @@
 .pricing-stage {
   min-height: 100%;
   padding: 24px;
-  background:
-    radial-gradient(120% 80% at 10% 0%, rgb(46 119 255 / 12%), transparent 55%),
-    radial-gradient(90% 70% at 100% 20%, rgb(147 51 234 / 8%), transparent 50%),
-    var(--bg-color-page);
+  background: var(--bg-color-page);
 }
 
 .pricing-stage-card {
@@ -244,7 +241,7 @@ mai-tabs.pricing-toggle[appearance="segmented"] mai-tab.is-on > .mai-tab-btn {
   justify-content: center;
   height: 56px;
   padding-top: 6px;
-  color: #fff;
+  color: var(--btn-primary-fg);
   font-size: 12px;
   line-height: 20px;
   font-weight: var(--font-weight-medium);
@@ -373,28 +370,30 @@ mai-tabs.pricing-toggle[appearance="segmented"] mai-tab.is-on > .mai-tab-btn {
   box-shadow: var(--pricing-card-shadow);
 }
 
-.pricing-cta.is-outline:hover {
-  filter: brightness(0.98);
+.pricing-cta.is-outline:hover:not(:disabled) {
+  background: var(--btn-outline-hover-bg);
 }
 
 .pricing-cta.is-primary {
   border-color: var(--pricing-cta-primary-border);
-  background-image: linear-gradient(to bottom, var(--pricing-cta-primary-from), var(--pricing-cta-primary-to));
-  color: #fff;
-}
-
-.pricing-cta.is-primary:hover {
-  filter: brightness(0.97);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
 }
 
 .pricing-cta.is-pro {
   border-color: var(--pricing-cta-pro-bg);
   background: var(--pricing-cta-pro-bg);
-  color: #fff;
+  color: var(--btn-primary-fg);
 }
 
-.pricing-cta.is-pro:hover {
-  filter: brightness(1.08);
+.pricing-cta:is(.is-pro, .is-primary):hover:not(:disabled) {
+  border-color: var(--btn-primary-hover);
+  background: var(--btn-primary-hover);
+}
+
+.pricing-cta:is(.is-pro, .is-primary):active:not(:disabled) {
+  border-color: var(--btn-primary-active);
+  background: var(--btn-primary-active);
 }
 
 .pricing-credits {

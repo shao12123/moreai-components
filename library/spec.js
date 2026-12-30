@@ -1,10 +1,8 @@
-/* 规格表：从 tokens.css 读默认值和深色值。页面若加载了画廊旧色，规格跟着同一份覆盖。深色与默认相同则写「默认」。 */
+/* 规格表和预览共用同一版本的 tokens.css，分别读取浅色与深色。 */
 (function () {
-  // Reuse the preview's exact token URLs, including its cache version and
-  // optional legacy overrides. An unversioned stylesheet can be a stale copy.
   var links = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
     .filter(function (link) {
-      return /\/tokens\/tokens(?:-legacy)?\.css$/.test(new URL(link.href).pathname);
+      return /\/tokens\/tokens\.css$/.test(new URL(link.href).pathname);
     })
     .map(function (link) { return link.outerHTML; })
     .join("");

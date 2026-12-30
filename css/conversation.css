@@ -27,7 +27,7 @@
   max-width: 80%;
   padding: 8px 16px;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--color-brand-10) 50%, transparent);
+  background: var(--chat-user-msg-bg);
   color: var(--text-color-primary);
   font-size: var(--text-body-size);
   line-height: var(--text-body-line);
@@ -514,7 +514,7 @@
 
 .composer.composer-figma .composer-plus:hover,
 .composer.composer-figma .composer-plus[aria-expanded="true"] {
-  background: color-mix(in srgb, #000 6%, transparent);
+  background: color-mix(in srgb, var(--color-black) 6%, transparent);
 }
 
 .composer.composer-figma .composer-plus mai-icon {
@@ -534,7 +534,7 @@
   gap: 4px;
   width: 166px;
   padding: 10px;
-  border: 0.5px solid #dcdcdc;
+  border: 0.5px solid var(--component-border);
   border-radius: var(--radius-xl);
   background: var(--chat-surface);
   box-shadow: var(--chat-resource-menu-shadow);
@@ -602,7 +602,7 @@
   gap: 4px;
   width: 200px;
   padding: 10px;
-  border: 0.5px solid #dcdcdc;
+  border: 0.5px solid var(--component-border);
   border-radius: var(--radius-xl);
   background: var(--chat-surface);
   box-shadow: var(--chat-resource-menu-shadow);
@@ -704,8 +704,8 @@
   height: 16px;
   flex: none;
   border-radius: 4px;
-  background: var(--tone, #3c6ee8);
-  color: #fff;
+  background: var(--tone, var(--color-blue-1));
+  color: var(--color-white-1);
   font-size: 8px;
   font-weight: 600;
   line-height: 1;

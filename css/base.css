@@ -522,12 +522,18 @@ html.theme-dark .btn-lg {
   left: 50%;
   z-index: 5;
   transform: translateX(-50%);
-  padding: 2px var(--space-3);
+}
+
+[data-tip]:hover::after,
+.tooltip-sample {
+  padding: var(--tooltip-padding-y) var(--space-3);
   border: 1px solid var(--tooltip-border);
   border-radius: var(--radius-md);
   background: var(--tooltip-bg);
   color: var(--tooltip-fg);
-  box-shadow: var(--shadow-tooltip);
+  box-shadow: var(--tooltip-popover-shadow);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-regular);
   font-size: var(--text-body-small-size);
   line-height: var(--text-body-small-line);
   white-space: nowrap;

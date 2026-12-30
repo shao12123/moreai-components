@@ -4,13 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>灵感封面卡 · 组件 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css?v=cards-merged-20261229-1">
-  <link rel="stylesheet" href="../tokens/tokens-legacy.css?v=cards-merged-20261229-1">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-nav-unified">
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/shell.css?v=cards-merged-20261229-1">
+  <link rel="stylesheet" href="../css/shell.css?v=20261230-nav-unified">
   <link rel="stylesheet" href="../css/preview.css">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=cards-merged-20261229-1">
-  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261230-palette">
+  <link rel="stylesheet" href="library.css?v=20261230-nav-unified">
 </head>
 <body data-lib-page="feed-cover">
   <header class="kit-bar">
@@ -254,7 +253,7 @@
         <section class="lib-spec lib-api" aria-labelledby="spec">
           <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
           <h3 class="text-titleMedium">卡片</h3>
-          <p data-i18n="" data-i18n-en="Cover 284:160, radius 12, 1px border, shadow tokens; title 14 / 24 in two lines. Colors follow the front end: border #E4E4E7, base #EEE, with dark values from tokens. Fallback is left aligned at 13px; the favorite button is 30×30 at top-right 7 / 9, black translucent with a white icon, visible on hover or keyboard focus when unfavorited, and always visible when favorited (no brand color). The badge is a bottom-left dark pill (data-analysis only). Chat lifts on hover with a deeper shadow; Inspire never lifts.">封面 284:160、圆角 12、1px 描边，阴影走 token；标题 14 / 24 两行。配色对齐前端：边框 #E4E4E7、底 #EEE，深色由 token 给出。兜底左对齐 13px；收藏钮 30×30、右上 7 / 9、黑底半透明白图标，未收藏时悬停或键盘聚焦才出现，已收藏常显（不变品牌色）；角标是左下角深色胶囊（仅 data-analysis）；Chat 悬停上浮且阴影更深，Inspire 不上浮。</p>
+          <p data-i18n="" data-i18n-en="Cover 284:160, radius 12, 1px border, shadow tokens; title 14 / 24 in two lines. Border and surface use --feed-cover-border and --feed-cover-surface. Fallback is left aligned at 13px; the favorite button is 30×30 at top-right 7 / 9, black translucent with a white icon, visible on hover or keyboard focus when unfavorited, and always visible when favorited (--inspire-favorite). The badge is a bottom-left dark pill (data-analysis only). Chat lifts on hover with a deeper shadow; Inspire never lifts.">封面 284:160、圆角 12、1px 描边，阴影走 token；标题 14 / 24 两行。边框和底色分别跟随 --feed-cover-border 和 --feed-cover-surface。兜底左对齐 13px；收藏钮 30×30、右上 7 / 9、黑底半透明白图标，未收藏时悬停或键盘聚焦才出现，已收藏常显（星标使用 --inspire-favorite）；角标是左下角深色胶囊（仅 data-analysis）；Chat 悬停上浮且阴影更深，Inspire 不上浮。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
@@ -291,33 +290,33 @@
               <tr data-token="--market-skill-dialog-shadow" data-kind="text"><td><code>--market-skill-dialog-shadow</code></td><td>弹窗阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--radius-xl" data-kind="text"><td><code>--radius-xl</code></td><td>详情圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--space-6" data-kind="text"><td><code>--space-6</code></td><td>详情内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--market-expert-detail-heading" data-kind="text"><td><code>--market-expert-detail-heading</code></td><td>详情标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--market-expert-detail-heading" data-kind="color"><td><code>--market-expert-detail-heading</code></td><td>详情标题</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--text-title-large-size" data-kind="text"><td><code>--text-title-large-size</code></td><td>详情字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-accent" data-kind="text"><td><code>--feed-preview-accent</code></td><td>灵感预览 · accent</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-border" data-kind="text"><td><code>--feed-preview-border</code></td><td>灵感预览 · border</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-canvas" data-kind="text"><td><code>--feed-preview-canvas</code></td><td>灵感预览 · canvas</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-accent" data-kind="color"><td><code>--feed-preview-accent</code></td><td>灵感预览 · accent</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-border" data-kind="color"><td><code>--feed-preview-border</code></td><td>灵感预览 · border</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-canvas" data-kind="color"><td><code>--feed-preview-canvas</code></td><td>灵感预览 · canvas</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--feed-preview-canvas-radius" data-kind="text"><td><code>--feed-preview-canvas-radius</code></td><td>灵感预览 · canvas-radius</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-description" data-kind="text"><td><code>--feed-preview-description</code></td><td>灵感预览 · description</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-document" data-kind="text"><td><code>--feed-preview-document</code></td><td>灵感预览 · document</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-favorite" data-kind="text"><td><code>--feed-preview-favorite</code></td><td>灵感预览 · favorite</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-favorite-bg" data-kind="text"><td><code>--feed-preview-favorite-bg</code></td><td>灵感预览 · favorite-bg</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-favorite-hover" data-kind="text"><td><code>--feed-preview-favorite-hover</code></td><td>灵感预览 · favorite-hover</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-heading" data-kind="text"><td><code>--feed-preview-heading</code></td><td>灵感预览 · heading</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-description" data-kind="color"><td><code>--feed-preview-description</code></td><td>灵感预览 · description</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-document" data-kind="color"><td><code>--feed-preview-document</code></td><td>灵感预览 · document</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-favorite" data-kind="color"><td><code>--feed-preview-favorite</code></td><td>灵感预览 · favorite</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-favorite-bg" data-kind="color"><td><code>--feed-preview-favorite-bg</code></td><td>灵感预览 · favorite-bg</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-favorite-hover" data-kind="color"><td><code>--feed-preview-favorite-hover</code></td><td>灵感预览 · favorite-hover</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-heading" data-kind="color"><td><code>--feed-preview-heading</code></td><td>灵感预览 · heading</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--feed-preview-height" data-kind="text"><td><code>--feed-preview-height</code></td><td>灵感预览 · height</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-icon" data-kind="text"><td><code>--feed-preview-icon</code></td><td>灵感预览 · icon</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-icon-border" data-kind="text"><td><code>--feed-preview-icon-border</code></td><td>灵感预览 · icon-border</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-icon-hover" data-kind="text"><td><code>--feed-preview-icon-hover</code></td><td>灵感预览 · icon-hover</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-page" data-kind="text"><td><code>--feed-preview-page</code></td><td>灵感预览 · page</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-icon" data-kind="color"><td><code>--feed-preview-icon</code></td><td>灵感预览 · icon</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-icon-border" data-kind="color"><td><code>--feed-preview-icon-border</code></td><td>灵感预览 · icon-border</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-icon-hover" data-kind="color"><td><code>--feed-preview-icon-hover</code></td><td>灵感预览 · icon-hover</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-page" data-kind="color"><td><code>--feed-preview-page</code></td><td>灵感预览 · page</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--feed-preview-radius" data-kind="text"><td><code>--feed-preview-radius</code></td><td>灵感预览 · radius</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--feed-preview-shadow" data-kind="text"><td><code>--feed-preview-shadow</code></td><td>灵感预览 · shadow</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--feed-preview-sidebar" data-kind="text"><td><code>--feed-preview-sidebar</code></td><td>灵感预览 · sidebar</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--feed-preview-slide-radius" data-kind="text"><td><code>--feed-preview-slide-radius</code></td><td>灵感预览 · slide-radius</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-success" data-kind="text"><td><code>--feed-preview-success</code></td><td>灵感预览 · success</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-surface" data-kind="text"><td><code>--feed-preview-surface</code></td><td>灵感预览 · surface</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-success" data-kind="color"><td><code>--feed-preview-success</code></td><td>灵感预览 · success</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-surface" data-kind="color"><td><code>--feed-preview-surface</code></td><td>灵感预览 · surface</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--feed-preview-thumb-radius" data-kind="text"><td><code>--feed-preview-thumb-radius</code></td><td>灵感预览 · thumb-radius</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-use-bg" data-kind="text"><td><code>--feed-preview-use-bg</code></td><td>灵感预览 · use-bg</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-use-border" data-kind="text"><td><code>--feed-preview-use-border</code></td><td>灵感预览 · use-border</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-<tr data-token="--feed-preview-use-hover" data-kind="text"><td><code>--feed-preview-use-hover</code></td><td>灵感预览 · use-hover</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-use-bg" data-kind="color"><td><code>--feed-preview-use-bg</code></td><td>灵感预览 · use-bg</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-use-border" data-kind="color"><td><code>--feed-preview-use-border</code></td><td>灵感预览 · use-border</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--feed-preview-use-hover" data-kind="color"><td><code>--feed-preview-use-hover</code></td><td>灵感预览 · use-hover</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--feed-preview-width" data-kind="text"><td><code>--feed-preview-width</code></td><td>灵感预览 · width</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 </tbody>
             </table>
@@ -382,7 +381,7 @@
   <script src="../packages/components/dist/mai.iife.js?v=cards-merged-20261229-1"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
-  <script src="spec.js"></script>
+  <script src="spec.js?v=20261230-palette"></script>
   <script src="copy-usage.js"></script>
   <script>
     (function () {
