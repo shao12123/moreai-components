@@ -1,0 +1,9 @@
+/* 只组织预览页，不覆盖 mai-composer 内部外观。 */
+body[data-lib-page="composer"] .composer-demo-index { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-4) 0 var(--space-6); font-size: var(--text-body-small-size); }
+body[data-lib-page="composer"] .composer-demo { scroll-margin-top: var(--space-4); }
+body[data-lib-page="composer"] .composer-demo-heading { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+body[data-lib-page="composer"] .composer-demo-badge { padding: 2px var(--space-2); border-radius: var(--radius-md); background: var(--bg-color-page); color: var(--text-color-secondary); font-size: var(--text-body-small-size); }
+body[data-lib-page="composer"] .composer-demo-stage { flex-direction: column; align-items: stretch; gap: var(--space-3); width: 100%; max-width: 774px; min-width: 0; box-sizing: border-box; }
+body[data-lib-page="composer"] .composer-demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+body[data-lib-page="composer"] .composer-demo-controls label { display: inline-flex; align-items: center; gap: var(--space-2); }
+body[data-lib-page="composer"] .composer-demo-result { min-height: 20px; margin: 0; font-size: var(--text-body-small-size); overflow-wrap: anywhere; }

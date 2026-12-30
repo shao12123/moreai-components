@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../css/preview.css">
   <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261228-mode8">
   <link rel="stylesheet" href="library.css?v=20261228-mode8">
-  <link rel="stylesheet" href="../css/composer-workspace.css?v=20261228-mono1">
+  <link rel="stylesheet" href="composer-demos.css">
 </head>
 <body data-lib-page="composer">
   <header class="kit-bar">
@@ -34,90 +34,150 @@
             <p class="lib-kicker">对话 · Composer</p>
             <h1 class="text-headlineSmall">对话输入</h1>
           </div>
-          <p class="lib-lead"><code>mai-composer</code> 提供首页和对话内页两种输入框。首页示例与助手首页共用模式、建议词、资源菜单和玻璃效果。</p>
+          <p class="lib-lead"><code>mai-composer</code> 提供首页和对话内页两种输入框。本页按特性独立演示组件能力，首页整体背景与光效见整页示例。</p>
         </header>
 
         <section aria-labelledby="features">
           <h2 id="features" class="text-titleLarge lib-section-title">特性演示</h2>
+          <p data-i18n data-i18n-en="Each example focuses on one feature with independent data. Home examples share one appearance. The animated rim appears only when empty and unfocused; built-in editor references support undo after removal. Submitting only displays a result and preserves the input.">每个示例只关注一个特性，数据彼此独立。首页示例统一外观，流光边框仅在内容为空且失焦时显示；内置编辑器中的附件和资源标签删除均可撤销。发送只展示结果，不请求模型，也不清空输入。</p>
+          <nav class="composer-demo-index" aria-label="特性导航">
+            <a data-i18n data-i18n-en="Plain text input" href="#feature-text">普通文本输入</a>
+            <a data-i18n data-i18n-en="Mode selection" href="#feature-mode">模式切换</a>
+            <a data-i18n data-i18n-en="Speed selection" href="#feature-speed">速度选择</a>
+            <a data-i18n data-i18n-en="Prompt suggestions" href="#feature-suggestion">建议词填入</a>
+            <a data-i18n data-i18n-en="Inline references" href="#feature-inline">标签与正文混排</a>
+            <a data-i18n data-i18n-en="Undo and redo" href="#feature-history">撤销与重做</a>
+            <a data-i18n data-i18n-en="Resource selection" href="#feature-mention">资源选择</a>
+            <a data-i18n data-i18n-en="Attachment states" href="#feature-attachment">附件状态</a>
+            <a data-i18n data-i18n-en="File previews" href="#feature-preview">文件预览</a>
+            <a data-i18n data-i18n-en="Project selection" href="#feature-project">项目选择</a>
+            <a data-i18n data-i18n-en="Submit states" href="#feature-send">发送状态</a>
+            <a data-i18n data-i18n-en="Disabled state" href="#feature-disabled">禁用状态</a>
+            <a data-i18n data-i18n-en="Credits notice" href="#feature-credits">积分提示</a>
+            <a data-i18n data-i18n-en="Custom editor" href="#feature-host">自定义编辑区</a>
+          </nav>
           <div class="lib-features">
-            <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium" data-i18n data-i18n-en="Built-in rich editor">内置富文本编辑</h3>
-              <p data-i18n data-i18n-en="Place the caret inside the text and add a reference. Type / after Chinese text to choose a resource. Candidates use resource icons without extra type badges. Delete a tag and undo to restore it. Enter submits; Shift+Enter inserts a line break.">在文字中定位光标后添加引用；在中文后直接输入 / 选择资源，候选沿用资源图标，不附加类型标签。删除标签后可撤销恢复。Enter 发送，Shift+Enter 换行，输入法选词不会发送。</p>
-              <div class="lib-stage" style="flex-direction:column;align-items:stretch;max-width:774px">
-                <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <button type="button" class="btn btn-outline btn-sm" id="rich-add" data-i18n data-i18n-en="Add template at caret">在光标处添加模板</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="rich-file" data-i18n data-i18n-en="Add file">添加文件</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="rich-undo" data-i18n data-i18n-en="Undo">撤销</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="rich-redo" data-i18n data-i18n-en="Redo">重做</button>
-                  <label><input type="checkbox" id="rich-disabled"><span data-i18n data-i18n-en="Disabled">禁用编辑</span></label>
-                </div>
-                <mai-composer id="rich-demo" variant="home" editor-mode="rich" value="请结合参考资料，写一份结构清晰的方案。" credits-hidden></mai-composer>
-                <input type="file" id="rich-upload" multiple hidden>
-                <p id="rich-log" class="muted" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-text" data-composer-demo="text" data-editor-kind="plain">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="01 · Plain text input" class="text-titleMedium">01 · 普通文本输入</h3><span data-i18n data-i18n-en="Chat · Plain text" class="composer-demo-badge">内页 · 普通文本</span></div>
+              <p data-i18n data-i18n-en="Type and submit text; Shift+Enter inserts a line break. This example is text-only.">输入文字并发送，Shift+Enter 换行。本例只演示普通文本。</p>
+              <div class="lib-stage composer-demo-stage">
+                <mai-composer id="demo-text" variant="chat" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-text-result" class="composer-demo-result" role="status">等待操作</p>
               </div>
             </article>
-
-            <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">内页 chat</h3>
-              <p>没有文字和附件时发送禁用；输入后可点发送或 Enter。点加号开菜单。</p>
-              <div class="lib-stage" style="flex-direction:column;align-items:stretch;max-width:640px">
-                <mai-composer id="chat-demo" variant="chat" placeholder="有什么想问的" data-i18n="" data-i18n-placeholder-en="What would you like to ask?"></mai-composer>
-                <p class="muted" id="chat-log" style="margin:8px 0 0;font-size:12px" data-i18n="" data-i18n-en="Event: —" data-i18n-prefix-en="Event: ">事件：—</p>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-mode" data-composer-demo="mode" data-editor-kind="rich">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="02 · Mode selection" class="text-titleMedium">02 · 模式切换</h3><span data-i18n data-i18n-en="Home · Built-in rich editor" class="composer-demo-badge">首页 · 内置富文本</span></div>
+              <p data-i18n data-i18n-en="Switch a mode and observe its input placeholder.">切换顶部模式，观察输入提示的变化。</p>
+              <div class="lib-stage composer-demo-stage">
+                <mai-composer id="demo-mode" variant="home" editor-mode="rich" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-mode-result" class="composer-demo-result" role="status">等待操作</p>
               </div>
             </article>
-
-            <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">首页 home</h3>
-              <p data-i18n="" data-i18n-en="Choose Creative design or Deep research to browse templates and load a prompt and reference file.">切换模式可更新提示和建议词。选择「创意设计」或「深度研究」可浏览模板，点击封面带入提示词和参考文件。可添加附件、选择项目和连接器，输入 / 搜索技能。</p>
-              <div class="lib-stage home-stage" data-composer-preview style="flex-direction:column;align-items:stretch;max-width:774px;min-width:0">
-                <div class="home-title" aria-live="polite"></div>
-                <div class="home-composer-mount">
-                  <mai-composer id="home-demo" variant="home"></mai-composer>
-                </div>
-                <mai-feeds id="home-briefs" preset="cover" size="sm" label="模板示例" hidden></mai-feeds>
-              </div>
-              <a class="lib-note" href="../assets/home-templates.zip" download="MoreAI-Templates-16.zip" data-i18n data-i18n-en="Download 16 editable presentation templates (PPTX, ZIP)">下载创意设计与深度研究模板（16 套可编辑 PPTX，ZIP）</a>
-              <p class="muted" id="home-log" style="overflow-wrap:anywhere;font-size:12px" data-i18n="" data-i18n-en="Event: —" data-i18n-prefix-en="Event: ">事件：—</p>
-            </article>
-
-            <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium" data-i18n data-i18n-en="Host editor and tools">业务编辑器与工具</h3>
-              <p data-i18n data-i18n-en="Type, add a reference, or change modes and language. The host editor keeps its content. The host controls submit availability.">输入文字、添加引用，再切换模式和语言；编辑内容保持。发送可用状态由宿主控制。</p>
-              <div class="lib-stage" style="flex-direction:column;align-items:stretch;max-width:774px">
-                <mai-composer id="host-demo" variant="home" credits-hidden></mai-composer>
-                <div id="host-editor" hidden>
-                  <div id="host-references"></div>
-                  <textarea id="host-input" rows="2" placeholder="输入业务内容" data-i18n data-i18n-placeholder-en="Enter a message"></textarea>
-                </div>
-                <div id="host-tools" hidden>
-                  <button id="host-add" type="button" class="home-icon-btn" aria-label="添加引用" data-i18n data-i18n-aria-label-en="Add reference"><mai-icon name="jia" size="sm"></mai-icon></button>
-                </div>
-                <div id="host-meta" hidden>
-                  <button id="host-project" type="button" class="home-speed-btn" aria-pressed="false"><span data-i18n data-i18n-en="Example project">示例项目</span></button>
-                </div>
-                <p id="host-log" class="muted" role="status"></p>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-speed" data-composer-demo="speed" data-editor-kind="rich">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="03 · Speed selection" class="text-titleMedium">03 · 速度选择</h3><span data-i18n data-i18n-en="Home · Built-in rich editor" class="composer-demo-badge">首页 · 内置富文本</span></div>
+              <p data-i18n data-i18n-en="Open the speed menu and choose Fast or Deep.">打开速度菜单，选择快速或深度。</p>
+              <div class="lib-stage composer-demo-stage">
+                <mai-composer id="demo-speed" variant="home" editor-mode="rich" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-speed-result" class="composer-demo-result" role="status">等待操作</p>
               </div>
             </article>
-
-            <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium" data-i18n data-i18n-en="Attachment and submit states">附件与发送状态</h3>
-              <div class="lib-stage" style="flex-direction:column;align-items:stretch;max-width:774px">
-                <label><span data-i18n data-i18n-en="Submit state">发送状态</span>
-                  <select id="composer-send-state"><option value="idle" data-i18n data-i18n-en="Ready">可发送</option><option value="sending" data-i18n data-i18n-en="Sending">发送中</option><option value="blocked" data-i18n data-i18n-en="Blocked">暂不可发送</option></select>
-                </label>
-                <mai-composer id="states-demo" variant="home" credits-hidden value="示例消息" data-i18n data-i18n-value-en="Example message"></mai-composer>
-                <button class="btn btn-outline btn-sm" id="composer-reset-attachments" type="button" data-i18n data-i18n-en="Reset attachments">重置附件</button>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-suggestion" data-composer-demo="suggestion" data-editor-kind="rich">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="04 · Prompt suggestions" class="text-titleMedium">04 · 建议词填入</h3><span data-i18n data-i18n-en="Home · Built-in rich editor" class="composer-demo-badge">首页 · 内置富文本</span></div>
+              <p data-i18n data-i18n-en="Click a suggestion below the composer to fill the message.">点击输入框下方的建议词，查看正文填入结果。</p>
+              <div class="lib-stage composer-demo-stage">
+                <mai-composer id="demo-suggestion" variant="home" editor-mode="rich" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-suggestion-result" class="composer-demo-result" role="status">等待操作</p>
               </div>
             </article>
-
-            <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">禁用</h3>
-              <p><code>disabled</code> 时不能输入、发送与切模式。</p>
-              <div class="lib-stage" style="flex-direction:column;align-items:stretch;max-width:640px">
-                <mai-composer variant="chat" value="已锁定" disabled data-i18n="" data-i18n-value-en="Locked"></mai-composer>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-inline" data-composer-demo="inline" data-editor-kind="rich">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="05 · Inline references" class="text-titleMedium">05 · 标签与正文混排</h3><span data-i18n data-i18n-en="Home · Built-in rich editor" class="composer-demo-badge">首页 · 内置富文本</span></div>
+              <p data-i18n data-i18n-en="Place the caret within the message, then add a template. Hover to remove it, or undo with Ctrl/Cmd+Z.">把光标放在正文中，再添加模板。悬停标签可删除，也可用 Ctrl/Cmd+Z 撤销。</p>
+              <div class="lib-stage composer-demo-stage">
+                <div class="composer-demo-controls"><button data-i18n data-i18n-en="Insert template at caret" type="button" class="btn btn-outline btn-sm" id="demo-inline-add">在光标处添加模板</button></div>
+                <mai-composer id="demo-inline" variant="home" editor-mode="rich" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-inline-result" class="composer-demo-result" role="status">等待操作</p>
+              </div>
+            </article>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-history" data-composer-demo="history" data-editor-kind="rich">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="06 · Undo and redo" class="text-titleMedium">06 · 撤销与重做</h3><span data-i18n data-i18n-en="Home · Built-in rich editor" class="composer-demo-badge">首页 · 内置富文本</span></div>
+              <p data-i18n data-i18n-en="Remove the preset attachment, then undo and redo. Text, attachments and resource references share the editing history.">删除预置附件，再点撤销和重做。文字、附件和资源引用均参与编辑历史。</p>
+              <div class="lib-stage composer-demo-stage">
+                <div class="composer-demo-controls"><button data-i18n data-i18n-en="Undo" type="button" class="btn btn-outline btn-sm" id="demo-history-undo">撤销</button><button data-i18n data-i18n-en="Redo" type="button" class="btn btn-outline btn-sm" id="demo-history-redo">重做</button></div>
+                <mai-composer id="demo-history" variant="home" editor-mode="rich" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-history-result" class="composer-demo-result" role="status">等待操作</p>
+              </div>
+            </article>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-mention" data-composer-demo="mention" data-editor-kind="rich">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="07 · Resource selection" class="text-titleMedium">07 · 资源选择</h3><span data-i18n data-i18n-en="Home · Built-in rich editor" class="composer-demo-badge">首页 · 内置富文本</span></div>
+              <p data-i18n data-i18n-en="Type / to open candidates, use arrow keys and Enter to select. Selected references can be removed and restored with undo.">输入 / 或“请使用/”打开候选，方向键选择、Enter 确认。选中标签可删除并撤销恢复。</p>
+              <div class="lib-stage composer-demo-stage">
+                <mai-composer id="demo-mention" variant="home" editor-mode="rich" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-mention-result" class="composer-demo-result" role="status">等待操作</p>
+              </div>
+            </article>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-attachment" data-composer-demo="attachment" data-editor-kind="rich">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="08 · Attachment states" class="text-titleMedium">08 · 附件状态</h3><span data-i18n data-i18n-en="Home · Built-in rich editor" class="composer-demo-badge">首页 · 内置富文本</span></div>
+              <p data-i18n data-i18n-en="Switch one attachment between Ready, Uploading and Failed. States are simulated; no file is uploaded.">切换同一个附件的正常、上传中和失败状态。本例模拟展示状态，文件不会上传。</p>
+              <div class="lib-stage composer-demo-stage">
+                <div class="composer-demo-controls"><label for="demo-attachment-state"><span data-i18n data-i18n-en="Attachment state">附件状态</span> <select id="demo-attachment-state"><option data-i18n data-i18n-en="Ready" value="ready">正常</option><option data-i18n data-i18n-en="Uploading" value="uploading">上传中</option><option data-i18n data-i18n-en="Failed" value="error">失败</option></select></label></div>
+                <mai-composer id="demo-attachment" variant="home" editor-mode="rich" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-attachment-result" class="composer-demo-result" role="status">等待操作</p>
+              </div>
+            </article>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-preview" data-composer-demo="preview" data-editor-kind="rich">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="09 · File previews" class="text-titleMedium">09 · 文件预览</h3><span data-i18n data-i18n-en="Home · Built-in rich editor" class="composer-demo-badge">首页 · 内置富文本</span></div>
+              <p data-i18n data-i18n-en="Hover the preset text attachment or choose a local image, video or text file. Files stay on this page and can be removed and restored with undo.">悬停预置文本附件，或选择本地图片、视频、文本进行预览。文件仅保留在本页，可删除并撤销。</p>
+              <div class="lib-stage composer-demo-stage">
+                <div class="composer-demo-controls"><button data-i18n data-i18n-en="Choose a local file" type="button" class="btn btn-outline btn-sm" id="demo-preview-file">选择本地文件</button></div>
+                <mai-composer id="demo-preview" variant="home" editor-mode="rich" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-preview-result" class="composer-demo-result" role="status">等待操作</p>
+              </div>
+            </article>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-project" data-composer-demo="project" data-editor-kind="rich">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="10 · Project selection" class="text-titleMedium">10 · 项目选择</h3><span data-i18n data-i18n-en="Home · Built-in rich editor" class="composer-demo-badge">首页 · 内置富文本</span></div>
+              <p data-i18n data-i18n-en="Choose Default or a sample project. New project adds a local sample to this example only.">选择默认或示例项目。新建入口只在本例中添加一个本地示例项目。</p>
+              <div class="lib-stage composer-demo-stage">
+                <mai-composer id="demo-project" variant="home" editor-mode="rich" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-project-result" class="composer-demo-result" role="status">等待操作</p>
+              </div>
+            </article>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-send" data-composer-demo="send" data-editor-kind="rich">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="11 · Submit states" class="text-titleMedium">11 · 发送状态</h3><span data-i18n data-i18n-en="Home · Built-in rich editor" class="composer-demo-badge">首页 · 内置富文本</span></div>
+              <p data-i18n data-i18n-en="Switch between Ready, Sending and Blocked to inspect the send button. Your input is preserved.">切换可发送、发送中和暂不可发送状态，观察发送按钮。输入内容保持。</p>
+              <div class="lib-stage composer-demo-stage">
+                <div class="composer-demo-controls"><label for="demo-send-state"><span data-i18n data-i18n-en="Submit state">发送状态</span> <select id="demo-send-state"><option data-i18n data-i18n-en="Ready" value="idle">可发送</option><option data-i18n data-i18n-en="Sending" value="sending">发送中</option><option data-i18n data-i18n-en="Blocked" value="blocked">暂不可发送</option></select></label></div>
+                <mai-composer id="demo-send" variant="home" editor-mode="rich" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-send-result" class="composer-demo-result" role="status">等待操作</p>
+              </div>
+            </article>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-disabled" data-composer-demo="disabled" data-editor-kind="rich">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="12 · Disabled state" class="text-titleMedium">12 · 禁用状态</h3><span data-i18n data-i18n-en="Home · Built-in rich editor" class="composer-demo-badge">首页 · 内置富文本</span></div>
+              <p data-i18n data-i18n-en="Toggle disabled to check editing, modes, tag removal and sending together.">切换禁用状态，检查输入、模式、标签删除和发送是否一同禁用。</p>
+              <div class="lib-stage composer-demo-stage">
+                <div class="composer-demo-controls"><label><input id="demo-disabled-toggle" type="checkbox" checked> <span data-i18n data-i18n-en="Disable composer">禁用组件</span></label></div>
+                <mai-composer id="demo-disabled" variant="home" editor-mode="rich" disabled credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-disabled-result" class="composer-demo-result" role="status">等待操作</p>
+              </div>
+            </article>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-credits" data-composer-demo="credits" data-editor-kind="rich">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="13 · Credits notice" class="text-titleMedium">13 · 积分提示</h3><span data-i18n data-i18n-en="Home · Built-in rich editor" class="composer-demo-badge">首页 · 内置富文本</span></div>
+              <p data-i18n data-i18n-en="Dismiss and restore the credits notice. Upgrade only records an action below.">关闭积分提示后可重新显示；点击升级只在下方记录操作。</p>
+              <div class="lib-stage composer-demo-stage">
+                <div class="composer-demo-controls"><button data-i18n data-i18n-en="Restore credits notice" type="button" class="btn btn-outline btn-sm" id="demo-credits-restore">重新显示积分提示</button></div>
+                <mai-composer id="demo-credits" variant="home" editor-mode="rich" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-credits-result" class="composer-demo-result" role="status">等待操作</p>
+              </div>
+            </article>
+            <article class="lib-feature lib-feature--wide composer-demo" id="feature-host" data-composer-demo="host" data-editor-kind="external">
+              <div class="composer-demo-heading"><h3 data-i18n data-i18n-en="14 · Custom editor" class="text-titleMedium">14 · 自定义编辑区</h3><span data-i18n data-i18n-en="Home · Custom text editor" class="composer-demo-badge">首页 · 自定义文本编辑器</span></div>
+              <p data-i18n data-i18n-en="The host supplies a plain text editor; the component provides the shell and submit entry. This example has no attachments.">宿主提供一个普通文本编辑区，组件负责外壳和发送入口。本例不添加附件。</p>
+              <div class="lib-stage composer-demo-stage">
+                <mai-composer id="demo-host" variant="home" credits-hidden></mai-composer>
+                <p data-i18n data-i18n-en="Ready for interaction" id="demo-host-result" class="composer-demo-result" role="status">等待操作</p>
               </div>
             </article>
           </div>
+          <a data-i18n data-i18n-en="View the complete assistant homepage with background effects" class="lib-note" href="../demos/assistant-home/index.html">查看助手首页整页效果（背景与光效）</a>
         </section>
 
         <section class="lib-usage" aria-labelledby="usage">
@@ -137,7 +197,7 @@ composer.addEventListener('files-add', ({ detail }) =&gt; {
   // 由宿主检查并上传 detail.files，然后更新 attachments。
 });</code></pre>
           <p>设置 <code>has-attachments</code> 后可只发附件，附件由宿主页面管理。Enter 发送，Shift + Enter 换行，输入法选词时不会发送。</p>
-          <p>首页默认显示工作助手。<code>modes</code>、<code>speeds</code>、<code>suggestions</code> 只通过 JS property 传字符串数组，不在 HTML attribute 里写 JSON 字符串；省略时用内置默认，给 <code>suggestions</code> 传 <code>[]</code> 可隐藏建议词。示例通过 <code>js/composer-workspace.js</code> 接入项目、附件和资源菜单，发送后在下方显示事件。</p>
+          <p>首页默认显示工作助手。<code>modes</code>、<code>speeds</code>、<code>suggestions</code> 只通过 JS property 传字符串数组，不在 HTML attribute 里写 JSON 字符串；省略时用内置默认，给 <code>suggestions</code> 传 <code>[]</code> 可隐藏建议词。本页示例使用组件公开接口，各自维护演示数据；发送后在当前示例下方显示结果。</p>
           <p data-i18n data-i18n-en="Framework hosts can pass stable DOM containers to editorContent, toolsContent, metaContent and suggestionsContent. Render with portals inside these containers; do not replace the component's internal HTML. Hosts own editor input, disabled state, keyboard handling and cleanup.">业务框架可向 editorContent、toolsContent、metaContent、suggestionsContent 传稳定 DOM 容器，在容器内部通过 portal 渲染。不要改写组件内部 HTML。宿主负责编辑器输入、禁用、键盘处理和卸载。</p>
           <pre class="lib-code"><code>const editor = document.createElement('div'); // 创建一次
 composer.editorContent = editor;
@@ -165,12 +225,6 @@ composer.submitEnabled = false; // 按业务状态更新，disabled 优先
   composer.speeds = ["快速", "深度"];
   composer.suggestions = ["帮我写一份方案", "总结要点"]; // [] 隐藏建议词
 &lt;/script&gt;</code></pre>
-          <p>在本仓库中接入与整页相同的演示工具栏时，在组件后加载以下资源。</p>
-          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="css/composer-workspace.css"&gt;
-&lt;script src="js/partial-sources.js"&gt;&lt;/script&gt;
-&lt;script src="demos/assistant-home/inspire/data.js"&gt;&lt;/script&gt;
-&lt;script src="demos/market/data.js"&gt;&lt;/script&gt;
-&lt;script src="js/composer-workspace.js" data-target="#home-demo"&gt;&lt;/script&gt;</code></pre>
         </section>
 
         <section class="lib-spec" aria-labelledby="spec">
@@ -214,35 +268,349 @@ composer.submitEnabled = false; // 按业务状态更新，disabled 优先
             </table>
           </div>
         </section>
-        <section aria-labelledby="composer-api">
+        <section class="lib-api" aria-labelledby="composer-api">
           <h2 class="text-titleLarge lib-section-title" id="composer-api">参数与事件</h2>
+          <p>每行对应一个参数、事件或方法。数组、对象和函数通过 JS property 赋值；部分参数的 HTML attribute 别名在说明中标注。</p>
+          <h3 class="text-titleMedium" data-i18n data-i18n-en="Parameters">参数</h3>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead><tr><th>名称</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
               <tbody>
-                <tr><td>editor-mode / mentions / mention-trigger</td><td>plain|rich / ComposerMention[] / @|/</td><td>plain / [] / /</td><td>内置编辑模式及资源候选。候选包含 id、label、value、kind、icon/iconUrl/iconText、group、description、disabled。group 仅显示为分组标题，不逐项显示类型徽标。中文后可直接输入 /；网址、日期和路径中的 / 不触发。</td></tr>
-                <tr><td>renderMentionIcon</td><td>JS property 函数</td><td>undefined</td><td>接入宿主资源图标，返回 {element,destroy?}；组件管理生命周期，键盘切换复用节点。</td></tr>
-                <tr><td>editor-change / selection-change</td><td>CustomEvent</td><td>—</td><td>正文、引用 ID 与附件快照；选区事件含 value/start/end。附件在 value 中以 U+FFFC 占位，按 attachmentIds 顺序对应。</td></tr>
-                <tr><td>mention-select / mention-query / files-add</td><td>CustomEvent</td><td>—</td><td>候选选择可取消；查询只通知宿主；文件事件含 files 和 paste/drop 来源，不上传。</td></tr>
-                <tr><td>editor / insertAttachment / undo / redo</td><td>接口与方法</td><td>—</td><td>editor-ready 后可获取编辑器，支持 focus、选区、replaceValue、snapshot。纯文本与外部编辑器模式无内置编辑实例。</td></tr>
-                <tr><td>variant</td><td>home | chat</td><td>chat</td><td>首页或对话页</td></tr>
-                <tr><td>mode / speed</td><td>string</td><td>工作助手 / 快速</td><td>当前模式与速度</td></tr>
-                <tr><td>modes / speeds / suggestions</td><td>string[]（JS property 传数组）</td><td>内置列表</td><td>自定义模式、速度和建议词。<code>el.suggestions = ["帮我写一份方案"]</code> 这样用 JS property 赋值，不从 HTML attribute 解析 JSON 字符串；省略用内置默认，<code>el.suggestions = []</code> 隐藏建议词。</td></tr>
-                <tr><td>placeholder / value</td><td>string</td><td>随模式变化 / 空</td><td>提示文案与输入内容</td></tr>
-                <tr><td>credits-text / credits-hidden</td><td>string / boolean</td><td>还剩 90 积分 / false</td><td>积分提示与可见性</td></tr>
-                <tr><td>disabled / has-attachments</td><td>boolean</td><td>false</td><td>禁用输入或允许仅附件发送</td></tr>
-                <tr><td>editorContent / toolsContent / metaContent / suggestionsContent</td><td>HTMLElement（JS property）</td><td>undefined</td><td>稳定宿主节点。编辑与工具区替换默认内容；meta 插在速度/发送之前；建议区仅 home 有效。宿主负责子树事件、禁用与清理，更新时保持节点身份。</td></tr>
-                <tr><td>submitEnabled</td><td>boolean（JS property）</td><td>undefined</td><td>接管发送可用条件；省略按文字/附件判断，disabled 始终优先。</td></tr>
-
-                <tr><td>projects / projectId / projectCreateEnabled</td><td>项目数组 / string|null / boolean</td><td>undefined / null / false</td><td>项目为 {id,label,disabled?}；不传列表隐藏入口。选择和新建发事件，由宿主写回。</td></tr>
-                <tr><td>project-change / project-create</td><td>CustomEvent</td><td>—</td><td>选择 detail.projectId；新建只发出请求，不直接创建数据。</td></tr>
-                <tr><td>attachments / attachment-remove</td><td>ComposerAttachment[] / CustomEvent</td><td>[]</td><td>标签包含 id、label、icon、iconColor、status、removable；移除事件 detail.id。外部编辑器使用 createComposerAttachment，共用样式与渲染。</td></tr>
-                <tr><td>sendState / sendDisabledReason</td><td>idle|sending|blocked / string</td><td>idle / 空</td><td>发送中显示加载状态，阻止再次提交；业务禁用原因由宿主传入。</td></tr>
-                <tr><td>requestSubmit / handleEditorKeydown</td><td>方法，返回 boolean</td><td>—</td><td>统一发送校验；外部编辑器先处理提及，再调用键盘方法。输入法、已消费事件、Shift+Enter 不发送。</td></tr>
-                <tr><td>submit</td><td>CustomEvent</td><td>—</td><td>detail 包含 value、mode、speed</td></tr>
-                <tr><td>mode-change / speed-change</td><td>CustomEvent</td><td>—</td><td>detail.mode 或 detail.speed</td></tr>
-                <tr><td>input / change / suggest</td><td>CustomEvent</td><td>—</td><td>detail.value 为输入或选中的文本</td></tr>
-                <tr><td>plus-select / upgrade / credits-dismiss</td><td>CustomEvent</td><td>—</td><td>菜单选择返回 key 和 item，积分操作返回空对象</td></tr>
+                <tr>
+                  <td><code>variant</code></td>
+                  <td>home | chat</td>
+                  <td>chat</td>
+                  <td>首页或对话内页输入框。</td>
+                </tr>
+                <tr>
+                  <td><code>locale</code></td>
+                  <td>string</td>
+                  <td>空字符串</td>
+                  <td>当前实例语言；为空时跟随组件库全局语言设置。</td>
+                </tr>
+                <tr>
+                  <td><code>editor-mode</code></td>
+                  <td>plain | rich</td>
+                  <td>plain</td>
+                  <td>选择普通文本域或内置富文本编辑器。传入 editorContent 时优先使用宿主编辑区。</td>
+                </tr>
+                <tr>
+                  <td><code>placeholder</code></td>
+                  <td>string</td>
+                  <td>空字符串</td>
+                  <td>自定义输入提示；未指定时根据场景、模式和语言显示内置提示。</td>
+                </tr>
+                <tr>
+                  <td><code>value</code></td>
+                  <td>string</td>
+                  <td>空字符串</td>
+                  <td>输入内容。富文本附件使用 U+FFFC 占位，并按 editor-change 中 attachmentIds 的顺序对应。</td>
+                </tr>
+                <tr>
+                  <td><code>disabled</code></td>
+                  <td>boolean</td>
+                  <td>false</td>
+                  <td>禁用内置编辑、发送及模式、项目等控件。自定义宿主节点的禁用状态由宿主负责。</td>
+                </tr>
+                <tr>
+                  <td><code>has-attachments</code></td>
+                  <td>boolean</td>
+                  <td>false</td>
+                  <td>允许仅附件发送；附件数据与上传流程由宿主管理。</td>
+                </tr>
+                <tr>
+                  <td><code>mode</code></td>
+                  <td>string</td>
+                  <td>工作助手</td>
+                  <td>home 场景的当前模式。内置模式的显示文案跟随语言。</td>
+                </tr>
+                <tr>
+                  <td><code>modes</code></td>
+                  <td>string[]（JS property）</td>
+                  <td>undefined</td>
+                  <td>自定义模式列表；省略时使用内置七种模式，传 [] 不显示模式选项。不解析 attribute 中的 JSON 字符串。</td>
+                </tr>
+                <tr>
+                  <td><code>speed</code></td>
+                  <td>string</td>
+                  <td>快速</td>
+                  <td>home 场景的当前速度。</td>
+                </tr>
+                <tr>
+                  <td><code>speeds</code></td>
+                  <td>string[]（JS property）</td>
+                  <td>undefined</td>
+                  <td>自定义速度列表；省略时使用内置“快速”和“深度”。不解析 attribute 中的 JSON 字符串。</td>
+                </tr>
+                <tr>
+                  <td><code>suggestions</code></td>
+                  <td>string[]（JS property）</td>
+                  <td>undefined</td>
+                  <td>自定义建议词；省略时根据 home 模式显示内置建议词，传 [] 隐藏。不解析 attribute 中的 JSON 字符串。</td>
+                </tr>
+                <tr>
+                  <td><code>credits-text</code></td>
+                  <td>string</td>
+                  <td>还剩 90 积分</td>
+                  <td>home 场景的积分提示。宿主可传入真实积分文案；内置默认文案跟随语言。</td>
+                </tr>
+                <tr>
+                  <td><code>credits-hidden</code></td>
+                  <td>boolean</td>
+                  <td>false</td>
+                  <td>隐藏 home 场景的积分提示。</td>
+                </tr>
+                <tr>
+                  <td><code>mentions</code></td>
+                  <td>readonly ComposerMention[]（JS property）</td>
+                  <td>[]</td>
+                  <td>富文本资源候选。每项包含 id、label，可选 value、kind、icon、iconUrl、iconText、group、description、disabled。group 仅显示为分组标题，不逐项显示类型徽标。</td>
+                </tr>
+                <tr>
+                  <td><code>mention-trigger</code></td>
+                  <td>@ | /</td>
+                  <td>/</td>
+                  <td>资源候选触发符。中文后可直接输入 /；网址、日期和路径中的斜杠不触发。</td>
+                </tr>
+                <tr>
+                  <td><code>renderMentionIcon</code></td>
+                  <td>ComposerMentionIconRenderer（JS property）</td>
+                  <td>undefined</td>
+                  <td>自定义资源图标渲染器，接收候选并返回 { element, destroy? }。组件管理挂载与清理，方向键切换复用图标节点。</td>
+                </tr>
+                <tr>
+                  <td><code>projects</code></td>
+                  <td>readonly ComposerProject[]（JS property）</td>
+                  <td>undefined</td>
+                  <td>项目列表，每项为 { id, label, disabled? }。不传时隐藏入口；[] 仍显示默认项目入口。</td>
+                </tr>
+                <tr>
+                  <td><code>projectId</code></td>
+                  <td>string | null（JS property）</td>
+                  <td>null</td>
+                  <td>受控的当前项目 ID；null 表示默认项目。收到 project-change 后由宿主写回。</td>
+                </tr>
+                <tr>
+                  <td><code>projectCreateEnabled</code></td>
+                  <td>boolean</td>
+                  <td>false</td>
+                  <td>是否显示新建项目入口。对应 HTML attribute 为 project-create-enabled。</td>
+                </tr>
+                <tr>
+                  <td><code>attachments</code></td>
+                  <td>readonly ComposerAttachment[]（JS property）</td>
+                  <td>[]</td>
+                  <td>附件展示数据。每项包含 id、label，可选 icon、iconColor、status、removable、preview。普通模式显示附件区，富文本模式在正文中混排；外部编辑器模式不重复绘制。</td>
+                </tr>
+                <tr>
+                  <td><code>submitEnabled</code></td>
+                  <td>boolean（JS property）</td>
+                  <td>undefined</td>
+                  <td>覆盖发送可用条件；省略时按文字或附件判断。disabled 和非 idle 的 sendState 始终优先。</td>
+                </tr>
+                <tr>
+                  <td><code>sendState</code></td>
+                  <td>idle | sending | blocked</td>
+                  <td>idle</td>
+                  <td>发送状态；sending 显示加载图标，sending 和 blocked 都阻止提交。对应 HTML attribute 为 send-state。</td>
+                </tr>
+                <tr>
+                  <td><code>sendDisabledReason</code></td>
+                  <td>string</td>
+                  <td>空字符串</td>
+                  <td>sendState 为 blocked 时显示的禁用原因；为空时使用内置文案。对应 HTML attribute 为 send-disabled-reason。</td>
+                </tr>
+                <tr>
+                  <td><code>editorContent</code></td>
+                  <td>HTMLElement（JS property）</td>
+                  <td>undefined</td>
+                  <td>稳定的宿主编辑节点，替换内置编辑器。宿主负责子树输入、键盘、禁用和生命周期。</td>
+                </tr>
+                <tr>
+                  <td><code>toolsContent</code></td>
+                  <td>HTMLElement（JS property）</td>
+                  <td>undefined</td>
+                  <td>稳定的宿主工具节点，替换默认加号工具区。</td>
+                </tr>
+                <tr>
+                  <td><code>metaContent</code></td>
+                  <td>HTMLElement（JS property）</td>
+                  <td>undefined</td>
+                  <td>稳定的宿主附加内容节点；home 中位于速度和发送按钮之前，chat 中位于发送按钮之前。</td>
+                </tr>
+                <tr>
+                  <td><code>suggestionsContent</code></td>
+                  <td>HTMLElement（JS property）</td>
+                  <td>undefined</td>
+                  <td>替换 home 场景的建议区。应保持节点身份，由宿主管理子树事件和清理。</td>
+                </tr>
+                <tr>
+                  <td><code>editor</code></td>
+                  <td>ComposerEditor | null（只读）</td>
+                  <td>null</td>
+                  <td>editor-ready 后可读取内置编辑器接口，支持 focus、setSelectionRange、replaceValue、caretCoordinates、snapshot 等方法。plain 或外部编辑器模式为 null。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="text-titleMedium" data-i18n data-i18n-en="Events">事件</h3>
+          <p>以下均为 CustomEvent，支持冒泡并跨越组件边界。只有明确标注“是”的事件可通过 preventDefault() 取消。</p>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead><tr><th>事件名称</th><th>detail</th><th>可取消</th><th>触发时机与处理方式</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><code>submit</code></td>
+                  <td>{ value, mode, speed }</td>
+                  <td>否</td>
+                  <td>发送入口通过组件条件检查时触发。value 去除首尾空白；chat 场景的 mode、speed 为 undefined。实际请求由宿主处理。</td>
+                </tr>
+                <tr>
+                  <td><code>input</code></td>
+                  <td>{ value }</td>
+                  <td>否</td>
+                  <td>内置输入内容变化或建议词填入时触发。监听组件派发的 CustomEvent，避免与子节点冒泡的原生 input 事件混淆。</td>
+                </tr>
+                <tr>
+                  <td><code>change</code></td>
+                  <td>{ value }</td>
+                  <td>否</td>
+                  <td>普通文本域触发 change 时派发；富文本内容变化使用 editor-change。</td>
+                </tr>
+                <tr>
+                  <td><code>mode-change</code></td>
+                  <td>{ mode }</td>
+                  <td>否</td>
+                  <td>用户切换 home 模式时触发。</td>
+                </tr>
+                <tr>
+                  <td><code>speed-change</code></td>
+                  <td>{ speed }</td>
+                  <td>否</td>
+                  <td>用户选择 home 速度时触发。</td>
+                </tr>
+                <tr>
+                  <td><code>suggest</code></td>
+                  <td>{ value }</td>
+                  <td>否</td>
+                  <td>点击内置建议词时触发，value 为填入的文本。</td>
+                </tr>
+                <tr>
+                  <td><code>plus-select</code></td>
+                  <td>{ key, item? }</td>
+                  <td>否</td>
+                  <td>选择内置加号菜单项目时触发；key 为菜单键，item 为对应元素。</td>
+                </tr>
+                <tr>
+                  <td><code>upgrade</code></td>
+                  <td>{}</td>
+                  <td>否</td>
+                  <td>点击内置积分条的升级入口时触发。</td>
+                </tr>
+                <tr>
+                  <td><code>credits-dismiss</code></td>
+                  <td>{}</td>
+                  <td>否</td>
+                  <td>关闭内置积分提示后触发；组件同时将 creditsHidden 设为 true。</td>
+                </tr>
+                <tr>
+                  <td><code>project-change</code></td>
+                  <td>{ projectId }</td>
+                  <td>否</td>
+                  <td>请求选择项目；projectId 为字符串或 null。组件不自动写回受控选择。</td>
+                </tr>
+                <tr>
+                  <td><code>project-create</code></td>
+                  <td>{}</td>
+                  <td>否</td>
+                  <td>请求新建项目。组件只发事件，不创建业务数据。</td>
+                </tr>
+                <tr>
+                  <td><code>attachment-remove</code></td>
+                  <td>{ id }</td>
+                  <td>否</td>
+                  <td>默认附件区或外部标签工厂的移除请求。内置富文本标签直接执行编辑事务，并通过 editor-change 通知内容变化。</td>
+                </tr>
+                <tr>
+                  <td><code>editor-ready</code></td>
+                  <td>{}</td>
+                  <td>否</td>
+                  <td>内置富文本编辑器挂载完成，可通过 editor 读取接口。</td>
+                </tr>
+                <tr>
+                  <td><code>editor-change</code></td>
+                  <td>ComposerEditorSnapshot</td>
+                  <td>否</td>
+                  <td>内置富文本内容变化时触发，包含 value、attachmentIds、attachments、mentionIds、selectionStart、selectionEnd。保存正文时需同时保留引用信息。</td>
+                </tr>
+                <tr>
+                  <td><code>selection-change</code></td>
+                  <td>{ value, start, end }</td>
+                  <td>否</td>
+                  <td>内置编辑器选区更新时触发；start、end 为序列化正文中的偏移。</td>
+                </tr>
+                <tr>
+                  <td><code>mention-select</code></td>
+                  <td>{ mention }</td>
+                  <td>是</td>
+                  <td>插入资源前触发；调用 preventDefault() 可阻止选择，用于宿主权限或业务检查。</td>
+                </tr>
+                <tr>
+                  <td><code>mention-query</code></td>
+                  <td>{ query }</td>
+                  <td>否</td>
+                  <td>资源查询文本变化时触发。宿主可据此更新候选数据，组件不请求资源接口。</td>
+                </tr>
+                <tr>
+                  <td><code>files-add</code></td>
+                  <td>{ files, source: &#x27;paste&#x27; | &#x27;drop&#x27; }</td>
+                  <td>否</td>
+                  <td>内置富文本接收到粘贴或拖放文件时触发；files 为 File 数组，组件不自动上传。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="text-titleMedium" data-i18n data-i18n-en="Methods and helpers">方法与工具函数</h3>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead><tr><th>名称</th><th>签名</th><th>调用位置</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><code>insertAttachment</code></td>
+                  <td>(item: ComposerAttachment) → void</td>
+                  <td>组件方法</td>
+                  <td>在内置富文本编辑器的当前选区插入附件；重复 ID 不重复添加。禁用或没有内置编辑器时不操作。</td>
+                </tr>
+                <tr>
+                  <td><code>undo</code></td>
+                  <td>() → boolean</td>
+                  <td>组件方法</td>
+                  <td>撤销内置富文本编辑，包括文字、附件和资源引用；返回是否执行了撤销。</td>
+                </tr>
+                <tr>
+                  <td><code>redo</code></td>
+                  <td>() → boolean</td>
+                  <td>组件方法</td>
+                  <td>重做内置富文本编辑；返回是否执行了重做。</td>
+                </tr>
+                <tr>
+                  <td><code>requestSubmit</code></td>
+                  <td>() → boolean</td>
+                  <td>组件方法</td>
+                  <td>统一检查 disabled、sendState 和 submitEnabled。满足条件时派发 submit 并返回 true，不代表业务请求已成功。</td>
+                </tr>
+                <tr>
+                  <td><code>handleEditorKeydown</code></td>
+                  <td>(event: KeyboardEvent) → boolean</td>
+                  <td>组件方法</td>
+                  <td>供外部编辑器委托 Enter 发送。宿主应先处理候选；忽略已消费事件、输入法选词和 Shift+Enter。返回是否派发了 submit。</td>
+                </tr>
+                <tr>
+                  <td><code>createComposerAttachment</code></td>
+                  <td>(item, options?) → { element, update, destroy }</td>
+                  <td>模块导出函数</td>
+                  <td>供外部编辑器复用附件展示。保持 element 身份，通过 update 更新数据，卸载时调用 destroy。</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -250,73 +618,12 @@ composer.submitEnabled = false; // 按业务状态更新，disabled 优先
       </div>
     </main>
   </div>
-  <script src="../packages/components/dist/mai.iife.js?v=20261228-mode8"></script>
-  <script src="../js/partial-sources.js?v=20261228-project2"></script>
-  <script src="../demos/assistant-home/inspire/data.js?v=20261228-mode8"></script>
-  <script src="../demos/assistant-home/js/inspiration-data.js?v=20261228-mode8"></script>
-  <script src="../demos/market/data.js?v=20261228-input5"></script>
-  <script src="../js/composer-workspace.js?v=20261228-mode8" data-target="#home-demo"></script>
-  <script src="composer-host-demo.js"></script>
-  <script src="composer-rich-demo.js"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=20261230-isolated-demos"></script>
   <script src="../js/kit.js"></script>
   <script src="../demos/assistant-home/assets/ascii-light.js"></script>
   <script src="../demos/assistant-home/assets/edge-light.js"></script>
-  <script src="../demos/assistant-home/assets/composer-glass.js?v=20261228-home1"></script>
+  <script src="composer-demos.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js"></script>
-  <script>
-    (function () {
-      function wire(id, logId) {
-        var el = document.getElementById(id);
-        var log = document.getElementById(logId);
-        if (!el || !log) return;
-        ["submit", "mode-change", "speed-change", "plus-select", "suggest", "upgrade", "credits-dismiss"].forEach(function (name) {
-          el.addEventListener(name, function (ev) {
-            var prefix = window.MoreAIKit ? MoreAIKit.configuredAttr(log, "prefix", "事件：") : "事件：";
-            const detail = ev.detail;
-            const summary = name === "submit" && detail.message
-              ? { message: detail.message, mode: detail.mode, speed: detail.speed }
-              : name === "plus-select" ? { key: detail.key } : detail;
-            log.textContent = prefix + name + " " + JSON.stringify(summary);
-            if (name === "submit" && el.variant === "home") el.value = "";
-          });
-        });
-      }
-      wire("chat-demo", "chat-log");
-      wire("home-demo", "home-log");
-
-      const home = document.getElementById("home-demo");
-      const briefs = document.getElementById("home-briefs");
-      function showBriefs() {
-        const mode = home.querySelector(".home-mode.is-on")?.dataset.modeKey;
-        briefs.hidden = mode !== "design" && mode !== "research";
-        briefs.replaceChildren();
-        if (briefs.hidden) return;
-        for (const item of window.homeTemplatesForMode(mode)) {
-          const card = document.createElement("mai-feed-cover");
-          card.dataset.templateId = item.id;
-          card.heading = item.title;
-          card.cover = item.cover;
-          card.surface = "inspire";
-          briefs.append(card);
-        }
-      }
-      home.addEventListener("mode-change", () => home.updateComplete.then(showBriefs));
-      document.addEventListener("mai-locale", () => home.updateComplete.then(showBriefs));
-      const light = createEdgeLight(home.parentElement, matchMedia("(prefers-reduced-motion: reduce)"));
-      let visible = false;
-      function syncLight() {
-        if (visible && !home.value && !home.matches(":focus-within")) light.resume();
-        else light.hide();
-      }
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        syncLight();
-      }).observe(home);
-      for (const event of ["focusin", "focusout", "input", "submit"]) {
-        home.addEventListener(event, () => queueMicrotask(syncLight));
-      }
-    })();
-  </script>
 </body>
 </html>
