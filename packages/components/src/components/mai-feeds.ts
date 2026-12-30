@@ -16,7 +16,7 @@ const PRESETS = new Set<FeedsPreset>(['cover', 'expert', 'compact']);
  * `preset`：`cover` 封面流（灵感社区大卡间距 18，收藏页行距 40，最多 4 列）·
  * `expert` 专家流（列距 16 / 行距 38 / 断点 1→2→3 列）· `compact` 紧凑流。
  * 列数和间距由库断点决定，页面不再自己写。
- * `size` 只作用于封面流：`sm` 首页小卡（两列、紧凑间距），`lg` 灵感社区大卡（默认）。
+ * `size` 只作用于封面流：`sm` 首页小卡（紧凑间距），`lg` 灵感社区大卡（默认）。
  */
 export class MaiFeeds extends HTMLElement {
   static get observedAttributes() {
@@ -61,6 +61,10 @@ export class MaiFeeds extends HTMLElement {
   #sync() {
     const preset = this.getAttribute('preset') || 'cover';
     if (!PRESETS.has(preset as FeedsPreset)) this.setAttribute('preset', 'cover');
+    // 封面布局的 CSS 读取属性，缺省和非法值都要与 size getter 一致。
+    if (this.isConnected && this.preset === 'cover' && this.getAttribute('size') !== this.size) {
+      this.setAttribute('size', this.size);
+    }
     const label = (this.getAttribute('label') || '').trim();
     if (label) this.setAttribute('aria-label', label);
     else this.removeAttribute('aria-label');

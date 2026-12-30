@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>资源流网格 · 组件 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-nav-unified">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=cover-match-1">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/shell.css?v=20261230-nav-unified">
   <link rel="stylesheet" href="../css/preview.css">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261230-palette">
-  <link rel="stylesheet" href="library.css?v=20261230-nav-unified">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=cover-match-1">
+  <link rel="stylesheet" href="library.css?v=cover-match-1">
 </head>
 <body data-lib-page="feeds">
   <header class="kit-bar">
@@ -41,8 +41,8 @@
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium">封面流 · 小尺寸 · 首页（<code>preset="cover" size="sm"</code>）</h3>
-              <p data-i18n-en="Two columns at 16px gaps; no outer border, just a fine inner rim. The title sits on the cover bottom and fades in on hover or keyboard focus.">两列、间距 16；无外描边、只留细内描边。标题叠在封面底部，悬停或键盘聚焦时浮现。</p>
-              <div class="lib-stage" style="align-items:stretch;width:100%">
+              <p data-i18n-en="16:9 covers with 16px gaps and a 1px border. The title sits on the cover bottom and fades in on hover or keyboard focus.">16:9 封面，间距 16px，描边 1px。标题叠在封面底部，悬停或键盘聚焦时浮现。</p>
+              <div class="lib-stage lib-inspire-preview" style="align-items:stretch;width:100%">
                 <mai-feeds id="demo-cover-sm" preset="cover" size="sm" label="首页 PPT 模板"></mai-feeds>
               </div>
             </article>
@@ -93,7 +93,7 @@
 &lt;!-- 首页小卡：size 挂在网格上，标题叠在封面底部（悬停 / 键盘聚焦浮现） --&gt;
 &lt;mai-feeds preset="cover" size="sm" label="首页模板"&gt;
   &lt;mai-feed-cover
-    id="home-1"
+    id="home-1" surface="inspire"
     title="Real Estate All-Hands Update"
     cover="cover.png"
   &gt;&lt;/mai-feed-cover&gt;
@@ -170,7 +170,7 @@
               </thead>
               <tbody>
                 <tr><td><code>preset</code></td><td><code>cover | expert | compact</code></td><td><code>cover</code></td><td>网格预设：列数、列距、行距。只在排版层生效，不改子卡外观。</td></tr>
-                <tr><td><code>size</code></td><td><code>sm | lg</code></td><td><code>lg</code></td><td>仅作用于 <code>preset="cover"</code>：<code>sm</code> 首页小卡（两列、间距 16、无边框加细内描边、标题叠在封面底部，悬停 / 键盘聚焦浮现）；<code>lg</code> 灵感社区大卡（横纵间距 18、最多 4 列，悬停或键盘聚焦时标题叠在封面底部）。</td></tr>
+                <tr><td><code>size</code></td><td><code>sm | lg</code></td><td><code>lg</code></td><td>仅作用于 <code>preset="cover"</code>：<code>sm</code> 首页小卡（间距 16px、描边 1px、标题叠在封面底部，悬停 / 键盘聚焦浮现）；<code>lg</code> 灵感社区大卡（横纵间距 18、最多 4 列，悬停或键盘聚焦时标题叠在封面底部）。</td></tr>
                 <tr><td><code>label</code></td><td><code>string</code></td><td>—</td><td>网格 <code>aria-label</code>。</td></tr>
               </tbody>
             </table>
@@ -208,7 +208,7 @@
       </div>
     </main>
   </div>
-  <script src="../packages/components/dist/mai.iife.js?v=20261228-cover3"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=cover-match-1"></script>
   <script src="../demos/assistant-home/inspire/data.js"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
@@ -236,7 +236,7 @@
           card.heading = deck.name;
           card.cover = deck.cover;
           card.surface = "inspire";
-          card.favoritable = true;
+          card.favoritable = !small;
           card.favorited = !small && Boolean(deck.favorited);
           if (!small) card.slides = deck.previews?.length ? deck.previews : [deck.cover];
           // 收藏受控：点击只发 favorite，演示页把期望状态写回 favorited。

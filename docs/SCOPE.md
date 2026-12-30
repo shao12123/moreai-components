@@ -218,7 +218,7 @@
 
 - 封面卡展示页包含「3 秒视频 · 自动播放」案例：本地静音 MP4，复用卡片的视口播放与离开暂停行为。
 
-- `mai-feeds preset="cover"` 挂组件库样式，尺寸写在网格上：`size="sm"` 为首页小卡（两列、间距 16，细内描边，标题叠在封面底部、悬停 / 键盘聚焦浮现），`size="lg"`（默认）为灵感社区大卡（标题在封面下方）。
+- `mai-feeds preset="cover"` 挂组件库样式，尺寸写在网格上：`size="sm"` 为首页小卡（间距 16px，描边 1px，标题叠在封面底部、悬停 / 键盘聚焦浮现），`size="lg"`（默认）为灵感社区大卡（标题叠在封面底部，个人收藏中才在下方常显）。
 - 卡片用 `mai-feed-cover`：`title` / `cover` / `slides`（同一份 PPT 的内页，悬停每 1.4 秒翻页、离开复位、无圆点；上游旧的 `previews` 字段并入 `slides`，不再单独存在；属性为逗号分隔串，JS 可传数组，`data:` URI 用数组）/ `favoritable` + `favorited` 受控（点击只发 `favorite`，已收藏星标用 `--inspire-favorite` 金色）。收藏状态和搜索由页面管理，详情弹窗由卡片内置，个人收藏使用 `.is-fav` 保留卡片下方的标题。见[资源流示例](../library/feeds.html)。
 - 技能卡操作提示：`mai-feed-skill` 的操作按钮与状态复用 `mai-tooltip`（hover / focus、150ms、`appearance="chat"`），对齐前端 `MarketActionTooltip`；更多、安装（含安装中）、已安装、聊天、置顶 / 取消置顶、启用 / 关闭有对应提示，保留 `aria-label` 并替换操作按钮原生 `title`（标题 / 描述截断 title 保留）。禁用 / 不可用触发元素外包可聚焦 span；hoverOnly 显隐、操作区宽度测量、菜单焦点与事件行为不变。共享菜单的 tooltip 为可选开关，仅技能卡开启，其它卡片默认不扩大；批量 Checkbox 不加提示。
 

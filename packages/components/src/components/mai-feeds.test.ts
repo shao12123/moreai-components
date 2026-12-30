@@ -42,6 +42,9 @@ describe('mai-feeds', () => {
     expect(feeds.size).toBe('sm');
     feeds.setAttribute('size', 'xl');
     expect(feeds.size).toBe('lg');
+    expect(feeds.getAttribute('size')).toBe('lg');
+    feeds.removeAttribute('size');
+    expect(feeds.getAttribute('size')).toBe('lg');
     // size 不改变 preset，也不把封面流切换成旧 variant 架构。
     expect(feeds.preset).toBe('cover');
     expect(feeds.getAttribute('variant')).toBeNull();
@@ -56,6 +59,7 @@ describe('mai-feeds', () => {
     const inspire = document.querySelector('#inspire') as HTMLElement & { size: string };
     expect(home.size).toBe('sm');
     expect(inspire.size).toBe('lg');
+    expect(inspire.getAttribute('size')).toBe('lg');
   });
 
   it('只保留 preset，不再认 variant', () => {

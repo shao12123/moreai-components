@@ -2057,16 +2057,17 @@ mai-feeds[preset='cover'][size='lg'].is-fav {
   row-gap: 40px;
 }
 
-mai-feeds[preset='cover'][size='lg'] mai-feed-cover {
+/* 首页与灵感社区整页的 16:9 卡片使用短边 12% 的圆角。 */
+mai-feeds[preset='cover'] mai-feed-cover {
   container-type: inline-size;
 }
 
-mai-feeds[preset='cover'][size='lg'] .mai-feed-cover {
+mai-feeds[preset='cover'] .mai-feed-cover {
   position: relative;
   --cover-radius: 6.75cqw;
 }
 
-mai-feeds[preset='cover'][size='lg'] .mai-feed-cover__frame {
+mai-feeds[preset='cover'] .mai-feed-cover__frame {
   aspect-ratio: 16 / 9;
   border-radius: var(--cover-radius);
   border-color: var(--feed-inspire-border);
@@ -2074,7 +2075,7 @@ mai-feeds[preset='cover'][size='lg'] .mai-feed-cover__frame {
   box-shadow: none;
 }
 
-:is(.dark, .theme-dark, .scope-dark) mai-feeds[preset='cover'][size='lg'] .mai-feed-cover__frame {
+:is(.dark, .theme-dark, .scope-dark) mai-feeds[preset='cover'] .mai-feed-cover__frame {
   box-shadow: var(--shadow-1);
 }
 
@@ -2096,38 +2097,11 @@ mai-feeds[preset='cover'][size='lg']:not(.is-fav) .mai-feed-cover__title {
   );
 }
 
-/* —— 封面流尺寸：size="sm" 首页小卡（本地封面卡原为 284:160 大卡） —— */
+/* 首页小尺寸封面流 */
 mai-feeds[preset='cover'][size='sm'] {
   column-gap: 16px;
   row-gap: 16px;
   grid-template-columns: repeat(auto-fill, minmax(min(200px, calc((100% - 16px) / 2)), 1fr));
-}
-
-mai-feeds[preset='cover'][size='sm'] mai-feed-cover {
-  container-type: inline-size;
-}
-
-mai-feeds[preset='cover'][size='sm'] .mai-feed-cover {
-  position: relative;
-}
-
-mai-feeds[preset='cover'][size='sm'] .mai-feed-cover__frame {
-  border: 0;
-  box-shadow: none;
-}
-
-/* 首页小卡的 1px 内描边（沿用前端 fine rim，颜色取库 token）。 */
-mai-feeds[preset='cover'][size='sm'] .mai-feed-cover__frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  border-radius: inherit;
-  box-shadow:
-    rgb(from var(--color-white-1) r g b / 25%) 0 1px 1px inset,
-    rgb(from var(--color-white-1) r g b / 25%) 0 -1px 1px inset,
-    rgb(from var(--color-white-1) r g b / 12%) 0 0 0 0.5px inset;
 }
 
 /* 首页小卡及灵感社区大卡把标题叠在封面底部：未悬停、未键盘聚焦时隐藏。 */
@@ -2164,7 +2138,10 @@ mai-feeds[preset='cover']:is([size='sm'], [size='lg']:not(.is-fav)) .mai-feed-co
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  mai-feeds[preset='cover']:is([size='sm'], [size='lg']:not(.is-fav)) .mai-feed-cover__title {
+  mai-feeds[preset='cover'][size='sm'] .mai-feed-cover__title {
+    transition: opacity 0.3s;
+  }
+  mai-feeds[preset='cover'][size='lg']:not(.is-fav) .mai-feed-cover__title {
     transition: opacity 0.2s;
   }
 }

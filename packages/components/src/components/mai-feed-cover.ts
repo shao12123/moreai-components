@@ -85,7 +85,7 @@ export async function probeFeedCoverMotion(url: string): Promise<boolean> {
 }
 
 /**
- * 灵感封面卡（284:160 封面 + 标题），对齐前端 PptTemplateCard 的交互与样式。
+ * 灵感封面卡。封面网格通过 size 选择首页小卡或灵感社区大卡。
  *
  * - 多图：仅悬停时每 1.4s 横滑一页，离开复位；无翻页圆点，键盘聚焦不触发翻页。
  * - 动效：进入视口或悬停播放 GIF / MP4；`motion-auto` 自动探测，`motion-src` 显式指定。
