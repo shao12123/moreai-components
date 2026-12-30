@@ -52,9 +52,8 @@ let tooltipSequence = 0;
  *   <div slot="content"><strong>标题</strong><p>多行说明</p></div>
  * </mai-tooltip>
  *
- * 视觉对齐 moreai-electron 的 tooltip.tsx：default 为 popover 气泡（圆角 8、12/20、px12/py2、
- * light #E3E4E7 边框、z 90）；appearance="chat" 为深色气泡（#191a1d、white/90、14/22、px12/py8、
- * 圆角 6、drop-shadow、12×6 箭头、z 100）。hover 延迟由 delay 决定（默认 200ms），focus 立即打开；
+ * default 和 chat 共用 Figma 浅深色气泡，chat 仅提高层级（90 / 100）。
+ * hover 延迟由 delay 决定（默认 200ms），focus 立即打开。
  * 离开或失焦按 close-delay（默认 100ms）收起。Esc、视口外点击、触屏点按均可关闭，关闭不移动焦点。
  * 浮层挂在 body 下并用 fixed 定位，不被 overflow 裁切；滚动 / resize 时重算，空间不够自动 flip 并 clamp。
  *
@@ -100,7 +99,6 @@ export class MaiTooltip extends MaiElement {
 
   #popup: HTMLElement | null = null;
   #body: HTMLElement | null = null;
-  #arrow: HTMLElement | null = null;
   #trigger: Element | null = null;
   #contentNodes: Node[] = [];
 
@@ -146,7 +144,6 @@ export class MaiTooltip extends MaiElement {
     this.#popup?.remove();
     this.#popup = null;
     this.#body = null;
-    this.#arrow = null;
   }
 
   /** 请求打开；受 disabled 与空内容约束，可被 open-change 取消 */
@@ -193,15 +190,11 @@ export class MaiTooltip extends MaiElement {
 
     const body = doc.createElement('div');
     body.className = 'mai-tooltip__body';
-    const arrow = doc.createElement('span');
-    arrow.className = 'mai-tooltip__arrow';
-    arrow.setAttribute('aria-hidden', 'true');
-    popup.append(body, arrow);
+    popup.append(body);
     doc.body.append(popup);
 
     this.#popup = popup;
     this.#body = body;
-    this.#arrow = arrow;
     return popup;
   }
 
@@ -593,23 +586,6 @@ export class MaiTooltip extends MaiElement {
     popup.setAttribute('data-side', chosen);
     popup.style.left = `${Math.round(left)}px`;
     popup.style.top = `${Math.round(top)}px`;
-
-    const arrow = this.#arrow;
-    if (arrow) {
-      if (chosen === 'top' || chosen === 'bottom') {
-        const center = triggerRect.left + triggerRect.width / 2;
-        const max = Math.max(8, tipW - 8 - 12);
-        const x = Math.min(Math.max(center - left - 6, 8), max);
-        arrow.style.left = `${Math.round(x)}px`;
-        arrow.style.top = '';
-      } else {
-        const center = triggerRect.top + triggerRect.height / 2;
-        const max = Math.max(8, tipH - 8 - 12);
-        const y = Math.min(Math.max(center - top - 6, 8), max);
-        arrow.style.top = `${Math.round(y)}px`;
-        arrow.style.left = '';
-      }
-    }
 
     popup.setAttribute('data-state', 'open');
   }

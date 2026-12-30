@@ -399,6 +399,18 @@ body[data-lib-page="tabs"] .lib-feature { min-width: 0; }
 }
 
 /* Tooltip 展示页：演示布局（只用 token） */
+body[data-lib-page="tooltip"] .tt-themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+body[data-lib-page="tooltip"] .tt-themes > div {
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) 0;
+  background: var(--bg-color-page);
+}
 body[data-lib-page="tooltip"] .tt-row {
   display: flex;
   flex-wrap: wrap;

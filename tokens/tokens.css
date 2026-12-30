@@ -476,8 +476,9 @@
   --ring: var(--color-gray-6);
   --sidebar: var(--color-gray-1);
   --sidebar-canvas: var(--color-gray-2);
-  --menu-selected-bg: var(--color-gray-1);
+  --menu-selected-bg: var(--color-gray-2);
   --chip-selected-bg: var(--menu-selected-bg);
+  --file-card-selected-bg: var(--menu-selected-bg);
   --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-menu-selected: var(--menu-selected-bg);
   --sidebar-foreground: var(--color-gray-14);
@@ -703,11 +704,8 @@ html.theme-dark,
   --chat-resource-menu-shadow:
     inset 0 0 0 0.5px var(--component-border), 0 3px 7px rgb(0 0 0 / 5%), 0 8px 5px rgb(0 0 0 / 6%),
     0 5px 2.5px rgb(0 0 0 / 10%);
-  --chat-resource-tooltip: #191a1d;
   --chat-skill-chip-foreground: #1e293b;
   --chat-skill-chip-surface: color-mix(in srgb, var(--foreground) 6%, var(--chat-surface));
-  --chat-resource-tooltip-filter: drop-shadow(0 3px 7px rgb(0 0 0 / 5%)) drop-shadow(0 8px 5px rgb(0 0 0 / 6%))
-    drop-shadow(0 5px 2.5px rgb(0 0 0 / 10%));
   --chat-start-greeting: var(--color-gray-10);
   --chat-start-title-gradient: linear-gradient(
     to bottom,
@@ -739,11 +737,12 @@ html.theme-dark,
   --composer-home-shell-shadow: 0 10px 10px rgb(40 80 160 / 4%), 0 2px 8px rgb(16 24 40 / 4%);
   --composer-home-mode-fg: var(--text-color-secondary);
   --composer-home-mode-fg-hover: var(--text-color-primary);
-  --menu-selected-bg: var(--color-gray-1);
+  --menu-selected-bg: var(--color-gray-2);
   --chip-selected-bg: var(--menu-selected-bg);
+  --file-card-selected-bg: var(--menu-selected-bg);
   --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-menu-selected: var(--menu-selected-bg);
-  --composer-home-mode-on-bg: var(--bg-color-secondarycontainer-hover);
+  --composer-home-mode-on-bg: var(--menu-selected-bg);
   --composer-home-mode-on-shadow: none;
   --composer-home-panel-bg: var(--bg-color-container);
   --composer-home-panel-rim: color-mix(in srgb, var(--color-black) 8%, transparent);
@@ -808,6 +807,7 @@ html.theme-dark,
   --composer-home-mode-fg-hover: var(--text-color-primary);
   --menu-selected-bg: var(--color-gray-10);
   --chip-selected-bg: var(--bg-color-secondarycontainer-active);
+  --file-card-selected-bg: var(--brand-soft);
   --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-menu-selected: var(--composer-home-icon-hover);
   --composer-home-mode-on-bg: var(--sidebar-accent-active);
@@ -902,7 +902,7 @@ html.theme-dark,
   --market-library-enabled: var(--btn-primary-bg);
   --market-library-disabled: var(--btn-secondary-hover);
   /* Figma 198:3203：聊天输入框的专家选择弹窗。 */
-  --market-picker-selected: var(--brand-soft);
+  --market-picker-selected: var(--menu-selected-bg);
   --market-picker-tag: var(--bg-color-secondarycontainer);
   --market-picker-tag-text: var(--text-color-secondary);
   --market-picker-subtitle: var(--text-color-tertiary);
@@ -999,7 +999,7 @@ html.theme-dark,
   --market-expert-summary: var(--muted-foreground);
   --market-expert-alias: var(--muted-foreground);
   --market-library-disabled: var(--border);
-  --market-picker-selected: var(--muted);
+  --market-picker-selected: var(--color-brand-dark-10);
   --market-picker-tag: var(--muted);
   --market-picker-tag-text: var(--muted-foreground);
   --market-picker-subtitle: var(--muted-foreground);
@@ -1557,10 +1557,6 @@ html.theme-dark,
   --field-radius: var(--radius-md);
   --field-height: 32px;
 
-  --tooltip-bg: var(--bg-color-container);
-  --tooltip-border: var(--color-gray-3);
-  --tooltip-fg: var(--text-color-primary);
-
   /* 画廊短名别名。勿再覆盖上方 shadcn 语义色（--card / --secondary / --muted / --border
      已与现网 colors-semantic 对齐；--muted 是浅底不是字色，字色用 --muted-foreground / --faint）。 */
   --page: var(--bg-color-page);
@@ -1765,20 +1761,21 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --feed-preview-shadow: 0 24px 80px rgb(0 0 0 / 55%);
 }
 
-/* 气泡提示：对齐现网 tooltip.tsx 的 popover（default）与深色 chat 两种外观。 */
-:root {
-  --tooltip-popover-border: var(--color-gray-3);
-  --tooltip-popover-shadow: 0 4px 16px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 2%);
-  --tooltip-chat-fg: rgb(255 255 255 / 90%);
+/* Tooltip · MoreAI 典型场景 652:1134 / 1221:2250 */
+:root, .scope-light, .dark, .theme-dark, .scope-dark {
+  --tooltip-bg: var(--popover);
+  --tooltip-fg: var(--color-black);
+  --tooltip-border: var(--color-gray-3);
+  --tooltip-padding-y: 2px;
+  --tooltip-popover-shadow: 0 4px 16px rgb(from var(--color-black) r g b / 8%),
+    0 2px 4px rgb(from var(--color-black) r g b / 2%);
+  /* 旧版引用也跟随当前主题。 */
+  --tooltip-popover-border: var(--tooltip-border);
+  --tooltip-chat-fg: var(--tooltip-fg);
+  --chat-resource-tooltip: var(--tooltip-bg);
+  --chat-resource-tooltip-filter: none;
 }
-html.dark,
-html.theme-dark,
-.dark,
-.scope-dark {
-  --tooltip-popover-border: var(--border);
-  --tooltip-popover-shadow: 0 4px 16px rgb(0 0 0 / 35%), 0 2px 4px rgb(0 0 0 / 20%);
-}
-.scope-light {
-  --tooltip-popover-border: var(--color-gray-3);
-  --tooltip-popover-shadow: 0 4px 16px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 2%);
+.dark, .theme-dark, .scope-dark {
+  --tooltip-fg: var(--color-white-1);
+  --tooltip-border: var(--color-gray-11);
 }

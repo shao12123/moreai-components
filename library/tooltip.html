@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tooltip · 组件 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-palette">
-  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-tip">
+  <link rel="stylesheet" href="../css/base.css?v=20261230-tip">
   <link rel="stylesheet" href="../css/shell.css">
   <link rel="stylesheet" href="../css/preview.css">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261230-palette">
-  <link rel="stylesheet" href="library.css?v=20261230-palette">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261230-tip">
+  <link rel="stylesheet" href="library.css?v=20261230-tip">
 </head>
 <body data-lib-page="tooltip">
   <header class="kit-bar">
@@ -33,12 +33,20 @@
             <p class="lib-kicker">基础 · Tooltip</p>
             <h1 class="text-headlineSmall">Tooltip</h1>
           </div>
-          <p class="lib-lead" data-i18n="" data-i18n-en="mai-tooltip. A hover / focus hint built on top of any trigger element, without global ids or extra dependencies. Default is the popover surface; appearance=&quot;chat&quot; is the dark bubble with an arrow.">mai-tooltip。包装任意触发元素的气泡提示，无需给触发器设置全局 id，也没有额外定位依赖。默认 popover 外观，appearance=&quot;chat&quot; 为深色带箭头外观。</p>
+          <p class="lib-lead" data-i18n="" data-i18n-en="Hover or focus a trigger for a short hint. The tooltip follows the page theme.">悬停或聚焦触发元素时显示简短提示，随页面自动切换浅色和深色。</p>
         </header>
 
         <section aria-labelledby="tooltip-features">
           <h2 id="tooltip-features" class="text-titleLarge lib-section-title">特性演示</h2>
           <div class="lib-features">
+            <article class="lib-feature lib-feature--wide">
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Light and dark">浅色与深色</h3>
+              <p data-i18n="" data-i18n-en="A four-character Chinese hint measures 74 × 26 px. Width follows content. Padding is 12 px horizontally and 2 px vertically, with a 1 px border and 8 px radius.">四字示例为 74 × 26 px，宽度随内容变化。左右内边距 12 px，上下 2 px，描边 1 px，圆角 8 px。</p>
+              <div class="tt-themes">
+                <div class="scope-light"><span class="tooltip-sample">立即执行</span></div>
+                <div class="scope-dark"><span class="tooltip-sample">立即执行</span></div>
+              </div>
+            </article>
             <article class="lib-feature">
               <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Hover &amp; focus">悬停与聚焦</h3>
               <p data-i18n="" data-i18n-en="Put any element inside mai-tooltip and it becomes the trigger. Hover opens after delay (200ms by default); keyboard focus opens immediately. Leaving or blurring closes after close-delay.">把任意元素放进 mai-tooltip，子元素就是触发元素。悬停按 delay 延迟打开（默认 200ms），键盘聚焦立即打开；移出或失焦后按 close-delay 收起。</p>
@@ -93,24 +101,16 @@
             </article>
 
             <article class="lib-feature">
-              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Appearances">两种外观</h3>
-              <p data-i18n="" data-i18n-en="default is the popover surface: light background, light border, radius 8, 12/20, px12 py2, soft shadow, z 90. chat is the dark chat bubble: 14/22, radius 6, px12 py8, no border, drop-shadow filter, z 100, with a 12x6 arrow.">default 是 popover 气泡：浅色背景、浅色边框、圆角 8、12/20、px12 py2、柔和阴影、z 90。chat 是深色聊天气泡：14/22、圆角 6、px12 py8、无边框、drop-shadow、z 100，带 12×6 箭头。</p>
+              <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Layering">浮层层级</h3>
+              <p data-i18n="" data-i18n-en="Both use the same theme. The chat layer sits above the default layer.">default 和 chat 使用相同的主题样式。chat 层级更高，适用于聊天工具栏等场景。</p>
               <div class="lib-stage tt-row">
-                <mai-tooltip content="默认 popover 外观" data-i18n="" data-i18n-content-en="Default popover appearance" side="bottom">
+                <mai-tooltip content="立即执行" data-i18n="" data-i18n-content-en="Run now" side="bottom" delay="0">
                   <mai-button size="sm" variant="outline">default</mai-button>
                 </mai-tooltip>
-                <mai-tooltip appearance="chat" content="深色 chat 外观，带填充箭头" data-i18n="" data-i18n-content-en="Dark chat appearance with a filled arrow" side="bottom" delay="0">
+                <mai-tooltip appearance="chat" content="立即执行" data-i18n="" data-i18n-content-en="Run now" side="bottom" delay="0">
                   <mai-button size="sm" variant="outline">chat</mai-button>
                 </mai-tooltip>
-                <mai-tooltip appearance="chat" side="right" delay="0">
-                  <mai-button size="sm" variant="outline">chat · 两行</mai-button>
-                  <div slot="content">
-                    <strong data-i18n="" data-i18n-en="Deep chat bubble">深色聊天气泡</strong>
-                    <div data-i18n="" data-i18n-en="Rich content keeps the same 14/22 typography and wraps inside max-width.">富内容沿用 14/22 的字阶，在最大宽度内自动换行。</div>
-                  </div>
-                </mai-tooltip>
               </div>
-              <p class="lib-note" data-i18n="" data-i18n-en="Switch the page theme in the top-right corner: both appearances read their colors from light / dark tokens.">右上角可切换页面主题：两种外观都从浅色 / 深色 token 取色。</p>
             </article>
 
             <article class="lib-feature lib-feature--wide">
@@ -223,22 +223,15 @@
                 <tr><th>token</th><th>名称</th><th>默认值</th><th>深色值</th></tr>
               </thead>
               <tbody>
-                <tr data-token="--popover" data-kind="color"><td><code>--popover</code></td><td>default 气泡背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--popover-foreground" data-kind="color"><td><code>--popover-foreground</code></td><td>default 气泡文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--tooltip-popover-border" data-kind="color"><td><code>--tooltip-popover-border</code></td><td>default 边框（浅色边框，深色取 --border）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--tooltip-popover-shadow" data-kind="text"><td><code>--tooltip-popover-shadow</code></td><td>default 阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--chat-resource-tooltip" data-kind="color"><td><code>--chat-resource-tooltip</code></td><td>chat 气泡背景与箭头填充</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--tooltip-chat-fg" data-kind="color"><td><code>--tooltip-chat-fg</code></td><td>chat 气泡文字（white/90）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--chat-resource-tooltip-filter" data-kind="text"><td><code>--chat-resource-tooltip-filter</code></td><td>chat 气泡 drop-shadow</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--border" data-kind="color"><td><code>--border</code></td><td>深色边框来源（经 --tooltip-popover-border 引用）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>default 圆角（8px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-sm" data-kind="text"><td><code>--radius-sm</code></td><td>chat 圆角（6px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--space-3" data-kind="text"><td><code>--space-3</code></td><td>水平内边距（12px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--space-2" data-kind="text"><td><code>--space-2</code></td><td>chat 垂直内边距（8px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-body-small-size" data-kind="text"><td><code>--text-body-small-size</code></td><td>default 字号（12px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-body-small-line" data-kind="text"><td><code>--text-body-small-line</code></td><td>default 行高（20px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-body-medium-size" data-kind="text"><td><code>--text-body-medium-size</code></td><td>chat 字号（14px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-body-medium-line" data-kind="text"><td><code>--text-body-medium-line</code></td><td>chat 行高（22px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tooltip-bg" data-kind="color"><td><code>--tooltip-bg</code></td><td>背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tooltip-fg" data-kind="color"><td><code>--tooltip-fg</code></td><td>文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tooltip-border" data-kind="color"><td><code>--tooltip-border</code></td><td>描边（1px）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tooltip-popover-shadow" data-kind="text"><td><code>--tooltip-popover-shadow</code></td><td>双层阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-3" data-kind="text"><td><code>--space-3</code></td><td>水平内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tooltip-padding-y" data-kind="text"><td><code>--tooltip-padding-y</code></td><td>垂直内边距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-body-small-size" data-kind="text"><td><code>--text-body-small-size</code></td><td>字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-body-small-line" data-kind="text"><td><code>--text-body-small-line</code></td><td>行高</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--font-weight-regular" data-kind="text"><td><code>--font-weight-regular</code></td><td>字重（400）</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
               </tbody>
             </table>
@@ -262,7 +255,7 @@
                 <tr><td><code>offset</code></td><td><code>number</code></td><td><code>4</code></td><td>与触发元素的间距（px），对应 Radix sideOffset。</td></tr>
                 <tr><td><code>delay</code></td><td><code>number</code></td><td><code>200</code></td><td>悬停打开延迟（ms）；focus 立即打开，不受此值影响。负数 / 非数字回退默认值。</td></tr>
                 <tr><td><code>close-delay</code> / <code>closeDelay</code></td><td><code>number</code></td><td><code>100</code></td><td>移出 / 失焦后的关闭延迟（ms）。</td></tr>
-                <tr><td><code>appearance</code></td><td><code>'default' | 'chat'</code></td><td><code>'default'</code></td><td>default 为 popover 气泡；chat 为深色带 12×6 箭头气泡，非法值回退 default。</td></tr>
+                <tr><td><code>appearance</code></td><td><code>'default' | 'chat'</code></td><td><code>'default'</code></td><td>两种模式都随主题切换。chat 提高浮层层级，非法值回退 default。</td></tr>
                 <tr><td><code>open</code></td><td><code>boolean</code></td><td><code>false</code></td><td>是否打开，反射为属性；外部直接写属性 / HTML 属性不派发 open-change。</td></tr>
                 <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>禁用所有交互并强制收起，重新启用后恢复。</td></tr>
               </tbody>
@@ -323,10 +316,10 @@
                 <tr><td>外部点击</td><td>在宿主与浮层之外按下指针即关闭（reason='outside'）。</td></tr>
                 <tr><td>disabled / 空内容</td><td><code>disabled</code> 不响应悬停、聚焦、点按与 show()，并立即收起；内容为空白时不打开。</td></tr>
                 <tr><td>定位</td><td>浮层挂 body，fixed 定位；视口安全边距 8px；首选方向溢出时与反向比较、取溢出更小的一侧并 clamp；滚动（含内部滚动容器）与 resize 时重算。偏移使用 <code>offsetWidth</code> / <code>offsetHeight</code>，不受入场缩放动画影响。</td></tr>
-                <tr><td>可访问性</td><td>浮层 <code>role="tooltip"</code>，id 自动生成且唯一；打开时给触发元素追加 <code>aria-describedby</code>（保留原有值），关闭时恢复原值 / 移除；关闭时浮层 <code>hidden</code>，不被读屏读取也无法聚焦。chat 箭头 <code>aria-hidden="true"</code>。</td></tr>
-                <tr><td>动画</td><td>打开时为淡入 + 轻微位移 / 缩放（0.15s，default 0.95，chat 0.98）；按 side 选择滑动方向；<code>prefers-reduced-motion: reduce</code> 时取消动画。</td></tr>
+                <tr><td>可访问性</td><td>浮层 <code>role="tooltip"</code>，id 自动生成且唯一；打开时给触发元素追加 <code>aria-describedby</code>（保留原有值），关闭时恢复原值 / 移除；关闭时浮层 <code>hidden</code>，不被读屏读取也无法聚焦。</td></tr>
+                <tr><td>动画</td><td>打开时为淡入 + 轻微位移 / 缩放（0.15s，起始缩放 0.95）；按 side 选择滑动方向；<code>prefers-reduced-motion: reduce</code> 时取消动画。</td></tr>
                 <tr><td>层级</td><td>default <code>z-index: 90</code>；chat <code>z-index: 100</code>；与前端 z-[90] / z-[100] 一致。</td></tr>
-                <tr><td>暗色</td><td>跟随 tokens.css 的深色主题自动切换：default 用 --popover / --popover-foreground / --border 与深色阴影，chat 保持深色气泡与相应文字。</td></tr>
+                <tr><td>暗色</td><td>背景、文字、描边分别绑定 --tooltip-bg、--tooltip-fg 和 --tooltip-border。</td></tr>
                 <tr><td>多实例</td><td>每个实例独立生成 id 与浮层节点，互不影响；宿主断开时清理计时器、全局监听与浮层，并还原触发元素的 aria。</td></tr>
               </tbody>
             </table>
@@ -336,7 +329,7 @@
     </main>
   </div>
 
-  <script src="../packages/components/dist/mai.iife.js"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=20261230-tip"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js?v=20261230-palette"></script>

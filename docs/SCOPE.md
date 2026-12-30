@@ -80,7 +80,7 @@
 
 ### Tooltip
 
-- 现网：moreai-electron 基于 Radix Tooltip 的全局气泡（默认 popover 与 `appearance="chat"` 深色带箭头两种外观，覆盖侧栏 / 聊天 / 市场等）
+- Figma「MoreAI 典型场景」652:1134（浅色）、1221:2250（深色）。default 和 chat 共用无箭头气泡，圆角 8px，字号 12px，行高 20px，内边距上下 2px、左右 12px，描边 1px。
 - 库：`mai-tooltip`（`content` / `slot="content"`、`side` / `align` / `offset` / `delay` / `close-delay` / `appearance` / `open` / `disabled`、`show()` / `hide()`、可取消 `open-change`）；预览 [`library/tooltip.html`](../library/tooltip.html)
 - 状态：隐藏、hover 延迟展示、focus 立即展示、移出 / 失焦延迟收起、触屏点按切换、Esc / 外部点击关闭、受控 `open`、禁用、default / chat 外观、长文本换行、富内容、滚动 / resize 重定位、翻转与视口 clamp
 - 能力：`data-tooltip-suppress-focus` 回焦抑制、`role="tooltip"` 与自动 `aria-describedby`（保留 / 恢复原值）、`prefers-reduced-motion` 取消动画

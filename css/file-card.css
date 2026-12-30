@@ -4,7 +4,6 @@
   --file-card-border: var(--component-border);
   --file-card-hover-bg: var(--bg-color-container-hover);
   --file-card-selected-border: var(--brand-color);
-  --file-card-selected-bg: var(--brand-soft);
   --file-card-rail-bg: var(--bg-color-container-hover);
   --file-card-title: var(--text-color-primary);
   --file-card-meta: var(--text-color-secondary);
