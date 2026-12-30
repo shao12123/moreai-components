@@ -774,6 +774,7 @@ html.theme-dark .sidebar {
   overflow: hidden;
   border-radius: 12px;
   background: var(--toolbar-avatar-bg);
+  color: var(--toolbar-avatar-fg);
 }
 
 .sidebar-user-avatar.is-menu {
@@ -782,26 +783,14 @@ html.theme-dark .sidebar {
   border-radius: 16px;
 }
 
-.sidebar-user-avatar img {
+.sidebar-user-avatar svg {
   width: 14px;
   height: 14px;
 }
 
-.sidebar-user-avatar.is-menu img {
+.sidebar-user-avatar.is-menu svg {
   width: 16px;
   height: 16px;
-}
-
-.sidebar-user-avatar .is-dark {
-  display: none;
-}
-
-:is(.dark, .theme-dark, .scope-dark) .sidebar-user-avatar .is-light {
-  display: none;
-}
-
-:is(.dark, .theme-dark, .scope-dark) .sidebar-user-avatar .is-dark {
-  display: block;
 }
 
 .sidebar-user-trigger {
