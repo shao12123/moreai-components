@@ -120,7 +120,12 @@
       plusBtn.setAttribute("aria-expanded", "true");
     }
 
-    plusBtn.addEventListener("click", function (e) {
+    var listeners = new AbortController();
+    function listen(target, type, handler) {
+      target.addEventListener(type, handler, { signal: listeners.signal });
+    }
+
+    listen(plusBtn, "click", function (e) {
       e.preventDefault();
       e.stopPropagation();
       if (plusMenu.hidden) openPlus();
@@ -130,16 +135,16 @@
     plusMenu.querySelectorAll("[data-plus]").forEach(function (item) {
       var key = item.getAttribute("data-plus");
       if (item.hasAttribute("data-has-sub")) {
-        item.addEventListener("mouseenter", function () {
+        listen(item, "mouseenter", function () {
           openPlusSub(key);
         });
-        item.addEventListener("focus", function () {
+        listen(item, "focus", function () {
           openPlusSub(key);
         });
       } else {
-        item.addEventListener("mouseenter", closePlusSubs);
+        listen(item, "mouseenter", closePlusSubs);
       }
-      item.addEventListener("click", function (e) {
+      listen(item, "click", function (e) {
         e.preventDefault();
         e.stopPropagation();
         if (item.hasAttribute("data-has-sub")) {
@@ -155,13 +160,13 @@
     });
 
     plusMenu.querySelectorAll(".composer-plus-sub").forEach(function (sub) {
-      sub.addEventListener("mouseenter", function () {
+      listen(sub, "mouseenter", function () {
         openPlusSub(sub.getAttribute("data-sub"));
       });
     });
 
-    plusMenu.querySelectorAll(".composer-plus-sub button").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
+    plusMenu.querySelectorAll(".composer-plus-sub button[role=menuitem]").forEach(function (btn) {
+      listen(btn, "click", function (e) {
         e.preventDefault();
         e.stopPropagation();
         if (typeof options.onSelect === "function") {
@@ -173,7 +178,7 @@
     });
 
     plusMenu.querySelectorAll("[data-plus-filter]").forEach(function (input) {
-      input.addEventListener("input", function () {
+      listen(input, "input", function () {
         var key = input.getAttribute("data-plus-filter");
         var list = plusMenu.querySelector('[data-plus-list="' + key + '"]');
         if (!list) return;
@@ -183,22 +188,27 @@
           row.hidden = q !== "" && text.indexOf(q) === -1;
         });
       });
-      input.addEventListener("click", function (e) {
+      listen(input, "click", function (e) {
         e.stopPropagation();
       });
-      input.addEventListener("keydown", function (e) {
+      listen(input, "keydown", function (e) {
         e.stopPropagation();
       });
     });
 
-    document.addEventListener("click", function (e) {
+    listen(document, "click", function (e) {
       if (!root.contains(e.target)) closePlus();
     });
-    document.addEventListener("keydown", function (e) {
+    listen(document, "keydown", function (e) {
       if (e.key === "Escape") closePlus();
     });
 
-    return { close: closePlus, open: openPlus, openSub: openPlusSub };
+    function destroy() {
+      listeners.abort();
+      closePlus();
+      delete root.dataset.composerPlusReady;
+    }
+    return { close: closePlus, open: openPlus, openSub: openPlusSub, destroy: destroy };
   }
 
   function autoInit() {

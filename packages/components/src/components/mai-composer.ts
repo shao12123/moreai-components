@@ -34,6 +34,7 @@ const SPEED_KEYS: Array<[string, string]> = [
 ];
 
 type PlusApi = {
+  destroy: () => void;
   close: () => void;
   open: () => void;
 };
@@ -335,10 +336,11 @@ export class MaiComposer extends MaiElement {
 
   #bindPlus(): void {
     const root = this.querySelector('[data-composer-plus]');
-    if (!root) return;
+    if (!root || !this.isConnected) return;
     if (root instanceof HTMLElement && root.dataset.composerPlusReady === '1') return;
     const api = (globalThis as unknown as PlusGlobal).initComposerPlus;
     if (!api) return;
+    this.#plusApi?.destroy();
     this.#plusApi = api(root, {
       onSelect: (key, item) => {
         this.#emit('plus-select', { key, item });
@@ -684,6 +686,7 @@ export class MaiComposer extends MaiElement {
   override connectedCallback(): void {
     super.connectedCallback();
     document.addEventListener('click', this.#onDocClick);
+    if (this.hasUpdated) this.#bindPlus();
   }
 
   #onDocClick = (event: MouseEvent): void => {
@@ -701,9 +704,8 @@ export class MaiComposer extends MaiElement {
     this.#rich?.destroy(); this.#rich = null;
     this.#closeProjectMenu();
     document.removeEventListener('click', this.#onDocClick);
+    this.#plusApi?.destroy();
     this.#plusApi = null;
-    const plus = this.querySelector('[data-composer-plus]');
-    if (plus instanceof HTMLElement) delete plus.dataset.composerPlusReady;
     super.disconnectedCallback();
   }
 }
