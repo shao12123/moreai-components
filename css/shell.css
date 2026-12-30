@@ -120,7 +120,7 @@ html.theme-dark .sidebar {
   display: none;
   width: 16px;
   height: 16px;
-  color: var(--sidebar-nav-fg);
+  color: var(--muted-foreground);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, -50%);
@@ -208,7 +208,6 @@ html.theme-dark .sidebar {
 .sidebar.is-collapsed.is-hover .sidebar-org-expand-icon,
 .sidebar.is-collapsed .sidebar-org-main:focus-visible .sidebar-org-expand-icon {
   opacity: 1;
-  color: var(--brand-color);
 }
 
 .sidebar nav {
