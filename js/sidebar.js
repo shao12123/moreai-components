@@ -655,19 +655,28 @@
   }
 
   // 桌面和小屏共用原有导航、账户节点，切换时保留分组、项目和桌面收起状态。
-  var compactScreen = window.matchMedia("(width < 1024px)");
+  var compactScreen = window.matchMedia("(width < 560px)");
+  var tabletScreen = window.matchMedia("(560px <= width < 1024px)");
+  var desktopState = new WeakMap();
 
   function syncCompact(sidebar) {
     // 已提供 #mobile 抽屉的应用壳保留其独立导航入口。
     if (sidebar.closest("mai-app-shell")?.querySelector("#mobile")) return;
     var compact = compactScreen.matches;
-    if (sidebar.hasAttribute("data-compact") === compact) return;
+    var wasCompact = sidebar.hasAttribute("data-compact");
+    var tablet = tabletScreen.matches;
+    if (wasCompact === compact && sidebar.hasAttribute("data-tablet") === tablet) return;
     var nav = sidebar.querySelector("nav");
     var account = sidebar.querySelector(".user-menu");
     var user = sidebar.querySelector("[data-user-menu-trigger]");
     if (!nav || !account || !user) return;
     var calendar = sidebar.querySelector(".nav-calendar");
+    // 自动收起不覆盖用户在桌面选择的展开状态。
+    if (!desktopState.has(sidebar)) desktopState.set(sidebar, sidebar.dataset.state);
+    var collapsed = tablet || desktopState.get(sidebar) === "collapsed";
+    if (!compact && !tablet) desktopState.delete(sidebar);
     closeUserMenus(sidebar);
+    sidebar.toggleAttribute("data-tablet", tablet);
     sidebar.toggleAttribute("data-compact", compact);
     if (compact) {
       var toggle = document.createElement("button");
@@ -685,7 +694,7 @@
       };
       user.setAttribute("aria-haspopup", "dialog");
       wrapSheet(account, user, "account");
-    } else {
+    } else if (wasCompact) {
       if (calendar) user.after(calendar);
       sidebar.querySelectorAll(".sidebar-sheet").forEach(function (sheet) {
         if (sheet.open) sheet.close();
@@ -695,7 +704,7 @@
       user.setAttribute("aria-haspopup", "menu");
       user.removeAttribute("aria-label");
     }
-    setCollapsed(sidebar, sidebar.dataset.state === "collapsed");
+    setCollapsed(sidebar, collapsed);
   }
 
   function wrapSheet(content, trigger, panel) {
@@ -717,8 +726,10 @@
     return sheet;
   }
 
-  compactScreen.addEventListener("change", function () {
-    document.querySelectorAll("mai-toolbar [data-sidebar]").forEach(syncCompact);
+  [compactScreen, tabletScreen].forEach(function (query) {
+    query.addEventListener("change", function () {
+      document.querySelectorAll("mai-toolbar [data-sidebar]").forEach(syncCompact);
+    });
   });
 
   function initSidebar(sidebar) {

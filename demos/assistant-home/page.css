@@ -515,7 +515,15 @@ html:not(.dark, .theme-dark) .main {
   .home-stage { --wall-y: max(326px, 100% - clamp(96px, 50vh - 125px, 330px)); }
 }
 
-@media (max-width: 880px) {
+@media (560px <= width < 1024px) {
+  .home-intro .home-composer-mount { max-width: calc(100% - 40px); }
+}
+@container (max-width: 440px) {
+  .home-stage .cw .home-meta .home-credits { display: none; }
+  .home-stage .cw .mai-composer-project-trigger { max-width: min(120px, 32cqw); }
+}
+
+@media (max-width: 1023px) {
   .home-stage .home-modes {
     overflow-x: auto;
     scrollbar-width: none;

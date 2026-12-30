@@ -96,6 +96,30 @@ describe('整页共用侧栏', () => {
     return el;
   }
 
+  it('平板默认收起，允许手动展开，返回桌面后恢复原状态', async () => {
+    const width = window.innerWidth;
+    const { happyDOM } = window as unknown as import("happy-dom").Window;
+    try {
+      happyDOM.setWindowSize({ width: 1024 });
+      const el = await mount();
+      const bar = el.querySelector<HTMLElement>('[data-sidebar]')!;
+      happyDOM.setWindowSize({ width: 1023 });
+      expect(bar.classList.contains('is-collapsed')).toBe(true);
+      happyDOM.setWindowSize({ width: 640 });
+      expect(el.querySelector('[data-mobile-nav]')).toBeNull();
+      el.querySelector<HTMLButtonElement>('[data-sidebar-org]')!.click();
+      expect(el.state).toBe('expanded');
+      happyDOM.setWindowSize({ width: 559 });
+      expect(el.querySelector('[data-mobile-nav]')).toBeTruthy();
+      happyDOM.setWindowSize({ width: 560 });
+      expect(el.state).toBe('collapsed');
+      happyDOM.setWindowSize({ width: 1024 });
+      expect(el.state).toBe('expanded');
+    } finally {
+      happyDOM.setWindowSize({ width });
+    }
+  });
+
   it('小屏沿用同一份导航和账户，回到桌面保留收起状态', async () => {
     const width = window.innerWidth;
     const { happyDOM } = window as unknown as import("happy-dom").Window;
@@ -105,7 +129,7 @@ describe('整页共用侧栏', () => {
       const nav = el.querySelector('nav');
       const menu = el.querySelector('.user-menu');
       el.querySelector<HTMLButtonElement>('[data-sidebar-collapse]')!.click();
-      happyDOM.setWindowSize({ width: 1023 });
+      happyDOM.setWindowSize({ width: 559 });
       expect(el.querySelector('.sidebar-sheet nav')).toBe(nav);
       expect(el.querySelector('.sidebar-sheet .user-menu')).toBe(menu);
       expect(el.querySelector('.sidebar.is-collapsed')).toBeNull();

@@ -608,21 +608,29 @@ html.theme-dark .sidebar {
   }
   body[data-demo-nav]:has(> .kit-bar) .app .sidebar[data-sidebar]:where(:not([data-compact])) { height: calc(100dvh - 49px); }
 }
+@media (560px <= width <= 800px) {
+  body[data-demo-nav] .app mai-toolbar .sidebar[data-tablet] {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+  body[data-demo-nav]:has(> .kit-bar) .app mai-toolbar .sidebar[data-tablet] { height: calc(100dvh - 49px); }
+}
 @media (max-width: 800px) {
-  .app:not(:has(#mobile)) .sidebar.is-collapsed .sidebar-user { display: none; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) nav { flex: none; align-items: center; overflow: auto hidden; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) :is(.sidebar-nav-primary, .sidebar-nav-secondary, .nav-group-body) {
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar.is-collapsed .sidebar-user { display: none; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] nav { flex: none; align-items: center; overflow: auto hidden; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] :is(.sidebar-nav-primary, .sidebar-nav-secondary, .nav-group-body) {
     flex-direction: row; align-items: center; width: max-content; padding-bottom: 0; margin: 0;
   }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-group { display: flex; align-items: center; width: auto; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-item { flex: none; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-text { overflow: visible; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-parent-main { min-width: max-content; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-label { width: auto; white-space: nowrap; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-group.is-closed .nav-group-body { display: none; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-project-label { flex: none; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-section-head,
-  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) [data-project-entry] { flex: none; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-group { display: flex; align-items: center; width: auto; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-item { flex: none; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-text { overflow: visible; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-parent-main { min-width: max-content; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-label { width: auto; white-space: nowrap; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-group.is-closed .nav-group-body { display: none; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-project-label { flex: none; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-section-head,
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] [data-project-entry] { flex: none; }
 }
 
 /* 收起态：对话历史 / 项目列表 hover 二级浮层（对照 SidebarCollapsedHoverButton） */
@@ -1123,36 +1131,16 @@ html.theme-dark .user-menu-cta.is-buy:hover {
   background: var(--background);
 }
 
+/* 静态侧栏保留原布局。mai-toolbar 通过 data-compact 控制手机顶栏。 */
 @media (max-width: 800px) {
-  .app {
-    flex-direction: column;
-  }
-
-  .sidebar {
+  .app:where(:not(:has(> mai-toolbar))) { flex-direction: column; }
+  .sidebar:where(:not(mai-toolbar *)) {
     width: 100%;
   }
-
-  .sidebar.is-collapsed {
-    width: 100%;
-  }
-
-  .sidebar:where(:not([data-compact])) nav {
-    flex-direction: row;
-    overflow: auto;
-  }
-
-  .sidebar:where(:not([data-compact])) .nav-item {
-    width: auto;
-    flex: none;
-  }
-
-  .sidebar-user,
-  .sidebar-toggle,
-  .sidebar-expand,
-  .home-upgrade-wrap,
-  .user-menu {
-    display: none;
-  }
+  .sidebar.is-collapsed:where(:not(mai-toolbar *)) { width: 100%; }
+  .sidebar:where(:not(mai-toolbar *)) nav { flex-direction: row; overflow: auto; }
+  .sidebar:where(:not(mai-toolbar *)) .nav-item { width: auto; flex: none; }
+  .sidebar:where(:not(mai-toolbar *)) :is(.sidebar-user, .sidebar-toggle, .sidebar-expand, .home-upgrade-wrap, .user-menu) { display: none; }
 }
 
 .sidebar-notice {
