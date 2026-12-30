@@ -158,6 +158,15 @@
   --palette-gray-12: #1b1e23;
   --palette-gray-14: #0b0d11;
 
+  /* 搜索壳与蓝色主题画廊共用的色板。 */
+  --palette-legacy-gray-4-border: #dcdcdc;
+  --palette-legacy-gray-12: #191a1d;
+  --palette-legacy-placeholder: #8b8e93;
+  --palette-legacy-border-dark: #34383f;
+  --palette-legacy-gray-3: #e3e4e7;
+  --palette-legacy-muted-dark: #c5c8ce;
+  --palette-legacy-focus-dark: color-mix(in srgb, var(--color-blue-dark-1) 85%, var(--color-white-1));
+
   --color-gray-1: var(--palette-gray-1);
   --color-gray-2: var(--palette-gray-2);
   --color-gray-3: var(--palette-gray-3);
