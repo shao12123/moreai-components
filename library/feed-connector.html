@@ -57,25 +57,25 @@
                   <mai-feed-connector detail-version="1.0"
                     id="conn-idle"
                     state="idle"
-                    title="飞书云文档"
+                    heading="飞书云文档"
                     description="读写云文档与表格。"
                   ></mai-feed-connector>
                   <mai-feed-connector
                     id="conn-connecting"
                     state="connecting"
-                    title="GitHub"
+                    heading="GitHub"
                     description="连接中，可以取消。"
                   ></mai-feed-connector>
                   <mai-feed-connector
                     id="conn-authorizing"
                     state="authorizing"
-                    title="Notion"
+                    heading="Notion"
                     description="正在等待浏览器授权。"
                   ></mai-feed-connector>
                   <mai-feed-connector
                     id="conn-connected"
                     state="connected"
-                    title="Slack"
+                    heading="Slack"
                     description="已连接，点状态点看详情。"
                     status="passed"
                     status-label="Slack 已连接"
@@ -86,7 +86,7 @@
                   <mai-feed-connector
                     id="conn-failed"
                     state="failed"
-                    title="数据库"
+                    heading="数据库"
                     description="连接失败，点刷新图标重连。"
                   ></mai-feed-connector>
                 </mai-feeds>
@@ -102,14 +102,14 @@
                   <mai-feed-connector
                     id="conn-error"
                     state="failed"
-                    title="数据库"
+                    heading="数据库"
                     error
                     notice="授权已过期，请在设置里重新授权后重连。"
                   ></mai-feed-connector>
                   <mai-feed-connector
                     id="conn-unavailable"
                     state="idle"
-                    title="内部知识库"
+                    heading="内部知识库"
                     notice="该连接器暂不可用，需要管理员开启内网访问权限后才能使用。"
                     disabled
                   ></mai-feed-connector>
@@ -127,7 +127,7 @@
   &lt;mai-feed-connector
     id="conn-slack"
     state="connected"
-    title="Slack"
+    heading="Slack"
     description="已连接。"
     status-label="Slack 已连接"
   &gt;
@@ -136,7 +136,7 @@
 
   &lt;mai-feed-connector
     state="failed"
-    title="数据库"
+    heading="数据库"
     error
     notice="授权已过期，请重新授权后重连。"
   &gt;&lt;/mai-feed-connector&gt;
@@ -228,7 +228,7 @@
                 <tr><td><code>chat-disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>不可聊天（前端 canChat = false）：24px 箭头外跳 chat 按钮禁用。</td></tr>
                 <tr><td><code>auth-expired</code></td><td><code>boolean</code></td><td><code>false</code></td><td>凭据过期（前端 connector.authExpired）：重连 tooltip 用「重新授权」。</td></tr>
                 <tr><td><code>cancellable</code></td><td><code>boolean</code></td><td><code>true</code></td><td>pending 时是否提供取消；<code>false</code>（前端 Form 类型）只显示禁用的 loading 加号，不自造文字态。</td></tr>
-                <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题。</td></tr>
+                <tr><td><code>heading</code>（兼容 <code>title</code>）</td><td><code>string</code></td><td>—</td><td>标题。</td></tr>
                 <tr><td><code>description</code></td><td><code>string</code></td><td>—</td><td>单行描述（最宽 246）。</td></tr>
                 <tr><td><code>status-label</code></td><td><code>string</code></td><td>内置词条</td><td>已连接状态点的读屏 / 悬停文案。</td></tr>
                 <tr><td><code>icon-src</code></td><td><code>string</code></td><td>—</td><td>真实品牌图；失败或无图时依次回退 <code>mark-src</code>、<code>mark</code>，再回退内置图标。</td></tr>
@@ -285,7 +285,7 @@
       </div>
     </main>
   </div>
-  <script src="../packages/components/dist/mai.iife.js?v=20261230-tip"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=no-native-tip-1"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js?v=20261230-palette"></script>

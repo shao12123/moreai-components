@@ -29,9 +29,24 @@ interface FeedDetailOptions {
  * 共享标题 / 图标 / 菜单 / 详情弹窗。业务状态由页面写回，菜单和详情开合由组件管理。
  */
 export abstract class MaiFeedCardBase extends MaiElement {
-  /** 卡片标题（属性名 title，避免和 HTMLElement.title 冲突）。 */
-  @property({ attribute: 'title' })
+  /** 展示标题使用 heading，避免触发浏览器的原生提示。 */
+  @property()
   heading = '';
+
+  // 兼容已有的 title 属性。旧标记在卡片根节点用空 title 阻断浏览器向下继承。
+  static override get observedAttributes() {
+    return [...super.observedAttributes, 'title'];
+  }
+
+  override attributeChangedCallback(name: string, prev: string | null, value: string | null) {
+    if (name === 'title') {
+      if (!this.hasAttribute('heading')) this.heading = value ?? '';
+      this.requestUpdate();
+      return;
+    }
+    super.attributeChangedCallback(name, prev, value);
+    if (name === 'heading' && value === null) this.heading = this.getAttribute('title') ?? '';
+  }
 
   /** 真实品牌图地址；没有时依次回退到 mark-src 头像、mark 字标、内置图标。 */
   @property({ attribute: 'icon-src' })
@@ -53,7 +68,7 @@ export abstract class MaiFeedCardBase extends MaiElement {
   @property({ type: Boolean, reflect: true, attribute: 'menu-open' })
   menuOpen = false;
 
-  /** 状态提示（替代描述的单行文案，title 里保留全文）。 */
+  /** 状态提示（替代描述的单行文案）。 */
   @property()
   notice = '';
 
@@ -207,7 +222,7 @@ export abstract class MaiFeedCardBase extends MaiElement {
     return html`<header class="mai-feed-detail__market-head">
       <div class="mai-feed-detail__identity" aria-hidden="true">${options.content}</div>
       <div class="mai-feed-detail__heading-main">
-        <h2 data-feed-detail-title title=${[title, alias].filter(Boolean).join(' | ')}>
+        <h2 data-feed-detail-title>
           <span>${title}</span>${alias && alias !== title ? html`<span class="mai-feed-detail__alias">
             <span aria-hidden="true">|</span> ${alias}</span>` : nothing}
         </h2>
@@ -215,7 +230,7 @@ export abstract class MaiFeedCardBase extends MaiElement {
       </div>
     </header>
     <div class="mai-feed-detail__market-body">
-      ${description ? html`<p class="mai-feed-detail__description" title=${description}>${description}</p>` : nothing}
+      ${description ? html`<p class="mai-feed-detail__description">${description}</p>` : nothing}
       ${options.tags?.length ? html`<div class="mai-feed-detail__tags">
         ${options.tags.map(tag => html`<mai-tag>${tag}</mai-tag>`)}</div>` : nothing}
       ${version ? html`<div class="mai-feed-detail__version">
@@ -367,9 +382,9 @@ export abstract class MaiFeedCardBase extends MaiElement {
     ></span>`;
   }
 
-  /** 提示行：单行截断，原生 title 看全文；错误语义由宿主 [error] 决定颜色。 */
+  /** 提示行：单行截断；错误语义由宿主 [error] 决定颜色。 */
   protected renderNotice(): TemplateResult {
-    return html`<span class="mai-feed-notice" title=${this.notice}>${this.notice}</span>`;
+    return html`<span class="mai-feed-notice">${this.notice}</span>`;
   }
 
   /**
@@ -395,7 +410,6 @@ export abstract class MaiFeedCardBase extends MaiElement {
       aria-expanded=${this.menuOpen ? 'true' : 'false'}
       aria-controls=${this.menuId}
       aria-label=${label}
-      title=${withTooltip ? nothing : label}
       ?disabled=${triggerDisabled}
       @click=${this.#onMenuTriggerClick}
       @keydown=${this.#onMenuTriggerKeydown}

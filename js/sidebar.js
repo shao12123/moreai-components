@@ -26,8 +26,6 @@
       var label = item.querySelector(".nav-text")?.textContent.trim();
       if (!label) return;
       item.setAttribute("aria-label", label);
-      if (collapsed) item.title = label;
-      else item.removeAttribute("title");
     });
     var collapse = sidebar.querySelector("[data-sidebar-collapse]");
     if (collapse) collapse.setAttribute("aria-label", maiText("sidebar.collapse", "收起侧栏", sidebar));
@@ -37,7 +35,6 @@
     if (history) {
       var historyLabel = maiText("sidebar.recent", "最近", sidebar);
       history.setAttribute("aria-label", historyLabel);
-      if (history.hasAttribute("title")) history.setAttribute("title", historyLabel);
     }
     var projects = sidebar.querySelector('[data-collapsed-flyout="projects"]');
     if (projects) projects.setAttribute("aria-label", maiText("sidebar.projects", "项目列表", sidebar));
@@ -516,7 +513,6 @@
       var button = document.createElement("button");
       button.type = "button";
       button.className = "nav-add";
-      button.title = label;
       button.setAttribute("aria-label", label);
       button.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
       return button;
@@ -566,7 +562,6 @@
         var row = document.createElement("div");
         row.dataset.projectEntry = project.id;
         var button = sample.cloneNode(true);
-        button.title = project.title;
         button.querySelector(".nav-text").textContent = project.title;
         var chats = document.createElement("div");
         chats.dataset.projectChats = "";

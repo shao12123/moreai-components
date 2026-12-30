@@ -252,7 +252,7 @@ export class ComposerRichEditor {
     const refresh = () => {
       remove.disabled = this.options.disabled; remove.hidden = this.options.disabled;
       const removeLabel = t('composer.mention.remove', undefined, this.options.locale);
-      remove.setAttribute('aria-label', removeLabel); remove.title = removeLabel;
+      remove.setAttribute('aria-label', removeLabel);
       const item = this.options.mentions.find(item => item.id === node.attrs.id) || [...this.mentionAliases.values()].find(item => item.id === node.attrs.id);
       const next = JSON.stringify(item);
       if (next === identity && renderer === this.options.renderMentionIcon) return;
@@ -310,7 +310,7 @@ export class ComposerRichEditor {
         const row = document.createElement('button'); row.type = 'button'; row.role = 'option'; row.dataset.kind = item.kind || 'mention';
         row.id = `${this.popupId}-${i}`; row.tabIndex = -1;
         const label = document.createElement('span'); label.className = 'mai-composer-candidate-label'; label.textContent = item.label;
-        row.title = item.description ? `${item.label} — ${item.description}` : item.label;
+        if (item.description) row.setAttribute('aria-description', item.description);
         row.append(this.mentionIcon(item, this.candidateIcons), label);
         if (item.description && item.kind === 'file') {
           const description = document.createElement('span'); description.className = 'mai-composer-candidate-description'; description.textContent = item.description; row.append(description);

@@ -377,6 +377,18 @@ body:is([data-lib-page="feed-cover"], [data-lib-page="feeds"]) :is(.lib-feature,
   overflow-wrap: anywhere;
 }
 
+body[data-lib-page="feed-cover"] .cover-example {
+  margin: 0;
+  min-width: 0;
+}
+
+body[data-lib-page="feed-cover"] .cover-example figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-body-small-size);
+  line-height: var(--text-body-small-line);
+  color: var(--text-color-secondary);
+}
+
 .lib-inspire-preview {
   color: var(--text-color-primary);
   background: var(--bg-color-page);

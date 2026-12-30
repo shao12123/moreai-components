@@ -122,7 +122,7 @@
     const field = host.querySelector('textarea');
     const send = host.querySelector('.home-send,.composer-send');
     const plus = host.querySelector('.composer-plus');
-    plus.title = home ? '可添加文件、专家、技能、连接器' : '可添加文件、模板、专家、技能、连接器';
+    plus.ariaDescription = home ? '可添加文件、专家、技能、连接器' : '可添加文件、模板、专家、技能、连接器';
     const menu = host.querySelector('.composer-plus-menu');
     menu.addEventListener('click', event => {
       if (event.target.closest('a.cw-more')) close();
@@ -151,7 +151,7 @@
     function syncConnectors() {
       const list = enabled.list();
       group.hidden = !list.length;
-      group.title = list.map(item => item.title).join('、');
+      group.ariaDescription = list.map(item => item.title).join('、');
       group.replaceChildren(...list.slice(0, 3).map(item => resourceIcon('connector', item)));
       if (list.length > 3) group.append(element('span', 'cw-count', '+' + (list.length - 3)));
       host.querySelectorAll('[data-connector-id]').forEach(row => {
@@ -212,7 +212,6 @@
       const text = pasted.get(file);
       const video = file.type === 'video/mp4';
       if (!text && !video && !file.type.startsWith('image/')) return;
-      tag.removeAttribute('title');
       bindHint(tag, () => {
         if (text) {
           hint.append(element('strong', '', Array.from(text).length + ' 字符'), element('pre', '', text.slice(0, 500)));
@@ -262,7 +261,6 @@
           return;
         }
         const tag = element('span', 'cw-chip cw-' + type);
-        tag.title = label;
         if (type === 'file') bindPreview(tag, item);
         const mark = element('span', 'cw-mark');
         const remove = button('cw-remove', '', () => {
@@ -272,8 +270,7 @@
           field.focus();
         });
         remove.append(icon('guanbi-xiao'));
-        remove.title = '移除' + label;
-        remove.setAttribute('aria-label', remove.title);
+        remove.setAttribute('aria-label', '移除' + label);
         mark.append(resourceIcon(type, item), remove);
         tag.append(mark, element('span', 'cw-label', label));
         const target = type === 'expert' ? resources : strip;
@@ -457,7 +454,7 @@
             row.dataset.connectorId = item.id;
             row.setAttribute('role', 'switch');
             row.setAttribute('aria-checked', String(enabled.has(item.id)));
-            row.title = item.description;
+            if (item.description) row.ariaDescription = item.description;
             row.append(resourceIcon(type, item), element('span', '', title), element('span', 'cw-switch'));
             list.append(row);
             continue;
@@ -474,7 +471,7 @@
           }
           if (['expert', 'skill'].includes(type)) row.append(resourceIcon(type, item));
           row.append(element('span', '', title));
-          row.title = item.description || item.summary || title;
+          if (item.description || item.summary) row.ariaDescription = item.description || item.summary;
           if (pinned && query === undefined) {
             const line = element('div', 'cw-pinnable');
             const active = pinned.has(item.id);
@@ -487,8 +484,7 @@
             });
             pin.append(icon(active ? 'quxiaozhiding' : 'zhiding'));
             pin.setAttribute('aria-pressed', String(active));
-            pin.title = active ? '取消置顶' : '置顶';
-            pin.setAttribute('aria-label', pin.title + title);
+            pin.setAttribute('aria-label', (active ? '取消置顶' : '置顶') + title);
             line.append(row, pin);
             list.append(line);
           } else list.append(row);

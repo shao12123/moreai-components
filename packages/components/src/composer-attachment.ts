@@ -49,12 +49,12 @@ export function composerAttachmentTemplate(item: ComposerAttachment, options: Co
     }));
   };
   return html`<span class="mai-composer-attachment" data-status=${item.status || 'ready'}
-    title=${options.title ?? (status || item.label)} aria-busy=${loading ? 'true' : 'false'} aria-invalid=${failed ? 'true' : 'false'}>
+    aria-description=${options.title || status || nothing} aria-busy=${loading ? 'true' : 'false'} aria-invalid=${failed ? 'true' : 'false'}>
     <span class="mai-composer-attachment-mark">
       <mai-icon class=${loading ? 'mai-composer-spin' : ''} name=${loading ? 'jiazai' : icon} size="sm"
         style=${styleMap({ color: item.iconColor || colors[icon] || 'var(--chat-file-doc-foreground)' })}></mai-icon>
       ${!options.disabled && item.removable !== false ? html`<button type="button" data-composer-remove
-        class="mai-composer-attachment-remove" aria-label=${removeLabel} title=${removeLabel}
+        class="mai-composer-attachment-remove" aria-label=${removeLabel}
         @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${remove}>
         <mai-icon name="guanbi-xiao" size="sm"></mai-icon>
       </button>` : nothing}

@@ -202,7 +202,7 @@ export class MaiFeedExpert extends MaiFeedCardBase {
     const summon = !picker && this.source === 'catalog';
     const chatLabel = this.chatLabel || this.maiText('feed.expert.summon');
     return html`
-      <article
+      <article title=${this.hasAttribute('title') ? '' : nothing}
         class="mai-feed-card mai-feed-expert"
         aria-busy=${this.busy ? 'true' : nothing}
         @click=${this.#onCardClick}
@@ -217,14 +217,14 @@ export class MaiFeedExpert extends MaiFeedCardBase {
           <span class="mai-feed-expert__top">
             ${this.renderIcon('zhuanjia')}
             <span class="mai-feed-expert__id">
-              <strong class="mai-feed-expert__title" title=${title}>${title}</strong>
+              <strong class="mai-feed-expert__title">${title}</strong>
               ${this.alias
-                ? html`<span class="mai-feed-expert__alias" title=${this.alias}>${this.alias}</span>`
+                ? html`<span class="mai-feed-expert__alias">${this.alias}</span>`
                 : nothing}
             </span>
           </span>
           ${this.summary
-            ? html`<span class="mai-feed-expert__summary" title=${this.summary}>${this.summary}</span>`
+            ? html`<span class="mai-feed-expert__summary">${this.summary}</span>`
             : nothing}
           ${tagList.length
             ? html`<span class="mai-feed-expert__tagswrap">
@@ -235,7 +235,7 @@ export class MaiFeedExpert extends MaiFeedCardBase {
                   data-feed-tagrow
                 >
                   ${shownTags.map(
-                    (tag) => html`<mai-tag role="listitem" title=${tag}>${tag}</mai-tag>`,
+                    (tag) => html`<mai-tag role="listitem">${tag}</mai-tag>`,
                   )}
                 </span>
                 <span class="mai-feed-expert__tagmeasure" aria-hidden="true" data-feed-tagmeasure>

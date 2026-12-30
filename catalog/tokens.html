@@ -719,7 +719,7 @@
       document.querySelectorAll(".scale-step .swatch-value").forEach((el) => {
         const raw = (el.textContent || "").trim();
         if (raw.startsWith("#")) return;
-        el.title = raw;
+        el.setAttribute("aria-description", raw);
         const match = raw.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
         if (!match) return;
         el.textContent = "#" + [match[1], match[2], match[3]]

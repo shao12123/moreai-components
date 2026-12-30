@@ -58,8 +58,8 @@
               <p data-i18n-en="Column gap 16, row gap 38; 1 → 2 → 3 columns at the library breakpoints (640 / 1280).">列距 16、行距 38；按库断点在 640 / 1280 处 1 → 2 → 3 列。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds id="demo-expert" preset="expert" label="专家">
-                  <mai-feed-expert title="网站开发与部署专家" alias="web-deploy" summary="覆盖站点搭建、部署流水线与上线检查，缩短从代码到发布的路径。" tags="网站开发,部署工具,工程化" mark="站" mark-src="../demos/market/assets/experts/expert-35.webp"></mai-feed-expert>
-                  <mai-feed-expert title="股票研究专家" alias="stock-research" summary="梳理基本面、估值与催化因素。" tags="股票研究,估值,财报" mark="股" mark-color="var(--success-color)"></mai-feed-expert>
+                  <mai-feed-expert heading="网站开发与部署专家" alias="web-deploy" summary="覆盖站点搭建、部署流水线与上线检查，缩短从代码到发布的路径。" tags="网站开发,部署工具,工程化" mark="站" mark-src="../demos/market/assets/experts/expert-35.webp"></mai-feed-expert>
+                  <mai-feed-expert heading="股票研究专家" alias="stock-research" summary="梳理基本面、估值与催化因素。" tags="股票研究,估值,财报" mark="股" mark-color="var(--success-color)"></mai-feed-expert>
                 </mai-feeds>
               </div>
             </article>
@@ -68,8 +68,8 @@
               <p data-i18n-en="Column gap 12, row gap 12; fills columns from a 280px minimum.">列距 12、行距 12，最小 280px 自动填充。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds id="demo-compact" preset="compact" label="技能与连接器">
-                  <mai-feed-skill title="测试用例生成专家" description="根据需求与接口说明批量生成可执行测试用例。" mark="测"></mai-feed-skill>
-                  <mai-feed-connector title="飞书" description="连接飞书，支持云文档、多维表格与消息协作。" mark="飞"></mai-feed-connector>
+                  <mai-feed-skill heading="测试用例生成专家" description="根据需求与接口说明批量生成可执行测试用例。" mark="测"></mai-feed-skill>
+                  <mai-feed-connector heading="飞书" description="连接飞书，支持云文档、多维表格与消息协作。" mark="飞"></mai-feed-connector>
                 </mai-feeds>
               </div>
             </article>
@@ -83,7 +83,7 @@
   &lt;mai-feed-cover
     surface="inspire"
     id="tpl-1"
-    title="Real Estate All-Hands Update"
+    heading="Real Estate All-Hands Update"
     cover="cover.png"
     slides="page-2.png,page-3.png"
     favoritable
@@ -94,7 +94,7 @@
 &lt;mai-feeds preset="cover" size="sm" label="首页模板"&gt;
   &lt;mai-feed-cover
     id="home-1" surface="inspire"
-    title="Real Estate All-Hands Update"
+    heading="Real Estate All-Hands Update"
     cover="cover.png"
   &gt;&lt;/mai-feed-cover&gt;
 &lt;/mai-feeds&gt;
@@ -110,7 +110,7 @@
 &lt;mai-feeds preset="expert" label="专家"&gt;
   &lt;mai-feed-expert
     id="ex-web"
-    title="网站开发与部署专家"
+    heading="网站开发与部署专家"
     alias="web-deploy"
     summary="覆盖站点搭建、部署流水线与上线检查。"
     tags="网站开发,部署工具,工程化"
@@ -121,8 +121,8 @@
 &lt;/mai-feeds&gt;
 
 &lt;mai-feeds preset="compact" label="技能与连接器"&gt;
-  &lt;mai-feed-skill id="sk-test" title="测试用例生成专家" description="…" state="available"&gt;&lt;/mai-feed-skill&gt;
-  &lt;mai-feed-connector id="cn-feishu" title="飞书" description="…" state="idle"&gt;&lt;/mai-feed-connector&gt;
+  &lt;mai-feed-skill id="sk-test" heading="测试用例生成专家" description="…" state="available"&gt;&lt;/mai-feed-skill&gt;
+  &lt;mai-feed-connector id="cn-feishu" heading="飞书" description="…" state="idle"&gt;&lt;/mai-feed-connector&gt;
 &lt;/mai-feeds&gt;</code></pre>
           <p class="lib-usage-copy"><button type="button" class="btn btn-outline btn-sm" data-copy-usage>复制用法</button></p>
         </section>
@@ -208,7 +208,7 @@
       </div>
     </main>
   </div>
-  <script src="../packages/components/dist/mai.iife.js?v=cover-match-1"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=no-native-tip-1"></script>
   <script src="../demos/assistant-home/inspire/data.js"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>

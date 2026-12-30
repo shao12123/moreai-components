@@ -511,20 +511,6 @@ html.theme-dark .btn-lg {
   padding: var(--space-4);
 }
 
-[data-tip] {
-  position: relative;
-}
-
-[data-tip]:hover::after {
-  content: attr(data-tip);
-  position: absolute;
-  top: calc(100% + var(--space-1));
-  left: 50%;
-  z-index: 5;
-  transform: translateX(-50%);
-}
-
-[data-tip]:hover::after,
 .tooltip-sample {
   padding: var(--tooltip-padding-y) var(--space-3);
   border: 1px solid var(--tooltip-border);

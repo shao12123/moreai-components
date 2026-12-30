@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../css/shell.css?v=20261230-nav-unified">
   <link rel="stylesheet" href="../css/preview.css">
   <link rel="stylesheet" href="../packages/components/dist/ui.css?v=cover-match-1">
-  <link rel="stylesheet" href="library.css?v=cover-match-1">
+  <link rel="stylesheet" href="library.css?v=no-native-tip-1">
 </head>
 <body data-lib-page="feed-cover">
   <header class="kit-bar">
@@ -65,15 +65,15 @@
               <p data-i18n="" data-i18n-en="Open a card to scroll its full report with a slow start, acceleration, and a gentle stop in 8–16 seconds. Scrolling manually takes over at the current position. The demo-data badge stays at the top-left of the preview.">打开卡片后，完整报告会先慢后快、临近底部减速，在 8–16 秒内滚到底部并停留；手动滚动可接管当前位置。演示数据标签固定显示在预览左上角。</p>
               <div class="lib-stage lib-inspire-preview" style="align-items:stretch;width:100%">
                 <mai-feeds preset="cover" style="max-width:720px">
-                  <mai-feed-cover id="cover-data-scroll" title="松果生活 · 年度经营数据报告"
+                  <mai-feed-cover id="cover-data-scroll" heading="松果生活 · 年度经营数据报告"
                     work-type="data-analysis" cover="../assets/feed-cover-preview/data-report.svg"
                     detail-description="完整数据报告预览，所有数字仅用于演示。" favoritable downloadable surface="inspire"
-                    data-i18n="" data-i18n-title-en="Pinecone Living · annual business report"
+                    data-i18n="" data-i18n-heading-en="Pinecone Living · annual business report"
                     data-i18n-detail-description-en="Full report preview. All figures are demonstration data."></mai-feed-cover>
-                  <mai-feed-cover id="cover-document-scroll" title="季度工作总结与计划"
+                  <mai-feed-cover id="cover-document-scroll" heading="季度工作总结与计划"
                     work-type="doc-writing" cover="../assets/feed-cover-preview/document-report.svg"
                     detail-description="原比例文档长页，打开后自动慢滚，手动滚动即可接管。" favoritable downloadable surface="inspire"
-                    data-i18n="" data-i18n-title-en="Quarterly work summary and plan"
+                    data-i18n="" data-i18n-heading-en="Quarterly work summary and plan"
                     data-i18n-detail-description-en="Full-length document preview with automatic scrolling and manual takeover."></mai-feed-cover>
                 </mai-feeds>
               </div>
@@ -87,7 +87,7 @@
                   data-i18n="" data-i18n-label-en="3-second video autoplay">
                   <mai-feed-cover
                     id="cover-video-autoplay"
-                    title="3 秒视频自动播放"
+                    heading="星球轨迹"
                     cover="../assets/feed-cover-motion/autoplay-poster.jpg"
                     motion-src="../assets/feed-cover-motion/autoplay-3s.mp4?v=orbit-30fps"
                     motion="view"
@@ -96,15 +96,15 @@
                     downloadable
                     surface="inspire"
                     data-i18n=""
-                    data-i18n-title-en="3-second video autoplay"
+                    data-i18n-heading-en="Planetary Orbits"
                   ></mai-feed-cover>
                 </mai-feeds>
               </div>
             </article>
 
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">视口自动播放 / 自动探测 / 显式动效 / surface</h3>
-              <p data-i18n="" data-i18n-en="Default &lt;code&gt;motion=&quot;view&quot;&lt;/code&gt;: play when the card enters the viewport, pause when it leaves. Without &lt;code&gt;motion-src&lt;/code&gt;, &lt;code&gt;motion-auto&lt;/code&gt; probes the sibling &lt;code&gt;.mp4&lt;/code&gt; / &lt;code&gt;.gif&lt;/code&gt; of the cover file. This demo toggles &lt;code&gt;surface&lt;/code&gt; on every card below: Chat observes 0.55 and lifts PPT / document / data cards on hover; Inspire observes 0.35 and never lifts (default is Chat). The hover-only card needs a pointer over it.">默认 <code>motion="view"</code>：进入视口播放、离开暂停。没有 <code>motion-src</code> 时，<code>motion-auto</code> 会探测封面旁的同名 <code>.mp4</code> / <code>.gif</code>。下面的开关会切换所有卡片的 <code>surface</code>：Chat 阈值 0.55、PPT / 文档 / 数据卡悬停上浮；Inspire 阈值 0.35、从不上浮（默认 Chat）。最后的卡片只在悬停时播放。</p>
+              <h3 class="text-titleMedium">动效播放方式与使用场景</h3>
+              <p data-i18n="" data-i18n-en="The same Spring template shows three playback modes. Use the buttons to compare Chat and Inspire.">下方用同一份 Spring 模板演示三种播放方式。切换 Chat 和 Inspire 可比较卡片的悬停效果与自动播放阈值。</p>
               <div class="lib-stage lib-inspire-preview" id="cover-surface-demo" style="align-items:stretch;width:100%">
                 <div style="display:flex;flex-direction:column;gap:12px;width:100%;min-width:0;max-width:900px">
                   <div role="group" aria-label="surface" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -113,31 +113,40 @@
                     <button type="button" class="btn btn-outline btn-sm" data-surface-choice="inspire" aria-pressed="true" data-i18n="" data-i18n-en="Inspire · no lift · threshold 0.35">Inspire · 不上浮 · 阈值 0.35</button>
                   </div>
                   <mai-feeds preset="cover" label="自动播放动效演示" style="max-width:900px">
-                    <mai-feed-cover
-                      id="cover-motion-auto"
-                      title="自动探测动效（cover.gif）"
-                      cover="../assets/feed-cover-motion/cover.jpg"
-                      motion-auto
-                      favoritable
-                      surface="inspire"
-                    ></mai-feed-cover>
-                    <mai-feed-cover
-                      id="cover-motion-src"
-                      title="显式 motion-src 动效"
-                      cover="../assets/feed-cover-motion/cover.jpg"
-                      motion-src="../assets/feed-cover-motion/cover.gif"
-                      favoritable
-                      surface="inspire"
-                    ></mai-feed-cover>
-                    <mai-feed-cover
-                      id="cover-motion-hover"
-                      title="motion=hover 仅悬停播放"
-                      cover="../assets/feed-cover-motion/cover.jpg"
-                      motion-src="../assets/feed-cover-motion/cover.gif"
-                      motion="hover"
-                      favoritable
-                      surface="inspire"
-                    ></mai-feed-cover>
+                    <figure class="cover-example">
+                      <mai-feed-cover
+                        id="cover-motion-auto"
+                        heading="Spring"
+                        cover="../assets/feed-cover-motion/cover.jpg"
+                        motion-auto
+                        favoritable
+                        surface="inspire"
+                      ></mai-feed-cover>
+                      <figcaption data-i18n="" data-i18n-en="Automatic detection (cover.gif)">自动探测动效（cover.gif）</figcaption>
+                    </figure>
+                    <figure class="cover-example">
+                      <mai-feed-cover
+                        id="cover-motion-src"
+                        heading="Spring"
+                        cover="../assets/feed-cover-motion/cover.jpg"
+                        motion-src="../assets/feed-cover-motion/cover.gif"
+                        favoritable
+                        surface="inspire"
+                      ></mai-feed-cover>
+                      <figcaption data-i18n="" data-i18n-en="Explicit animation file (motion-src)">指定动效文件（motion-src）</figcaption>
+                    </figure>
+                    <figure class="cover-example">
+                      <mai-feed-cover
+                        id="cover-motion-hover"
+                        heading="Spring"
+                        cover="../assets/feed-cover-motion/cover.jpg"
+                        motion-src="../assets/feed-cover-motion/cover.gif"
+                        motion="hover"
+                        favoritable
+                        surface="inspire"
+                      ></mai-feed-cover>
+                      <figcaption data-i18n="" data-i18n-en="Play on hover (motion=hover)">仅悬停时播放（motion=hover）</figcaption>
+                    </figure>
                   </mai-feeds>
                 </div>
               </div>
@@ -148,27 +157,36 @@
               <p data-i18n="" data-i18n-en="Without a cover the title is the fallback, left aligned at 13px; a broken still image stays broken — no frame swap and no fallback title. The badge sits at the bottom-left of the card and at the top-left of its detail preview. The front end has no disabled state: &lt;code&gt;disabled&lt;/code&gt; is a library-only extension kept for existing callers and off by default.">没有封面时标题左对齐 13px 兜底；静图加载失败保持原样，不换帧也不回退标题。卡片角标在左下角；打开详情后，同一标签显示在封面左上角。前端没有禁用态：<code>disabled</code> 只是组件库里为已有调用方保留的扩展，默认关闭。</p>
               <div class="lib-stage lib-inspire-preview" style="align-items:stretch;width:100%">
                 <mai-feeds preset="cover" label="封面兜底与扩展" style="max-width:900px">
-                  <mai-feed-cover
-                    id="cover-fallback"
-                    title="这个模板还没有封面图，标题会左对齐兜底显示"
-                    badge="演示数据"
-                    surface="inspire"
-                  ></mai-feed-cover>
-                  <mai-feed-cover
-                    id="cover-broken"
-                    title="静图失败时保持原样，不换帧也不回退标题"
-                    cover="../assets/feed-cover-motion/missing.jpg"
-                    badge="演示数据"
-                    surface="inspire"
-                  ></mai-feed-cover>
-                  <mai-feed-cover
-                    id="cover-disabled"
-                    title="暂不可用的模板（库扩展）"
-                    cover="../demos/assistant-home/assets/inspire-7.png"
-                    favoritable
-                    disabled
-                    surface="inspire"
-                  ></mai-feed-cover>
+                  <figure class="cover-example">
+                    <mai-feed-cover
+                      id="cover-fallback"
+                      heading="季度运营分析报告"
+                      badge="演示数据"
+                      surface="inspire"
+                    ></mai-feed-cover>
+                    <figcaption data-i18n="" data-i18n-en="No cover · show template name">无封面图，显示模板名</figcaption>
+                  </figure>
+                  <figure class="cover-example">
+                    <mai-feed-cover
+                      id="cover-broken"
+                      heading="年度销售数据报告"
+                      cover="../assets/feed-cover-motion/missing.jpg"
+                      badge="演示数据"
+                      surface="inspire"
+                    ></mai-feed-cover>
+                    <figcaption data-i18n="" data-i18n-en="Cover failed to load">封面图加载失败</figcaption>
+                  </figure>
+                  <figure class="cover-example">
+                    <mai-feed-cover
+                      id="cover-disabled"
+                      heading="Around the World in Eighty Days"
+                      cover="../demos/assistant-home/assets/inspire-7.png"
+                      favoritable
+                      disabled
+                      surface="inspire"
+                    ></mai-feed-cover>
+                    <figcaption data-i18n="" data-i18n-en="Disabled">禁用状态</figcaption>
+                  </figure>
                 </mai-feeds>
               </div>
             </article>
@@ -179,13 +197,13 @@
         <section class="lib-usage" aria-labelledby="usage">
           <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
           <pre class="lib-code"><code>&lt;mai-feeds preset="cover" size="sm"&gt;
-  &lt;mai-feed-cover title="首页模板" cover="cover.png" surface="inspire"&gt;&lt;/mai-feed-cover&gt;
+  &lt;mai-feed-cover heading="首页模板" cover="cover.png" surface="inspire"&gt;&lt;/mai-feed-cover&gt;
 &lt;/mai-feeds&gt;
 
 &lt;mai-feeds preset="cover" size="lg"&gt;
 &lt;mai-feed-cover
   id="tpl-1"
-  title="Real Estate All-Hands Update"
+  heading="Real Estate All-Hands Update"
   cover="cover.png"
   slides="page-2.png,page-3.png"
   favoritable
@@ -194,7 +212,7 @@
 
 &lt;!-- 3 秒静音视频：进入视口自动循环播放，离开暂停 --&gt;
 &lt;mai-feed-cover
-  title="3 秒视频自动播放"
+  heading="星球轨迹"
   cover="../assets/feed-cover-motion/autoplay-poster.jpg"
   motion-src="../assets/feed-cover-motion/autoplay-3s.mp4?v=orbit-30fps"
   motion="view"
@@ -205,31 +223,31 @@
 
 &lt;!-- 进视口自动播放：先试 cover.mp4，再试 cover.gif；离开暂停 --&gt;
 &lt;mai-feed-cover
-  title="自动探测动效"
+  heading="Spring"
   cover="cover.jpg"
   motion-auto
 &gt;&lt;/mai-feed-cover&gt;
 
 &lt;!-- 显式动效；默认 motion="view"，motion="hover" 才是仅悬停 --&gt;
 &lt;mai-feed-cover
-  title="显式动效"
+  heading="Spring"
   cover="cover.jpg"
   motion-src="cover.gif"
 &gt;&lt;/mai-feed-cover&gt;
 
 &lt;!-- 文档 / 演示数据：打开后慢滚到底，手动滚动接管 --&gt;
 &lt;mai-feed-cover
-  title="年度数据报告"
+  heading="年度数据报告"
   work-type="data-analysis"
   cover="../assets/feed-cover-preview/data-report.svg"
   favoritable downloadable
 &gt;&lt;/mai-feed-cover&gt;
 
 &lt;!-- 没有封面：标题左对齐兜底；badge 对应 data-analysis 的左下角标 --&gt;
-&lt;mai-feed-cover title="这个模板还没有封面图" badge="演示数据"&gt;&lt;/mai-feed-cover&gt;
+&lt;mai-feed-cover heading="这个模板还没有封面图" badge="演示数据"&gt;&lt;/mai-feed-cover&gt;
 
 &lt;!-- JS 数组：data: URI 自带逗号，按数组传入不会被拆成多张 --&gt;
-&lt;mai-feed-cover id="inspire-cover" title="预览页由页面接管"&gt;&lt;/mai-feed-cover&gt;
+&lt;mai-feed-cover id="inspire-cover" heading="预览页由页面接管"&gt;&lt;/mai-feed-cover&gt;
 &lt;/mai-feeds&gt;
 &lt;script&gt;
   const cover = document.getElementById("inspire-cover");
@@ -332,7 +350,7 @@
                 <tr><th scope="col">属性</th><th scope="col">类型</th><th scope="col">默认值</th><th scope="col">说明</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题；没有封面时兼作兜底文案。</td></tr>
+                <tr><td><code>heading</code>（兼容 <code>title</code>）</td><td><code>string</code></td><td>—</td><td>标题；没有封面时兼作兜底文案。</td></tr>
                 <tr><td><code>cover</code></td><td><code>string</code></td><td>—</td><td>主封面地址，也是多图第一张与视频 poster。</td></tr>
                 <tr><td><code>slides</code></td><td><code>string | string[]</code></td><td>—</td><td>额外图片地址；HTML 属性逗号分隔，JS 可传数组（<code>data:</code> URI 自带逗号，用数组传）。与 <code>cover</code> 一起去重成翻页帧。</td></tr>
                 <tr><td><code>motion-src</code></td><td><code>string</code></td><td>—</td><td>显式动效地址，优先于 <code>motion-auto</code>；<code>.mp4 / .webm / .mov</code> 按视频渲染。</td></tr>
@@ -379,7 +397,7 @@
       </div>
     </main>
   </div>
-  <script src="../packages/components/dist/mai.iife.js?v=cover-match-1"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=no-native-tip-1"></script>
   <script src="../demos/assistant-home/inspire/data.js"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>

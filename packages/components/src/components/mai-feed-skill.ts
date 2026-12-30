@@ -283,7 +283,7 @@ export class MaiFeedSkill extends MaiFeedCardBase {
     const inline = this.selectable;
     const title = this.heading;
     return html`
-      <article class="mai-feed-card mai-feed-skill${inline ? ' mai-feed-skill--inline' : ''}">
+      <article title=${this.hasAttribute('title') ? '' : nothing} class="mai-feed-card mai-feed-skill${inline ? ' mai-feed-skill--inline' : ''}">
         ${inline
           ? html`<button
               type="button"
@@ -308,13 +308,13 @@ export class MaiFeedSkill extends MaiFeedCardBase {
         >
           ${this.renderIcon('jineng')}
           <span class="mai-feed-skill__id">
-            <strong class="mai-feed-skill__title" title=${title}>
+            <strong class="mai-feed-skill__title">
               <span class="mai-feed-skill__nametext">${title}</span>
             </strong>
             ${this.notice
               ? this.renderNotice()
               : this.description
-                ? html`<span class="mai-feed-skill__desc" title=${this.description}
+                ? html`<span class="mai-feed-skill__desc"
                     >${this.description}</span
                   >`
                 : nothing}

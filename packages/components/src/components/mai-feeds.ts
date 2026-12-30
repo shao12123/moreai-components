@@ -10,7 +10,7 @@ const PRESETS = new Set<FeedsPreset>(['cover', 'expert', 'compact']);
  * 不用 Lit 渲染，页面可 `innerHTML` 灌入。
  *
  * <mai-feeds preset="cover" label="模板">
- *   <mai-feed-cover id="tpl-1" title="…" cover="cover.png"></mai-feed-cover>
+ *   <mai-feed-cover id="tpl-1" heading="…" cover="cover.png"></mai-feed-cover>
  * </mai-feeds>
  *
  * `preset`：`cover` 封面流（灵感社区大卡间距 18，收藏页行距 40，最多 4 列）·

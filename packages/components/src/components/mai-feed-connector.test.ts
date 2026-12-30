@@ -38,7 +38,7 @@ describe('mai-feed-connector', () => {
     const activates = count(el, 'activate');
     const btn = el.querySelector<HTMLButtonElement>('.mai-feed-connector__add');
     expect(btn?.getAttribute('aria-label')).toBe('连接');
-    expect(btn?.getAttribute('title')).toBe('连接');
+    expect(btn?.hasAttribute('title')).toBe(false);
     expect(btn?.textContent?.trim()).toBe('');
     expect(btn?.querySelector('mai-icon')?.getAttribute('name')).toBe('jia');
     btn?.click();
@@ -91,7 +91,7 @@ describe('mai-feed-connector', () => {
     await el.updateComplete;
     const dot = el.querySelector<HTMLButtonElement>('.mai-feed-connector__status');
     expect(dot?.getAttribute('aria-label')).toBe('GitHub 已授权 read:repo');
-    expect(dot?.getAttribute('title')).toBe('GitHub 已授权 read:repo');
+    expect(dot?.hasAttribute('title')).toBe(false);
     expect(dot?.getAttribute('data-connector-status')).toBe('saved');
     expect(dot?.querySelector('.mai-feed-statusdot')?.classList.contains('is-default')).toBe(true);
 
@@ -156,11 +156,11 @@ describe('mai-feed-connector', () => {
     expect(el.hasAttribute('error')).toBe(true);
     const notice = el.querySelector('.mai-feed-notice');
     expect(notice?.textContent?.trim()).toContain('授权已过期');
-    expect(notice?.getAttribute('title')).toBe('授权已过期，请重新连接后再试；如果仍然失败，请联系管理员。');
+    expect(notice?.hasAttribute('title')).toBe(false);
     expect(el.querySelector('.mai-feed-connector__desc')).toBeNull();
     const reconnect = el.querySelector<HTMLButtonElement>('.mai-feed-connector__reconnect');
     expect(reconnect?.getAttribute('aria-label')).toBe('重新连接 GitHub');
-    expect(reconnect?.getAttribute('title')).toBe('重新连接 GitHub');
+    expect(reconnect?.hasAttribute('title')).toBe(false);
     expect(reconnect?.querySelector('mai-icon')?.getAttribute('name')).toBe('shuaxin');
     expect(el.querySelector('.mai-feed-connector__status')).toBeNull();
     expect(el.querySelector('.mai-feed-connector__chat')).toBeNull();
@@ -170,7 +170,7 @@ describe('mai-feed-connector', () => {
 
     el.authExpired = true;
     await el.updateComplete;
-    expect(el.querySelector('.mai-feed-connector__reconnect')?.getAttribute('title')).toBe('重新授权');
+    expect(el.querySelector('.mai-feed-connector__reconnect')?.getAttribute('aria-description')).toBe('重新授权');
 
     el.canConnect = false;
     await el.updateComplete;

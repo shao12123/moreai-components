@@ -57,7 +57,7 @@
                 <mai-feeds preset="expert" label="专家演示" style="max-width:900px">
                   <mai-feed-expert detail-version="1.0"
                     id="expert-web"
-                    title="网站开发与部署专家"
+                    heading="网站开发与部署专家"
                     alias="web-deploy"
                     summary="覆盖站点搭建、部署流水线与上线检查，缩短从代码到发布的路径。"
                     tags="网站开发,部署工具,工程化"
@@ -68,7 +68,7 @@
                   </mai-feed-expert>
                   <mai-feed-expert
                     id="expert-added"
-                    title="周报助手"
+                    heading="周报助手"
                     alias="weekly-report"
                     summary="把本周纪要整理成周报。来源为目录且已添加时，读屏会播报「已添加」。"
                     tags="办公,周报"
@@ -80,7 +80,7 @@
                   ></mai-feed-expert>
                   <mai-feed-expert
                     id="expert-personal"
-                    title="财务分析专家"
+                    heading="财务分析专家"
                     alias="finance-analyst"
                     summary="来源为个人库：聊天按钮为默认黑底。"
                     tags="财务,报表"
@@ -100,7 +100,7 @@
                     id="pick-web"
                     mode="picker"
                     selected
-                    title="网站开发与部署专家"
+                    heading="网站开发与部署专家"
                     alias="web-deploy"
                     summary="整卡选择：已选中的专家。"
                     tags="网站开发,部署工具,工程化"
@@ -109,7 +109,7 @@
                   <mai-feed-expert
                     id="pick-stock"
                     mode="picker"
-                    title="股票研究专家"
+                    heading="股票研究专家"
                     alias="stock-research"
                     summary="整卡选择：未选中的专家。"
                     tags="股票研究,估值,财报"
@@ -126,7 +126,7 @@
                 <mai-feeds preset="expert" label="窄容器演示" style="width:300px;max-width:100%">
                   <mai-feed-expert
                     id="expert-narrow"
-                    title="网站开发与部署专家"
+                    heading="网站开发与部署专家"
                     alias="web-deploy"
                     summary="窄容器里标签会先收起。"
                     tags="网站开发,部署工具,工程化"
@@ -145,7 +145,7 @@
           <pre class="lib-code"><code>&lt;mai-feeds preset="expert" label="专家"&gt;
   &lt;mai-feed-expert
     id="ex-web"
-    title="网站开发与部署专家"
+    heading="网站开发与部署专家"
     alias="web-deploy"
     summary="覆盖站点搭建、部署流水线与上线检查。"
     tags="网站开发,部署工具,工程化"
@@ -157,7 +157,7 @@
 &lt;/mai-feeds&gt;
 
 &lt;!-- 选择器模式 --&gt;
-&lt;mai-feed-expert mode="picker" selected title="网站开发与部署专家" &gt;&lt;/mai-feed-expert&gt;</code></pre>
+&lt;mai-feed-expert mode="picker" selected heading="网站开发与部署专家" &gt;&lt;/mai-feed-expert&gt;</code></pre>
           <p class="lib-usage-copy"><button type="button" class="btn btn-outline btn-sm" data-copy-usage>复制用法</button></p>
         </section>
 
@@ -240,7 +240,7 @@
                 <tr><th scope="col">属性</th><th scope="col">类型</th><th scope="col">默认值</th><th scope="col">说明</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题。</td></tr>
+                <tr><td><code>heading</code>（兼容 <code>title</code>）</td><td><code>string</code></td><td>—</td><td>标题。</td></tr>
                 <tr><td><code>kind</code></td><td><code>expert | team</code></td><td><code>expert</code></td><td data-i18n="" data-i18n-en="Selects the expert or team example heading in the detail dialog.">详情示例标题区分「专家帮你做」与「团队帮你做」。</td></tr>
 <tr><td><code>alias</code></td><td><code>string</code></td><td>—</td><td>别名 / 英文名。</td></tr>
                 <tr><td><code>summary</code></td><td><code>string</code></td><td>—</td><td>正常模式单行摘要，选择器模式两行。</td></tr>
@@ -302,7 +302,7 @@
       </div>
     </main>
   </div>
-  <script src="../packages/components/dist/mai.iife.js?v=20261230-tip"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=no-native-tip-1"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js?v=20261230-palette"></script>

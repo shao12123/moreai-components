@@ -155,7 +155,7 @@
       if (key === 'connectors' && enabled.size) {
         const group = document.createElement('button'); group.type = 'button'; group.className = 'composer-demo-connectors';
         group.setAttribute('aria-label', copy('已开启的连接器', 'Enabled connectors'));
-        group.title = connectorData.filter(item => enabled.has(item.id)).map(item => copy(item.zh, item.en)).join(' / ');
+        group.ariaDescription = connectorData.filter(item => enabled.has(item.id)).map(item => copy(item.zh, item.en)).join(' / ');
         const icons = document.createElement('span'); icons.className = 'composer-demo-connector-stack';
         connectorData.filter(item => enabled.has(item.id)).slice(0, 3).forEach(item => icons.append(avatar(item.glyph, item.tone)));
         group.append(icons);

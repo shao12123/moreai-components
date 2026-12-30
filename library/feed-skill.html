@@ -57,20 +57,20 @@
                   <mai-feed-skill detail-version="1.0"
                     id="skill-available"
                     state="available"
-                    title="网页摘要"
+                    heading="网页摘要"
                     description="抓取网页并产出要点摘要。"
                     pinnable
                   ></mai-feed-skill>
                   <mai-feed-skill
                     id="skill-installing"
                     state="installing"
-                    title="文档翻译"
+                    heading="文档翻译"
                     description="安装中，可以点按钮取消。"
                   ></mai-feed-skill>
                   <mai-feed-skill
                     id="skill-installed"
                     state="installed"
-                    title="表格分析"
+                    heading="表格分析"
                     description="读取表格并回答数据问题。"
                     pinnable
                     pinned
@@ -81,7 +81,7 @@
                   <mai-feed-skill
                     id="skill-disabled"
                     state="disabled"
-                    title="代码审查"
+                    heading="代码审查"
                     description="已安装但被停用，开关关闭。"
                     pinnable
                   ></mai-feed-skill>
@@ -95,16 +95,16 @@
               <p data-i18n-en="&lt;code&gt;source=&quot;personal&quot;&lt;/code&gt; aligns with the front-end MarketInstalledSkillCard. Actions only show on hover / focus / menu-open; pin appears only with &lt;code&gt;pinnable&lt;/code&gt; (hover-only until pinned); the 33×20 switch sits inside a 24px wrapper. There is no standalone chat button — chat lives in the page menu; there is no green dot before the title. The more trigger, pin / unpin and the enable / disable switch all show &lt;code&gt;mai-tooltip&lt;/code&gt; hints; the switch and pin stay reachable by keyboard when disabled."><code>source="personal"</code> 对齐前端 MarketInstalledSkillCard。动作只在 hover / focus / 菜单打开时显示；置顶仅 <code>pinnable</code> 时出现（未置顶也 hoverOnly，已置顶常显）；33×20 开关装在 24px 高 wrapper 里。没有独立聊天按钮（聊天在页面菜单里），标题前没有绿点。更多触发器、置顶 / 取消置顶与启停开关都带 <code>mai-tooltip</code> 提示；置顶与开关禁用后仍可用键盘聚焦查看提示。</p>
               <div class="lib-stage" style="align-items:stretch;width:100%">
                 <mai-feeds preset="compact" label="个人库技能演示" style="width:100%">
-                  <mai-feed-skill id="skill-personal-installed" source="personal" state="installed" pinnable pinned title="表格分析" description="个人库：已启用，已置顶。">
+                  <mai-feed-skill id="skill-personal-installed" source="personal" state="installed" pinnable pinned heading="表格分析" description="个人库：已启用，已置顶。">
                     <button slot="menu" type="button" data-action="chat">聊天</button>
                     <button slot="menu" type="button" data-action="edit">编辑</button>
                     <button slot="menu" type="button" data-action="remove" data-danger>移除</button>
                   </mai-feed-skill>
-                  <mai-feed-skill id="skill-personal" source="personal" state="installed" pinnable title="网页摘要" description="个人库：未置顶，置顶入口 hoverOnly。">
+                  <mai-feed-skill id="skill-personal" source="personal" state="installed" pinnable heading="网页摘要" description="个人库：未置顶，置顶入口 hoverOnly。">
                     <button slot="menu" type="button" data-action="chat">聊天</button>
                     <button slot="menu" type="button" data-action="remove" data-danger>移除</button>
                   </mai-feed-skill>
-                  <mai-feed-skill id="skill-personal-off" source="personal" state="disabled" pinnable title="代码审查" description="个人库：已停用，整卡淡化，开关关闭。">
+                  <mai-feed-skill id="skill-personal-off" source="personal" state="disabled" pinnable heading="代码审查" description="个人库：已停用，整卡淡化，开关关闭。">
                     <button slot="menu" type="button" data-action="chat">聊天</button>
                   </mai-feed-skill>
                 </mai-feeds>
@@ -122,14 +122,14 @@
                     state="installed"
                     selectable
                     selected
-                    title="表格分析"
+                    heading="表格分析"
                     description="批量勾选：已选中。"
                   ></mai-feed-skill>
                   <mai-feed-skill
                     id="skill-pick-b"
                     state="available"
                     selectable
-                    title="网页摘要"
+                    heading="网页摘要"
                     description="批量勾选：未选中。"
                   ></mai-feed-skill>
                 </mai-feeds>
@@ -146,16 +146,16 @@
   &lt;mai-feed-skill
     id="skill-web"
     state="available"
-    title="网页摘要"
+    heading="网页摘要"
     description="抓取网页并产出要点摘要。"
     pinnable
   &gt;&lt;/mai-feed-skill&gt;
 
-  &lt;mai-feed-skill state="installed" title="表格分析" pinnable pinned&gt;
+  &lt;mai-feed-skill state="installed" heading="表格分析" pinnable pinned&gt;
     &lt;button slot="menu" type="button" data-action="edit"&gt;编辑&lt;/button&gt;
   &lt;/mai-feed-skill&gt;
 
-  &lt;mai-feed-skill state="installed" selectable selected title="表格分析"&gt;&lt;/mai-feed-skill&gt;
+  &lt;mai-feed-skill state="installed" selectable selected heading="表格分析"&gt;&lt;/mai-feed-skill&gt;
 &lt;/mai-feeds&gt;</code></pre>
           <p class="lib-usage-copy"><button type="button" class="btn btn-outline btn-sm" data-copy-usage>复制用法</button></p>
         </section>
@@ -242,7 +242,7 @@
               <tbody>
                 <tr><td><code>state</code></td><td><code>available | installing | installed | disabled</code></td><td><code>available</code></td><td>展示状态；<code>disabled</code> = 已安装但被停用（目录：主内容淡化、动作不变灰；个人：整卡淡化、开关关闭）。非法值回退 <code>available</code>。</td></tr>
                 <tr><td><code>source</code></td><td><code>catalog | personal</code></td><td><code>catalog</code></td><td>来源：<code>catalog</code> = 市场目录（加号 / 已添加），<code>personal</code> = 个人库已安装（菜单 / 置顶 / 开关 / 批量勾选）。</td></tr>
-                <tr><td><code>title</code></td><td><code>string</code></td><td>—</td><td>标题（没有标题前绿点；绿点只在目录已添加卡的右侧状态区）。</td></tr>
+                <tr><td><code>heading</code>（兼容 <code>title</code>）</td><td><code>string</code></td><td>—</td><td>标题（没有标题前绿点；绿点只在目录已添加卡的右侧状态区）。</td></tr>
                 <tr><td><code>description</code></td><td><code>string</code></td><td>—</td><td>单行描述。</td></tr>
                 <tr><td><code>icon-src</code></td><td><code>string</code></td><td>—</td><td>真实品牌图；失败或无图时依次回退 <code>mark-src</code>、<code>mark</code>，再回退内置图标。</td></tr>
                 <tr><td><code>mark-src</code></td><td><code>string</code></td><td>—</td><td>字标头像地址，优先于字标、次于 <code>icon-src</code>。JS 属性 <code>markSrc</code>。</td></tr>
@@ -290,7 +290,7 @@
             </table>
           </div>
           <h3 class="text-titleMedium">操作提示</h3>
-          <p><span data-i18n="" data-i18n-en="Skill card actions and status reuse &lt;code&gt;mai-tooltip&lt;/code&gt; (hover / focus, 150ms delay, &lt;code&gt;appearance=&quot;chat&quot;&lt;/code&gt;), matching the front-end &lt;code&gt;MarketActionTooltip&lt;/code&gt;. Labels follow the current action or state: more, install (including installing), installed, chat, pin / unpin, enable / disable. Each action keeps its &lt;code&gt;aria-label&lt;/code&gt; without a native &lt;code&gt;title&lt;/code&gt;; card title / description truncation titles remain. Disabled or unavailable triggers are wrapped in a focusable span so hover and keyboard focus still reveal the tooltip. Hover-only visibility and the actions width measurement are unchanged. The batch-selection Checkbox has no tooltip.">技能卡的操作与状态复用 <code>mai-tooltip</code>（hover / focus、延迟 150ms、<code>appearance="chat"</code>），对齐前端 <code>MarketActionTooltip</code>。文案跟随当前操作或状态：更多、安装（含安装中）、已安装、聊天、置顶 / 取消置顶、启用 / 关闭。每个操作保留 <code>aria-label</code>，不再使用原生 <code>title</code>；卡片标题 / 描述截断用的 title 保留。禁用或不可用的触发元素外包可聚焦 span，悬停与键盘聚焦仍能显示提示。hoverOnly 显隐与操作区宽度测量保持不变。批量勾选的 Checkbox 不加提示。</span></p>
+          <p><span data-i18n="" data-i18n-en="Skill card actions and status reuse &lt;code&gt;mai-tooltip&lt;/code&gt; (hover / focus, 150ms delay, &lt;code&gt;appearance=&quot;chat&quot;&lt;/code&gt;), matching the front-end &lt;code&gt;MarketActionTooltip&lt;/code&gt;. Labels follow the current action or state: more, install (including installing), installed, chat, pin / unpin, enable / disable. Each action keeps its &lt;code&gt;aria-label&lt;/code&gt; without a native &lt;code&gt;title&lt;/code&gt;. Disabled or unavailable triggers are wrapped in a focusable span so hover and keyboard focus still reveal the tooltip. Hover-only visibility and the actions width measurement are unchanged. The batch-selection Checkbox has no tooltip.">技能卡的操作与状态复用 <code>mai-tooltip</code>（hover / focus、延迟 150ms、<code>appearance="chat"</code>），对齐前端 <code>MarketActionTooltip</code>。文案跟随当前操作或状态：更多、安装（含安装中）、已安装、聊天、置顶 / 取消置顶、启用 / 关闭。每个操作保留 <code>aria-label</code>，不再使用原生 <code>title</code>。禁用或不可用的触发元素外包可聚焦 span，悬停与键盘聚焦仍能显示提示。hoverOnly 显隐与操作区宽度测量保持不变。批量勾选的 Checkbox 不加提示。</span></p>
 <h3 class="text-titleMedium"><span data-i18n="" data-i18n-en="Built-in detail">内置详情</span></h3><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th><span data-i18n="" data-i18n-en="Parameter">参数</span></th><th><span data-i18n="" data-i18n-en="Type">类型</span></th><th><span data-i18n="" data-i18n-en="Default">默认值</span></th><th><span data-i18n="" data-i18n-en="Description">说明</span></th></tr></thead><tbody><tr><td><code>detail-open / detailOpen</code></td><td>boolean</td><td>false</td><td><span data-i18n="" data-i18n-en="Detail visibility; can be controlled directly.">详情开关，可受控写入。</span></td></tr>
                 <tr><td><code>detail-disabled / detailDisabled</code></td><td>boolean</td><td>false</td><td><span data-i18n="" data-i18n-en="Disable automatic detail; activate still fires.">停用默认内置详情，仍发 activate。</span></td></tr>
                 <tr><td><code>detail-description / detailDescription</code></td><td>string</td><td>&#x27;&#x27;</td><td><span data-i18n="" data-i18n-en="Full description, defaults to the card summary.">完整说明，默认使用卡片简介。</span></td></tr>
@@ -304,7 +304,7 @@
       </div>
     </main>
   </div>
-  <script src="../packages/components/dist/mai.iife.js?v=20261230-tip"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=no-native-tip-1"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js?v=20261230-palette"></script>

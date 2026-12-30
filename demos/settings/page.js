@@ -556,7 +556,6 @@
         }
         sel.lastElementChild.textContent = '自定义';
         sel.value = value;
-        sel.title = value;
         sel.disabled = !enabled && !m;
       }
     }
@@ -783,7 +782,6 @@
         'btn btn-danger-ghost summaryDelete',
       );
       erase.innerHTML = '<mai-icon name="shanchu2" size="md" aria-hidden="true"></mai-icon>';
-      erase.title = '删除全部记忆';
       erase.ariaLabel = '删除全部记忆';
       const back = button('', () => switchMode(false), 'summaryIcon');
       back.ariaLabel = '返回记忆摘要';
@@ -834,9 +832,9 @@
         back.hidden = !managing;
         d.heading = managing ? '记忆管理' : '记忆摘要';
         stamp.textContent = hasItems ? updatedLabel() : '';
-        stamp.removeAttribute('title');
+        stamp.removeAttribute('aria-description');
         if (state.memoryUpdated && hasItems)
-          stamp.title = new Date(state.memoryUpdated).toLocaleString('zh-CN');
+          stamp.ariaDescription = new Date(state.memoryUpdated).toLocaleString('zh-CN');
         if (managing) return;
         summary.replaceChildren();
         const sections = new Map();
@@ -880,7 +878,7 @@
         },
         'summaryUnquote',
       );
-      cancelQuote.ariaLabel = cancelQuote.title = '取消引用';
+      cancelQuote.ariaLabel = '取消引用';
       cancelQuote.innerHTML = '<mai-icon name="guanbi-xiao" size="sm" aria-hidden="true"></mai-icon>';
       quote.innerHTML =
         '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><path d="M2 3v4a3 3 0 0 0 3 3h8m-3-3 3 3-3 3"/></svg>';
@@ -896,7 +894,7 @@
       function setQuote(parts) {
         selectionParts = parts;
         quote.hidden = !parts;
-        quoted.textContent = quoted.title = parts?.map((p) => p.text).join('') || '';
+        quoted.textContent = parts?.map((p) => p.text).join('') || '';
         composer.placeholder = parts ? '进行更新' : '询问或更新';
         problem.hidden = true;
       }
