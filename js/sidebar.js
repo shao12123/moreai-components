@@ -655,7 +655,7 @@
   }
 
   // 桌面和小屏共用原有导航、账户节点，切换时保留分组、项目和桌面收起状态。
-  var compactScreen = window.matchMedia("(width < 1024px)");
+  var compactScreen = window.matchMedia("(width < 640px)");
 
   function syncCompact(sidebar) {
     // 已提供 #mobile 抽屉的应用壳保留其独立导航入口。

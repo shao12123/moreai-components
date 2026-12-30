@@ -100,18 +100,18 @@ describe('整页共用侧栏', () => {
     const width = window.innerWidth;
     const { happyDOM } = window as unknown as import("happy-dom").Window;
     try {
-      happyDOM.setWindowSize({ width: 1024 });
+      happyDOM.setWindowSize({ width: 640 });
       const el = await mount();
       const nav = el.querySelector('nav');
       const menu = el.querySelector('.user-menu');
       el.querySelector<HTMLButtonElement>('[data-sidebar-collapse]')!.click();
-      happyDOM.setWindowSize({ width: 1023 });
+      happyDOM.setWindowSize({ width: 639 });
       expect(el.querySelector('.sidebar-sheet nav')).toBe(nav);
       expect(el.querySelector('.sidebar-sheet .user-menu')).toBe(menu);
       expect(el.querySelector('.sidebar.is-collapsed')).toBeNull();
       el.querySelector<HTMLButtonElement>('[data-mobile-nav]')!.click();
       expect(el.querySelector('dialog[open] nav')).toBe(nav);
-      happyDOM.setWindowSize({ width: 1024 });
+      happyDOM.setWindowSize({ width: 640 });
       expect(el.querySelector('.sidebar-sheet')).toBeNull();
       expect(el.querySelector('.sidebar.is-collapsed > nav')).toBe(nav);
       expect(el.querySelector('.sidebar-user > .nav-calendar')).toBeTruthy();
