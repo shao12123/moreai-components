@@ -1225,7 +1225,7 @@ html[data-palette="neutral"] {
   padding: 8px 12px;
   align-items: flex-start;
   border-bottom: 1px solid var(--toolbar-divider);
-  background: var(--background);
+  background: var(--bg-color-page);
   transition: none;
 }
 .sidebar-launcher { position: relative; padding-bottom: 6px; }
