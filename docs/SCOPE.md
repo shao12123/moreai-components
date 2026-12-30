@@ -109,7 +109,7 @@
 - 库预览：[`library/sidebar.html`](../library/sidebar.html)；集成标本：[`demos/conversation-detail/index.html`](../demos/conversation-detail/index.html)、[`demos/assistant-home/index.html`](../demos/assistant-home/index.html)
 - 结构源：改 partial 后跑 `python3 scripts/sync-partial-sources.py`。禁止在整页/「整栏」再手写一份侧栏树。
 - 库：整栏 `.sidebar[data-sidebar]`；`.sidebar-nav-primary` + `.sidebar-nav-secondary`（收起态 gap 16）；导航 `.nav-item` / `.is-active` / `.is-disabled`；可展开 `.nav-group` + `data-nav-group-toggle`；历史/项目 `.nav-label` / `.nav-sub`；收起位 `.nav-collapsed-only[data-collapsed-flyout]` + `.sidebar-flyout`
-- 状态：导航默认/悬停/选中/禁用；分组开合；侧栏展开/收起；收起态整栏 hover 时组织钮 36×36 内字标↔展开图标（对齐线上）；普通项 Tooltip、历史/项目 hover 浮层；升级区（展开可见）；底部个人中心
+- 状态：导航默认/悬停/选中/禁用；分组开合；侧栏展开/收起；收起态整栏 hover 时组织钮 36×36 内字标↔展开图标（对齐线上）；历史/项目 hover 浮层；升级区（展开可见）；底部个人中心
 - 禁止：选中整条黑底或左边框；收起自造二级抽屉；去掉侧栏改顶栏；收起宽写回 50；接真实路由/账单；浮层色写死 hex；library「整栏」与 demos 各维护一份侧栏 HTML
 
 ### 应用壳 App shell
@@ -152,7 +152,7 @@
 
 - 现网：首页 `AssistantPptLanding`；内页 `ConversationInput variant=figma` + `MessageInputBase`；加号 `composer-plus-menu.tsx` / `assistant-plus-menu.tsx`
 - 库：`mai-composer`（`variant` home|chat；展示页 [library/composer.html](../library/composer.html)）。样式 `css/composer.css` + `css/conversation.css`（figma 壳 / 加号）打进 `@moreai-carry/ui`；加号脚本 `js/composer-plus.js`
-- home：首页默认工作助手，内置七种模式的输入提示和建议词。创意设计和深度研究各有 8 个本地示例，页面按模式加载，选择后填入提示词和 HTML 参考文件。`modes` / `speeds` 只用 JS property 传 `string[]`，`suggestions` 还可传 `{label,value}[]`，不从 HTML attribute 解析 JSON 字符串；建议词 property 传 `[]` 可隐藏。浅色选中 Tab 底 `--bg-color-secondarycontainer-hover`，外壳为半透明玻璃，内面板描边 `--composer-home-panel-rim`。首页整页通过 `js/composer-workspace.js`、`css/composer-workspace.css` 接入演示数据和场景光效；组件预览页独立使用公开接口逐项演示。chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
+- home：首页默认工作助手，内置七种模式的输入提示和建议词。首页模板墙使用 `mai-feeds` 的 sm 封面流和 `mai-feed-cover`，只传单张封面，悬停显示标题，不轮播、不显示收藏按钮。点击后在独立预览弹窗中翻页、收藏。确认使用后，PPT 保留草稿并支持最多 3 份模板引用，其他类型按本地模板简介回填文字和一份模板引用，已有草稿、文件或模板时先确认替换。上传附件保留。收藏与灵感社区共享，下载导出本地 HTML 预览。`modes` / `speeds` 只用 JS property 传 `string[]`，`suggestions` 还可传 `{label,value}[]`，不从 HTML attribute 解析 JSON 字符串；建议词 property 传 `[]` 可隐藏。浅色选中 Tab 底 `--bg-color-secondarycontainer-hover`，外壳为半透明玻璃，内面板描边 `--composer-home-panel-rim`。首页整页通过 `js/composer-workspace.js`、`css/composer-workspace.css` 接入演示数据和场景光效；组件预览页独立使用公开接口逐项演示。chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
 - 业务宿主可通过稳定 DOM 节点扩展工具、meta 和建议区，使用 submitEnabled 控制发送条件。原默认输入方式保持兼容，资源、权限和扩展区生命周期由宿主负责。
 - 项目菜单、附件标签和发送状态由 mai-composer 提供；项目/附件为受控数据，外部富文本通过同源标签工厂和发送方法接入。展示页与整页共用组件能力，业务请求留在宿主。
 - 内置 rich 编辑模式承载正文与标签/资源混排、光标、撤销重做和候选键盘交互。候选按前端主干展示真实资源图标、分组标题和文件路径，不附加逐项类型徽标；选中资源标签的图标为圆形，支持中文后直接输入 /，网址/日期/路径不误触发。组件页按特性提供独立标本，同类首页统一外观，附件示例全部使用支持撤销的内置编辑器；所有 Home 示例复用同一渐变边框绘制，仅在空内容且失焦时显示；页面背景和卡片墙光效在整页展示。编辑区仅使用内置 plain/rich 模式。
@@ -176,11 +176,11 @@
 
 ### 文件卡 File card
 
-- 现网 / 设计：Figma MoreAI 典型场景 FileArtifact（Normal / Hover 下载轨 / Active 蓝边 / Disable）；类型 md/docx/pdf/png/xlsx/pptx
+- 现网 / 设计：Figma MoreAI 典型场景 FileArtifact（Normal / Hover 下载轨 / Active 中性色描边 / Disable）；类型 md/docx/pdf/png/xlsx/pptx
 - 库：`mai-file-card`（`name` / `meta` / `type` / `icon-src`；`variant` artifact\|attach；`selected` / `disabled`；可选 `selectable`）。样式随 `@moreai-carry/ui` 打入 `file-card.css`；下载/关闭用 `mai-icon`（`xiazai` / `guanbi-xiao`）。事件 `activate` / `download` / `remove`
 - 类型 icon：[`assets/file-type/`](../assets/file-type/)（md / docx / pdf / png / xlsx / pptx，Figma 矢量），经 `icon-src` 传入
 - 分层：`library/file-card.html` = 各态标本；`demos/conversation-detail` 挂 `mai-file-card`（舞台侧静态 ppt 摘要仍可用 `.file-card-icon`）
-- 状态：默认、悬停下载、选中、禁用；attach 可移除
+- 状态：默认、悬停下载、选中、禁用；attach 复用 composerAttachmentTemplate，28px 高、无描边，悬停或聚焦时在左侧显示移除按钮，禁用时隐藏按钮
 - 禁止：整页再抄一份文件卡样式；用 `.btn` 文案冒充下载/关闭 icon；在本标签做进度条 / 多文件组
 
 ### 错误卡 Error card
@@ -220,9 +220,9 @@
 
 - 封面卡展示页包含「3 秒视频 · 自动播放」案例：本地静音 MP4，复用卡片的视口播放与离开暂停行为。
 
-- `mai-feeds preset="cover"` 挂组件库样式，尺寸写在网格上：`size="sm"` 为首页小卡（两列、间距 16，细内描边，标题叠在封面底部、悬停 / 键盘聚焦浮现），`size="lg"`（默认）为灵感社区大卡（标题在封面下方）。
-- 卡片用 `mai-feed-cover`：`title` / `cover` / `slides`（同一份 PPT 的内页，悬停每 1.4 秒翻页、离开复位、无圆点；上游旧的 `previews` 字段并入 `slides`，不再单独存在；属性为逗号分隔串，JS 可传数组，`data:` URI 用数组）/ `favoritable` + `favorited` 受控（点击只发 `favorite`，已收藏星标用 `--inspire-favorite` 金色）。收藏状态和搜索由页面管理，详情弹窗由卡片内置，个人收藏使用 `.is-fav` 保留卡片下方的标题。见[资源流示例](../library/feeds.html)。
-- 技能卡操作提示：`mai-feed-skill` 的操作按钮与状态复用 `mai-tooltip`（hover / focus、150ms、`appearance="chat"`），对齐前端 `MarketActionTooltip`；更多、安装（含安装中）、已安装、聊天、置顶 / 取消置顶、启用 / 关闭有对应提示，保留 `aria-label` 并替换操作按钮原生 `title`（标题 / 描述截断 title 保留）。禁用 / 不可用触发元素外包可聚焦 span；hoverOnly 显隐、操作区宽度测量、菜单焦点与事件行为不变。共享菜单的 tooltip 为可选开关，仅技能卡开启，其它卡片默认不扩大；批量 Checkbox 不加提示。
+- `mai-feeds preset="cover"` 挂组件库样式，尺寸写在网格上：`size="sm"` 为首页小卡（间距 16px，描边 1px，标题叠在封面底部、悬停 / 键盘聚焦浮现），`size="lg"`（默认）为灵感社区大卡（标题叠在封面底部，个人收藏中才在下方常显）。
+- 卡片用 `mai-feed-cover`：`heading`（兼容 `title`） / `cover` / `slides`（同一份 PPT 的内页，悬停每 1.4 秒翻页、离开复位、无圆点；上游旧的 `previews` 字段并入 `slides`，不再单独存在；属性为逗号分隔串，JS 可传数组，`data:` URI 用数组）/ `favoritable` + `favorited` 受控（点击只发 `favorite`，已收藏星标用 `--inspire-favorite` 金色）。收藏状态和搜索由页面管理，详情弹窗由卡片内置，个人收藏使用 `.is-fav` 保留卡片下方的标题。见[资源流示例](../library/feeds.html)。
+- 技能卡操作提示：`mai-feed-skill` 的操作按钮与状态复用 `mai-tooltip`（hover / focus、150ms、`appearance="chat"`），对齐前端 `MarketActionTooltip`；更多、安装（含安装中）、已安装、聊天、置顶 / 取消置顶、启用 / 关闭有对应提示，保留 `aria-label` 并替换操作按钮原生 `title`。禁用 / 不可用触发元素外包可聚焦 span；hoverOnly 显隐、操作区宽度测量、菜单焦点与事件行为不变。共享菜单的 tooltip 为可选开关，仅技能卡开启，其它卡片默认不扩大；批量 Checkbox 不加提示。
 
 ### 灵感社区 Inspire（成品页）
 

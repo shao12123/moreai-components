@@ -199,7 +199,6 @@ export class MaiChatStage extends MaiElement {
                   class="chat-open-panel"
                   data-open-stage
                   aria-label=${this.maiText('chatStage.openPanel')}
-                  title=${this.maiText('chatStage.openPanel')}
                   ?hidden=${this.open}
                 >
                   ${OPEN_PANEL_SVG}

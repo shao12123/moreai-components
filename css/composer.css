@@ -530,27 +530,32 @@ mai-composer .mai-composer-project-menu mai-icon { font-size: 14px; flex: none; 
 mai-composer .mai-composer-project-menu hr { border: 0; border-top: 1px solid var(--toolbar-divider); width: 100%; margin: 4px 0; flex: none; }
 mai-composer .mai-composer-attachments { display: flex; flex-wrap: wrap; gap: 12px; padding: 6px; }
 mai-composer .mai-composer-attachment-anchor { margin: 6px; display: inline-flex; max-width: min(calc(100% - 12px), 280px); vertical-align: middle; }
-mai-composer .mai-composer-attachment-node { display: inline-flex; min-width: 0; max-width: 100%; vertical-align: middle; }
-mai-composer .mai-composer-attachment {
-  display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; min-width: 0; max-width: 280px;
-  height: 28px; padding: 0 8px; border: 0; border-radius: 6px; font: inherit; font-size: 14px; line-height: 22px;
-  color: var(--chat-foreground); background: var(--composer-home-icon-hover); white-space: nowrap;
+:is(mai-composer, mai-file-card) .mai-composer-attachment-node { display: inline-flex; min-width: 0; max-width: 100%; vertical-align: middle; }
+:is(mai-composer, mai-file-card) .mai-composer-attachment {
+  display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; min-width: 0; max-width: min(100%, 280px);
+  height: 28px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); font: inherit; font-size: 14px; line-height: 22px;
+  color: var(--attachment-fg, var(--text-color-primary)); background: var(--attachment-bg, var(--composer-home-icon-hover)); white-space: nowrap;
 }
-mai-composer .mai-composer-attachment-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-mai-composer .mai-composer-attachment-mark { position: relative; display: grid; place-items: center; flex: none; }
-mai-composer .mai-composer-attachment mai-icon { font-size: 14px; line-height: 1; }
-mai-composer .mai-composer-attachment-remove {
+:is(mai-composer, mai-file-card) .mai-composer-attachment-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+:is(mai-composer, mai-file-card) .mai-composer-attachment-mark { position: relative; display: grid; place-items: center; flex: none; }
+:is(mai-composer, mai-file-card) .mai-composer-attachment mai-icon { font-size: 14px; line-height: 1; }
+:is(mai-composer, mai-file-card) .mai-composer-attachment-remove {
   position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; opacity: 0;
-  color: var(--text-color-primary); background: transparent; cursor: pointer;
+  color: var(--attachment-fg, var(--text-color-primary)); background: transparent; cursor: pointer;
 }
-mai-composer .mai-composer-attachment:is(:hover, :focus-within) .mai-composer-attachment-remove { opacity: 1; }
-mai-composer .mai-composer-attachment-mark:has(button):is(:hover, :focus-within) > mai-icon,
-mai-composer .mai-composer-attachment:has(button):is(:hover, :focus-within) .mai-composer-attachment-mark > mai-icon { opacity: 0; }
-mai-composer .mai-composer-attachment-error { color: var(--chat-file-ppt-foreground); font-weight: 600; }
+@media (hover: hover) {
+  :is(mai-composer, mai-file-card) .mai-composer-attachment-node:is(:hover, :focus-within) .mai-composer-attachment-remove { opacity: 1; }
+  :is(mai-composer, mai-file-card) .mai-composer-attachment-node:is(:hover, :focus-within)
+    .mai-composer-attachment-mark:has(button) > :is(mai-icon, img) { opacity: 0; }
+}
+:is(mai-composer, mai-file-card) .mai-composer-attachment-error { color: var(--chat-file-ppt-foreground); font-weight: 600; }
 mai-composer .mai-composer-spin { display: inline-block; animation: mai-composer-spin 1s linear infinite; }
 @keyframes mai-composer-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { mai-composer .mai-composer-spin { animation: none; } }
-@media (hover: none) { mai-composer .mai-composer-attachment-remove { position: static; opacity: 1; } mai-composer .mai-composer-attachment-mark { display: flex; gap: 4px; } }
+@media (hover: none) {
+  :is(mai-composer, mai-file-card) .mai-composer-attachment-remove { position: static; opacity: 1; }
+  :is(mai-composer, mai-file-card) .mai-composer-attachment-mark { display: flex; gap: 4px; }
+}
 
 mai-composer [data-composer-editor-mount] { min-width: 0; width: 100%; flex: 1; }
 mai-composer .mai-composer-editor {

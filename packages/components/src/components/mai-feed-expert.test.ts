@@ -113,7 +113,7 @@ describe('mai-feed-expert', () => {
     const trigger = el.querySelector<HTMLButtonElement>('[data-feed-menu-trigger]');
     expect(trigger?.getAttribute('aria-haspopup')).toBe('menu');
     expect(trigger?.getAttribute('aria-expanded')).toBe('false');
-    expect(trigger?.getAttribute('title')).toBe('更多操作');
+    expect(trigger?.hasAttribute('title')).toBe(false);
     expect(el.querySelector('mai-tooltip')).toBeNull();
     const menu = el.querySelector<HTMLElement>('.mai-feed-menu');
     expect(menu?.getAttribute('role')).toBe('menu');
@@ -146,7 +146,8 @@ describe('mai-feed-expert', () => {
     const el = make({ mark: '站', markSrc: 'expert.webp', summary: '网站部署' });
     await el.updateComplete;
     expect(el.querySelector('.mai-feed-icon img')?.getAttribute('src')).toBe('expert.webp');
-    expect(el.querySelector('.mai-feed-expert__summary')?.getAttribute('title')).toBe('网站部署');
+    expect(el.querySelector('.mai-feed-expert__summary')?.textContent).toBe('网站部署');
+    expect(el.querySelector('.mai-feed-expert__summary')?.hasAttribute('title')).toBe(false);
     el.markSrc = '';
     await el.updateComplete;
     expect(el.querySelector('.mai-feed-icon img')).toBeNull();

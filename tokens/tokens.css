@@ -477,7 +477,6 @@
   --sidebar: var(--color-gray-1);
   --sidebar-canvas: var(--color-gray-2);
   --menu-selected-bg: var(--color-gray-2);
-  --file-card-selected-bg: var(--menu-selected-bg);
   --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-menu-selected: var(--menu-selected-bg);
   --sidebar-foreground: var(--color-gray-14);
@@ -689,11 +688,11 @@ html.theme-dark,
   --chat-send-hover: var(--btn-primary-hover);
   --chat-send-disabled: var(--btn-primary-disabled-bg);
   --chat-send-foreground: var(--btn-primary-fg);
-  /* 沿用 Chat 附件 SVG 原色，切换 iconfont 后保持文件类型颜色。 */
-  --chat-file-doc-foreground: #3370ff;
-  --chat-file-md-foreground: #008c91;
-  --chat-file-xlsx-foreground: #0f8204;
-  --chat-file-ppt-foreground: #e84026;
+  /* 文件类型图标引用规范色阶。 */
+  --chat-file-doc-foreground: var(--color-blue-3);
+  --chat-file-md-foreground: var(--color-cyan-1);
+  --chat-file-xlsx-foreground: var(--color-green-1);
+  --chat-file-ppt-foreground: var(--color-red-1);
   --chat-composer-plus-foreground: var(--icon-color-primary);
   /* 能力市场 Figma 3:4042；仅用于 Chat 资源菜单，不影响市场卡片。 */
   --chat-resource-menu-hover: color-mix(in srgb, var(--color-black) 6%, var(--chat-surface));
@@ -737,7 +736,6 @@ html.theme-dark,
   --composer-home-mode-fg: var(--text-color-secondary);
   --composer-home-mode-fg-hover: var(--text-color-primary);
   --menu-selected-bg: var(--color-gray-2);
-  --file-card-selected-bg: var(--menu-selected-bg);
   --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-menu-selected: var(--menu-selected-bg);
   --composer-home-mode-on-bg: var(--menu-selected-bg);
@@ -804,7 +802,6 @@ html.theme-dark,
   --composer-home-mode-fg: var(--text-color-secondary);
   --composer-home-mode-fg-hover: var(--text-color-primary);
   --menu-selected-bg: var(--color-gray-10);
-  --file-card-selected-bg: var(--brand-soft);
   --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-menu-selected: var(--composer-home-icon-hover);
   --composer-home-mode-on-bg: var(--sidebar-accent-active);
@@ -1539,7 +1536,7 @@ html.theme-dark,
   --btn-secondary-disabled-fg: var(--text-color-placeholder);
 
   --btn-outline-border: var(--color-gray-4);
-  --btn-outline-hover-bg: var(--color-gray-1);
+  --btn-outline-hover-bg: var(--color-gray-2);
   --btn-outline-hover-border: var(--color-gray-12);
   --btn-outline-active-bg: var(--color-gray-3);
   --btn-outline-disabled-border: var(--color-gray-3);
@@ -1668,6 +1665,22 @@ html.theme-dark,
   .dark, .theme-dark, .scope-dark { --tab-selected-bg: var(--color-gray-9); }
 }
 
+/* 文件卡独立控制描边和选中底色，避免复用高对比主色。 */
+:root, .scope-light {
+  --attachment-bg: var(--color-gray-2);
+  --attachment-fg: var(--text-color-primary);
+  --file-card-border: var(--color-gray-3);
+  --file-card-selected-border: var(--color-gray-5);
+  --file-card-selected-bg: var(--color-gray-1);
+}
+.dark, .theme-dark, .scope-dark {
+  --attachment-bg: var(--color-gray-11);
+  --attachment-fg: var(--text-color-primary);
+  --file-card-border: var(--color-gray-11);
+  --file-card-selected-border: var(--color-gray-8);
+  --file-card-selected-bg: var(--color-gray-11);
+}
+
 /* Chip 与灵感社区共用二级分类的玻璃底色，包括减少透明度模式。 */
 :root, .scope-light, .dark, .theme-dark, .scope-dark {
   --chip-selected-bg: var(--tab-selected-bg);
@@ -1678,7 +1691,8 @@ html.theme-dark,
   --toolbar-ink: var(--color-gray-12);
   --toolbar-paper: var(--color-white-1);
   --toolbar-canvas: var(--color-gray-2);
-  --toolbar-avatar-bg: var(--color-blue-10);
+  --toolbar-avatar-bg: var(--color-gray-4);
+  --toolbar-avatar-fg: var(--color-gray-9);
   --toolbar-active: var(--color-selection-neutral);
   --toolbar-selected: var(--color-gray-4);
   --toolbar-foreground: var(--sidebar-foreground);
@@ -1697,7 +1711,8 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --toolbar-flyout-bg: var(--color-gray-14);
   --toolbar-paper: var(--color-gray-14);
   --toolbar-canvas: var(--sidebar);
-  --toolbar-avatar-bg: var(--color-blue-dark-8);
+  --toolbar-avatar-bg: var(--color-gray-12);
+  --toolbar-avatar-fg: var(--color-gray-6);
   --toolbar-active: var(--sidebar-accent-active);
   --toolbar-selected: var(--color-gray-10);
   --toolbar-foreground: var(--toolbar-ink);

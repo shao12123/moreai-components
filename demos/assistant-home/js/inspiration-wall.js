@@ -52,29 +52,17 @@
       periodX: COLUMN_COUNT * step, periodY: ROW_COUNT * pitch };
   }
 
-  function createTile(item, layout) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "tile";
-    btn.setAttribute("aria-label", `${item.eyebrow} ${item.title}`);
-    if (item.id) btn.dataset.templateId = item.id;
-    btn._layout = layout;
-
-    btn.innerHTML = `
-      <span class="card">
-        <span class="face">
-          <img alt="" loading="lazy" decoding="async" />
-          <span class="caption">
-            <span class="title"></span>
-          </span>
-        </span>
-        <span class="rim" aria-hidden="true"></span>
-      </span>
-    `;
-
-    btn.querySelector("img").src = item.cover;
-    btn.querySelector(".title").textContent = item.title;
-    return btn;
+  function createTile(item) {
+    const card = document.createElement("mai-feed-cover");
+    card.className = "tile";
+    card.dataset.templateId = item.id;
+    card.surface = "inspire";
+    card.heading = item.title;
+    // 首页只传封面。完整页和收藏操作由独立预览弹窗提供。
+    card.cover = item.cover;
+    card.favoritable = false;
+    card.detailDisabled = true;
+    return card;
   }
 
   function initWall(root) {
@@ -82,7 +70,7 @@
     const lens = root.querySelector(".lens");
     let layout;
     let count = 0;
-    let tiles = [];
+    let slots = [];
 
     // Keep row zero at the top throughout the entrance. Wrap outside the viewport.
     let wrapCenter, wallHeight;
@@ -120,8 +108,9 @@
       const snap = previewOffset();
       const offsetX = snap.x + (camX - snap.x) * panWeight;
       const offsetY = snap.y + (camY - snap.y) * panWeight;
-      for (const tile of tiles) {
-        const { x: bx, y: by, stagger } = tile._layout;
+      let changed = false;
+      for (const slot of slots) {
+        const { x: bx, y: by, stagger } = slot.layout;
         const x = wrapCentered(bx + offsetX - stagger*panWeight + tileW / 2, periodX) - tileW / 2;
         const y = wrapCentered(by + offsetY - wrapCenter, periodY) + wrapCenter;
         // Each incoming card grows into the exposed part of its slot. Keep
@@ -129,12 +118,21 @@
         const left = Math.max(-edge, x), top = Math.max(-tileH / 2, y);
         const spanX = Math.min(edge, x + tileW) - left;
         const spanY = Math.min(wallHeight - tileH / 2, y + tileH) - top;
-        const hidden = spanX < 1 || spanY < 1;
-        if (tile.hidden !== hidden) {
-          tile.hidden = hidden;
-          if (!hidden) tile.querySelector('img').loading = 'eager';
+        // 循环墙有 256 个位置，只挂载进入视口的封面组件。
+        if (spanX < 1 || spanY < 1) {
+          if (slot.card) {
+            slot.card.remove();
+            slot.card = null;
+            changed = true;
+          }
+          continue;
         }
-        if (hidden) continue;
+        if (!slot.card) {
+          slot.card = createTile(slot.item);
+          lens.append(slot.card);
+          changed = true;
+        }
+        const tile = slot.card;
         let width = Math.min(spanX, spanY * 2.35);
         let height = Math.min(spanY, spanX);
         let px = left + (spanX - width) / 2;
@@ -163,6 +161,7 @@
         tile.classList.toggle("partial", width < tileW - 1 || height < tileH - 1);
         tile.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
       }
+      if (changed) wall.dispatchEvent(new Event("wall-items"));
     };
 
     const stopInertia = () => {
@@ -196,9 +195,8 @@
       vx = 0;
       vy = 0;
       wall.classList.add("dragging");
-      // Capture on the tile so a click still selects it when the wall is expanded.
-      const captureTarget = e.target.closest(".tile") || wall;
-      captureTarget.setPointerCapture?.(e.pointerId);
+      // 单击交给组件内部按钮，开始拖动后由墙捕获指针，避免卡片移出时丢失拖动。
+      (e.target.closest("button") || wall).setPointerCapture?.(e.pointerId);
     };
 
     const onPointerMove = (e) => {
@@ -207,7 +205,10 @@
       const dt = Math.max(now - lastT, 8);
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
-      if (Math.hypot(dx, dy) > 2) moved = true;
+      if (!moved && Math.hypot(dx, dy) > 2) {
+        moved = true;
+        wall.setPointerCapture?.(e.pointerId);
+      }
       camX += dx;
       camY += dy;
       vx = clamp((dx / dt) * 16, -48, 48);
@@ -235,7 +236,8 @@
     wall.addEventListener("pointermove", onPointerMove);
     wall.addEventListener("pointerup", onPointerUp);
     wall.addEventListener("pointercancel", onPointerUp);
-    wall.addEventListener("lostpointercapture", () => {
+    wall.addEventListener("lostpointercapture", e => {
+      if (e.target !== wall && wall.hasPointerCapture(e.pointerId)) return;
       dragging = false;
       wall.classList.remove("dragging");
     });
@@ -243,7 +245,7 @@
     wall.addEventListener(
       "click",
       (e) => {
-        if (moved) {
+        if (moved && e.detail > 0) {
           e.preventDefault();
           e.stopPropagation();
           moved = false;
@@ -271,11 +273,10 @@
       wall.classList.remove("dragging", "expanded");
       count = items.length;
       layout = buildLayout(wall.clientWidth || 1092, count);
-      tiles = layout.positions.map(pos => createTile(items[pos.itemIndex % count], pos));
-      lens.replaceChildren(...tiles);
-      wall.style.setProperty("--w", layout.tileW + "px");
+      slots = layout.positions.map(pos => ({ layout: pos, item: items[pos.itemIndex % count], card: null }));
+      lens.replaceChildren();
       alignRow();
-      wall.dispatchEvent(new Event("wall-items"));
+      if (!count) wall.dispatchEvent(new Event("wall-items"));
       placeTiles();
       const rows = Math.ceil(count / PREVIEW_COLUMNS);
       return { canExpand: count >= PREVIEW_CAPACITY, rows };
@@ -287,10 +288,10 @@
       camX *= layout.step / previous.step;
       camY *= layout.pitch / previous.pitch;
       alignRow();
-      tiles.forEach((tile, index) => {
+      slots.forEach((slot, index) => {
         const pos = layout.positions[index];
         if (!pos) return;
-        tile._layout = pos;
+        slot.layout = pos;
       });
       wall.style.setProperty("--w", `${layout.tileW}px`);
       placeTiles();

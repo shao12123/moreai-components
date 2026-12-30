@@ -1,4 +1,4 @@
-/* Image wall — aligned to original svelte-1w5bocc rules */
+/* 首页仅负责模板墙几何与拖拽，封面由 mai-feeds 的 sm 规格渲染。 */
 
 .home-inspiration .wall {
   contain: strict;
@@ -25,84 +25,28 @@
   will-change: transform;
 }
 
-.home-inspiration .tile[hidden] { display: none; }
 .home-inspiration .tile {
-  width: var(--w);
-  height: calc(var(--w) * 9 / 16);
-  cursor: pointer;
-  transform-origin: 0 0;
-  will-change: transform;
   position: absolute;
   top: 0;
   left: 0;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-}
-
-.home-inspiration .card {
-  border-radius: var(--tile-radius);
-  contain: strict;
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.home-inspiration .face {
-  pointer-events: none;
+  transform-origin: 0 0;
   will-change: transform;
-  background: rgb(from var(--color-gray-7) r g b / 12%) 50% center / cover;
-  position: absolute;
-  inset: 0;
 }
 
-.home-inspiration .tile img {
-  object-fit: cover;
-  width: 100%;
+.home-inspiration .tile:is(:hover, :focus-within) { z-index: 1; }
+
+/* 滑入的边缘卡片随可用空间收缩。 */
+.home-inspiration .tile.partial .mai-feed-cover,
+.home-inspiration .tile.partial .mai-feed-cover__frame {
   height: 100%;
-  position: absolute;
-  inset: 0;
+  --cover-radius: var(--tile-radius);
 }
 
-.home-inspiration .caption {
-  z-index: 2;
-  font-size: calc(14px / var(--preview-scale, 1));
-  text-align: left;
-  color: var(--color-white-1);
-  background: linear-gradient(
-    rgb(from var(--color-black) r g b / 0),
-    rgb(from var(--color-black) r g b / 0.2) 30%,
-    rgb(from var(--color-black) r g b / 0.5) 65%,
-    rgb(from var(--color-black) r g b / 0.72)
-  );
-  padding: 18% 6.5% 5.5%;
-  line-height: 1.15;
-  transition: opacity 0.3s;
-  display: grid;
-  position: absolute;
-  inset: auto 0 0;
-}
+.home-inspiration .tile.partial .mai-feed-cover__title { visibility: hidden; }
 
-.home-inspiration .tile.partial .caption,
-.home-inspiration .tile:not(:hover, :focus-visible) .caption {
-  opacity: 0;
-}
-
-.home-inspiration .title {
-  letter-spacing: -0.01em;
-  font-weight: 500;
-}
-
-@media (hover: hover) {
-  .home-inspiration .tile:hover { z-index: 1; }
-}
-
-.home-inspiration .tile:focus-visible {
-  z-index: 1;
-  outline-offset: 5px;
-  outline: solid 2px var(--color-white-1);
+/* 抵消模板墙整体缩放，保持实际显示字号。 */
+.home-inspiration mai-feeds[preset="cover"][size="sm"] .mai-feed-cover__title {
+  font-size: calc(var(--text-title-small-size) / var(--preview-scale, 1));
 }
 
 .home-inspiration .shade {
@@ -116,12 +60,4 @@
     rgb(from var(--tone) r g b / .98) 0,
     rgb(from var(--tone) r g b / .78) var(--inset),
     transparent calc(var(--inset) + 80px));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-inspiration .card,
-  .home-inspiration .caption {
-    transition: none !important;
-    animation: none !important;
-  }
 }

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>文件卡 · 组件 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-nav-unified">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=attach-28-1">
   <link rel="stylesheet" href="../css/base.css?v=20261230-tip">
   <link rel="stylesheet" href="../css/shell.css?v=20261230-nav-unified">
   <link rel="stylesheet" href="../css/preview.css">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261230-tip">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=attach-28-1">
   <link rel="stylesheet" href="library.css?v=20261230-nav-unified">
 </head>
 <body data-lib-page="file-card">
@@ -33,7 +33,7 @@
             <p class="lib-kicker">对话 · File card</p>
             <h1 class="text-headlineSmall">文件卡</h1>
           </div>
-          <p class="lib-lead"><code>mai-file-card</code>：对话产物卡（约 300 宽、副文案、悬停下载、选中蓝边）与输入区 <code>variant=&quot;attach&quot;</code>（标题 + 关闭）。类型用 <code>type</code> + <code>icon-src</code>（<code>assets/file-type/*.svg</code>）。下载/关闭走 <code>mai-icon</code>。静态 <code>.file-card</code> 仍可供旧页过渡。</p>
+          <p class="lib-lead"><code>mai-file-card</code>：对话产物卡（约 300 宽、副文案、悬停下载、选中描边）与输入区 <code>variant=&quot;attach&quot;</code>。附件沿用首页输入框的样式，按文件类型显示图标。</p>
         </header>
 
         <section aria-labelledby="features">
@@ -77,20 +77,16 @@
             </article>
 
             <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">Attach 变体</h3>
-              <p><code>variant=&quot;attach&quot;</code>：输入区附件条，关闭钮悬停圆形底。点 X 移除（演示）。</p>
+              <h3 id="attach" class="text-titleMedium" data-i18n="" data-i18n-en="Attachments">Attach 变体</h3>
+              <p data-i18n="" data-i18n-en="Hover or focus to reveal the remove button on the left. Read-only attachments cannot be removed.">附件高 28px，无描边。悬停或用 Tab 聚焦时，左侧图标变为移除按钮。只读附件不可移除。</p>
               <div class="lib-stage" style="flex-wrap:wrap;gap:12px" data-attach-demo>
                 <mai-file-card
-                  name="生成式 AI 与代码评审"
-                  type="docx"
-                  icon-src="../assets/file-type/docx.svg"
+                  name="生成式 AI 与代码评审" type="pptx"
                   variant="attach" data-i18n="" data-i18n-name-en="Generative AI and code review"></mai-file-card>
-                <mai-file-card
-                  name="只读附件.pdf"
-                  type="pdf"
-                  icon-src="../assets/file-type/pdf.svg"
-                  variant="attach"
-                  disabled data-i18n="" data-i18n-name-en="Read-only attachment.pdf"></mai-file-card>
+                <mai-file-card name="需求说明.docx" type="docx"
+                  variant="attach" data-i18n="" data-i18n-name-en="Requirements.docx"></mai-file-card>
+                <mai-file-card name="只读附件.pdf" type="pdf"
+                  variant="attach" disabled data-i18n="" data-i18n-name-en="Read-only attachment.pdf"></mai-file-card>
               </div>
             </article>
           </div>
@@ -108,14 +104,13 @@
 &lt;mai-file-card
   name="附件.docx"
   type="docx"
-  icon-src="assets/file-type/docx.svg"
   variant="attach"
 &gt;&lt;/mai-file-card&gt;</code></pre>
         </section>
 
         <section class="lib-spec" aria-labelledby="spec">
           <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
-          <p>本页演示实际用到的 token。选中描边用局部变量 <code>--file-card-selected-border</code>，跟 <code>--brand-color</code>；底用 <code>--file-card-selected-bg</code>。</p>
+          <p>默认描边、选中描边和选中底色分别绑定中性色阶，选中后悬停保持原有底色。</p>
           <div class="lib-table-wrap">
             <table class="lib-table">
               <thead>
@@ -129,13 +124,48 @@
               <tbody>
                 <tr class="lib-group"><th colspan="4" scope="colgroup">文件卡</th></tr>
                 <tr data-token="--bg-color-container" data-kind="color"><td><code>--bg-color-container</code></td><td>卡片底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--component-border" data-kind="color"><td><code>--component-border</code></td><td>默认描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--file-card-border" data-kind="color"><td><code>--file-card-border</code></td><td>默认描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--file-card-selected-border" data-kind="color"><td><code>--file-card-selected-border</code></td><td>选中描边</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>文件名</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>文件信息 / 下载 / 关闭图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>文件信息 / 下载图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--bg-color-container-hover" data-kind="color"><td><code>--bg-color-container-hover</code></td><td>悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--file-card-selected-bg" data-kind="color"><td><code>--file-card-selected-bg</code></td><td>选中底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--bg-color-secondarycontainer" data-kind="color"><td><code>--bg-color-secondarycontainer</code></td><td>docx 图标底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--font-weight-medium" data-kind="raw"><td><code>--font-weight-medium</code></td><td>标题字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--attachment-bg" data-kind="color"><td><code>--attachment-bg</code></td><td>附件底色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--attachment-fg" data-kind="color"><td><code>--attachment-fg</code></td><td>附件文字与移除图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--chat-file-ppt-foreground" data-kind="color"><td><code>--chat-file-ppt-foreground</code></td><td>PPT / PDF 图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--chat-file-doc-foreground" data-kind="color"><td><code>--chat-file-doc-foreground</code></td><td>文档图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--chat-file-md-foreground" data-kind="color"><td><code>--chat-file-md-foreground</code></td><td>Markdown 图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--chat-file-xlsx-foreground" data-kind="color"><td><code>--chat-file-xlsx-foreground</code></td><td>表格 / 图片图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-sm" data-kind="raw"><td><code>--radius-sm</code></td><td>附件圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--opacity-disabled" data-kind="raw"><td><code>--opacity-disabled</code></td><td>只读附件透明度</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="lib-spec" aria-labelledby="api">
+          <h2 id="api" class="text-titleLarge lib-section-title">参数与事件</h2>
+          <div class="lib-table-wrap">
+            <table class="lib-table">
+              <thead><tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>variant</td><td>artifact | attach</td><td>artifact</td><td>产物卡或输入区附件</td></tr>
+                <tr><td>name</td><td>string</td><td>空</td><td>文件名或模板名</td></tr>
+                <tr><td>meta</td><td>string</td><td>空</td><td>仅产物卡显示副文案</td></tr>
+                <tr><td>type</td><td>md | docx | pdf | png | xlsx | pptx | ppt</td><td>md</td><td>文件类型，附件据此选取图标与颜色</td></tr>
+                <tr><td>icon-src</td><td>string</td><td>空</td><td>图片地址，传入后覆盖附件默认图标</td></tr>
+                <tr><td>selected</td><td>boolean</td><td>false</td><td>产物卡选中状态</td></tr>
+                <tr><td>selectable</td><td>boolean</td><td>true</td><td>设 JS 属性为 false 可关闭产物卡选中切换</td></tr>
+                <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用操作，隐藏附件移除按钮</td></tr>
+              </tbody>
+            </table>
+            <table class="lib-table">
+              <thead><tr><th>事件</th><th>类型</th><th>detail</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>activate</td><td>CustomEvent</td><td>{ selected }</td><td>点击或键盘激活，附件不切换选中状态</td></tr>
+                <tr><td>download</td><td>CustomEvent</td><td>null</td><td>请求下载产物</td></tr>
+                <tr><td>remove / file-card:remove</td><td>CustomEvent</td><td>{ card }</td><td>请求移除附件，调用方监听其中一个事件并删除对应节点</td></tr>
               </tbody>
             </table>
           </div>
@@ -143,7 +173,7 @@
       </div>
     </main>
   </div>
-  <script src="../packages/components/dist/mai.iife.js?v=20261230-tip"></script>
+  <script src="../packages/components/dist/mai.iife.js?v=attach-28-1"></script>
   <script src="../js/kit.js"></script>
   <script src="side-nav.js"></script>
   <script src="spec.js?v=20261230-palette"></script>

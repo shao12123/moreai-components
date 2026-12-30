@@ -250,6 +250,16 @@
   }
 
   // 仅在浏览器尚无收藏记录时使用，覆盖五类筛选。
+  // 首页最后四张只有本地封面。保留各自的标识，收藏时可从社区找回。
+  var homeOnly = [
+    ["field", "Field Notes", "BOTANICAL / VOL. 01"],
+    ["studio", "Studio Portfolio", "DESIGN PORTFOLIO"],
+    ["city", "City Guide", "WEEKEND WALKS"],
+    ["review", "Annual Review", "YEAR IN NUMBERS"],
+  ].map(function ([file, name, description]) {
+    var cover = new URL("previews/" + file + ".svg", assets).href;
+    return { id: "home-" + file, tab: "ppt", name, description, cover, previews: [cover], homeOnly: true };
+  });
   var sampleFavorites = new Set(["doc-1", "doc-2", "data-7", "tpl-1", "design-1", "design-2", "research-7", "research-8"]);
   global.INSPIRE_TEMPLATES = rows.map(function (row, i) {
     var deck = decks[row[0]];
@@ -276,5 +286,5 @@
       cover: pages[0],
       previews: pages,
     };
-  });
+  }).concat(homeOnly);
 })(typeof window !== "undefined" ? window : this);

@@ -85,7 +85,7 @@ export async function probeFeedCoverMotion(url: string): Promise<boolean> {
 }
 
 /**
- * 灵感封面卡（284:160 封面 + 标题），对齐前端 PptTemplateCard 的交互与样式。
+ * 灵感封面卡。封面网格通过 size 选择首页小卡或灵感社区大卡。
  *
  * - 多图：仅悬停时每 1.4s 横滑一页，离开复位；无翻页圆点，键盘聚焦不触发翻页。
  * - 动效：进入视口或悬停播放 GIF / MP4；`motion-auto` 自动探测，`motion-src` 显式指定。
@@ -584,12 +584,10 @@ export class MaiFeedCover extends MaiFeedCardBase {
       tools: html`<div class="mai-feed-detail__cover-tools">
         ${this.favoritable ? html`<button type="button" class="mai-feed-detail__icon-action"
           aria-label=${this.maiText(this.favorited ? 'feed.favorited' : 'feed.favorite')}
-          title=${this.maiText(this.favorited ? 'feed.favorited' : 'feed.favorite')}
           aria-pressed=${this.favorited} ?disabled=${this.disabled}
           @click=${this.#onFavorite}><mai-icon name=${this.favorited ? 'xingxingtianchong' : 'xingxing'}></mai-icon></button>` : nothing}
         ${this.downloadable ? html`<button type="button" class="mai-feed-detail__icon-action"
           aria-label=${this.maiText(`feed.detail.download.${this.downloadState}`)}
-          title=${this.maiText(`feed.detail.download.${this.downloadState}`)}
           aria-busy=${this.downloadState === 'busy'}
           ?disabled=${this.disabled || this.downloadState === 'busy'}
           @click=${() => this.emit('download')}><mai-icon
@@ -616,12 +614,11 @@ export class MaiFeedCover extends MaiFeedCardBase {
     const showStill = Boolean(motionSrc && coverSrc);
     const fallback = !motionSrc && !useSlides && !coverSrc;
     return html`
-      <article
+      <article title=${this.hasAttribute('title') ? '' : nothing}
         class="mai-feed-card mai-feed-cover ${this.#lift() ? 'mai-feed-cover--lift' : ''}"
       >
         <div
           class="mai-feed-cover__frame"
-          title=${this.surface === 'inspire' ? nothing : title}
           @pointerenter=${this.#beginHover}
           @pointerleave=${this.#endHover}
         >
@@ -704,7 +701,6 @@ export class MaiFeedCover extends MaiFeedCardBase {
                 type="button"
                 class="mai-feed-cover__fav"
                 aria-label=${favLabel}
-                title=${favLabel}
                 aria-pressed=${this.favorited ? 'true' : 'false'}
                 ?disabled=${this.disabled}
                 @click=${this.#onFavorite}
@@ -716,7 +712,6 @@ export class MaiFeedCover extends MaiFeedCardBase {
         <button
           type="button"
           class="mai-feed-cover__title"
-          title=${title}
           ?disabled=${this.disabled}
           @click=${this.#onTitleClick}
         >

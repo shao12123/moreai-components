@@ -391,6 +391,23 @@ body[data-lib-page="composer"] .home-stage {
 body[data-lib-page="composer"] .home-composer-mount { width: 100%; min-width: 0; }
 body[data-lib-page="composer"] .lib-stage .muted { overflow-wrap: anywhere; }
 
+body:is([data-lib-page="feed-cover"], [data-lib-page="feeds"]) :is(.lib-feature, .lib-stage) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body[data-lib-page="feed-cover"] .cover-example {
+  margin: 0;
+  min-width: 0;
+}
+
+body[data-lib-page="feed-cover"] .cover-example figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-body-small-size);
+  line-height: var(--text-body-small-line);
+  color: var(--text-color-secondary);
+}
+
 .lib-inspire-preview {
   color: var(--text-color-primary);
   background: var(--bg-color-page);

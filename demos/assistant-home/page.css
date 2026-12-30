@@ -138,7 +138,6 @@ html:is(.dark, .theme-dark) .home-shader {
 .home-inspiration .lens { top: calc(var(--row-height) / 2); }
 .home-inspiration .wall.expanded .tile { cursor: grab; }
 .home-inspiration .wall.expanded.dragging { cursor: grabbing; }
-.home-inspiration .card { clip-path: inset(0 round var(--tile-radius)); }
 .home-stage { --shade-tone: var(--color-white-1); }
 html:is(.dark,.theme-dark) .home-stage { --shade-tone: var(--color-black); }
 /* The resting preview fades into the page without filtering its covers. */
@@ -485,9 +484,6 @@ html:not(.dark, .theme-dark) .main {
 .home-stage.over-templates .home-composer {
   --composer-home-mode-fg: var(--mono-ink);
 }
-html:not(.dark, .theme-dark) .home-inspiration .card {
-  box-shadow: none;
-}
 /* Keep the optical rim separate from backdrop diffusion and tint. */
 .home-stage .home-composer,
 .home-stage .home-return:not([hidden]) {
@@ -580,4 +576,27 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
 /* 色彩规范落点。主色、纸色和未登记描边保持原样。积分胶囊跟组件库 token。 */
 .home-suggest {
   --suggest-text: var(--composer-home-suggest-fg);
+}
+
+/* 首页已有模板墙，复用封面组件的详情弹窗即可。 */
+mai-feed-cover.home-template-preview { display: contents; }
+.home-template-preview > .mai-feed-cover { display: none; }
+.home-template-preview .mai-feed-detail--cover .mai-feed-detail__slide-image,
+.home-template-preview .mai-feed-detail--cover .mai-feed-detail__gallery--media .mai-feed-detail__preview {
+  object-fit: contain;
+}
+@media (max-width: 700px) {
+  .home-template-preview mai-dialog.mai-feed-detail--cover > .dialog {
+    height: min(52vw + 360px, calc(100dvh - 32px));
+    max-height: calc(100dvh - 32px);
+  }
+  .home-template-preview mai-dialog.mai-feed-detail--cover .dialog-card { padding: 10px; }
+  .home-template-preview .mai-feed-detail--cover .mai-feed-detail__cover-layout { flex-direction: column; }
+  .home-template-preview .mai-feed-detail--cover .mai-feed-detail__side {
+    flex: 0 1 45%;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  .home-template-preview .mai-feed-detail--cover .mai-dialog__close { background: var(--popover); }
 }

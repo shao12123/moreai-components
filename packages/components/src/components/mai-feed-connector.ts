@@ -194,7 +194,6 @@ export class MaiFeedConnector extends MaiFeedCardBase {
       class="mai-feed-actionbtn mai-feed-connector__add${busy ? ' is-busy' : ''}"
       data-feed-add
       aria-label=${label}
-      title=${label}
       aria-disabled=${blocked ? 'true' : nothing}
       ?disabled=${blocked}
       aria-busy=${busy ? 'true' : nothing}
@@ -213,7 +212,6 @@ export class MaiFeedConnector extends MaiFeedCardBase {
         role="status"
         tabindex="0"
         aria-label=${label}
-        title=${label}
       >
         <span class="mai-feed-connector__pulse" aria-hidden="true"></span>
       </span>
@@ -222,7 +220,6 @@ export class MaiFeedConnector extends MaiFeedCardBase {
         class="mai-feed-connector__cancel"
         data-feed-cancel
         aria-label=${cancelLabel}
-        title=${cancelLabel}
         @click=${this.#onCancel}
       >
         <mai-icon name="jiazai" class="mai-feed-connector__cancel-spin is-spinning"></mai-icon>
@@ -241,7 +238,6 @@ export class MaiFeedConnector extends MaiFeedCardBase {
         data-feed-status
         data-connector-status=${this.#statusKey()}
         aria-label=${statusText}
-        title=${statusText}
         @click=${this.#onStatus}
       >
         <span class="mai-feed-statusdot ${this.#dotClass()}" aria-hidden="true"></span>
@@ -251,7 +247,6 @@ export class MaiFeedConnector extends MaiFeedCardBase {
         class="mai-feed-actionbtn mai-feed-connector__chat"
         data-feed-chat
         aria-label=${chat}
-        title=${chat}
         ?disabled=${this.chatDisabled}
         @click=${this.#onChat}
       >
@@ -262,13 +257,12 @@ export class MaiFeedConnector extends MaiFeedCardBase {
 
   #renderFailed(): TemplateResult {
     const label = this.maiText('feed.connector.reconnect', { title: this.heading });
-    const hint = this.authExpired ? this.maiText('feed.connector.reauthorize') : label;
     return html`<button
       type="button"
       class="mai-feed-actionbtn mai-feed-connector__reconnect"
       data-feed-reconnect
       aria-label=${label}
-      title=${hint}
+      aria-description=${this.authExpired ? this.maiText('feed.connector.reauthorize') : nothing}
       ?disabled=${this.disabled || !this.canConnect}
       @click=${this.#onReconnect}
     >
@@ -322,7 +316,7 @@ export class MaiFeedConnector extends MaiFeedCardBase {
   protected override render() {
     const title = this.heading;
     return html`
-      <article class="mai-feed-card mai-feed-connector">
+      <article title=${this.hasAttribute('title') ? '' : nothing} class="mai-feed-card mai-feed-connector">
         <button
           type="button"
           class="mai-feed-connector__main"
@@ -332,11 +326,11 @@ export class MaiFeedConnector extends MaiFeedCardBase {
         >
           ${this.renderIcon('lianjie')}
           <span class="mai-feed-connector__id">
-            <strong class="mai-feed-connector__title" title=${title}>${title}</strong>
+            <strong class="mai-feed-connector__title">${title}</strong>
             ${this.notice
               ? this.renderNotice()
               : this.description
-                ? html`<span class="mai-feed-connector__desc" title=${this.description}
+                ? html`<span class="mai-feed-connector__desc"
                     >${this.description}</span
                   >`
                 : nothing}

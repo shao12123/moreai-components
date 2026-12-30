@@ -235,7 +235,7 @@
       var desc = item.description || item.summary || "";
       var base =
         ' id="' + escapeHtml(item.id) +
-        '" title="' + escapeHtml(item.title || "") +
+        '" heading="' + escapeHtml(item.title || "") +
         '" mark="' + escapeHtml(item.iconText || (item.title || "").slice(0, 1)) + '"' +
         (item.iconUrl ? ' mark-src="' + escapeHtml(assetUrl(item.iconUrl)) + '"' : "") +
         (item.iconColor ? ' mark-color="' + escapeHtml(item.iconColor) + '"' : "");

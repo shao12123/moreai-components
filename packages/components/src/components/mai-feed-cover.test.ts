@@ -103,13 +103,40 @@ describe('mai-feed-cover', () => {
     vi.unstubAllGlobals();
   });
 
+  it('heading 更新模板名，封面、收藏和详情操作不产生原生悬浮提示', async () => {
+    const el = make({ favoritable: true, downloadable: true });
+    el.setAttribute('heading', 'Spring');
+    await el.updateComplete;
+    expect(el.querySelector('.mai-feed-cover__title')?.textContent?.trim()).toBe('Spring');
+    expect(el.querySelector('.mai-feed-cover__media')?.getAttribute('aria-label')).toContain('Spring');
+    el.showDetail();
+    await el.updateComplete;
+    expect(el.querySelector('[title]:not([title=""])')).toBeNull();
+  });
+
+  it('旧 title 仍提供标题，但卡片不继承浏览器提示', async () => {
+    const el = make();
+    el.setAttribute('title', 'Spring');
+    await el.updateComplete;
+    expect(el.heading).toBe('Spring');
+    expect(el.querySelector('article')?.getAttribute('title')).toBe('');
+    expect(el.querySelector('.mai-feed-cover__title')?.textContent?.trim()).toBe('Spring');
+    el.setAttribute('heading', 'Summer');
+    el.setAttribute('title', 'Winter');
+    await el.updateComplete;
+    expect(el.heading).toBe('Summer');
+    el.removeAttribute('heading');
+    await el.updateComplete;
+    expect(el.heading).toBe('Winter');
+  });
+
   it('渲染封面、标题与角标，点标题冒泡 activate', async () => {
     const el = make({ badge: '演示数据' });
     await el.updateComplete;
     expect(el.querySelector('img.mai-feed-cover__img')?.getAttribute('src')).toBe('cover.png');
     expect(el.querySelector('.mai-feed-cover__title')?.textContent?.trim()).toBe('Real Estate');
-    expect(el.querySelector('.mai-feed-cover__title')?.getAttribute('title')).toBe('Real Estate');
-    expect(el.querySelector('.mai-feed-cover__frame')?.getAttribute('title')).toBe('Real Estate');
+    expect(el.querySelector('.mai-feed-cover__title')?.hasAttribute('title')).toBe(false);
+    expect(el.querySelector('.mai-feed-cover__frame')?.hasAttribute('title')).toBe(false);
     expect(el.querySelector('.mai-feed-cover__badge')?.textContent?.trim()).toBe('演示数据');
     // 单张静图从顶部裁切（等价前端 object-top）。
     expect(el.querySelector('.mai-feed-cover__img')?.classList.contains('mai-feed-cover__img--top')).toBe(

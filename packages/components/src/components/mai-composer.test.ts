@@ -348,7 +348,8 @@ describe('mai-composer', () => {
     expect(el.querySelector('.home-send .mai-composer-spin')).toBeTruthy();
     expect(el.requestSubmit()).toBe(false);
     el.sendState = 'blocked'; el.sendDisabledReason = 'Waiting for upload'; await el.updateComplete;
-    expect(el.querySelector('.home-send')?.getAttribute('title')).toBe('Waiting for upload');
+    expect(el.querySelector('.home-send')?.getAttribute('aria-label')).toBe('Waiting for upload');
+    expect(el.querySelector('.home-send')?.hasAttribute('title')).toBe(false);
     expect(el.handleEditorKeydown(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }))).toBe(false);
     el.sendState = 'idle'; await el.updateComplete;
     expect(el.handleEditorKeydown(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }))).toBe(true);

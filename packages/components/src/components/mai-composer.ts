@@ -412,7 +412,7 @@ export class MaiComposer extends MaiElement {
     };
     return html`<div class="mai-composer-project">
       <button type="button" class="mai-composer-project-trigger ${selected ? 'is-selected' : ''}" data-composer-project-trigger
-        title=${selected?.label || this.maiText('composer.project.select')} ?disabled=${this.disabled}
+        ?disabled=${this.disabled}
         aria-haspopup="menu" aria-expanded=${String(this._projectOpen)} aria-controls=${this.#projectMenuId}
         @click=${() => this._projectOpen ? this.#closeProjectMenu() : this.#openProjectMenu()}
         @keydown=${(e: KeyboardEvent) => { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); void this.#openProjectMenu(); } }}>
@@ -425,7 +425,7 @@ export class MaiComposer extends MaiElement {
         <button type="button" role="menuitemradio" tabindex="-1" aria-checked=${String(this.projectId === null)}
           ?disabled=${this.disabled} @click=${() => choose(null)}>${this.maiText('composer.project.default')}</button>
         ${this.projects.length ? this.projects.map(item => html`<button type="button" role="menuitemradio" tabindex="-1"
-          title=${item.label} aria-checked=${String(item.id === this.projectId)} ?disabled=${this.disabled || item.disabled}
+          aria-checked=${String(item.id === this.projectId)} ?disabled=${this.disabled || item.disabled}
           @click=${() => choose(item.id)}><span>${item.label}</span></button>`) : html`<span class="mai-composer-project-empty">${this.maiText('composer.project.empty')}</span>`}
         ${this.projectCreateEnabled ? html`<hr/><button type="button" role="menuitem" tabindex="-1" ?disabled=${this.disabled}
           @click=${() => { if (this.disabled) return; this.#closeProjectMenu(true); this.#emit('project-create', {}); }}>
@@ -594,7 +594,7 @@ export class MaiComposer extends MaiElement {
               <button
                 type="button"
                 class="home-send ${ready ? '' : 'is-off'}"
-                aria-label=${this.#sendLabel()} title=${this.#sendLabel()} aria-busy=${String(this.sendState === 'sending')}
+                aria-label=${this.#sendLabel()} aria-busy=${String(this.sendState === 'sending')}
                 ?disabled=${!ready}
                 @click=${() => this.#submit()}
               >
@@ -671,7 +671,7 @@ export class MaiComposer extends MaiElement {
           <button
             class="composer-send"
             type="submit"
-            aria-label=${this.#sendLabel()} title=${this.#sendLabel()} aria-busy=${String(this.sendState === 'sending')}
+            aria-label=${this.#sendLabel()} aria-busy=${String(this.sendState === 'sending')}
             ?disabled=${!ready}
           >
             ${this.sendState === 'sending' ? html`<mai-icon class="mai-composer-spin" name="jiazai" size="sm"></mai-icon>` : SEND_ICON}
