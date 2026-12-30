@@ -6,6 +6,7 @@
  *   import '@moreai/ui/register';
  */
 import './styles/ui.css';
+import '../../../css/shell.css';
 import 'prosemirror-view/style/prosemirror.css';
 import '../../../css/ai-face.css';
 import '../../../css/thinking.css';

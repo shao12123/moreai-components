@@ -178,3 +178,43 @@ describe('整页共用侧栏', () => {
     expect(el.querySelector('.sidebar-user .nav-calendar')).toBeTruthy();
   });
 });
+
+
+describe('mai-toolbar bundled resources', () => {
+  beforeEach(() => { document.body.innerHTML = ''; delete window.MoreAIPartialSources; delete window.MoreAIPartials; });
+  afterEach(() => { document.body.innerHTML = ''; });
+  it('renders working controls, icons and inline images without page resources', async () => {
+    const toolbar = document.createElement('mai-toolbar') as MaiToolbar;
+    document.body.append(toolbar);
+    await toolbar.updateComplete;
+    expect(toolbar.querySelector('[data-sidebar]')?.getAttribute('data-sidebar-ready')).toBe('1');
+    const images = [...toolbar.querySelectorAll('img')];
+    expect(images.length).toBeGreaterThan(0);
+    expect(images.every(image => image.src.startsWith('data:image/svg+xml,'))).toBe(true);
+    for (const use of toolbar.querySelectorAll('use')) {
+      const id = use.getAttribute('href')?.slice(1);
+      expect(id && document.getElementById(id)).toBeTruthy();
+    }
+    toolbar.querySelector<HTMLButtonElement>('[data-sidebar-collapse]')!.click();
+    expect(toolbar.state).toBe('collapsed');
+    toolbar.querySelector<HTMLButtonElement>('[data-sidebar-org]')!.click();
+    expect(toolbar.state).toBe('expanded');
+    const second = document.createElement('mai-toolbar'); document.body.append(second); await second.updateComplete;
+    const ids = [...document.querySelectorAll('#mai-toolbar-icons symbol')].map(symbol => symbol.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(document.querySelectorAll('#mai-toolbar-icons')).toHaveLength(1);
+  });
+  it('resolves navigation against the document base for embedded consumers', async () => {
+    const base = document.createElement('base'); base.href = 'https://example.org/workspace/'; document.head.append(base);
+    try {
+      const toolbar = document.createElement('mai-toolbar'); document.body.append(toolbar); await toolbar.updateComplete;
+      expect(toolbar.querySelector<HTMLAnchorElement>('[data-nav-id="assistant-home"]')!.href).toBe('https://example.org/workspace/demos/assistant-home/index.html?v=nav-gray4-1');
+    } finally { base.remove(); }
+  });
+  it('adds missing symbols when the page already supplies one toolbar icon', async () => {
+    document.body.innerHTML = '<svg><symbol id="icon-AIzhushou"></symbol></svg>';
+    const toolbar = document.createElement('mai-toolbar'); document.body.append(toolbar); await toolbar.updateComplete;
+    expect(document.querySelectorAll('#icon-AIzhushou')).toHaveLength(1);
+    expect(document.getElementById('icon-wenjian2')).toBeTruthy();
+  });
+});

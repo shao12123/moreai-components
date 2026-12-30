@@ -6,10 +6,10 @@
   <title>工具栏 · 组件 · MOREAI</title>
   <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-glass-chip">
   <link rel="stylesheet" href="../css/base.css?v=20261230-tip">
-  <link rel="stylesheet" href="../css/shell.css?v=20261230-glass-chip">
   <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261230-tip">
   <link rel="stylesheet" href="../css/preview.css">
   <link rel="stylesheet" href="library.css?v=20261230-nav-unified">
+  <link rel="stylesheet" href="layout-previews.css">
 </head>
 <body data-lib-page="sidebar">
   <header class="kit-bar">
@@ -25,122 +25,212 @@
     </div>
   </header>
   <div class="lib-app">
-    <nav class="lib-side" data-lib-side aria-label="组件演示"></nav>
+    <nav class="lib-side" data-lib-side aria-label="组件演示">
+</nav>
     <main class="lib-main">
       <div class="lib-page">
-        <header class="lib-head">
-          <div>
-            <p class="lib-kicker">壳 · Toolbar</p>
-            <h1 class="text-headlineSmall">工具栏</h1>
-          </div>
-          <p class="lib-lead">左侧应用工具栏：<code>mai-toolbar</code>，属性 <code>state="expanded|collapsed"</code>。DOM 真源 <code>partials/toolbar.html</code>；交互由 <code>@moreai-carry/ui</code> 打包 <code>js/sidebar.js</code>。页面另链 <code>css/shell.css</code> + <code>js/partial-sources.js</code>（图标）。收起态 Tooltip / 历史项目浮层；方钮 34、子项缩进 34。集成见 <a href="../demos/conversation-detail/index.html">conversation-detail</a>。</p>
-        </header>
+<header class="lib-head">
+<div>
+<p class="lib-kicker" data-i18n data-i18n-en="Toolbar">Toolbar</p>
+<h1 class="text-headlineSmall" data-i18n data-i18n-en="Toolbar">工具栏</h1>
+</div>
+<p class="lib-lead" data-i18n data-i18n-en="Navigation, projects and account controls with expanded and collapsed states.">左侧导航、项目与账户入口，支持展开和收起。</p>
+</header>
+<section aria-labelledby="features">
+<h2 id="features" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Feature demos">特性演示</h2>
+<p  data-i18n data-i18n-en="Each specimen runs independently using only tokens, the shared stylesheet and the component script.">每个示例独立运行，页面只加载统一的 Token、组件样式和组件脚本。</p>
+<div class="lib-features">
+<article class="lib-feature lib-feature--wide" id="feature-expanded">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="01 · Expanded">01 · 展开状态</h3>
+<p  data-i18n data-i18n-en="Show organization, navigation, projects and account controls.">完整展示组织、导航、项目与个人入口。</p>
+<div class="layout-preview">
+<iframe title="01 · 展开状态" data-i18n-title data-i18n-title-en="01 · Expanded" data-layout-preview="expanded" data-preview-page="sidebar" data-state="expanded">
+</iframe>
+</div>
+<p class="layout-preview-status" data-preview-status="expanded" role="status">
+</p>
+</article>
+<article class="lib-feature lib-feature--wide" id="feature-collapsed">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="02 · Collapsed">02 · 收起状态</h3>
+<p  data-i18n data-i18n-en="Hover icons for labels and use the organization button to expand. Projects and history open in flyouts.">悬浮图标查看提示，点击组织图标展开。项目和最近会话可在浮层中访问。</p>
+<div class="layout-preview-controls">
+<button type="button" data-target="collapsed" data-toolbar-state="expanded" data-i18n data-i18n-en="Expand">展开</button>
+<button type="button" data-target="collapsed" data-toolbar-state="collapsed" data-i18n data-i18n-en="Collapse">收起</button>
+</div>
+<div class="layout-preview">
+<iframe title="02 · 收起状态" data-i18n-title data-i18n-title-en="02 · Collapsed" data-layout-preview="collapsed" data-preview-page="sidebar" data-state="collapsed">
+</iframe>
+</div>
+<p class="layout-preview-status" data-preview-status="collapsed" role="status">
+</p>
+</article>
+<article class="lib-feature lib-feature--wide" id="feature-navigation">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="03 · Navigation groups">03 · 导航分组</h3>
+<p  data-i18n data-i18n-en="Arrows toggle groups; labels select their destinations.">点击分组箭头只展开或收起子项；点击文字选择对应入口。</p>
+<div class="layout-preview">
+<iframe title="03 · 导航分组" data-i18n-title data-i18n-title-en="03 · Navigation groups" data-layout-preview="navigation" data-preview-page="sidebar" data-state="expanded">
+</iframe>
+</div>
+<p class="layout-preview-status" data-preview-status="navigation" role="status">
+</p>
+</article>
+<article class="lib-feature lib-feature--wide" id="feature-account">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="04 · Account menu">04 · 个人菜单</h3>
+<p  data-i18n data-i18n-en="Open the account menu from the avatar and click outside to close.">点击底部头像查看个人菜单，点击外部区域关闭。</p>
+<div class="layout-preview-controls">
+<button type="button" data-account-target="account" data-i18n data-i18n-en="Open account menu">打开个人菜单</button>
+</div>
+<div class="layout-preview">
+<iframe title="04 · 个人菜单" data-i18n-title data-i18n-title-en="04 · Account menu" data-layout-preview="account" data-preview-page="sidebar" data-state="expanded">
+</iframe>
+</div>
+<p class="layout-preview-status" data-preview-status="account" role="status">
+</p>
+</article>
+</div>
+</section>
+<section class="lib-usage" aria-labelledby="usage">
+<h2 id="usage" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Usage">用法</h2>
+<p  data-i18n data-i18n-en="All components share these three resources; include them once per page.">所有组件共用下面三项资源，整页只需引入一次。</p>
+<pre class="lib-code">
+<code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;packages/components/dist/ui.css&quot;&gt;
+&lt;script src=&quot;packages/components/dist/mai.iife.js&quot;&gt;&lt;/script&gt;
 
-        <section aria-labelledby="features">
-          <h2 id="features" class="text-titleLarge lib-section-title">特性演示</h2>
-          <div class="lib-features">
-            <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">导航项状态</h3>
-              <p>默认 / 选中 / 禁用。图标用 <code>.nav-glyph</code>，不要用圆点冒充成品。</p>
-              <div class="lib-stage" data-toolbar-sample>
-                <div style="width:220px;display:flex;flex-direction:column;gap:4px">
-                  <button type="button" class="nav-item"><svg class="nav-glyph nav-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-width="1.75"/></svg><span class="nav-text" data-i18n="" data-i18n-en="Default">默认</span></button>
-                  <button type="button" class="nav-item is-active"><svg class="nav-glyph nav-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-width="1.75"/></svg><span class="nav-text" data-i18n="" data-i18n-en="Selected">选中</span></button>
-                  <button type="button" class="nav-item is-disabled" disabled><svg class="nav-glyph nav-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-width="1.75"/></svg><span class="nav-text" data-i18n="" data-i18n-en="Disabled">禁用</span></button>
-                </div>
-              </div>
-            </article>
+&lt;mai-toolbar state=&quot;expanded&quot;&gt;&lt;/mai-toolbar&gt;
 
-            <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">可展开分组</h3>
-              <p><code>.nav-group</code> + <code>data-nav-group-toggle</code>；子项 <code>.nav-sub</code> 缩进 34。</p>
-              <div class="lib-stage" data-toolbar-sample>
-                <div class="nav-group" data-nav-group style="width:220px">
-                  <button type="button" class="nav-item" data-nav-group-toggle><svg class="nav-glyph nav-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H5.17L4 17.17V4z" stroke-width="1.75"/></svg><span class="nav-text" data-i18n="" data-i18n-en="Notifications">消息通知</span><svg class="nav-glyph nav-chevron is-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></button>
-                  <div class="nav-group-body">
-                    <button type="button" class="nav-item nav-sub is-active"><span class="nav-text" data-i18n="" data-i18n-en="AI messages">AI 消息</span></button>
-                    <button type="button" class="nav-item nav-sub"><span class="nav-text" data-i18n="" data-i18n-en="IM messages">IM 消息</span></button>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">整栏</h3>
-              <p><code>&lt;mai-toolbar state="expanded"&gt;</code> 挂载与整页同一份 partial 树。默认展开；可点收起钮或改 <code>state</code> 验收起态。</p>
-              <div class="lib-stage toolbar-preview" style="height:520px;border:1px solid var(--component-border);border-radius:12px;overflow:hidden">
-                <mai-app-shell>
-                  <mai-toolbar state="expanded" aria-label="工具栏标本" data-i18n="" data-i18n-aria-label-en="Toolbar specimen"></mai-toolbar>
-                  <main class="main" style="min-height:0;background:var(--bg-color-page)" aria-hidden="true"></main>
-                </mai-app-shell>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="lib-usage" aria-labelledby="usage">
-          <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="tokens/tokens.css"&gt;
-&lt;link rel="stylesheet" href="css/shell.css"&gt;
-&lt;link rel="stylesheet" href="packages/components/dist/ui.css"&gt;
-&lt;script src="js/partial-sources.js"&gt;&lt;/script&gt;
-&lt;script src="packages/components/dist/mai.iife.js"&gt;&lt;/script&gt;
-
-&lt;mai-app-shell&gt;
-  &lt;mai-toolbar state="expanded"&gt;&lt;/mai-toolbar&gt;
-  &lt;main class="main"&gt;…&lt;/main&gt;
-&lt;/mai-app-shell&gt;
-
-.app &gt; .sidebar[data-sidebar]
-  nav
-    .sidebar-nav-primary  → .nav-item | .nav-group
-    .sidebar-nav-secondary → .nav-collapsed-only + projects/recent
-.sidebar.is-collapsed
-.nav-collapsed-only[data-collapsed-flyout] ↔ .nav-group[data-flyout-source]
-.sidebar-flyout</code></pre>
-        </section>
-
-        <section class="lib-spec" aria-labelledby="spec">
-          <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
-          <p>本页演示实际用到的 token。深色和默认解析结果一样时，深色列写「默认」。</p>
-          <div class="lib-table-wrap">
-            <table class="lib-table">
-              <thead>
-                <tr>
-                  <th scope="col">token</th>
-                  <th scope="col">名称</th>
-                  <th scope="col">默认值</th>
-                  <th scope="col">深色值</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="lib-group"><th colspan="4" scope="colgroup">工具栏</th></tr>
-                <tr data-token="--sidebar-width" data-kind="text"><td><code>--sidebar-width</code></td><td>展开</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--sidebar-width-collapsed" data-kind="text"><td><code>--sidebar-width-collapsed</code></td><td>收起</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--nav-item-height" data-kind="text"><td><code>--nav-item-height</code></td><td>行高 / 收起方钮</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-canvas" data-kind="color"><td><code>--toolbar-canvas</code></td><td>侧栏背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-foreground" data-kind="color"><td><code>--toolbar-foreground</code></td><td>组织和账户文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-nav" data-kind="color"><td><code>--toolbar-nav</code></td><td>导航文字与图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-muted" data-kind="color"><td><code>--toolbar-muted</code></td><td>分组、箭头与日历</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-avatar-bg" data-kind="color"><td><code>--toolbar-avatar-bg</code></td><td>侧栏与个人中心默认头像底色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-active" data-kind="color"><td><code>--toolbar-active</code></td><td>悬停背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-selected" data-kind="color"><td><code>--toolbar-selected</code></td><td>导航选中背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-ink" data-kind="color"><td><code>--toolbar-ink</code></td><td>选中文字与空间标识底色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-paper" data-kind="color"><td><code>--toolbar-paper</code></td><td>空间标识文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-flyout-bg" data-kind="color"><td><code>--toolbar-flyout-bg</code></td><td>收起态浮层背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-panel" data-kind="color"><td><code>--toolbar-panel</code></td><td>个人中心浮层</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-divider" data-kind="color"><td><code>--toolbar-divider</code></td><td>菜单分隔线</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+&lt;script&gt;
+  const toolbar = document.querySelector(&quot;mai-toolbar&quot;);
+  toolbar.state = &quot;collapsed&quot;;
+&lt;/script&gt;</code>
+</pre>
+<p  data-i18n data-i18n-en="You can use the equivalent npm imports. The shell and toolbar need no extra stylesheets, partial scripts or image resources.">也可通过 npm 引入相同的 Token、ui.css 和组件入口。应用壳与工具栏不需要额外的样式、片段脚本或图片资源。</p>
+</section>
+<section class="lib-spec" aria-labelledby="spec">
+<h2 id="spec" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Specifications">规格</h2>
+<div class="lib-table-wrap">
+<table class="lib-table">
+<thead>
+<tr>
+<th>Token</th>
+<th  data-i18n data-i18n-en="Name">名称</th>
+<th  data-i18n data-i18n-en="Light">默认值</th>
+<th  data-i18n data-i18n-en="Dark">深色值</th>
+</tr>
+</thead>
+<tbody>
+<tr data-token="--sidebar-width" data-kind="text">
+<td>
+<code>--sidebar-width</code>
+</td>
+<td  data-i18n data-i18n-en="Expanded width">展开宽度</td>
+<td data-value="light">读取中</td>
+<td data-value="dark">读取中</td>
+</tr>
+<tr data-token="--sidebar-width-collapsed" data-kind="text">
+<td>
+<code>--sidebar-width-collapsed</code>
+</td>
+<td  data-i18n data-i18n-en="Collapsed width">收起宽度</td>
+<td data-value="light">读取中</td>
+<td data-value="dark">读取中</td>
+</tr>
+<tr data-token="--toolbar-canvas" data-kind="color">
+<td>
+<code>--toolbar-canvas</code>
+</td>
+<td  data-i18n data-i18n-en="Toolbar background">工具栏背景</td>
+<td data-value="light">读取中</td>
+<td data-value="dark">读取中</td>
+</tr>
+<tr data-token="--toolbar-nav" data-kind="color">
+<td>
+<code>--toolbar-nav</code>
+</td>
+<td  data-i18n data-i18n-en="Navigation text">导航文字</td>
+<td data-value="light">读取中</td>
+<td data-value="dark">读取中</td>
+</tr>
+<tr data-token="--toolbar-selected" data-kind="color">
+<td>
+<code>--toolbar-selected</code>
+</td>
+<td  data-i18n data-i18n-en="Selected background">选中背景</td>
+<td data-value="light">读取中</td>
+<td data-value="dark">读取中</td>
+</tr>
+<tr data-token="--background" data-kind="color">
+<td>
+<code>--background</code>
+</td>
+<td  data-i18n data-i18n-en="Main background">主区背景</td>
+<td data-value="light">读取中</td>
+<td data-value="dark">读取中</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="lib-api" aria-labelledby="api">
+<h2 id="api" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Parameters and events">参数与事件</h2>
+<div class="lib-table-wrap">
+<table class="lib-table">
+<thead>
+<tr>
+<th  data-i18n data-i18n-en="Parameter">参数</th>
+<th  data-i18n data-i18n-en="Type">类型</th>
+<th  data-i18n data-i18n-en="Default">默认值</th>
+<th  data-i18n data-i18n-en="Description">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>state</code>
+</td>
+<td>
+<code>&quot;expanded&quot; | &quot;collapsed&quot;</code>
+</td>
+<td>expanded</td>
+<td data-i18n data-i18n-en="Controls expansion; reflected to the attribute and updated by built-in controls.">控制展开状态，属性与标记同步；内置按钮也会更新此状态。</td>
+</tr>
+<tr>
+<td>
+<code>locale</code>
+</td>
+<td>
+<code>string</code>
+</td>
+<td data-i18n data-i18n-en="Global locale">继承全局</td>
+<td data-i18n data-i18n-en="Overrides the toolbar locale without rebuilding navigation nodes.">覆盖当前工具栏语言，不重建导航节点。</td>
+</tr>
+<tr>
+<td>
+<code>children</code>
+</td>
+<td>
+<code>HTMLElement[]</code>
+</td>
+<td data-i18n data-i18n-en="Built-in toolbar">内置工具栏</td>
+<td data-i18n data-i18n-en="Optionally provide existing toolbar markup; otherwise the component uses its built-in content.">可提供已有工具栏结构；省略时直接使用组件内置内容。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p  data-i18n data-i18n-en="The toolbar currently emits no dedicated business events. State is a property; built-in navigation and project actions are demo behavior, not a service connection.">工具栏目前不派发专属业务事件。state 是状态属性；组件内置导航和项目行为为演示交互，不代表已连接业务服务。</p>
+</section>
       </div>
-    </main>
-  </div>
-  <script src="../js/kit.js"></script>
-  <script src="side-nav.js"></script>
-  <script src="../js/partial-sources.js?v=nav-gray4-1"></script>
-  <script src="../packages/components/dist/mai.iife.js?v=20261230-tip"></script>
-  <script src="spec.js?v=20261230-palette"></script>
+</main>
+</div>
+  <script src="../packages/components/dist/mai.iife.js">
+</script>
+  <script src="../js/kit.js">
+</script>
+  <script src="side-nav.js">
+</script>
+  <script src="spec.js?v=20261230-palette">
+</script>
+  <script src="layout-previews.js">
+</script>
 </body>
 </html>

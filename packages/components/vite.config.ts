@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
+import { scopeShellCss } from './scope-shell-css';
 
 export default defineConfig({
+  css: { postcss: { plugins: [scopeShellCss()] } },
   build: {
     target: 'es2020',
     cssFileName: 'ui',

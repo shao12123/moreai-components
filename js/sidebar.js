@@ -159,6 +159,7 @@
     var source = sidebar.querySelector('[data-flyout-source="' + sourceKey + '"]');
     var panel = document.createElement("div");
     panel.className = "sidebar-flyout";
+    panel.setAttribute("data-mai-toolbar-overlay", "");
     panel.setAttribute("role", "menu");
     panel.setAttribute("data-flyout-panel", sourceKey);
     var list = document.createElement("ul");
@@ -426,6 +427,7 @@
   function projectDialog(mode, project, confirm) {
     var dialog = document.createElement("dialog");
     dialog.className = "sidebar-project-dialog";
+    dialog.setAttribute("data-mai-toolbar-overlay", "");
     dialog.dataset.mode = mode;
     var labels = {
       create: ["新建项目", "创建并进入"],

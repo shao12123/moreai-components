@@ -29,7 +29,7 @@ pnpm --filter @moreai-carry/ui test
 - `dist/ui.css`
 - `dist/types`
 
-静态画廊仍用 `css/`，不受这个包影响。
+应用壳与工具栏的结构、图标、插图和交互都随组件包提供；样式包含在 `ui.css`，无需额外引入 `shell.css` 或 `partial-sources.js`。静态画廊仍可使用 `css/` 作为过渡。
 
 ## 用法
 

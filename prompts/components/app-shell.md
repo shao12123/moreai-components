@@ -4,8 +4,8 @@
 
 - 仓库：https://github.com/shao12123/moreai-components
 - 组件：`<mai-app-shell>` 包裹 `mai-toolbar` + 主区
-- 样式：`css/shell.css` + `tokens/tokens.css` + `packages/components/dist/ui.css`
-- 脚本：`js/partial-sources.js` + `packages/components/dist/mai.iife.js`
+- 样式：`tokens/tokens.css` + `packages/components/dist/ui.css`
+- 脚本：`packages/components/dist/mai.iife.js`
 - Showcase：`library/shell.html`
 - 工具栏：`prompts/components/toolbar.md`
 - 对话分栏（主区内）：`prompts/components/chat-stage.md`
@@ -33,4 +33,4 @@ mai-app-shell
 
 ## 助手首页接入
 
-`demos/assistant-home/index.html` 使用 `mai-app-shell` 包含 `mai-toolbar` 和原有主区。先加载共享工具栏数据和组件包，再初始化首页动效；工具栏由组件挂载，无需页面额外调用 `partials.js`。主区保留首页与对话态布局。
+`demos/assistant-home/index.html` 使用 `mai-app-shell` 包含 `mai-toolbar` 和原有主区。先加载统一组件包，再初始化首页动效；无需额外的工具栏样式、片段脚本或图片资源。主区保留首页与对话态布局。

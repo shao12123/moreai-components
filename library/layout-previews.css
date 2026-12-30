@@ -1,0 +1,7 @@
+/* Preview chrome only; component behavior and appearance come from the package. */
+.layout-preview { overflow: auto; border: 1px solid var(--component-border); border-radius: var(--radius-xl); background: var(--background); }
+.layout-preview iframe { display: block; width: 100%; min-width: 960px; height: 560px; border: 0; }
+.layout-preview-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+.layout-preview-controls button { padding: var(--space-2) var(--space-3); border: 1px solid var(--component-border); border-radius: var(--radius-md); background: var(--bg-color-container); color: var(--text-color-primary); }
+.layout-preview-controls button:hover { background: var(--bg-color-container-hover); }
+.layout-preview-status { min-height: 20px; font-size: var(--text-body-small-size); color: var(--text-color-secondary); }

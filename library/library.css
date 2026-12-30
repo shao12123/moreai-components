@@ -27,6 +27,25 @@ body:has(.lib-app) {
   background: var(--sidebar-canvas);
 }
 
+/* Catalog navigation owns its chrome and does not depend on product shell CSS. */
+.lib-side .nav-item {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--nav-item-height, 34px);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  color: var(--sidebar-nav-fg);
+  font-size: var(--text-body-medium-size);
+  line-height: var(--text-body-medium-line);
+  font-weight: var(--font-weight-regular);
+  text-decoration: none;
+}
+.lib-side .nav-item:hover { background: var(--toolbar-active); color: var(--text-color-primary); }
+.lib-side .nav-item[aria-current="page"] { background: var(--toolbar-selected); color: var(--text-color-primary); }
+
 .lib-side-label {
   margin: 0;
   padding: var(--space-2) var(--space-3) var(--space-1);

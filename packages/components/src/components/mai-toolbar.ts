@@ -2,6 +2,7 @@ import { nothing, type PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { LitElement } from 'lit';
 import '../../../../js/sidebar.js';
+import { toolbarMarkup, toolbarIcons } from '../toolbar-resources';
 
 export type ToolbarState = 'expanded' | 'collapsed';
 
@@ -29,10 +30,14 @@ function partialRoot(): string {
   if (script instanceof HTMLScriptElement && script.src) {
     return script.src.replace(/js\/partials\.js(?:\?.*)?$/, '');
   }
-  const href = window.location.href;
-  if (href.includes('/demos/') || href.includes('/templates/')) return new URL('../../', href).href;
-  if (href.includes('/library/')) return new URL('../', href).href;
-  return new URL('./', href).href;
+  const href = document.baseURI;
+  try {
+    if (href.includes('/demos/') || href.includes('/templates/')) return new URL('../../', href).href;
+    if (href.includes('/library/')) return new URL('../', href).href;
+    return new URL('./', href).href;
+  } catch {
+    return './';
+  }
 }
 
 function rewriteAssets(html: string): string {
@@ -40,14 +45,21 @@ function rewriteAssets(html: string): string {
 }
 
 function ensureToolbarIcons(): void {
-  if (document.getElementById('icon-AIzhushou')) return;
-  const bag = window.MoreAIPartialSources;
-  const svg = bag && typeof bag['toolbar-icons'] === 'string' ? bag['toolbar-icons'] : null;
-  if (!svg) return;
-  const wrap = document.createElement('div');
-  wrap.innerHTML = svg.trim();
-  const node = wrap.firstElementChild;
-  if (node) document.body.insertBefore(node, document.body.firstChild);
+  const source = window.MoreAIPartialSources?.['toolbar-icons'] ?? toolbarIcons;
+  const template = document.createElement('template');
+  template.innerHTML = source;
+  let sprite: Element | null = document.getElementById('mai-toolbar-icons');
+  for (const symbol of template.content.querySelectorAll('symbol[id]')) {
+    if (document.getElementById(symbol.id)) continue;
+    if (!sprite) {
+      sprite = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      sprite.id = 'mai-toolbar-icons';
+      sprite.setAttribute('aria-hidden', 'true');
+      sprite.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden');
+      document.body.prepend(sprite);
+    }
+    sprite.append(symbol);
+  }
 }
 
 function chromeText(key: string, fallback: string, el: Element): string {
@@ -78,15 +90,13 @@ function sidebarApi(): SidebarGlobal | undefined {
   return window.MoreAISidebar;
 }
 
-function toolbarHtml(): string | null {
-  const bag = window.MoreAIPartialSources;
-  if (!bag || typeof bag.toolbar !== 'string') return null;
-  return rewriteAssets(bag.toolbar);
+function toolbarHtml(): string {
+  return rewriteAssets(window.MoreAIPartialSources?.toolbar ?? toolbarMarkup);
 }
 
 /**
  * 左侧工具栏。DOM 真源 `partials/toolbar.html`；交互 `js/sidebar.js`。
- * 页面仍需 `css/shell.css` +（建议）`js/partial-sources.js` 以注入侧栏树与图标。
+ * 结构、图标与插图随组件打包；页面只加载统一的 tokens、ui.css 与组件入口。
  *
  * <mai-toolbar state="expanded"></mai-toolbar>
  * <mai-toolbar state="collapsed"></mai-toolbar>
@@ -152,6 +162,7 @@ export class MaiToolbar extends LitElement {
   }
 
   async #mount(): Promise<void> {
+    ensureToolbarIcons();
     const existing = this.querySelector<HTMLElement>('[data-sidebar]');
     if (existing) {
       this.#initSidebar(existing);
@@ -159,26 +170,7 @@ export class MaiToolbar extends LitElement {
       return;
     }
 
-    const partials = window.MoreAIPartials;
-    if (partials && typeof partials.mountOne === 'function') {
-      const host = document.createElement('div');
-      host.setAttribute('data-partial', 'toolbar');
-      host.setAttribute('data-partial-state', this.state);
-      this.append(host);
-      try {
-        const root = await partials.mountOne(host);
-        if (root instanceof HTMLElement) {
-          this.#initSidebar(root);
-          return;
-        }
-      } catch {
-        host.remove();
-      }
-    }
-
-    ensureToolbarIcons();
     const html = toolbarHtml();
-    if (!html) return;
 
     const wrap = document.createElement('div');
     wrap.innerHTML = html.trim();

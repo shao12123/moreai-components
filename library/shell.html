@@ -6,10 +6,10 @@
   <title>应用壳 · 组件 · MOREAI</title>
     <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-glass-chip">
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/shell.css?v=20261230-glass-chip">
   <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261230-palette">
   <link rel="stylesheet" href="../css/preview.css">
   <link rel="stylesheet" href="library.css?v=20261230-nav-unified">
+  <link rel="stylesheet" href="layout-previews.css">
 </head>
 <body data-lib-page="shell">
   <header class="kit-bar">
@@ -25,84 +25,191 @@
     </div>
   </header>
   <div class="lib-app">
-    <nav class="lib-side" data-lib-side aria-label="组件演示"></nav>
+    <nav class="lib-side" data-lib-side aria-label="组件演示">
+</nav>
     <main class="lib-main">
       <div class="lib-page">
-        <header class="lib-head">
-          <div>
-            <p class="lib-kicker">壳 · App shell</p>
-            <h1 class="text-headlineSmall">应用壳</h1>
-          </div>
-          <p class="lib-lead"><code>mai-app-shell</code> 渲染 <code>.app</code> 并投影子节点（典型 <code>mai-toolbar</code> + 主区）。两栏：展开 210 / 收起 64。主区画布按页面类型换 <code>.main</code> 或 <code>.chat-workspace</code>；对话列与产物列见 <a href="chat-stage.html">工作台分栏</a>，不算外壳第三栏。禁止自造顶栏。</p>
-        </header>
-
-        <section aria-labelledby="features">
-          <h2 id="features" class="text-titleLarge lib-section-title">特性演示</h2>
-          <div class="lib-features">
-            <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">结构（两栏）</h3>
-              <p>实挂 <code>mai-app-shell</code> + <code>mai-toolbar</code>。完整画布切换见 catalog/shell-app.html。</p>
-              <div class="lib-stage" style="height:200px;border:1px solid var(--component-border);border-radius:12px;overflow:hidden">
-                <mai-app-shell>
-                  <mai-toolbar state="collapsed"></mai-toolbar>
-                  <main class="main main-fill" style="display:flex;align-items:center;justify-content:center;background:var(--bg-color-page)">
-                    <span class="lib-note" data-i18n="" data-i18n-en="Main slot (.main)">主区槽位（.main）</span>
-                  </main>
-                </mai-app-shell>
-              </div>
-            </article>
-            <article class="lib-feature lib-feature--wide">
-              <h3 class="text-titleMedium">宽度 token</h3>
-              <p>侧栏展开 / 收起。</p>
-              <div class="lib-stage">
-                <p class="lib-note">--sidebar-width 210 · --sidebar-width-collapsed 64</p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="lib-usage" aria-labelledby="usage">
-          <h2 id="usage" class="text-titleLarge lib-section-title">用法</h2>
-          <pre class="lib-code"><code>&lt;link rel="stylesheet" href="css/shell.css"&gt;
-&lt;link rel="stylesheet" href="packages/components/dist/ui.css"&gt;
-&lt;script src="js/partial-sources.js"&gt;&lt;/script&gt;
-&lt;script src="packages/components/dist/mai.iife.js"&gt;&lt;/script&gt;
+<header class="lib-head">
+<div>
+<p class="lib-kicker" data-i18n data-i18n-en="App shell">App shell</p>
+<h1 class="text-headlineSmall" data-i18n data-i18n-en="App shell">应用壳</h1>
+</div>
+<p class="lib-lead" data-i18n data-i18n-en="Combine a toolbar and a main area that fills the remaining space.">组合左侧工具栏与主区，让业务内容占满剩余空间。</p>
+</header>
+<section aria-labelledby="features">
+<h2 id="features" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Feature demos">特性演示</h2>
+<p  data-i18n data-i18n-en="Each specimen runs independently using only tokens, the shared stylesheet and the component script.">每个示例独立运行，页面只加载统一的 Token、组件样式和组件脚本。</p>
+<div class="lib-features">
+<article class="lib-feature lib-feature--wide" id="feature-basic">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="01 · Basic layout">01 · 基础布局</h3>
+<p  data-i18n data-i18n-en="The main area fills the space beside the toolbar.">左侧工具栏与右侧主区各司其职，主区宽度自动适应。</p>
+<div class="layout-preview">
+<iframe title="01 · 基础布局" data-i18n-title data-i18n-title-en="01 · Basic layout" data-layout-preview="basic" data-preview-page="shell" data-state="expanded">
+</iframe>
+</div>
+<p class="layout-preview-status" data-preview-status="basic" role="status">
+</p>
+</article>
+<article class="lib-feature lib-feature--wide" id="feature-collapse">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="02 · Expand and collapse">02 · 侧栏展开与收起</h3>
+<p  data-i18n data-i18n-en="Use these controls or the sidebar controls; the main area resizes with it.">使用按钮或侧栏自身入口切换，主区随之伸缩。</p>
+<div class="layout-preview-controls">
+<button type="button" data-target="collapse" data-toolbar-state="expanded" data-i18n data-i18n-en="Expand">展开</button>
+<button type="button" data-target="collapse" data-toolbar-state="collapsed" data-i18n data-i18n-en="Collapse">收起</button>
+</div>
+<div class="layout-preview">
+<iframe title="02 · 侧栏展开与收起" data-i18n-title data-i18n-title-en="02 · Expand and collapse" data-layout-preview="collapse" data-preview-page="shell" data-state="expanded">
+</iframe>
+</div>
+<p class="layout-preview-status" data-preview-status="collapse" role="status">
+</p>
+</article>
+<article class="lib-feature lib-feature--wide" id="feature-content">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="03 · Custom main content">03 · 自定义主区</h3>
+<p  data-i18n data-i18n-en="The page owns the main content. Editing state is preserved when the toolbar collapses.">主区由页面提供。切换工具栏状态时，正在编辑的内容会保留。</p>
+<div class="layout-preview-controls">
+<button type="button" data-target="content" data-toolbar-state="expanded" data-i18n data-i18n-en="Expand">展开</button>
+<button type="button" data-target="content" data-toolbar-state="collapsed" data-i18n data-i18n-en="Collapse">收起</button>
+</div>
+<div class="layout-preview">
+<iframe title="03 · 自定义主区" data-i18n-title data-i18n-title-en="03 · Custom main content" data-layout-preview="content" data-preview-page="shell" data-state="expanded">
+</iframe>
+</div>
+<p class="layout-preview-status" data-preview-status="content" role="status">
+</p>
+</article>
+</div>
+</section>
+<section class="lib-usage" aria-labelledby="usage">
+<h2 id="usage" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Usage">用法</h2>
+<p  data-i18n data-i18n-en="All components share these three resources; include them once per page.">所有组件共用下面三项资源，整页只需引入一次。</p>
+<pre class="lib-code">
+<code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;packages/components/dist/ui.css&quot;&gt;
+&lt;script src=&quot;packages/components/dist/mai.iife.js&quot;&gt;&lt;/script&gt;
 
 &lt;mai-app-shell&gt;
-  &lt;mai-toolbar state="expanded"&gt;&lt;/mai-toolbar&gt;
-  &lt;main class="main"&gt;…&lt;/main&gt;
-&lt;/mai-app-shell&gt;</code></pre>
-        </section>
-
-        <section class="lib-spec" aria-labelledby="spec">
-          <h2 id="spec" class="text-titleLarge lib-section-title">规格</h2>
-          <p>本页演示实际用到的 token。深色和默认解析结果一样时，深色列写「默认」。</p>
-          <div class="lib-table-wrap">
-            <table class="lib-table">
-              <thead>
-                <tr>
-                  <th scope="col">token</th>
-                  <th scope="col">名称</th>
-                  <th scope="col">默认值</th>
-                  <th scope="col">深色值</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="lib-group"><th colspan="4" scope="colgroup">壳</th></tr>
-                <tr data-token="--sidebar-width" data-kind="text"><td><code>--sidebar-width</code></td><td>展开宽</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--sidebar-width-collapsed" data-kind="text"><td><code>--sidebar-width-collapsed</code></td><td>收起宽</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--toolbar-canvas" data-kind="color"><td><code>--toolbar-canvas</code></td><td>侧栏底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+  &lt;mai-toolbar state=&quot;expanded&quot;&gt;&lt;/mai-toolbar&gt;
+  &lt;main class=&quot;main&quot;&gt;你的页面内容&lt;/main&gt;
+&lt;/mai-app-shell&gt;</code>
+</pre>
+<p  data-i18n data-i18n-en="You can use the equivalent npm imports. The shell and toolbar need no extra stylesheets, partial scripts or image resources.">也可通过 npm 引入相同的 Token、ui.css 和组件入口。应用壳与工具栏不需要额外的样式、片段脚本或图片资源。</p>
+</section>
+<section class="lib-spec" aria-labelledby="spec">
+<h2 id="spec" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Specifications">规格</h2>
+<div class="lib-table-wrap">
+<table class="lib-table">
+<thead>
+<tr>
+<th>Token</th>
+<th  data-i18n data-i18n-en="Name">名称</th>
+<th  data-i18n data-i18n-en="Light">默认值</th>
+<th  data-i18n data-i18n-en="Dark">深色值</th>
+</tr>
+</thead>
+<tbody>
+<tr data-token="--sidebar-width" data-kind="text">
+<td>
+<code>--sidebar-width</code>
+</td>
+<td  data-i18n data-i18n-en="Expanded width">展开宽度</td>
+<td data-value="light">读取中</td>
+<td data-value="dark">读取中</td>
+</tr>
+<tr data-token="--sidebar-width-collapsed" data-kind="text">
+<td>
+<code>--sidebar-width-collapsed</code>
+</td>
+<td  data-i18n data-i18n-en="Collapsed width">收起宽度</td>
+<td data-value="light">读取中</td>
+<td data-value="dark">读取中</td>
+</tr>
+<tr data-token="--toolbar-canvas" data-kind="color">
+<td>
+<code>--toolbar-canvas</code>
+</td>
+<td  data-i18n data-i18n-en="Toolbar background">工具栏背景</td>
+<td data-value="light">读取中</td>
+<td data-value="dark">读取中</td>
+</tr>
+<tr data-token="--toolbar-nav" data-kind="color">
+<td>
+<code>--toolbar-nav</code>
+</td>
+<td  data-i18n data-i18n-en="Navigation text">导航文字</td>
+<td data-value="light">读取中</td>
+<td data-value="dark">读取中</td>
+</tr>
+<tr data-token="--toolbar-selected" data-kind="color">
+<td>
+<code>--toolbar-selected</code>
+</td>
+<td  data-i18n data-i18n-en="Selected background">选中背景</td>
+<td data-value="light">读取中</td>
+<td data-value="dark">读取中</td>
+</tr>
+<tr data-token="--background" data-kind="color">
+<td>
+<code>--background</code>
+</td>
+<td  data-i18n data-i18n-en="Main background">主区背景</td>
+<td data-value="light">读取中</td>
+<td data-value="dark">读取中</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="lib-api" aria-labelledby="api">
+<h2 id="api" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Parameters and events">参数与事件</h2>
+<div class="lib-table-wrap">
+<table class="lib-table">
+<thead>
+<tr>
+<th  data-i18n data-i18n-en="Parameter">参数</th>
+<th  data-i18n data-i18n-en="Type">类型</th>
+<th  data-i18n data-i18n-en="Default">默认值</th>
+<th  data-i18n data-i18n-en="Description">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>locale</code>
+</td>
+<td>
+<code>string</code>
+</td>
+<td data-i18n data-i18n-en="Global locale">继承全局</td>
+<td data-i18n data-i18n-en="Locale override; the page translates its own content.">语言覆盖；布局内容的翻译由页面负责。</td>
+</tr>
+<tr>
+<td>
+<code>children</code>
+</td>
+<td>
+<code>Node[]</code>
+</td>
+<td data-i18n data-i18n-en="Empty">空</td>
+<td data-i18n data-i18n-en="Accepts a toolbar and main content while preserving their nodes and state.">接收工具栏与主区，保留原始节点及其交互状态。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p  data-i18n data-i18n-en="The shell emits no dedicated events. Toolbar state and page interactions belong to their owners.">应用壳不派发专属事件。展开/收起属于工具栏，主区业务交互由页面处理。</p>
+</section>
       </div>
-    </main>
-  </div>
-    <script src="../js/kit.js"></script>
-  <script src="side-nav.js"></script>
-  <script src="../js/partial-sources.js?v=nav-gray4-1"></script>
-  <script src="../packages/components/dist/mai.iife.js?v=20261228-navmarket"></script>
-  <script src="spec.js?v=20261230-palette"></script>
+</main>
+</div>
+  <script src="../packages/components/dist/mai.iife.js">
+</script>
+  <script src="../js/kit.js">
+</script>
+  <script src="side-nav.js">
+</script>
+  <script src="spec.js?v=20261230-palette">
+</script>
+  <script src="layout-previews.js">
+</script>
 </body>
 </html>

@@ -4,9 +4,9 @@
 
 - 仓库：https://github.com/shao12123/moreai-components
 - 组件：`<mai-toolbar state="expanded|collapsed"></mai-toolbar>`
-- 样式：`css/shell.css` + `tokens/tokens.css` + `packages/components/dist/ui.css`
+- 样式：`tokens/tokens.css` + `packages/components/dist/ui.css`
 - DOM 真源：`partials/toolbar.html`（同步到 `js/partial-sources.js`；改 partial 后跑 `python3 scripts/sync-partial-sources.py`）
-- 脚本：`js/partial-sources.js` → `packages/components/dist/mai.iife.js`（含 `js/sidebar.js`）
+- 脚本：`packages/components/dist/mai.iife.js`（结构、图标、插图和 `js/sidebar.js` 均随包提供）
 - Showcase：`library/sidebar.html`
 - 外壳：`prompts/components/app-shell.md`（`mai-app-shell`）
 - 预览：https://shao12123.github.io/moreai-components/library/sidebar.html

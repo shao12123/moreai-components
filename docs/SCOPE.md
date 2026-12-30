@@ -105,7 +105,7 @@
 
 - 现网：`sidebar-nav.tsx`、`sidebar.tsx` / `sidebar-toggle.tsx` / `sidebar-user.tsx`（展开 210；收起 64；行高 34；主项间距 4；子项间距 2，左缩进 34；分区间距 8）
 - 顺序：Chat、仪表盘、任务、消息通知、云文档、应用与资源。项目列表在最近对话之前。日历在账户旁，收起时在头像上方。
-- 库：`mai-toolbar`（`state` expanded\|collapsed）。宿主 `display: contents`；DOM 真源仍是 [`partials/toolbar.html`](../partials/toolbar.html)（经 `MoreAIPartialSources` / 可选 `MoreAIPartials.mountOne`）；交互由组件打包 [`js/sidebar.js`](../js/sidebar.js)。页面另链 `css/shell.css` + 建议 [`js/partial-sources.js`](../js/partial-sources.js)（`file://` 与图标）；静态 `data-partial="toolbar"` 仅作过渡。
+- 库：`mai-toolbar`（`state` expanded|collapsed）。结构仍以 `partials/toolbar.html` 为源，构建时打包结构、图标与内联插图；交互打包 `js/sidebar.js`。应用壳和工具栏样式收进统一 `ui.css`，限定于组件及其浮层；宿主只引入 tokens、ui.css 和组件入口。静态 `data-partial="toolbar"` 仅作过渡。
 - 库预览：[`library/sidebar.html`](../library/sidebar.html)；集成标本：[`demos/conversation-detail/index.html`](../demos/conversation-detail/index.html)、[`demos/assistant-home/index.html`](../demos/assistant-home/index.html)
 - 结构源：改 partial 后跑 `python3 scripts/sync-partial-sources.py`。禁止在整页/「整栏」再手写一份侧栏树。
 - 库：整栏 `.sidebar[data-sidebar]`；`.sidebar-nav-primary` + `.sidebar-nav-secondary`（收起态 gap 16）；导航 `.nav-item` / `.is-active` / `.is-disabled`；可展开 `.nav-group` + `data-nav-group-toggle`；历史/项目 `.nav-label` / `.nav-sub`；收起位 `.nav-collapsed-only[data-collapsed-flyout]` + `.sidebar-flyout`
@@ -114,7 +114,7 @@
 
 ### 应用壳 App shell
 
-- 助手首页 `demos/assistant-home/index.html` 通过 `mai-app-shell` + `mai-toolbar` 接入正式组件；工具栏由组件挂载共享片段，保留首页画布与响应式布局。
+- 助手首页 `demos/assistant-home/index.html` 通过 `mai-app-shell` + `mai-toolbar` 接入正式组件；工具栏使用包内资源，保留首页画布与响应式布局，无需额外样式或片段脚本。
 
 - 现网：`src/layouts/DashboardLayout/index.tsx`；对话主区对照 `workbench-pane-card.tsx`（`WorkbenchShell` + `WorkbenchPaneCard`）
 - 库：`mai-app-shell` 渲染 `.app` 并投影子节点（典型为 `mai-toolbar` + 主区）。宿主 `display: contents`。不含对话分栏 chrome。

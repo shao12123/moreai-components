@@ -3605,3 +3605,17 @@ mai-tooltip {
     animation: none;
   }
 }
+
+/* Layout components bring their own local baseline; consuming pages need no base.css. */
+:where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]) {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-medium-size);
+  line-height: var(--text-body-medium-line);
+  font-weight: var(--font-weight-regular);
+}
+:where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]),
+:where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]) *,
+:where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]) *::before,
+:where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]) *::after { box-sizing: border-box; }
+:where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]) :is(button, input, textarea) { font: inherit; color: inherit; }
+:where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]) img { display: block; max-width: 100%; }
