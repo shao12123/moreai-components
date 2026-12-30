@@ -1677,7 +1677,7 @@ html.theme-dark,
   --toolbar-paper: var(--color-white-1);
   --toolbar-canvas: var(--color-gray-2);
   --toolbar-active: var(--color-selection-neutral);
-  --toolbar-selected: var(--color-gray-3);
+  --toolbar-selected: var(--color-gray-4);
   --toolbar-foreground: var(--sidebar-foreground);
   --toolbar-nav: var(--sidebar-nav-fg);
   --toolbar-muted: var(--sidebar-muted-label);
