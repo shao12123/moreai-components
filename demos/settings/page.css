@@ -7,8 +7,12 @@
   min-width: 0;
   flex: 1;
   overflow: hidden;
+  --foreground: var(--text-color-primary);
+  --muted-foreground: var(--text-color-secondary);
+  --accent: var(--toolbar-active);
+  --accent-foreground: var(--text-color-primary);
   color: var(--foreground);
-  background: var(--background);
+  background: var(--bg-color-page);
 }
 :where(#root, #settingsModal, .pm) :is(h1, h2, h3, p, dl, dd, form) {
   margin: 0;
@@ -656,7 +660,7 @@ input:not([type='file']):not(.mai-field):not(.mai-search__field) {
   border-color: var(--border);
 }
 input:not(.mai-field):not(.mai-search__field):focus {
-  outline: 1px solid var(--color-brand-1);
+  outline: 1px solid var(--brand-color);
 }
 #mobile {
   display: none;
@@ -777,7 +781,7 @@ input:not(.mai-field):not(.mai-search__field):focus {
   flex: none;
   width: 36px;
   height: 21px;
-  background: var(--color-gray-4);
+  background: var(--component-border);
   border-radius: 16px;
   padding: 2px;
   transition: background 0.16s;
@@ -793,9 +797,10 @@ input:not(.mai-field):not(.mai-search__field):focus {
   transition: transform 0.16s;
 }
 .sw[aria-checked='true'] {
-  background: var(--color-brand-1);
+  background: var(--btn-primary-bg);
 }
 .sw[aria-checked='true']:before {
+  background: var(--btn-primary-fg);
   transform: translateX(15px);
 }
 #personalization .sw:disabled {
@@ -875,17 +880,17 @@ input:not(.mai-field):not(.mai-search__field):focus {
   --menu-edge: var(--color-gray-4);
   --menu-hover: var(--color-gray-1);
   --menu-press: var(--color-gray-3);
-  --menu-selection: var(--color-brand-12);
-  --menu-ink: var(--color-brand-1);
+  --menu-selection: var(--toolbar-active);
+  --menu-ink: var(--text-color-primary);
   --menu-shadow: var(--shadow-tooltip);
 }
 :root.dark {
   --modal-edge: var(--border);
   --menu-edge: var(--border);
-  --menu-hover: var(--color-gray-11);
-  --menu-press: var(--color-gray-11);
-  --menu-selection: var(--color-brand-dark-10);
-  --menu-ink: var(--color-brand-dark-1);
+  --menu-hover: var(--bg-color-container-hover);
+  --menu-press: var(--btn-secondary-active);
+  --menu-selection: var(--toolbar-active);
+  --menu-ink: var(--text-color-primary);
 }
 #settingsModal,
 .pm > dialog.dialog {
@@ -1680,9 +1685,6 @@ select > button {
 }
 #root #models button.group:hover {
   background: var(--muted);
-}
-#settingsModal .btn-primary {
-  color: var(--color-white-1);
 }
 #root .btn-danger-outline {
   color: var(--error-color);

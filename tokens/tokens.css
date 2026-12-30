@@ -350,22 +350,14 @@
   --chart-4: var(--color-green-1);
   --chart-5: var(--color-orange-3);
   --sidebar: var(--color-gray-1);
-  /* Figma 助理chat 侧边栏 53:4259 白底 + 53:4260 渐变叠层 */
-  --sidebar-canvas: #ffffff;
-  --sidebar-gradient: linear-gradient(
-    180deg,
-    rgba(248, 250, 255, 0.8) 0%,
-    rgba(234, 242, 255, 0.8) 53.846%,
-    rgba(234, 242, 255, 0.8) 60.577%,
-    rgba(243, 243, 255, 0.8) 100%
-  );
-  /* 滚动吸顶/吸底实色：与渐变中段叠在白底上的观感一致 */
-  --sidebar-mask: #eef5ff;
+  --sidebar-canvas: var(--color-gray-2);
+  --sidebar-gradient: none;
+  --sidebar-mask: var(--sidebar-canvas);
   --sidebar-foreground: var(--color-gray-14);
   --sidebar-primary: var(--color-gray-12);
   --sidebar-primary-foreground: var(--color-gray-1);
   --sidebar-accent: var(--color-gray-3);
-  --sidebar-accent-active: #e5edff;
+  --sidebar-accent-active: var(--color-selection-neutral);
   --sidebar-accent-foreground: var(--color-gray-12);
   --sidebar-nav-fg: var(--color-gray-9);
   --sidebar-border: var(--color-gray-4-border);
@@ -483,11 +475,11 @@
   --input: var(--color-gray-4-border);
   --ring: var(--color-gray-6);
   --sidebar: var(--color-gray-1);
-  --sidebar-canvas: #ffffff;
+  --sidebar-canvas: var(--color-gray-2);
   --composer-home-selection-bg: var(--color-selection-neutral);
   --sidebar-foreground: var(--color-gray-14);
   --sidebar-accent: var(--color-gray-3);
-  --sidebar-accent-active: #e5edff;
+  --sidebar-accent-active: var(--color-selection-neutral);
   --sidebar-nav-fg: var(--color-gray-9);
   --sidebar-border: var(--color-gray-4-border);
   --brand-color: var(--color-brand-1);
@@ -675,25 +667,25 @@ html.theme-dark,
 /* Chat：WorkBuddy 2x 实际截图的边框、圆角与控件测量；阴影按像素灰度衰减拟合。 */
 :root {
   --chat-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --chat-surface: #ffffff;
-  --chat-foreground: #1a1a1a;
-  --chat-muted: #8c8c8c;
-  --chat-user-msg-bg: #eef2ff;
-  --chat-selected: #00bfa5;
-  --chat-control-foreground: #5e5e5e;
-  --chat-composer-border: #e6e6e6;
-  --chat-composer-focus-border: #d8d8d8;
+  --chat-surface: var(--bg-color-container);
+  --chat-foreground: var(--text-color-primary);
+  --chat-muted: var(--text-color-secondary);
+  --chat-user-msg-bg: var(--color-selection-neutral);
+  --chat-selected: var(--success-color);
+  --chat-control-foreground: var(--text-color-secondary);
+  --chat-composer-border: var(--component-border);
+  --chat-composer-focus-border: var(--brand-color);
   --chat-composer-radius: 24px;
   --chat-composer-shadow: 0 12px 24px rgb(0 0 0 / 2%);
-  --chat-menu-border: #dedede;
-  --chat-menu-hover: #f2f2f2;
-  --chat-menu-search: #f7f7f7;
+  --chat-menu-border: var(--component-border);
+  --chat-menu-hover: var(--bg-color-container-hover);
+  --chat-menu-search: var(--bg-color-secondarycontainer);
   --chat-menu-radius: 16px;
   --chat-menu-shadow: 0 4px 16px rgb(0 0 0 / 6%), 0 1px 4px rgb(0 0 0 / 3%);
-  --chat-send-background: #1a1a1a;
-  --chat-send-hover: #333333;
-  --chat-send-disabled: #cccccc;
-  --chat-send-foreground: #ffffff;
+  --chat-send-background: var(--btn-primary-bg);
+  --chat-send-hover: var(--btn-primary-hover);
+  --chat-send-disabled: var(--btn-primary-disabled-bg);
+  --chat-send-foreground: var(--btn-primary-fg);
   /* 沿用 Chat 附件 SVG 原色，切换 iconfont 后保持文件类型颜色。 */
   --chat-file-doc-foreground: #3370ff;
   --chat-file-md-foreground: #008c91;
@@ -870,7 +862,7 @@ html.theme-dark,
   --market-skill-action: var(--bg-color-secondarycontainer);
   --market-skill-example: var(--bg-color-secondarycontainer);
   --market-skill-example-text: var(--text-color-primary);
-  --market-skill-brand-gradient: linear-gradient(to bottom, var(--color-blue-1), var(--color-blue-1));
+  --market-skill-brand-gradient: linear-gradient(to bottom, var(--btn-primary-bg), var(--btn-primary-bg));
   --market-skill-featured-shadow: var(--shadow-1);
   --market-skill-dialog-shadow: var(--shadow-3);
   /* Figma Shadow @td-shadow-2：市场资源操作菜单。 */
@@ -922,41 +914,39 @@ html.theme-dark,
   --market-expert-library-inset: inset 0 0 50px rgb(255 255 255 / 30%);
 
   /* PPT AI Landing Pricing（Figma / landing-tokens --pl-pricing-*） */
-  --pricing-scrim: rgb(8 18 40 / 58%);
-  --pricing-modal-surface: #f8fafe;
-  --pricing-modal-title: #0a1f44;
-  --pricing-ink: #152238;
-  --pricing-muted: #64748b;
-  --pricing-divider: #e3eaf4;
-  --pricing-card-border: #e3eaf4;
-  --pricing-card-surface: var(--color-white-1);
-  --pricing-card-shadow: 0 1px 2px rgb(21 34 56 / 4%);
-  --pricing-credits-bg: rgb(0 0 0 / 3%);
-  --pricing-credits-amount: rgb(0 0 0 / 95%);
-  --pricing-toggle-track: #e6edfd;
-  --pricing-toggle-thumb: var(--color-white-1);
-  --pricing-toggle-thumb-shadow: 0 2px 4px rgb(46 119 255 / 15%);
-  --pricing-toggle-muted: #4e4a4a;
-  --pricing-toggle-active: #0d182b;
-  --pricing-save: var(--color-brand-1);
-  --pricing-accent: var(--color-brand-1);
-  --pricing-accent-border: var(--color-brand-1);
-  --pricing-check-bg: var(--color-brand-12);
-  --pricing-check-stroke: var(--color-brand-1);
-  --pricing-off-badge: color-mix(in srgb, var(--color-brand-1) 10%, transparent);
-  --pricing-pro-badge-bg: #0d182b;
-  --pricing-pro-badge-fg: var(--color-white-1);
-  --pricing-cta-primary-from: var(--color-brand-1);
-  --pricing-cta-primary-to: var(--color-brand-1);
-  --pricing-cta-primary-border: var(--color-brand-6);
-  --pricing-cta-pro-bg: #0d182b;
-  --pricing-cta-muted-bg: #f1f5f9;
-  --pricing-cta-muted-fg: #94a3b8;
-  --pricing-close-bg: #f1f5f9;
-  --pricing-standard-shadow: 0 1px 2px rgb(21 34 56 / 4%), 0 28px 60px -24px rgb(36 99 217 / 32%);
-  --pricing-standard-gradient:
-    linear-gradient(123deg, rgb(93 220 255 / 16%) 2%, rgb(93 220 255 / 0%) 41%),
-    linear-gradient(90deg, var(--pricing-card-surface) 0%, var(--pricing-card-surface) 100%);
+  --pricing-scrim: rgb(from var(--color-black) r g b / 58%);
+  --pricing-modal-surface: var(--bg-color-page);
+  --pricing-modal-title: var(--text-color-primary);
+  --pricing-ink: var(--text-color-primary);
+  --pricing-muted: var(--text-color-secondary);
+  --pricing-divider: var(--component-border);
+  --pricing-card-border: var(--component-border);
+  --pricing-card-surface: var(--card);
+  --pricing-card-shadow: 0 1px 2px rgb(from var(--color-black) r g b / 4%);
+  --pricing-credits-bg: var(--bg-color-secondarycontainer);
+  --pricing-credits-amount: var(--text-color-primary);
+  --pricing-toggle-track: var(--btn-secondary-bg);
+  --pricing-toggle-thumb: var(--popover);
+  --pricing-toggle-thumb-shadow: 0 2px 4px rgb(from var(--color-black) r g b / 15%);
+  --pricing-toggle-muted: var(--text-color-secondary);
+  --pricing-toggle-active: var(--text-color-primary);
+  --pricing-save: var(--brand-color);
+  --pricing-accent: var(--brand-color);
+  --pricing-accent-border: var(--brand-color);
+  --pricing-check-bg: var(--brand-soft);
+  --pricing-check-stroke: var(--brand-color);
+  --pricing-off-badge: color-mix(in srgb, var(--brand-color) 10%, transparent);
+  --pricing-pro-badge-bg: var(--btn-primary-bg);
+  --pricing-pro-badge-fg: var(--btn-primary-fg);
+  --pricing-cta-primary-from: var(--btn-primary-bg);
+  --pricing-cta-primary-to: var(--btn-primary-bg);
+  --pricing-cta-primary-border: var(--btn-primary-bg);
+  --pricing-cta-pro-bg: var(--btn-primary-bg);
+  --pricing-cta-muted-bg: var(--btn-primary-disabled-bg);
+  --pricing-cta-muted-fg: var(--btn-primary-disabled-fg);
+  --pricing-close-bg: var(--bg-color-secondarycontainer);
+  --pricing-standard-shadow: 0 1px 2px rgb(from var(--color-black) r g b / 4%), 0 28px 60px -24px rgb(from var(--color-black) r g b / 16%);
+  --pricing-standard-gradient: var(--pricing-card-surface);
   --pricing-modal-shadow: 0 32px 80px rgb(from var(--color-shadow-slate) r g b / 28%);
 }
 
@@ -1017,39 +1007,16 @@ html.theme-dark,
   --market-expert-library-surface: var(--background);
   --market-expert-library-inset: none;
 
-  --pricing-scrim: rgb(2 6 18 / 72%);
+  --pricing-scrim: rgb(from var(--color-black) r g b / 72%);
   --pricing-modal-surface: var(--color-gray-13);
-  --pricing-modal-title: var(--foreground);
-  --pricing-ink: var(--foreground);
-  --pricing-muted: var(--muted-foreground);
+  --pricing-card-shadow: none;
   --pricing-divider: var(--border);
   --pricing-card-border: var(--border);
-  --pricing-card-surface: var(--color-gray-12);
-  --pricing-card-shadow: none;
-  --pricing-credits-bg: rgb(255 255 255 / 6%);
-  --pricing-credits-amount: var(--foreground);
-  --pricing-toggle-track: var(--muted);
-  --pricing-toggle-thumb: var(--color-gray-11);
+  --pricing-credits-bg: var(--muted);
+  --pricing-toggle-thumb: var(--color-gray-10);
   --pricing-toggle-thumb-shadow: none;
-  --pricing-toggle-muted: var(--muted-foreground);
-  --pricing-toggle-active: var(--foreground);
-  --pricing-save: var(--color-brand-1);
-  --pricing-accent: var(--color-brand-1);
-  --pricing-accent-border: var(--color-brand-1);
-  --pricing-check-bg: color-mix(in srgb, var(--color-brand-1) 18%, transparent);
-  --pricing-check-stroke: var(--color-brand-1);
-  --pricing-off-badge: color-mix(in srgb, var(--color-brand-1) 16%, transparent);
-  --pricing-pro-badge-bg: var(--foreground);
-  --pricing-pro-badge-fg: var(--background);
-  --pricing-cta-primary-from: var(--color-brand-1);
-  --pricing-cta-primary-to: var(--brand-color);
-  --pricing-cta-primary-border: var(--color-brand-1);
-  --pricing-cta-pro-bg: var(--foreground);
-  --pricing-cta-muted-bg: var(--muted);
-  --pricing-cta-muted-fg: var(--muted-foreground);
   --pricing-close-bg: var(--muted);
   --pricing-standard-shadow: none;
-  --pricing-standard-gradient: var(--pricing-card-surface);
   --pricing-modal-shadow: var(--shadow-3);
 }
 

@@ -97,7 +97,7 @@ window.createChatView = function(main,home,composer) {
         <details class="chat-progress">
           <summary class="think-status">已完成<span class="think-meta">${seconds} 秒<span class="think-chev-box"><svg class="think-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></summary>
           <div class="exec">
-            <div class="exec-bar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#12b76a" stroke-width="1.5"/><path d="M5.2 8.1 7.1 10 10.8 6.1" fill="none" stroke="#12b76a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>已执行 2 个步骤</div>
+            <div class="exec-bar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="var(--success-color)" stroke-width="1.5"/><path d="M5.2 8.1 7.1 10 10.8 6.1" fill="none" stroke="var(--success-color)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>已执行 2 个步骤</div>
             <ol class="exec-list"><li>接收消息</li><li>生成演示回复</li></ol>
           </div>
         </details>`;

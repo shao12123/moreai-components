@@ -2459,23 +2459,30 @@ mai-feed-expert[menu-open] .mai-feed-expert__actions {
   height: 24px;
   min-width: 42px;
   padding: 0 8px;
-  border: 1px solid var(--color-blue-6);
+  border: 1px solid var(--btn-primary-bg);
   border-radius: 8px;
-  background: var(--market-skill-brand-gradient);
-  color: var(--color-white-1);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
   font-size: 12px;
   line-height: 22px;
   font-weight: var(--font-weight-medium);
 }
 
-.mai-feed-expert__chat.mai-feed-expert__summon:hover:not(:disabled),
-.mai-feed-expert__chat.mai-feed-expert__summon:active:not(:disabled) {
-  background: var(--market-skill-brand-gradient);
-  filter: brightness(1.05);
+.mai-feed-expert__chat.mai-feed-expert__summon:hover:not(:disabled) {
+  background: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
 }
 
 .mai-feed-expert__chat.mai-feed-expert__summon:active:not(:disabled) {
-  filter: brightness(0.95);
+  background: var(--btn-primary-active);
+  border-color: var(--btn-primary-active);
+}
+
+.mai-feed-expert__chat.mai-feed-expert__summon:disabled {
+  background: var(--btn-primary-disabled-bg);
+  border-color: transparent;
+  color: var(--btn-primary-disabled-fg);
+  opacity: 1;
 }
 
 .mai-feed-expert__selected {

@@ -57,23 +57,6 @@
   max-width: 100%;
 }
 
-/* Use the library's blue primary palette only for market actions. */
-.market-page mai-button[variant="primary"] {
-  --btn-primary-bg: var(--color-blue-1);
-  --btn-primary-fg: var(--color-white-1);
-  --btn-primary-hover: var(--color-blue-3);
-  --btn-primary-active: var(--color-blue-5);
-  --btn-primary-disabled-bg: var(--color-blue-10);
-  --btn-primary-disabled-fg: var(--color-white-1);
-}
-
-html:is(.dark, .theme-dark) .market-page mai-button[variant="primary"] {
-  --btn-primary-bg: var(--color-blue-dark-1);
-  --btn-primary-hover: var(--color-blue-dark-3);
-  --btn-primary-active: var(--color-blue-dark-5);
-  --btn-primary-disabled-bg: var(--color-blue-dark-9);
-}
-
 .market-btn-ico {
   fill: currentColor;
   flex: none;

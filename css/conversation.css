@@ -27,7 +27,7 @@
   max-width: 80%;
   padding: 8px 16px;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--color-brand-10) 50%, transparent);
+  background: var(--chat-user-msg-bg);
   color: var(--text-color-primary);
   font-size: var(--text-body-size);
   line-height: var(--text-body-line);

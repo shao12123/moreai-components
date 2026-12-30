@@ -1189,7 +1189,14 @@ html.theme-dark .user-menu-cta.is-buy:hover {
   box-shadow: var(--shadow-2);
 }
 
-/* 新版工具栏与收起浮层共用规范色，旧版蓝色页面沿用原有样式。 */
+/* 整页画布与工具栏、收起浮层使用同一套明暗主题。 */
+html[data-palette="neutral"] .app {
+  color: var(--text-color-primary);
+}
+html[data-palette="neutral"] .main:not(.chat-pane-card) {
+  background: var(--bg-color-page);
+}
+
 html[data-palette="neutral"] {
   & .sidebar-flyout-item:not(:hover, .is-on) { color: var(--toolbar-nav); }
   & .sidebar-user-chevron { color: var(--toolbar-muted); }
