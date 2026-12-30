@@ -667,13 +667,13 @@
           index % 2 ? element('strong', '', text) : text));
       }
       const stage = host.closest('.home-stage');
-      stage?.addEventListener('click', event => {
-        const tile = event.target.closest('.tile[data-template-id]');
+      stage?.addEventListener('activate', event => {
+        const tile = event.target.closest('mai-feed-cover.tile[data-template-id]');
         if (!tile || event.defaultPrevented || host.disabled) return;
         const item = templates.find(t => t.id === tile.dataset.templateId);
         if (!item) return;
         close();
-        window.MoreAIInspire.previewHomeTemplate(item, tile, useTemplate);
+        window.MoreAIInspire.previewHomeTemplate(item, tile.querySelector(':focus') || tile.querySelector('button'), useTemplate);
       });
       const refreshHeading = () => host.updateComplete.then(syncHeading);
       host.addEventListener('mode-change', refreshHeading);

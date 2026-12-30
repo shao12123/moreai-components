@@ -228,8 +228,8 @@
   const covers=document.createElement('canvas'), paint=covers.getContext('2d');
   let tiles = [];
   function syncTiles() {
-    tiles = Array.from(wall?.querySelectorAll('.tile img') || [], img => ({
-      img, map: maps.get(img.getAttribute('src').replace(/^.*\/assets\//, 'assets/'))
+    tiles = Array.from(wall?.querySelectorAll('mai-feed-cover.tile') || [], card => ({
+      card, map: maps.get(card.cover.replace(/^.*\/assets\//, 'assets/'))
     }));
   }
   syncTiles();
@@ -265,9 +265,9 @@
     paint.fillStyle=dark?'black':'white';
     paint.fillRect(0,0,covers.width,covers.height);
     if(mix && bounds.top<box.bottom+pad){
-      for(const {img,map} of tiles){
+      for(const {card,map} of tiles){
         if(!map)continue;
-        const r=img.getBoundingClientRect();
+        const r=card.getBoundingClientRect();
         if(!r.width || !r.height)continue;
         const x=r.left-box.left+pad,y=r.top-box.top+pad;
         if(x>=covers.width||y>=covers.height||x+r.width<0||y+r.height<0)continue;

@@ -138,7 +138,6 @@ html:is(.dark, .theme-dark) .home-shader {
 .home-inspiration .lens { top: calc(var(--row-height) / 2); }
 .home-inspiration .wall.expanded .tile { cursor: grab; }
 .home-inspiration .wall.expanded.dragging { cursor: grabbing; }
-.home-inspiration .card { clip-path: inset(0 round var(--tile-radius)); }
 .home-stage { --shade-tone: var(--color-white-1); }
 html:is(.dark,.theme-dark) .home-stage { --shade-tone: var(--color-black); }
 /* The resting preview fades into the page without filtering its covers. */
@@ -484,9 +483,6 @@ html:not(.dark, .theme-dark) .main {
 /* Keep mode labels legible over the moving templates without tinting the shell. */
 .home-stage.over-templates .home-composer {
   --composer-home-mode-fg: var(--mono-ink);
-}
-html:not(.dark, .theme-dark) .home-inspiration .card {
-  box-shadow: none;
 }
 /* Keep the optical rim separate from backdrop diffusion and tint. */
 .home-stage .home-composer,
