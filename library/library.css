@@ -378,6 +378,9 @@ body[data-lib-page="composer"] .lib-stage .muted { overflow-wrap: anywhere; }
   font-family: var(--font-inspire);
 }
 
+body[data-lib-page="chip"] :is(.lib-feature, .lib-stage) { min-width: 0; }
+body[data-lib-page="chip"] .lib-stage { background: var(--bg-color-page); }
+
 body[data-lib-page="tabs"] .lib-stage {
   background: var(--bg-color-page);
   font-family: var(--font-inspire);

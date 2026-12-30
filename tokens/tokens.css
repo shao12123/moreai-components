@@ -477,7 +477,6 @@
   --sidebar: var(--color-gray-1);
   --sidebar-canvas: var(--color-gray-2);
   --menu-selected-bg: var(--color-gray-2);
-  --chip-selected-bg: var(--menu-selected-bg);
   --file-card-selected-bg: var(--menu-selected-bg);
   --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-menu-selected: var(--menu-selected-bg);
@@ -738,7 +737,6 @@ html.theme-dark,
   --composer-home-mode-fg: var(--text-color-secondary);
   --composer-home-mode-fg-hover: var(--text-color-primary);
   --menu-selected-bg: var(--color-gray-2);
-  --chip-selected-bg: var(--menu-selected-bg);
   --file-card-selected-bg: var(--menu-selected-bg);
   --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-menu-selected: var(--menu-selected-bg);
@@ -806,7 +804,6 @@ html.theme-dark,
   --composer-home-mode-fg: var(--text-color-secondary);
   --composer-home-mode-fg-hover: var(--text-color-primary);
   --menu-selected-bg: var(--color-gray-10);
-  --chip-selected-bg: var(--bg-color-secondarycontainer-active);
   --file-card-selected-bg: var(--brand-soft);
   --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-menu-selected: var(--composer-home-icon-hover);
@@ -1671,11 +1668,17 @@ html.theme-dark,
   .dark, .theme-dark, .scope-dark { --tab-selected-bg: var(--color-gray-9); }
 }
 
+/* Chip 与灵感社区共用二级分类的玻璃底色，包括减少透明度模式。 */
+:root, .scope-light, .dark, .theme-dark, .scope-dark {
+  --chip-selected-bg: var(--tab-selected-bg);
+}
+
 /* 工具栏沿用助手首页的中性色，独立于旧版画廊的品牌蓝和灰阶覆盖。 */
 :root, .scope-light {
   --toolbar-ink: var(--color-gray-12);
   --toolbar-paper: var(--color-white-1);
   --toolbar-canvas: var(--color-gray-2);
+  --toolbar-avatar-bg: var(--color-blue-10);
   --toolbar-active: var(--color-selection-neutral);
   --toolbar-selected: var(--color-gray-4);
   --toolbar-foreground: var(--sidebar-foreground);
@@ -1694,6 +1697,7 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --toolbar-flyout-bg: var(--color-gray-14);
   --toolbar-paper: var(--color-gray-14);
   --toolbar-canvas: var(--sidebar);
+  --toolbar-avatar-bg: var(--color-blue-dark-8);
   --toolbar-active: var(--sidebar-accent-active);
   --toolbar-selected: var(--color-gray-10);
   --toolbar-foreground: var(--toolbar-ink);

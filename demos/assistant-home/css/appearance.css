@@ -42,6 +42,9 @@ html:is(.dark, .theme-dark) :is(.home-suggest, [data-glass-host]) {
 /* 资源页的控件在同一深浅色表面上渲染。 */
 .main-fill {
   background: var(--bg-color-page);
+}
+
+.main-fill:not(:has(> .inspire)) {
   --btn-outline-border: var(--mono-line);
   --btn-outline-fg: var(--mono-ink);
   --btn-outline-hover-border: var(--mono-muted);

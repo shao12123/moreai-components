@@ -67,7 +67,7 @@
 
 - 现网：灵感分类 / 市场分类筛选
 - 库：`mai-chips` 横滑宿主 + `mai-chip`（`value` / `selected` / `disabled`）；预览 [`library/chip.html`](../library/chip.html)
-- 状态：默认、悬停、选中、禁用
+- 样式与灵感社区共用玻璃胶囊底色和选中阴影，外层高 36px，内边距与间距 4px，选项高 28px，左右内边距 10px，文字 14px / 20px、字重 500。悬停仅加深文字，禁用时降低透明度。
 - 禁止：可关闭 Chip、多选状态机做成公共 API
 
 ### Toast
