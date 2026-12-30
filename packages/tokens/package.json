@@ -1,6 +1,6 @@
 {
   "name": "@moreai-carry/tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "MOREAI 设计令牌。色值来源仍是仓库根目录 tokens/tokens.css，本包发布时打包进 dist。",
   "type": "module",
   "sideEffects": [
