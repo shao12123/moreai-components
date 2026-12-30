@@ -36,11 +36,6 @@ body:has(.lib-app) {
   font-weight: var(--font-weight-semibold);
 }
 
-.lib-side .nav-item[aria-current="page"] {
-  background: var(--sidebar-accent-active);
-  color: var(--brand-color);
-}
-
 .lib-main {
   flex: 1;
   min-width: 0;

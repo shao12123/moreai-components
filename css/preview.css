@@ -85,9 +85,13 @@
   text-decoration: none;
 }
 
-.catalog-toc a:hover,
+.catalog-toc a:hover {
+  background: var(--toolbar-active);
+  color: var(--brand-color);
+}
+
 .catalog-toc a.is-active {
-  background: var(--sidebar-accent-active);
+  background: var(--toolbar-selected);
   color: var(--brand-color);
 }
 

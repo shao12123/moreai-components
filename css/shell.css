@@ -451,9 +451,10 @@ html.theme-dark .sidebar {
 .sidebar.is-collapsed .nav-disclosure,
 .sidebar.is-collapsed .nav-section-head { display: none; }
 .sidebar.is-collapsed .nav-parent-main { height: 34px; }
-.nav-item.is-active,
-.sidebar .nav-group.is-closed:has([aria-current="page"]) .nav-parent,
-.sidebar.is-collapsed .nav-group:has([aria-current="page"]) .nav-parent {
+/* 一级导航、应用子项和折叠分组共用选中底色。 */
+.nav-item:is(.is-active, [aria-current="page"]),
+.sidebar .nav-group.is-closed:has(.nav-sub:is(.is-active, [aria-current="page"])) .nav-parent,
+.sidebar.is-collapsed .nav-group:has(.nav-sub:is(.is-active, [aria-current="page"])) .nav-parent {
   background: var(--toolbar-selected);
   color: var(--brand-color);
 }
@@ -674,14 +675,17 @@ html.theme-dark .sidebar {
   color: var(--brand-color);
 }
 
-.sidebar-flyout-item.is-on {
-  background: var(--menu-selected-bg);
-  color: var(--brand-color);
-}
-
 .sidebar.is-collapsed .nav-item.nav-collapsed-only.is-flyout-open,
 .sidebar.is-collapsed .nav-item.nav-collapsed-only:hover {
   background: var(--sidebar-accent-active);
+  color: var(--brand-color);
+}
+
+/* 收起时，当前对话对应的入口和浮层行也保持导航选中态。 */
+.sidebar-flyout-item.is-on,
+.sidebar.is-collapsed .nav-item.nav-collapsed-only.is-active,
+.sidebar.is-collapsed [data-collapsed-flyout="history"]:has(~ [data-flyout-source="history"] [aria-current="page"]) {
+  background: var(--toolbar-selected);
   color: var(--brand-color);
 }
 
