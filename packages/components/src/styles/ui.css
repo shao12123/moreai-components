@@ -2488,16 +2488,9 @@ mai-feed-expert[menu-open] .mai-feed-expert__actions {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--color-brand-1);
-  color: var(--color-white-1);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
   pointer-events: none;
-}
-
-html.dark .mai-feed-expert__selected,
-html.theme-dark .mai-feed-expert__selected,
-.dark .mai-feed-expert__selected,
-.scope-dark .mai-feed-expert__selected {
-  background: var(--color-brand-dark-1);
 }
 
 .mai-feed-expert__selected mai-icon {
@@ -2597,6 +2590,7 @@ html.theme-dark .mai-feed-expert__selected,
 .mai-feed-skill__checkbox[aria-checked='true'] {
   border-color: var(--market-library-enabled);
   background: var(--market-library-enabled);
+  color: var(--btn-primary-fg);
 }
 
 .mai-feed-skill__checkbox:focus-visible {
@@ -2881,6 +2875,7 @@ html.theme-dark .mai-feed-expert__selected,
 }
 
 .mai-feed-switch[aria-checked='true'] .mai-feed-switch__thumb {
+  background: var(--btn-primary-fg);
   transform: translateX(10px);
 }
 
@@ -3482,8 +3477,10 @@ mai-dialog.mai-feed-detail--cover .mai-dialog__body,
 .mai-feed-detail--cover .mai-feed-detail__actions { display: block; flex: none; box-sizing: border-box; width: 100%; padding: 0 var(--space-1); }
 .mai-feed-detail--cover .mai-feed-detail__actions > mai-button,
 .mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn { width: 100%; }
-.mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn { height: 36px; border: 1px solid var(--feed-preview-use-border); border-radius: var(--radius-md); background: var(--feed-preview-use-bg); color: var(--color-white-1); font-size: 12px; font-weight: var(--font-weight-semibold); }
-.mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn:hover { background: var(--feed-preview-use-hover); }
+.mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn { height: 36px; border: 1px solid var(--feed-preview-use-border); border-radius: var(--radius-md); background: var(--feed-preview-use-bg); color: var(--btn-primary-fg); font-size: 12px; font-weight: var(--font-weight-semibold); }
+.mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn:hover:not(:disabled) { background: var(--feed-preview-use-hover); }
+.mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn:active:not(:disabled) { background: var(--btn-primary-active); }
+.mai-feed-detail--cover .mai-feed-detail__actions > mai-button > .mai-btn:disabled { background: var(--btn-primary-disabled-bg); border-color: transparent; color: var(--btn-primary-disabled-fg); }
 
 /* ----------------------------------------
    Tooltip（对齐 moreai-electron tooltip.tsx）

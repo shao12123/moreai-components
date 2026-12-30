@@ -856,66 +856,66 @@ html.theme-dark,
   --market-text-tertiary: color-mix(in srgb, var(--foreground) 50%, var(--background));
   /* Figma 83:4113：市场导航与连接器状态色。 */
   --market-connector-border: var(--color-gray-3);
-  --market-connector-foreground: #1e293b;
+  --market-connector-foreground: var(--text-color-primary);
   --market-connector-muted: var(--color-gray-9);
-  --market-connector-error: #db383d;
+  --market-connector-error: var(--error-color);
   --market-connector-placeholder: color-mix(in srgb, var(--color-gray-12) 40%, var(--background));
   /* Figma 90:4309 / 211:10264：以技能稿为基准的三类资源公共外观。 */
   --market-skill-surface: var(--background);
   --market-skill-border: var(--color-gray-3);
-  --market-skill-foreground: #1e293b;
-  --market-skill-heading: #171717;
-  --market-skill-muted: #6b7380;
-  --market-skill-description: #616975;
-  --market-skill-action: #f1f2f4;
-  --market-skill-example: #f4f5f7;
-  --market-skill-example-text: #383d47;
+  --market-skill-foreground: var(--text-color-primary);
+  --market-skill-heading: var(--text-color-primary);
+  --market-skill-muted: var(--text-color-secondary);
+  --market-skill-description: var(--text-color-secondary);
+  --market-skill-action: var(--bg-color-secondarycontainer);
+  --market-skill-example: var(--bg-color-secondarycontainer);
+  --market-skill-example-text: var(--text-color-primary);
   --market-skill-brand-gradient: linear-gradient(to bottom, var(--color-blue-1), var(--color-blue-1));
   --market-skill-featured-shadow: var(--shadow-1);
   --market-skill-dialog-shadow: var(--shadow-3);
   /* Figma Shadow @td-shadow-2：市场资源操作菜单。 */
   --market-resource-menu-shadow: var(--shadow-2);
-  --market-skill-enabled: #11e097;
+  --market-skill-enabled: var(--success-color);
   /* Figma 240:13591：概述查找的普通匹配与当前匹配。 */
   --market-find-match: #ffe58f;
   --market-find-active: #ffa500;
   /* Figma 248:14518 / 248:14806 / 248:18160：导入与个人技能库。 */
   --market-upload-surface: rgb(244 245 247 / 33%);
   --market-upload-help: var(--text-color-tertiary);
-  --market-upload-error: #e84026;
-  --market-import-checkbox: #dddfe6;
+  --market-upload-error: var(--error-color);
+  --market-import-checkbox: var(--component-border);
   --market-import-safe-border: #3ea837;
   --market-import-safe-surface: #f4fff3;
   --market-import-toast-shadow: var(--shadow-3);
-  --market-library-hover: #f3f3f3;
+  --market-library-hover: var(--bg-color-container-hover);
   --market-expert-card: var(--color-white-1);
   --market-expert-hover: var(--market-library-hover);
-  --market-expert-border: #e3e4e7;
+  --market-expert-border: var(--color-gray-3);
   --market-expert-title: var(--market-skill-foreground);
   --market-expert-summary: var(--text-color-secondary);
   --market-expert-alias: var(--market-picker-subtitle);
-  --market-expert-action: linear-gradient(to bottom, #4a85ff, #3370ff);
-  --market-connector-dots: #c3c7cf;
-  --market-connector-passed: #119405;
-  --market-connector-pending: #ed6f21;
-  --market-library-enabled: #2b7dff;
-  --market-library-disabled: #cbd5e1;
+  --market-expert-action: var(--market-skill-brand-gradient);
+  --market-connector-dots: var(--color-gray-4);
+  --market-connector-passed: var(--success-color);
+  --market-connector-pending: var(--warning-color);
+  --market-library-enabled: var(--btn-primary-bg);
+  --market-library-disabled: var(--btn-secondary-hover);
   /* Figma 198:3203：聊天输入框的专家选择弹窗。 */
-  --market-picker-selected: #eff2f5;
-  --market-picker-tag: #f3f4f6;
-  --market-picker-tag-text: #64748b;
-  --market-picker-subtitle: #a3a3a3;
+  --market-picker-selected: var(--brand-soft);
+  --market-picker-tag: var(--bg-color-secondarycontainer);
+  --market-picker-tag-text: var(--text-color-secondary);
+  --market-picker-subtitle: var(--text-color-tertiary);
   /* Figma 295:31714：专家目录与精选场景。 */
   --market-expert-surface: var(--background);
   --market-expert-scenes: var(--color-blue-11);
   --market-expert-panel-border: var(--border-panel-card);
   --market-expert-scene-border: var(--color-white-1);
   /* Figma 211:11467：专家详情标题、关闭/示例图标与头像描边。 */
-  --market-expert-detail-heading: #17171a;
-  --market-expert-detail-icon: #94a3b8;
-  --market-example-heading-icon: #17181a;
+  --market-expert-detail-heading: var(--text-color-primary);
+  --market-expert-detail-icon: var(--text-color-tertiary);
+  --market-example-heading-icon: var(--text-color-primary);
   --market-dialog-close-icon: var(--icon-color-tertiary);
-  --market-library-back-icon: #283344;
+  --market-library-back-icon: var(--text-color-primary);
   --market-expert-detail-icon-border: rgb(0 0 0 / 5%);
   /* 个人专家库按用户要求使用白色内容底，保留内侧柔光。 */
   --market-expert-library-surface: var(--background);
@@ -1655,26 +1655,21 @@ html.theme-dark,
 }
 
 /* —— 封面卡：对齐前端 PptTemplateCard 的边框 / 底 / 阴影 / 标题色 —— */
-:root {
+:root, .scope-light, .dark, .theme-dark, .scope-dark {
   --feed-inspire-border: var(--component-border);
   --feed-inspire-surface: var(--bg-color-secondarycontainer);
-  --feed-cover-border: #e4e4e7;
-  --feed-cover-surface: #eeeeee;
+  --feed-cover-border: var(--component-border);
+  --feed-cover-surface: var(--bg-color-secondarycontainer);
   --feed-cover-shadow: 0px 2px 4px 0px rgb(0 0 0 / 5%);
   --feed-cover-shadow-hover: 0 10px 20px rgb(16 24 40 / 12%);
-  --feed-cover-title: #000000;
+  --feed-cover-title: var(--text-color-primary);
 }
 
 html.dark,
 html.theme-dark,
 .dark,
 .scope-dark {
-  --feed-inspire-border: var(--component-border);
-  --feed-inspire-surface: var(--bg-color-secondarycontainer);
-  --feed-cover-border: rgb(255 255 255 / 10%);
-  --feed-cover-surface: rgb(255 255 255 / 5%);
   --feed-cover-shadow: none;
-  --feed-cover-title: #ffffff;
 }
 
 /* 顶栏文字 Tab 在各主题作用域内跟随主文字色。 */
@@ -1754,7 +1749,7 @@ html.dark, html.theme-dark, .dark, .scope-dark {
 }
 
 /* 灵感社区详情：与前端 1060 × 550 预览壳一致。 */
-:root {
+:root, .scope-light, .dark, .theme-dark, .scope-dark {
   --feed-preview-width: 1060px;
   --feed-preview-height: 550px;
   --feed-preview-sidebar: 275px;
@@ -1763,46 +1758,38 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --feed-preview-slide-radius: 11px;
   --feed-preview-thumb-radius: 7px;
   --feed-preview-surface: var(--popover);
-  --feed-preview-heading: var(--color-black);
-  --feed-preview-description: rgb(0 0 0 / 40%);
-  --feed-preview-canvas: #F4F5F7;
-  --feed-preview-page: #FCFCFC;
+  --feed-preview-heading: var(--text-color-primary);
+  --feed-preview-description: var(--text-color-secondary);
+  --feed-preview-canvas: var(--bg-color-secondarycontainer);
+  --feed-preview-page: var(--bg-color-page);
   --feed-preview-document: var(--color-white-1);
-  --feed-preview-border: rgb(0 0 0 / 6%);
-  --feed-preview-icon-border: #D5DDE9;
-  --feed-preview-icon: #0A1F44;
-  --feed-preview-icon-hover: #F4F5F7;
-  --feed-preview-favorite-bg: #e8f0fe;
-  --feed-preview-favorite: #0a59f7;
-  --feed-preview-favorite-hover: #d9e7fd;
-  --feed-preview-accent: #2388FF;
-  --feed-preview-use-border: #84acfb;
-  --feed-preview-use-bg: linear-gradient(to bottom, #4a85ff, #3370ff);
-  --feed-preview-use-hover: linear-gradient(to bottom, #3d7aff, #2b68f5);
-  --feed-preview-success: #2BA471;
+  --feed-preview-border: var(--border);
+  --feed-preview-icon-border: var(--component-border);
+  --feed-preview-icon: var(--text-color-primary);
+  --feed-preview-icon-hover: var(--bg-color-container-hover);
+  --feed-preview-favorite-bg: var(--bg-color-container);
+  --feed-preview-favorite: var(--inspire-favorite);
+  --feed-preview-favorite-hover: var(--bg-color-container-hover);
+  --feed-preview-accent: var(--brand-color);
+  --feed-preview-use-border: var(--btn-primary-bg);
+  --feed-preview-use-bg: var(--btn-primary-bg);
+  --feed-preview-use-hover: var(--btn-primary-hover);
+  --feed-preview-success: var(--success-color);
   --feed-preview-shadow: 0 14px 28px -4px rgb(0 0 0 / 12%);
 }
 .dark,
+.theme-dark,
 .scope-dark {
-  --feed-preview-surface: var(--popover);
-  --feed-preview-heading: var(--color-white-1);
-  --feed-preview-description: rgb(255 255 255 / 45%);
   --feed-preview-canvas: var(--muted);
   --feed-preview-page: var(--btn-secondary-bg);
   --feed-preview-document: var(--popover);
-  --feed-preview-border: rgb(255 255 255 / 8%);
-  --feed-preview-icon-border: rgb(255 255 255 / 15%);
-  --feed-preview-icon: #cbd5e1;
   --feed-preview-icon-hover: var(--btn-secondary-hover);
-  --feed-preview-favorite-bg: rgb(10 89 247 / 20%);
-  --feed-preview-favorite: #4a9bff;
-  --feed-preview-favorite-hover: rgb(10 89 247 / 28%);
   --feed-preview-shadow: 0 24px 80px rgb(0 0 0 / 55%);
 }
 
 /* 气泡提示：对齐现网 tooltip.tsx 的 popover（default）与深色 chat 两种外观。 */
 :root {
-  --tooltip-popover-border: #e3e4e7;
+  --tooltip-popover-border: var(--color-gray-3);
   --tooltip-popover-shadow: 0 4px 16px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 2%);
   --tooltip-chat-fg: rgb(255 255 255 / 90%);
 }
@@ -1814,6 +1801,6 @@ html.theme-dark,
   --tooltip-popover-shadow: 0 4px 16px rgb(0 0 0 / 35%), 0 2px 4px rgb(0 0 0 / 20%);
 }
 .scope-light {
-  --tooltip-popover-border: #e3e4e7;
+  --tooltip-popover-border: var(--color-gray-3);
   --tooltip-popover-shadow: 0 4px 16px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 2%);
 }

@@ -24,10 +24,10 @@
 }
 
 .chat-main.chat-pane-card {
-  border: 1px solid var(--component-border, #f1f5f9);
+  border: 1px solid var(--component-border);
   border-radius: 24px;
-  background: var(--bg-color-container, #fff);
-  box-shadow: var(--shadow-sm, 0px 1px 2px 0px rgba(0, 0, 0, 0.05));
+  background: var(--bg-color-container);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgb(from var(--color-black) r g b / 5%));
 }
 
 /* 对话列顶栏：打开产物列入口（线上 Open side panel icon） */
@@ -116,10 +116,10 @@
   width: min(calc((100% - 8px) * 32 / 47), max(0px, 100% - 348px));
   min-width: 0;
   margin: 0;
-  border: 1px solid var(--component-border, #f1f5f9);
+  border: 1px solid var(--component-border);
   border-radius: 24px;
-  background: var(--bg-color-container, #fff);
-  box-shadow: var(--shadow-sm, 0px 1px 2px 0px rgba(0, 0, 0, 0.05));
+  background: var(--bg-color-container);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgb(from var(--color-black) r g b / 5%));
   overflow: hidden;
   transform: translateX(calc(100% + 16px));
   transition:

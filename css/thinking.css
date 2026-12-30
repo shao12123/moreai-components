@@ -33,7 +33,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: rgba(130, 138, 153, 1);
+  color: var(--text-color-secondary);
   font-size: 14px;
   line-height: 22px;
   font-weight: var(--font-weight-regular);
@@ -57,7 +57,7 @@
 }
 
 .think.paper-think .think-done-head {
-  color: rgba(130, 138, 153, 1);
+  color: var(--text-color-secondary);
   font-size: 14px;
   line-height: 22px;
 }
@@ -99,7 +99,7 @@
 
 .think.paper-think .think-done-head .think-chev,
 .think.paper-think .think-done-head .think-chev-box mai-icon {
-  color: rgba(130, 138, 153, 1);
+  color: var(--text-color-secondary);
 }
 
 .think.paper-think:not(.open) .think-body {
@@ -169,16 +169,16 @@
 }
 
 .think-step-layer.is-run {
-  color: #999;
+  color: var(--text-color-placeholder);
   transform: translate(-50%, -50%) scale(0.4);
 }
 
 .think-step-layer.is-done {
-  color: #64bb5c;
+  color: var(--success-color);
 }
 
 .think-step-layer.is-fail {
-  color: #fe3e48;
+  color: var(--error-color);
 }
 
 .think-step[data-s="run"] .think-step-layer.is-run,
@@ -251,7 +251,7 @@
 
 /* 扫光：等待文案 / 进行中阶段与步骤标题 */
 .think-shine {
-  color: rgba(152, 162, 179, 1);
+  color: var(--text-color-placeholder);
 }
 
 .think-shine-ink {
@@ -262,9 +262,9 @@
   .think-shine {
     background-image: linear-gradient(
       100deg,
-      rgba(152, 162, 179, 1) 0 36%,
-      #ffffff 50%,
-      rgba(152, 162, 179, 1) 64% 100%
+      var(--text-color-placeholder) 0 36%,
+      var(--color-white-1) 50%,
+      var(--text-color-placeholder) 64% 100%
     );
     background-size: 280% 100%;
     background-position: 100% 0;
@@ -279,7 +279,7 @@
     background-image: linear-gradient(
       100deg,
       var(--text-color-primary) 0 36%,
-      #c2bebe 50%,
+      var(--color-gray-5) 50%,
       var(--text-color-primary) 64% 100%
     );
     background-size: 280% 100%;
@@ -545,14 +545,14 @@
   height: 24px;
 }
 
-/* 生成中占位格 + aurora（Lucian #319 MIT · MoreAI 色板） */
+/* 生成中占位格 + aurora（Lucian 319 MIT · MoreAI 色板） */
 .think-thumb.is-progress {
   --aurora-bg: var(--color-brand-12);
   --aurora-c1: var(--color-brand-1);
   --aurora-c2: var(--color-brand-5);
-  --aurora-c3: #7b8ef5;
-  --aurora-c4: #9b7ae8;
-  --aurora-c5: #8470e0;
+  --aurora-c3: var(--color-blue-5);
+  --aurora-c4: var(--color-purple-3);
+  --aurora-c5: var(--color-purple-2);
   --aurora-peak: 0.4;
   display: flex;
   flex-direction: column;
@@ -764,12 +764,12 @@ html.theme-dark .think-thumb.is-progress {
   --aurora-bg: var(--color-brand-dark-9);
   --aurora-c1: var(--color-brand-dark-1);
   --aurora-c2: var(--color-brand-dark-4);
-  --aurora-c3: #5b6ef0;
-  --aurora-c4: #7f45e2;
-  --aurora-c5: #6a5ad6;
+  --aurora-c3: var(--color-blue-dark-3);
+  --aurora-c4: var(--color-purple-dark-1);
+  --aurora-c5: var(--color-purple-dark-2);
   --aurora-peak: 0.85;
   background: var(--aurora-bg);
-  color: color-mix(in srgb, #ffffff 70%, transparent);
+  color: color-mix(in srgb, var(--color-white-1) 70%, transparent);
 }
 
 html.dark .think-thumb.is-progress .think-aurora-gr,

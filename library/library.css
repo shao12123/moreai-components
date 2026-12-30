@@ -371,26 +371,16 @@ body[data-lib-page="sidebar"] .toolbar-preview .app {
 /* Keep the home preview at the same working width as the assistant page. */
 body[data-lib-page="composer"] .lib-features { grid-template-columns: minmax(0, 1fr); }
 body[data-lib-page="composer"] .home-stage {
-  background: color-mix(in srgb, var(--color-white-1) 48%, var(--color-blue-12));
+  background: var(--bg-color-page);
   flex-wrap: nowrap;
 }
 body[data-lib-page="composer"] .home-composer-mount { width: 100%; min-width: 0; }
 body[data-lib-page="composer"] .lib-stage .muted { overflow-wrap: anywhere; }
-html:is(.dark,.theme-dark) body[data-lib-page="composer"] .home-stage {
-  background: color-mix(in srgb, var(--color-gray-14) 82%, var(--color-black));
-}
 
-/* 仅大尺寸封面预览使用灵感社区的画布和字族，保留其他标本的旧版主题。 */
 .lib-inspire-preview {
-  --text-color-primary: var(--palette-gray-12);
   color: var(--text-color-primary);
-  background: var(--palette-gray-1);
+  background: var(--bg-color-page);
   font-family: var(--font-inspire);
-}
-
-:is(.dark, .theme-dark) .lib-inspire-preview {
-  --text-color-primary: var(--palette-gray-3);
-  background: var(--palette-gray-14);
 }
 
 body[data-lib-page="tabs"] .lib-stage {

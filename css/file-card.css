@@ -1,13 +1,13 @@
 /* 文件卡 FileArtifact — 对话产物 / 输入区 attach。标本 library/file-card.html */
 
 .file-card {
-  --file-card-border: #eef0f3;
-  --file-card-hover-bg: rgba(9, 11, 14, 0.04);
+  --file-card-border: var(--component-border);
+  --file-card-hover-bg: var(--bg-color-container-hover);
   --file-card-selected-border: var(--brand-color);
-  --file-card-selected-bg: var(--color-brand-12);
-  --file-card-rail-bg: #f5f5f6;
-  --file-card-title: #1e293b;
-  --file-card-meta: rgba(0, 0, 0, 0.4);
+  --file-card-selected-bg: var(--brand-soft);
+  --file-card-rail-bg: var(--bg-color-container-hover);
+  --file-card-title: var(--text-color-primary);
+  --file-card-meta: var(--text-color-secondary);
 
   position: relative;
   display: flex;
@@ -71,34 +71,34 @@
 
 /* 色底对齐 Figma；glyph 用 assets/file-type/*.svg 自带色 */
 .file-card-icon-md {
-  background: rgba(224, 247, 245, 1);
-  color: #008c91;
+  background: var(--color-cyan-11);
+  color: var(--color-cyan-1);
 }
 
 .file-card-icon-docx {
-  background: var(--color-brand-11);
+  background: var(--bg-color-secondarycontainer);
   color: var(--brand-color);
 }
 
 .file-card-icon-pdf {
-  background: rgba(253, 236, 232, 1);
-  color: #e84026;
+  background: var(--color-red-11);
+  color: var(--color-red-1);
 }
 
 .file-card-icon-png {
-  background: rgba(255, 237, 213, 1);
-  color: #ed6f21;
+  background: var(--color-orange-11);
+  color: var(--color-orange-1);
 }
 
 .file-card-icon-xlsx {
-  background: rgba(220, 252, 231, 1);
-  color: #0f8204;
+  background: var(--color-green-11);
+  color: var(--color-green-1);
 }
 
 .file-card-icon-ppt,
 .file-card-icon-pptx {
-  background: rgba(253, 236, 232, 1);
-  color: #da0843;
+  background: var(--color-red-11);
+  color: var(--color-red-1);
 }
 
 .file-card-copy {
@@ -161,8 +161,8 @@
 .file-card.is-rail-on .file-card-copy,
 .file-card:hover:not(.is-disabled):not([aria-disabled="true"]) .file-card-copy,
 .file-card:focus-within:not(.is-disabled):not([aria-disabled="true"]) .file-card-copy {
-  mask-image: linear-gradient(to right, #000 calc(100% - 2.75rem), transparent);
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.75rem), transparent);
+  mask-image: linear-gradient(to right, var(--color-black) calc(100% - 2.75rem), transparent);
+  -webkit-mask-image: linear-gradient(to right, var(--color-black) calc(100% - 2.75rem), transparent);
 }
 
 .file-card-dl,

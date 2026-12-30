@@ -112,20 +112,8 @@
   max-width: 100%;
 }
 
-/* Scope the search gallery palette to mai-search so the header keeps its neutral theme. */
 html:not(.dark, .theme-dark) .inspire-tools mai-search {
   --bg-color-container: transparent;
-  --component-border: var(--palette-legacy-gray-4-border);
-  --text-color-placeholder: var(--palette-legacy-placeholder);
-  --text-color-primary: var(--palette-legacy-gray-12);
-  --brand-color: var(--color-blue-1);
-}
-
-html:is(.dark, .theme-dark) .inspire-tools mai-search {
-  --component-border: var(--palette-legacy-border-dark);
-  --text-color-placeholder: var(--palette-legacy-muted-dark);
-  --text-color-primary: var(--palette-legacy-gray-3);
-  --brand-color: var(--palette-legacy-focus-dark);
 }
 
 .inspire-fav-btn {
