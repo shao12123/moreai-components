@@ -78,4 +78,42 @@ describe('mai-composer rich editor', () => {
     expect(host.attachments).toEqual([]);
     host.remove(); expect(host.editor).toBeNull();
   });
+  it.each(['文字/', '请使用/分析', '描述，/分析', '/分析', 'hello /分析'])(
+    '恢复原快捷输入边界：%s 可显示资源候选', async value => {
+      const host = await make(), editor = host.editor!;
+      editor.replaceValue(value, value.length); editor.focus(); editor.setSelectionRange(value.length, value.length);
+      expect(host.querySelector('[role=option]')?.textContent).toContain('分析数据');
+      const prefix = value.slice(0, value.lastIndexOf('/'));
+      editor.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await host.updateComplete;
+      expect(host.value).toBe(prefix + '@分析数据 ');
+      host.locale = 'en-US'; await host.updateComplete;
+      expect(editor.snapshot().mentionIds).toEqual(['skill']);
+      expect(host.querySelector('[data-composer-mention]')).toBeTruthy();
+    },
+  );
+  it.each(['https://example.com/分析', '2026/12/30', 'docs/分析', 'hello/分析'])(
+    '网址、日期与路径不误触发：%s', async value => {
+      const host = await make(), editor = host.editor!;
+      editor.replaceValue(value, value.length); editor.focus(); editor.setSelectionRange(value.length, value.length);
+      expect(host.querySelector<HTMLElement>('.mai-composer-mentions')!.hidden).toBe(true);
+    },
+  );
+  it('候选与已选标签保留图标，类型标签随语言切换，键盘选择不改变引用 ID', async () => {
+    const host = await make(), editor = host.editor!;
+    host.mentions = [{ id: 'skill', label: 'Analyze', kind: 'skill', iconText: 'Al' },
+      { id: 'file', label: 'report.csv', kind: 'file', description: 'data/report.csv', icon: 'wendang-xlsx' }];
+    await host.updateComplete;
+    editor.replaceValue('请使用/', 4); editor.focus(); editor.setSelectionRange(4, 4);
+    const rows = Array.from(host.querySelectorAll<HTMLElement>('[role=option]'));
+    expect(rows[0].querySelector('.mai-composer-resource-icon')?.textContent).toBe('Al');
+    expect(rows[0].querySelector('.mai-composer-candidate-badge')?.textContent).toBe('技能');
+    expect(rows[1].querySelector('.mai-composer-candidate-description')?.textContent).toBe('data/report.csv');
+    host.locale = 'en-US'; await host.updateComplete;
+    expect(host.querySelector('.mai-composer-candidate-badge')?.textContent).toBe('Skill');
+    editor.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+    editor.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await host.updateComplete;
+    expect(editor.snapshot().mentionIds).toEqual(['file']);
+    expect(host.querySelector('[data-composer-mention] mai-icon')?.getAttribute('name')).toBe('wendang-xlsx');
+  });
+
 });

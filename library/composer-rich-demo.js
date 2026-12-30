@@ -4,8 +4,8 @@
   const urls = new Set(); let counter = 0;
   const localized = () => {
     const en = MoreAI.getLocale() === 'en-US';
-    composer.mentions = [{ id: 'skill:analysis', label: en ? 'Analyze data' : '分析数据', group: en ? 'Skill' : '技能' },
-      { id: 'connector:docs', label: en ? 'Team documents' : '团队文档', group: en ? 'Connector' : '连接器' }];
+    composer.mentions = [{ id: 'skill:analysis', kind: 'skill', icon: 'jineng', label: en ? 'Analyze data' : '分析数据', description: en ? 'Analyze reports and spreadsheets' : '分析报告与表格' },
+      { id: 'connector:docs', kind: 'connector', icon: 'lianjie', label: en ? 'Team documents' : '团队文档', description: en ? 'Search the team library' : '检索团队资料' }];
     composer.placeholder = en ? 'Type here, or / to select a resource' : '在这里输入，或输入 / 选择资源';
   };
   localized(); composer.suggestions = [];

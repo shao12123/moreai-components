@@ -42,7 +42,7 @@
           <div class="lib-features">
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium" data-i18n data-i18n-en="Built-in rich editor">内置富文本编辑</h3>
-              <p data-i18n data-i18n-en="Place the caret inside the text and add a reference. Type / to choose a resource. Delete a tag and undo to restore it. Enter submits; Shift+Enter inserts a line break.">在文字中定位光标后添加引用；输入 / 选择资源。删除标签后可撤销恢复。Enter 发送，Shift+Enter 换行，输入法选词不会发送。</p>
+              <p data-i18n data-i18n-en="Place the caret inside the text and add a reference. Type / after Chinese text to choose a resource. Candidates include icons and type labels. Delete a tag and undo to restore it. Enter submits; Shift+Enter inserts a line break.">在文字中定位光标后添加引用；在中文后直接输入 / 选择资源，候选显示图标和类型标签。删除标签后可撤销恢复。Enter 发送，Shift+Enter 换行，输入法选词不会发送。</p>
               <div class="lib-stage" style="flex-direction:column;align-items:stretch;max-width:774px">
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                   <button type="button" class="btn btn-outline btn-sm" id="rich-add" data-i18n data-i18n-en="Add template at caret">在光标处添加模板</button>
@@ -220,7 +220,7 @@ composer.submitEnabled = false; // 按业务状态更新，disabled 优先
             <table class="lib-table">
               <thead><tr><th>名称</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
               <tbody>
-                <tr><td>editor-mode / mentions / mention-trigger</td><td>plain|rich / ComposerMention[] / @|/</td><td>plain / [] / /</td><td>内置编辑模式及资源候选。候选包含 id、label、value、group、disabled。</td></tr>
+                <tr><td>editor-mode / mentions / mention-trigger</td><td>plain|rich / ComposerMention[] / @|/</td><td>plain / [] / /</td><td>内置编辑模式及资源候选。候选包含 id、label、value、kind、icon/iconUrl/iconText、group、description、disabled。中文后可直接输入 /；网址、日期和路径中的 / 不触发。</td></tr>
                 <tr><td>editor-change / selection-change</td><td>CustomEvent</td><td>—</td><td>正文、引用 ID 与附件快照；选区事件含 value/start/end。附件在 value 中以 U+FFFC 占位，按 attachmentIds 顺序对应。</td></tr>
                 <tr><td>mention-select / mention-query / files-add</td><td>CustomEvent</td><td>—</td><td>候选选择可取消；查询只通知宿主；文件事件含 files 和 paste/drop 来源，不上传。</td></tr>
                 <tr><td>editor / insertAttachment / undo / redo</td><td>接口与方法</td><td>—</td><td>editor-ready 后可获取编辑器，支持 focus、选区、replaceValue、snapshot。纯文本与外部编辑器模式无内置编辑实例。</td></tr>
