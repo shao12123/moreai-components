@@ -162,8 +162,7 @@
   -webkit-mask-image: linear-gradient(to right, var(--color-black) calc(100% - 2.75rem), transparent);
 }
 
-.file-card-dl,
-.file-card-remove {
+.file-card-dl {
   display: grid;
   place-items: center;
   width: 32px;
@@ -177,62 +176,31 @@
   cursor: pointer;
 }
 
-.file-card-dl:hover,
-.file-card-remove:hover {
+.file-card-dl:hover {
   background: var(--file-card-hover-bg);
 }
 
-.file-card-dl svg,
-.file-card-remove svg {
+.file-card-dl svg {
   display: block;
   width: 14px;
   height: 14px;
   fill: currentColor;
 }
 
-/* 输入区 compact attach：标题 + 关闭，无副文案 */
-.file-card.file-card--attach {
-  width: auto;
-  min-width: 160px;
-  max-width: 280px;
-  margin-top: 0;
-  padding: 4px 4px 4px 8px;
-  gap: 0;
+mai-file-card[variant="attach"] {
+  display: inline-flex;
+  vertical-align: middle;
+  min-width: 0;
+  max-width: min(100%, 280px);
+  font-family: var(--font-inspire);
 }
 
-.file-card.file-card--attach .file-card-copy {
-  margin-left: 8px;
-  margin-right: 4px;
+.file-card--attach {
+  cursor: pointer;
+  border-radius: var(--radius-sm);
 }
 
-.file-card.file-card--attach .file-card-copy small {
-  display: none;
-}
-
-.file-card.file-card--attach .file-card-rail {
-  position: static;
-  width: auto;
-  height: auto;
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-  background: transparent;
-}
-
-.file-card.file-card--attach .file-card-remove {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-}
-
-.file-card.file-card--attach .file-card-remove:hover {
-  background: color-mix(in srgb, var(--text-color-primary) 8%, transparent);
-}
-
-.file-card.file-card--attach .file-card-copy,
-.file-card.file-card--attach.is-rail-on .file-card-copy,
-.file-card.file-card--attach:hover .file-card-copy,
-.file-card.file-card--attach:focus-within .file-card-copy {
-  mask-image: none;
-  -webkit-mask-image: none;
+.file-card--attach[aria-disabled="true"] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
 }

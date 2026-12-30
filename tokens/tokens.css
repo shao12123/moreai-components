@@ -688,11 +688,11 @@ html.theme-dark,
   --chat-send-hover: var(--btn-primary-hover);
   --chat-send-disabled: var(--btn-primary-disabled-bg);
   --chat-send-foreground: var(--btn-primary-fg);
-  /* 沿用 Chat 附件 SVG 原色，切换 iconfont 后保持文件类型颜色。 */
-  --chat-file-doc-foreground: #3370ff;
-  --chat-file-md-foreground: #008c91;
-  --chat-file-xlsx-foreground: #0f8204;
-  --chat-file-ppt-foreground: #e84026;
+  /* 文件类型图标引用规范色阶。 */
+  --chat-file-doc-foreground: var(--color-blue-3);
+  --chat-file-md-foreground: var(--color-cyan-1);
+  --chat-file-xlsx-foreground: var(--color-green-1);
+  --chat-file-ppt-foreground: var(--color-red-1);
   --chat-composer-plus-foreground: var(--icon-color-primary);
   /* 能力市场 Figma 3:4042；仅用于 Chat 资源菜单，不影响市场卡片。 */
   --chat-resource-menu-hover: color-mix(in srgb, var(--color-black) 6%, var(--chat-surface));
@@ -1667,11 +1667,15 @@ html.theme-dark,
 
 /* 文件卡独立控制描边和选中底色，避免复用高对比主色。 */
 :root, .scope-light {
+  --attachment-bg: var(--color-gray-2);
+  --attachment-fg: var(--text-color-primary);
   --file-card-border: var(--color-gray-3);
   --file-card-selected-border: var(--color-gray-5);
   --file-card-selected-bg: var(--color-gray-1);
 }
 .dark, .theme-dark, .scope-dark {
+  --attachment-bg: var(--color-gray-11);
+  --attachment-fg: var(--text-color-primary);
   --file-card-border: var(--color-gray-11);
   --file-card-selected-border: var(--color-gray-8);
   --file-card-selected-bg: var(--color-gray-11);

@@ -40,10 +40,29 @@ describe('mai-file-card', () => {
       'icon-src': '/x.svg',
     });
     await el.updateComplete;
-    expect(el.querySelector('.file-card--attach')).toBeTruthy();
+    expect(el.querySelector('.mai-composer-attachment-label')?.textContent).toBe('附件.docx');
+    expect(el.querySelector('.mai-composer-attachment-mark img')?.getAttribute('src')).toBe('/x.svg');
     expect(el.querySelector('.file-card-copy small')).toBeNull();
-    expect(el.querySelector('.file-card-remove mai-icon')?.getAttribute('name')).toBe('guanbi-xiao');
+    expect(el.querySelector('[data-composer-remove] mai-icon')?.getAttribute('name')).toBe('guanbi-xiao');
     expect(el.querySelector('.file-card-dl')).toBeNull();
+  });
+
+  it('模板附件使用 PPT 图标，键盘激活不切换选中，禁用后不可操作', async () => {
+    const el = make({ name: '报告', type: 'pptx', variant: 'attach' });
+    await el.updateComplete;
+    const card = el.querySelector<HTMLElement>('.file-card--attach')!;
+    const activate = vi.fn();
+    el.addEventListener('activate', activate);
+    expect(card.querySelector('.mai-composer-attachment-mark > mai-icon')?.getAttribute('name')).toBe('wendang-PPT');
+    card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(activate).toHaveBeenCalledTimes(1);
+    expect(el.selected).toBe(false);
+    el.disabled = true;
+    await el.updateComplete;
+    expect(card.tabIndex).toBe(-1);
+    expect(card.querySelector('button')).toBeNull();
+    card.click();
+    expect(activate).toHaveBeenCalledTimes(1);
   });
 
   it('点卡翻转 selected 并派发 activate', async () => {
@@ -93,10 +112,14 @@ describe('mai-file-card', () => {
     await attach.updateComplete;
     const onRemove = vi.fn();
     const onLegacy = vi.fn();
+    const activate = vi.fn();
+    attach.addEventListener('activate', activate);
     attach.addEventListener('remove', onRemove);
     attach.addEventListener('file-card:remove', onLegacy);
-    attach.querySelector('.file-card-remove')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    attach.querySelector('[data-composer-remove]')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(activate).not.toHaveBeenCalled();
     expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(onRemove.mock.calls[0][0].detail.card).toBe(attach);
     expect(onLegacy).toHaveBeenCalledTimes(1);
   });
 });

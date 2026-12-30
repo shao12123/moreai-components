@@ -1,19 +1,23 @@
 import { html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { MaiElement } from '../mai-element';
+import { composerAttachmentTemplate } from '../composer-attachment';
 import './mai-icon';
 
 export type FileCardType = 'md' | 'docx' | 'pdf' | 'png' | 'xlsx' | 'pptx' | 'ppt';
 export type FileCardVariant = 'artifact' | 'attach';
 
 const TYPES = new Set<FileCardType>(['md', 'docx', 'pdf', 'png', 'xlsx', 'pptx', 'ppt']);
-const VARIANTS = new Set<FileCardVariant>(['artifact', 'attach']);
+const ATTACH_ICONS: Record<FileCardType, string> = {
+  md: 'wendang-md', docx: 'wendang', pdf: 'wendang-pdf', png: 'tupian',
+  xlsx: 'wendang-xlsx', pptx: 'wendang-PPT', ppt: 'wendang-PPT',
+};
 
 /**
- * MOREAI 文件卡。对齐 css/file-card.css 的 `.file-card`（产物卡 / 输入区 attach）。
+ * MOREAI 文件卡。产物卡使用 file-card.css，attach 复用输入框附件。
  *
  * <mai-file-card name="deck.pptx" meta="10 pages" type="pptx" icon-src="assets/file-type/pptx.svg"></mai-file-card>
- * <mai-file-card name="附件.docx" type="docx" icon-src="…" variant="attach"></mai-file-card>
+ * <mai-file-card name="附件.docx" type="docx" variant="attach"></mai-file-card>
  * <mai-file-card name="…" selected disabled></mai-file-card>
  *
  * 点卡：`activate`（`detail.selected`）；下载：`download`；attach 关闭：`remove`（兼 `file-card:remove`）。
@@ -52,25 +56,36 @@ export class MaiFileCard extends MaiElement {
   }
 
   protected override render() {
-    const variant = VARIANTS.has(this.variant) ? this.variant : 'artifact';
     const type = TYPES.has(this.type) ? this.type : 'md';
-    const attach = variant === 'attach';
-    const classes = ['file-card'];
-    if (attach) classes.push('file-card--attach');
-    if (this.selected && !attach) classes.push('is-selected');
-    if (this.disabled) classes.push('is-disabled');
-
     const label = this.name || this.maiText('fileCard.name');
-    const role = attach ? 'group' : 'button';
     const tabIndex = this.disabled ? -1 : 0;
+    if (this.variant === 'attach') {
+      return html`<span
+        class="file-card--attach mai-composer-attachment-node"
+        role="group"
+        tabindex=${tabIndex}
+        aria-label=${label}
+        aria-disabled=${this.disabled ? 'true' : nothing}
+        @click=${this.#onCardClick}
+        @keydown=${this.#onCardKeydown}
+        @attachment-remove=${this.#onRemove}
+      >${composerAttachmentTemplate(
+        { id: this.id || label, label, icon: ATTACH_ICONS[type] },
+        { disabled: this.disabled, locale: this.locale || undefined, iconSrc: this.iconSrc },
+      )}</span>`;
+    }
+
+    const classes = ['file-card'];
+    if (this.selected) classes.push('is-selected');
+    if (this.disabled) classes.push('is-disabled');
 
     return html`
       <div
         class=${classes.join(' ')}
-        role=${role}
+        role="button"
         tabindex=${tabIndex}
         aria-label=${label}
-        aria-pressed=${attach || this.disabled ? nothing : String(this.selected)}
+        aria-pressed=${this.disabled ? nothing : String(this.selected)}
         aria-disabled=${this.disabled ? 'true' : nothing}
         @click=${this.#onCardClick}
         @keydown=${this.#onCardKeydown}
@@ -82,28 +97,18 @@ export class MaiFileCard extends MaiElement {
         </span>
         <span class="file-card-copy">
           <strong>${this.name}</strong>
-          ${!attach && this.meta ? html`<small>${this.meta}</small>` : nothing}
+          ${this.meta ? html`<small>${this.meta}</small>` : nothing}
         </span>
         <span class="file-card-rail">
-          ${attach
-            ? html`<button
-                type="button"
-                class="file-card-remove"
-                aria-label=${this.maiText('fileCard.remove')}
-                tabindex=${this.disabled ? -1 : 0}
-                @click=${this.#onRemove}
-              >
-                <mai-icon name="guanbi-xiao" size="sm"></mai-icon>
-              </button>`
-            : html`<button
-                type="button"
-                class="file-card-dl"
-                aria-label=${this.maiText('fileCard.download')}
-                tabindex=${this.disabled ? -1 : 0}
-                @click=${this.#onDownload}
-              >
-                <mai-icon name="xiazai" size="sm"></mai-icon>
-              </button>`}
+          <button
+            type="button"
+            class="file-card-dl"
+            aria-label=${this.maiText('fileCard.download')}
+            tabindex=${this.disabled ? -1 : 0}
+            @click=${this.#onDownload}
+          >
+            <mai-icon name="xiazai" size="sm"></mai-icon>
+          </button>
         </span>
       </div>
     `;
@@ -111,7 +116,7 @@ export class MaiFileCard extends MaiElement {
 
   #isActionTarget(target: EventTarget | null): boolean {
     if (!(target instanceof Element)) return false;
-    return Boolean(target.closest('.file-card-dl, .file-card-remove'));
+    return Boolean(target.closest('.file-card-dl, [data-composer-remove]'));
   }
 
   #activate(): void {
@@ -147,7 +152,7 @@ export class MaiFileCard extends MaiElement {
     this.dispatchEvent(new CustomEvent('download', { bubbles: true, composed: true }));
   };
 
-  #onRemove = (e: MouseEvent): void => {
+  #onRemove = (e: Event): void => {
     e.stopPropagation();
     if (this.disabled) return;
     const detail = { card: this };

@@ -178,7 +178,7 @@
 - 库：`mai-file-card`（`name` / `meta` / `type` / `icon-src`；`variant` artifact\|attach；`selected` / `disabled`；可选 `selectable`）。样式随 `@moreai-carry/ui` 打入 `file-card.css`；下载/关闭用 `mai-icon`（`xiazai` / `guanbi-xiao`）。事件 `activate` / `download` / `remove`
 - 类型 icon：[`assets/file-type/`](../assets/file-type/)（md / docx / pdf / png / xlsx / pptx，Figma 矢量），经 `icon-src` 传入
 - 分层：`library/file-card.html` = 各态标本；`demos/conversation-detail` 挂 `mai-file-card`（舞台侧静态 ppt 摘要仍可用 `.file-card-icon`）
-- 状态：默认、悬停下载、选中、禁用；attach 可移除
+- 状态：默认、悬停下载、选中、禁用；attach 复用 composerAttachmentTemplate，28px 高、无描边，悬停或聚焦时在左侧显示移除按钮，禁用时隐藏按钮
 - 禁止：整页再抄一份文件卡样式；用 `.btn` 文案冒充下载/关闭 icon；在本标签做进度条 / 多文件组
 
 ### 错误卡 Error card

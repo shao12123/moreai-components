@@ -16,6 +16,7 @@ export interface ComposerAttachment {
 export interface ComposerAttachmentOptions {
   disabled?: boolean;
   locale?: string;
+  iconSrc?: string;
   removeLabel?: string;
   uploadingLabel?: string;
   errorLabel?: string;
@@ -51,8 +52,10 @@ export function composerAttachmentTemplate(item: ComposerAttachment, options: Co
   return html`<span class="mai-composer-attachment" data-status=${item.status || 'ready'}
     aria-description=${options.title || status || nothing} aria-busy=${loading ? 'true' : 'false'} aria-invalid=${failed ? 'true' : 'false'}>
     <span class="mai-composer-attachment-mark">
-      <mai-icon class=${loading ? 'mai-composer-spin' : ''} name=${loading ? 'jiazai' : icon} size="sm"
-        style=${styleMap({ color: item.iconColor || colors[icon] || 'var(--chat-file-doc-foreground)' })}></mai-icon>
+      ${options.iconSrc && !loading
+        ? html`<img src=${options.iconSrc} alt="" width="14" height="14" />`
+        : html`<mai-icon class=${loading ? 'mai-composer-spin' : ''} name=${loading ? 'jiazai' : icon} size="sm"
+            style=${styleMap({ color: item.iconColor || colors[icon] || 'var(--chat-file-doc-foreground)' })}></mai-icon>`}
       ${!options.disabled && item.removable !== false ? html`<button type="button" data-composer-remove
         class="mai-composer-attachment-remove" aria-label=${removeLabel}
         @mousedown=${(event: MouseEvent) => event.preventDefault()} @click=${remove}>

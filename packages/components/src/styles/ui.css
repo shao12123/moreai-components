@@ -393,8 +393,7 @@ mai-file-card {
   max-width: 100%;
 }
 
-mai-file-card .file-card-dl mai-icon,
-mai-file-card .file-card-remove mai-icon {
+mai-file-card .file-card-dl mai-icon {
   display: grid;
   place-items: center;
   font-size: 14px;
