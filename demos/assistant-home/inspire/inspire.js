@@ -196,12 +196,64 @@
     });
   }
 
+  const categoryNames = {
+    '': 'All', doc: 'Writing', data: 'Data', ppt: 'PPT', design: 'Design', research: 'Research',
+    'work-report': 'Reports', 'project-plan': 'Project plans', 'meeting-notes': 'Meeting notes',
+    email: 'Email', 'official-notice': 'Notices', 'research-report': 'Research reports',
+    speech: 'Speeches', 'product-copy': 'Product copy',
+    'trend-analysis': 'Trends', 'comparison-analysis': 'Comparisons', 'anomaly-detection': 'Anomalies',
+    'funnel-conversion': 'Funnels', 'retention-analysis': 'Retention', 'structure-ratio': 'Composition',
+    'correlation-analysis': 'Correlations', 'trend-forecast': 'Forecasts',
+    'funding-proposal': 'Pitch decks', 'strategy-analysis': 'Strategy', 'org-ops': 'Operations',
+    'brand-work': 'Portfolios', 'go-to-market': 'Marketing', 'training-teaching': 'Education',
+    'life-celebration': 'Celebrations', 'brand-visual': 'Branding', 'poster-graphic': 'Posters',
+    'social-visual': 'Social media', 'ui-ux': 'UI/UX', 'product-packaging': 'Packaging',
+    'ad-creative': 'Ads', infographic: 'Infographics', 'illustration-art': 'Illustration',
+    'industry-research': 'Industry', 'company-research': 'Companies', 'competitor-analysis': 'Competitors',
+    'user-insights': 'User insights', 'tech-evaluation': 'Technology', 'business-evaluation': 'Business'
+  };
+
+  function bindCategoryScroll(chips) {
+    const viewport = chips.parentElement;
+    const group = viewport.parentElement;
+    if (!group.classList.contains('inspire-categories')) return;
+    function step(direction, label) {
+      const button = document.createElement('button');
+      button.className = 'inspire-step';
+      button.type = 'button';
+      button.setAttribute('aria-label', label);
+      button.hidden = true;
+      button.onclick = () => viewport.scrollBy({
+        left: direction * viewport.clientWidth * 0.8,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      });
+      return button;
+    }
+    const prev = step(-1, '向左滚动分类');
+    const next = step(1, '向右滚动分类');
+    group.prepend(prev);
+    group.append(next);
+    function sync() {
+      const overflow = viewport.scrollWidth > group.clientWidth + 1;
+      prev.hidden = !overflow || viewport.scrollLeft <= 1;
+      next.hidden = !overflow || viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 1;
+    }
+    viewport.addEventListener('scroll', sync, { passive: true });
+    const observer = new ResizeObserver(sync);
+    observer.observe(group);
+    observer.observe(chips);
+    observer.observe(viewport);
+  }
+
   function mount(root, templates, useTemplate) {
     if (!root || !templates || !templates.length) return null;
     var defaultTabEl = root.querySelector("[data-inspire-tab][selected]") || root.querySelector("[data-inspire-tab]");
     var defaultTab = (defaultTabEl && defaultTabEl.getAttribute("data-inspire-tab")) || "doc";
     if (!CATEGORIES_BY_TAB[defaultTab]) defaultTab = "doc";
 
+    const english = () => global.MoreAI.getLocale() === 'en-US';
+    const copy = (zh, en) => english() ? en : zh;
+    const embedded = global !== global.top && new URLSearchParams(location.search).get('preview') === 'shell';
     var communityFilters = { category: "", query: "" };
     var state = {
       tab: defaultTab,
@@ -236,7 +288,7 @@
       if (i >= 0) next.splice(i, 1);
       else next.push(id);
       state.favIds = next;
-      saveFavIds(next);
+      if (!embedded) saveFavIds(next);
       root.querySelectorAll("mai-feed-cover").forEach(function (card) {
         card.favorited = isFav(card.id);
       });
@@ -267,7 +319,7 @@
     function syncSearchUi() {
       if (search && search.value !== state.query) search.value = state.query;
       if (search) {
-        search.placeholder = state.favoritesOnly ? "搜索灵感关键词" : "搜索灵感";
+        search.placeholder = state.favoritesOnly ? copy('搜索灵感关键词', 'Search favorites') : copy('搜索灵感', 'Search ideas');
         if (search.setAttribute) search.setAttribute("aria-label", search.placeholder);
       }
     }
@@ -314,9 +366,31 @@
       }
     }
 
+    bindCategoryScroll(chips);
+    tabsEl.addEventListener('keydown', event => {
+      const buttons = Array.from(tabsEl.querySelectorAll('[role="tab"]'));
+      const index = buttons.indexOf(event.target);
+      if (index < 0) return;
+      const target = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: buttons.length - 1 }[event.key];
+      if (target == null) return;
+      event.preventDefault();
+      const button = buttons[(target + buttons.length) % buttons.length];
+      button.focus({ preventScroll: true });
+      button.click();
+    });
+    function revealTab() {
+      const selected = tabsEl.querySelector('[data-inspire-tab].is-on');
+      if (!selected || tabsEl.hidden) return;
+      const box = tabsEl.getBoundingClientRect();
+      const item = selected.getBoundingClientRect();
+      tabsEl.scrollLeft += Math.min(0, item.left - box.left) + Math.max(0, item.right - box.right);
+    }
+    new ResizeObserver(revealTab).observe(tabsEl);
     var updateCategories = global.createCategorySwitch(chips);
     function renderChips() {
-      updateCategories(state.favoritesOnly ? "favorites" : state.tab, activeCategories(), state.category);
+      const key = state.favoritesOnly ? 'favorites' : state.tab;
+      const options = activeCategories().map(item => ({ id: item.id, label: copy(item.label, categoryNames[item.id]) }));
+      updateCategories(key + global.MoreAI.getLocale(), options, state.category);
     }
 
     function renderGrid() {
@@ -378,11 +452,34 @@
         if ("selected" in btn) btn.selected = on;
         else btn.setAttribute("aria-selected", on ? "true" : "false");
       });
+      revealTab();
       syncSearchUi();
       renderChips();
       renderGrid();
       syncScrollEdge();
     }
+
+    function syncLabels() {
+      TABS.forEach(tab => {
+        const label = tabsEl.querySelector('[value="' + tab.id + '"] .mai-tab__content');
+        if (label?.firstChild) label.firstChild.nodeValue = copy(tab.label, categoryNames[tab.id]);
+      });
+      const favorites = copy('个人收藏', 'Favorites');
+      backBtn.querySelector('span').textContent = favorites;
+      const favoriteLabel = favEntryBtn.querySelector('.mai-btn__content > span');
+      if (favoriteLabel) favoriteLabel.textContent = favorites;
+      tabsEl.label = copy('灵感分类', 'Work type');
+      chips.setAttribute('aria-label', copy('灵感类型', 'Category'));
+      root.querySelectorAll('.inspire-step').forEach((button, index) => {
+        button.setAttribute('aria-label', index ? copy('向右滚动分类', 'Next categories') : copy('向左滚动分类', 'Previous categories'));
+      });
+      miss.textContent = copy('没有找到相关灵感', 'No results');
+      syncSearchUi();
+      renderChips();
+      revealTab();
+    }
+    document.addEventListener('mai-locale', syncLabels);
+    if (english()) Promise.all([tabsEl.updateComplete, favEntryBtn.updateComplete]).then(syncLabels);
 
     root.addEventListener("scroll", syncScrollEdge, { passive: true });
 
@@ -464,7 +561,11 @@
     root.addEventListener("use", function (e) {
       var card = e.target.closest("mai-feed-cover");
       if (!card) return;
-      useTemplate(card.id);
+      if (embedded) {
+        toast(root, '已选择「' + card.heading + '」');
+      } else {
+        useTemplate(card.id);
+      }
       card.closeDetail();
     });
     root.addEventListener("detail-open-change", function (e) {
@@ -483,6 +584,7 @@
     }
 
     function refreshFavorites() {
+      if (embedded) return;
       state.favIds = loadFavIds(templates);
       if (state.favoritesOnly && !root.querySelector("mai-feed-cover[detail-open]")) renderGrid();
       else root.querySelectorAll("mai-feed-cover").forEach(card => { card.favorited = isFav(card.id); });

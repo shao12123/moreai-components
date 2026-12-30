@@ -24,17 +24,79 @@
   .inspire-stage-main { background: transparent; }
   .inspire-stage-main img { object-fit: contain; }
 }
-@media (max-width: 800px) {
-  .sidebar nav { flex: none; align-items: center; overflow: auto hidden; }
-  .sidebar .nav-group { display: flex; align-items: center; }
-  .sidebar :is(.sidebar-nav-primary, .sidebar-nav-secondary, .nav-group-body) {
-    flex-direction: row;
-    align-items: center;
-    width: max-content;
-    flex: none;
-    margin-top: 0;
-  }
-  .inspire-top { flex-wrap: wrap; }
-  .inspire-tools { width: 100%; }
+
+/* 以实际主区宽度排版，侧栏展开或收起后自动适配。 */
+.main-fill { container-type: inline-size; }
+.inspire-categories {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 4px -4px -12px;
+}
+.inspire-categories .category-scroll {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding-inline: 4px;
+}
+.inspire-categories .inspire-step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--text-color-secondary);
+  background: transparent;
+  cursor: pointer;
+}
+.inspire-step[hidden] { display: none; }
+.inspire-step:hover { background: var(--bg-color-container-hover); color: var(--text-color-primary); }
+.inspire-step::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.inspire-step:first-child::before { transform: rotate(-135deg); }
+.inspire-top mai-tab { flex: none; }
+.inspire-top mai-tabs, .inspire-categories .category-scroll { overscroll-behavior-x: contain; }
+
+@container (max-width: 799px) {
+  .inspire { padding-inline: 16px; }
+  .inspire-header { margin-inline: -16px; padding: 14px 16px 10px; }
+  .inspire-top { flex-wrap: wrap; gap: 12px; }
+  .inspire-tools { flex: 1; min-width: 0; }
   .inspire-tools mai-search { flex: 1; min-width: 0; width: auto; }
+  .inspire-top mai-tabs { order: 1; flex: 0 0 100%; }
+  .inspire-top .mai-tabs__list { gap: 18px; }
+  .inspire-categories { margin-top: 0; }
+}
+@container (max-width: 460px) {
+  .inspire-top .mai-tabs__list { justify-content: space-between; gap: 8px; }
+  .inspire-top mai-tab > .mai-tab-btn { font-size: var(--text-body-medium-size); }
+  .inspire-tools { gap: 8px; }
+  mai-feeds.inspire-grid { gap: 12px; }
+}
+@container (max-width: 345px) {
+  .inspire { padding-inline: 12px; }
+  .inspire-header { margin-inline: -12px; padding-inline: 12px; }
+  .inspire-top .mai-tabs__list { gap: 6px; }
+  .inspire-top mai-tab > .mai-tab-btn { font-size: 13px; }
+}
+
+/* 可滚动的分类在边缘淡出，保留按钮点击区。 */
+.inspire-categories:has(.inspire-step:first-child:not([hidden])) { --fade-left: 12px; }
+.inspire-categories:has(.inspire-step:last-child:not([hidden])) { --fade-right: 12px; }
+.inspire-categories .category-scroll {
+  mask-image: linear-gradient(to right, transparent, var(--color-black) var(--fade-left, 0px),
+    var(--color-black) calc(100% - var(--fade-right, 0px)), transparent);
+}
+@media (pointer: coarse) {
+  .inspire-categories [data-glass-host] mai-chip[selected] { touch-action: auto; }
 }

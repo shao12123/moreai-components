@@ -8,11 +8,11 @@
   <link rel="stylesheet" href="../../tokens/tokens.css?v=cover-match-1">
   <link rel="stylesheet" href="../../css/base.css?v=20261230-tip">
   <link rel="stylesheet" href="../../css/category-switch.css?v=20261230-glass-chip">
-  <link rel="stylesheet" href="../../css/shell.css?v=neutral-avatar-2">
-  <link rel="stylesheet" href="../../packages/components/dist/ui.css?v=cover-fav-16">
+  <link rel="stylesheet" href="../../packages/components/dist/ui.css?v=community-rail-1">
   <link rel="stylesheet" href="../assistant-home/inspire/inspire.css?v=20261230-glass-chip">
   <link rel="stylesheet" href="../assistant-home/css/appearance.css?v=20261230-glass-chip">
-  <link rel="stylesheet" href="../assistant-home/inspire/page.css?v=20261230-pages">
+  <link rel="stylesheet" href="../assistant-home/inspire/page.css?v=community-rail-1">
+  <link rel="stylesheet" href="../assistant-home/inspire/preview.css?v=community-rail-1">
 </head>
 <body data-demo-nav="inspire">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -33,8 +33,8 @@
 <symbol id="icon-jiazai" viewBox="0 0 1024 1024"><path d="M469.333333 199.082667V120.874667a42.666667 42.666667 0 1 1 85.333334 0v78.208a42.666667 42.666667 0 1 1-85.333334 0zM670.592 151.978667a42.666667 42.666667 0 0 1 73.856 42.666666l-39.082667 67.712a42.666667 42.666667 0 0 1-73.898666-42.666666l39.125333-67.712zM829.354667 279.466667a42.666667 42.666667 0 0 1 42.666666 73.941333L804.266667 392.533333a42.666667 42.666667 0 1 1-42.666667-73.856l67.754667-39.125333zM903.125333 469.333333a42.666667 42.666667 0 1 1 0 85.333334h-78.208a42.666667 42.666667 0 1 1 0-85.333334h78.208zM745.984 647.125333a42.666667 42.666667 0 0 1 58.282667-15.616l67.754666 39.125334a42.666667 42.666667 0 1 1-42.666666 73.856l-67.754667-39.082667a42.666667 42.666667 0 0 1-15.616-58.282667zM647.082667 746.026667a42.666667 42.666667 0 0 1 58.282666 15.616l39.082667 67.754666a42.666667 42.666667 0 1 1-73.856 42.666667L631.466667 804.266667a42.666667 42.666667 0 0 1 15.616-58.282667zM469.333333 903.082667v-78.208a42.666667 42.666667 0 0 1 85.333334 0v78.208a42.666667 42.666667 0 1 1-85.333334 0zM318.592 761.6a42.666667 42.666667 0 0 1 73.856 42.666667l-39.082667 67.797333a42.666667 42.666667 0 0 1-73.898666-42.666667l39.125333-67.754666zM219.733333 631.466667a42.666667 42.666667 0 0 1 42.666667 73.941333l-67.754667 39.082667a42.666667 42.666667 0 1 1-42.666666-73.898667l67.712-39.125333zM199.125333 469.333333a42.666667 42.666667 0 1 1 0 85.333334H120.917333a42.666667 42.666667 0 1 1 0-85.333334h78.208zM136.32 295.125333a42.666667 42.666667 0 0 1 58.325333-15.658666l67.712 39.125333a42.666667 42.666667 0 0 1-42.666666 73.898667l-67.712-39.082667a42.666667 42.666667 0 0 1-15.658667-58.282667zM295.082667 136.32a42.666667 42.666667 0 0 1 58.282666 15.658667l39.082667 67.712a42.666667 42.666667 0 1 1-73.856 42.666666L279.466667 194.645333a42.666667 42.666667 0 0 1 15.616-58.325333z"></path></symbol>
 </svg>
 
-  <div class="app">
-    <div data-partial="toolbar" data-partial-state="expanded"></div>
+  <mai-app-shell>
+    <mai-toolbar state="expanded"></mai-toolbar>
     <main class="main main-fill" data-scheme="4">
       <div class="inspire" data-inspire>
         <div class="inspire-header" data-inspire-header>
@@ -57,10 +57,12 @@
               </mai-button>
             </div>
           </div>
-          <div class="category-scroll">
-            <mai-chips data-inspire-chips data-glass-host role="group" aria-label="灵感类型">
-              <canvas aria-hidden="true"></canvas>
-            </mai-chips>
+          <div class="inspire-categories">
+            <div class="category-scroll">
+              <mai-chips data-inspire-chips data-glass-host role="group" aria-label="灵感类型">
+                <canvas aria-hidden="true"></canvas>
+              </mai-chips>
+            </div>
           </div>
         </div>
         <mai-feeds class="inspire-grid" preset="cover" size="lg" label="灵感" data-inspire-grid></mai-feeds>
@@ -74,13 +76,12 @@
         <mai-toast data-inspire-toast></mai-toast>
       </div>
     </main>
-  </div>
+  </mai-app-shell>
 
-  <script src="../../js/partial-sources.js?v=no-native-tip-1"></script>
   <script src="../../js/partials.js"></script>
-  <script src="../../packages/components/dist/mai.iife.js?v=no-native-tip-1"></script>
+  <script src="../../packages/components/dist/mai.iife.js?v=community-rail-1"></script>
   <script src="../../js/category-switch.js?v=cards-merged-20261229-1"></script>
-  <script src="../assistant-home/inspire/inspire.js?v=home-preview-1"></script>
+  <script src="../assistant-home/inspire/inspire.js?v=community-rail-1"></script>
   <script src="../assistant-home/inspire/data.js?v=home-preview-1"></script>
   <script>
     const home = new URL("../assistant-home/index.html", location.href);

@@ -1,0 +1,16 @@
+/* 首页和灵感社区共用的小屏模板详情。 */
+@media (max-width: 700px) {
+  :is(.home-template-preview, .inspire) mai-dialog.mai-feed-detail--cover > .dialog {
+    height: min(52vw + 360px, calc(100dvh - 32px));
+    max-height: calc(100dvh - 32px);
+  }
+  :is(.home-template-preview, .inspire) mai-dialog.mai-feed-detail--cover .dialog-card { padding: 10px; }
+  :is(.home-template-preview, .inspire) .mai-feed-detail--cover .mai-feed-detail__cover-layout { flex-direction: column; }
+  :is(.home-template-preview, .inspire) .mai-feed-detail--cover .mai-feed-detail__side {
+    flex: 0 1 45%;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  :is(.home-template-preview, .inspire) .mai-feed-detail--cover .mai-dialog__close { background: var(--popover); }
+}
