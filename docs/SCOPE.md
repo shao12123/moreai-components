@@ -114,6 +114,8 @@
 
 ### 应用壳 App shell
 
+- 应用壳与工具栏预览各提供独立窄屏示例，可切换 375 / 768 / 1024px 的实际 iframe 视口，展示顶部导航、横向滚动及桌面对照；仅演示宿主尺寸，不覆盖组件响应式样式。
+
 - 助手首页 `demos/assistant-home/index.html` 通过 `mai-app-shell` + `mai-toolbar` 接入正式组件；工具栏使用包内资源，保留首页画布与响应式布局，无需额外样式或片段脚本。
 
 - 现网：`src/layouts/DashboardLayout/index.tsx`；对话主区对照 `workbench-pane-card.tsx`（`WorkbenchShell` + `WorkbenchPaneCard`）

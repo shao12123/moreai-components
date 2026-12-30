@@ -5,3 +5,7 @@
 .layout-preview-controls button { padding: var(--space-2) var(--space-3); border: 1px solid var(--component-border); border-radius: var(--radius-md); background: var(--bg-color-container); color: var(--text-color-primary); }
 .layout-preview-controls button:hover { background: var(--bg-color-container-hover); }
 .layout-preview-status { min-height: 20px; font-size: var(--text-body-small-size); color: var(--text-color-secondary); }
+
+.layout-preview--resizable { width: fit-content; max-width: 100%; }
+.layout-preview--resizable iframe { width: 375px; min-width: 0; max-width: none; }
+.layout-preview-controls button[aria-pressed="true"] { background: var(--toolbar-selected); border-color: var(--ring); }
