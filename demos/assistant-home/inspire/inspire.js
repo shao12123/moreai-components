@@ -94,12 +94,106 @@
     }, 1600);
   }
 
-  function escapeHtml(value) {
-    return String(value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  function configureCover(card, item) {
+    card.heading = item.name;
+    card.cover = item.cover;
+    card.workType = { doc: 'doc-writing', data: 'data-analysis', ppt: 'ppt-making', design: 'creative-design', research: 'deep-research' }[item.tab] || '';
+    // data: URI 中包含逗号，使用 JS 数组传递。
+    card.detailPages = item.previews?.length ? item.previews : [item.cover];
+    card.slides = card.detailPages;
+    card.detailDescription = item.description;
+    card.favoritable = true;
+    card.downloadable = true;
+  }
+
+  // 静态项目只有本地预览素材。将它们内嵌到可离线打开的 HTML 中。
+  async function downloadPreview(card) {
+    if (card.downloadState === "busy") return;
+    card.downloadState = "busy";
+    try {
+      const doc = document.implementation.createHTMLDocument(card.heading);
+      const charset = doc.createElement("meta");
+      charset.setAttribute("charset", "utf-8");
+      doc.head.prepend(charset);
+      for (const [index, src] of card.detailPages.entries()) {
+        const image = doc.createElement("img");
+        if (src.startsWith("data:") || location.protocol === "file:") {
+          image.src = src;
+        } else {
+          const response = await fetch(src, { mode: "same-origin" });
+          if (!response.ok) throw new Error("Preview unavailable");
+          const blob = await response.blob();
+          image.src = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(reader.error);
+            reader.readAsDataURL(blob);
+          });
+        }
+        image.alt = card.heading + " / " + (index + 1);
+        image.style.cssText = "display:block;width:100%;max-width:1280px;margin:0 auto 16px;break-after:page";
+        doc.body.append(image);
+      }
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob(["<!doctype html>", doc.documentElement.outerHTML], { type: "text/html" }));
+      link.download = card.heading + " - 预览.html";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      card.downloadState = "success";
+      setTimeout(() => { card.downloadState = "idle"; }, 4000);
+    } catch {
+      card.downloadState = "idle";
+      toast(card, "预览下载失败，请重试");
+    }
+  }
+
+  function previewHomeTemplate(item, trigger, onUse) {
+    if (document.querySelector(".home-template-preview")) return;
+    const card = document.createElement("mai-feed-cover");
+    card.className = "home-template-preview";
+    card.surface = "inspire";
+    configureCover(card, item);
+    card.favorited = loadFavIds(global.INSPIRE_TEMPLATES).includes(item.id);
+    let applying = false;
+    card.addEventListener("favorite", event => {
+      const ids = new Set(loadFavIds(global.INSPIRE_TEMPLATES));
+      const next = event.detail.favorited;
+      if (next) ids.add(item.id);
+      else ids.delete(item.id);
+      try {
+        saveFavIds([...ids]);
+        card.favorited = next;
+        toast(card, next ? "收藏成功" : "已取消收藏");
+      } catch {
+        toast(card, "无法保存收藏，请检查浏览器设置");
+      }
+    });
+    card.addEventListener("download", () => downloadPreview(card));
+    card.addEventListener("use", () => {
+      applying = true;
+      card.closeDetail();
+    });
+    card.addEventListener("detail-open-change", event => {
+      if (event.detail.open) return;
+      queueMicrotask(() => {
+        if (card.detailOpen) return;
+        card.remove();
+        if (applying) onUse(item);
+        else trigger.focus({ preventScroll: true });
+      });
+    });
+    document.body.append(card);
+    card.showDetail();
+    card.updateComplete.then(async () => {
+      const dialog = card.querySelector("mai-dialog");
+      if (!dialog) return;
+      await dialog.updateComplete;
+      const panel = dialog.querySelector("dialog");
+      if (!panel) return;
+      const notice = document.createElement("mai-toast");
+      notice.dataset.inspireToast = "";
+      panel.append(notice);
+    });
   }
 
   function mount(root, templates, useTemplate) {
@@ -136,10 +230,6 @@
       return state.favIds.indexOf(id) >= 0;
     }
 
-    function slidesOf(t) {
-      return t.previews && t.previews.length ? t.previews : [t.cover];
-    }
-
     function toggleFav(id) {
       var next = state.favIds.slice();
       var i = next.indexOf(id);
@@ -166,7 +256,7 @@
           if (!isFav(t.id)) return false;
           if (state.category && tabOf(t) !== state.category) return false;
         } else {
-          if (tabOf(t) !== state.tab) return false;
+          if (t.homeOnly || tabOf(t) !== state.tab) return false;
           if (state.category && t.category !== state.category) return false;
         }
         if (!q) return true;
@@ -249,29 +339,14 @@
         grid.hidden = items.length === 0;
         grid.classList.toggle("is-fav", state.favoritesOnly);
         grid.setAttribute("label", state.favoritesOnly ? "个人收藏" : "灵感");
-        grid.innerHTML = items
-          .map(function (t) {
-            var fav = isFav(t.id);
-            return (
-              '<mai-feed-cover id="' +
-              escapeHtml(t.id) +
-              '" surface="inspire" cover="' +
-              escapeHtml(t.cover) +
-              '" favoritable' +
-              (fav ? " favorited" : "") +
-              "></mai-feed-cover>"
-            );
-          })
-          .join("");
-        grid.querySelectorAll("mai-feed-cover").forEach(function (card, index) {
-          // 用 JS 数组传 slides：data: URI 自带逗号，走属性逗号串会被拆坏。
-          card.heading = items[index].name;
-          card.workType = { doc: 'doc-writing', data: 'data-analysis', ppt: 'ppt-making', design: 'creative-design', research: 'deep-research' }[items[index].tab] || '';
-          card.slides = slidesOf(items[index]);
-          card.detailPages = slidesOf(items[index]);
-          card.detailDescription = items[index].description || "这个灵感还没有简介";
-          card.downloadable = true;
-        });
+        grid.replaceChildren(...items.map(function (item) {
+          const card = document.createElement("mai-feed-cover");
+          card.id = item.id;
+          card.surface = "inspire";
+          card.favorited = isFav(item.id);
+          configureCover(card, item);
+          return card;
+        }));
       }
     }
 
@@ -407,12 +482,24 @@
       });
     }
 
+    function refreshFavorites() {
+      state.favIds = loadFavIds(templates);
+      if (state.favoritesOnly && !root.querySelector("mai-feed-cover[detail-open]")) renderGrid();
+      else root.querySelectorAll("mai-feed-cover").forEach(card => { card.favorited = isFav(card.id); });
+    }
+    global.addEventListener("storage", event => {
+      if (event.key === STORAGE_KEY) refreshFavorites();
+    });
+    global.addEventListener("pageshow", event => {
+      if (event.persisted) refreshFavorites();
+    });
     render();
     return { render: render, openPreview: openPreview };
   }
 
   global.MoreAIInspire = {
     mount: mount,
+    previewHomeTemplate,
     TABS: TABS,
     CATEGORIES_BY_TAB: CATEGORIES_BY_TAB,
     CATEGORIES: CATEGORIES_BY_TAB.doc,

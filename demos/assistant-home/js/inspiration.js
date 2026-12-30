@@ -127,7 +127,7 @@
   back.addEventListener('click', goHome);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !back.hidden && !e.defaultPrevented &&
-        !document.querySelector('.home-dialog:not([hidden])') &&
+        !document.querySelector('dialog[open]') &&
         !e.target.closest('textarea, input, [contenteditable]')) goHome();
   });
   home.addEventListener('scroll', position, {passive: true});

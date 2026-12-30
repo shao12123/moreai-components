@@ -61,6 +61,9 @@
       avatar.src = new URL(item.iconUrl, marketRoot).href;
       return avatar;
     }
+    if (type === 'template' && item.tab !== 'ppt') {
+      return icon(item.tab === 'doc' ? 'wendang' : 'daima-wenjian');
+    }
     if (type === 'file') {
       if (/\.mp4$/i.test(item.name)) return icon('shipin');
       if (/\.(md|markdown)$/i.test(item.name)) return icon('wendang-md');
@@ -231,7 +234,7 @@
     host.addEventListener('mode-change', () => previousMode = null);
     function removePick(key) {
       picked.delete(key);
-      if (key.startsWith('template:') && previousMode) activate(previousMode);
+      if (key.startsWith('template:') && previousMode && !selectedTemplates().length) activate(previousMode);
     }
     function notify(text) {
       status.textContent = text;
@@ -239,7 +242,7 @@
       timer = setTimeout(() => status.textContent = '', 3500);
     }
     function render() {
-      host.hasAttachments = files.size > 0;
+      host.hasAttachments = files.size > 0 || (home && selectedTemplates().length > 0);
       hideHint();
       attachmentViews.forEach(view => view.destroy());
       attachmentViews = [];
@@ -348,36 +351,33 @@
       if (popup.matches(':popover-open')) popup.hidePopover();
       if (!menu.hidden) plus.click();
     }
-    // Visual briefs use a prompt and a local HTML slide reference, just like the landing catalog.
-    let briefFile;
-    function applyBrief(item) {
-      const apply = () => {
-        const doc = document.implementation.createHTMLDocument(item.name);
-        const meta = doc.createElement('meta');
-        meta.setAttribute('charset', 'utf-8');
-        doc.head.prepend(meta);
-        doc.documentElement.lang = 'zh-CN';
-        for (const [index, src] of item.previews.entries()) {
-          const slide = doc.createElement('img');
-          slide.src = src;
-          slide.alt = item.name + ' / ' + (index + 1);
-          slide.style.cssText = 'display:block;width:100%;max-width:1280px;margin:0 auto 16px;break-after:page';
-          doc.body.append(slide);
-        }
-        const filename = item.name + '.html';
-        if (files.has(filename) && files.get(filename) !== briefFile) return notify('请先移除同名附件');
-        const reference = new File(['<!doctype html>', doc.documentElement.outerHTML], filename, { type: 'text/html' });
-        if (briefFile && files.get(briefFile.name) === briefFile) files.delete(briefFile.name);
-        briefFile = reference;
-        for (const k of picked.keys()) if (k.startsWith('template:')) picked.delete(k);
+    function selectedTemplates() {
+      return Array.from(picked.keys()).filter(key => key.startsWith('template:'));
+    }
+    function useTemplate(item) {
+      const key = 'template:' + item.id;
+      const current = selectedTemplates();
+      const ppt = item.tab === 'ppt';
+      const retained = current.filter(k => ppt && picked.get(k).tab === 'ppt' && k !== key);
+      if (retained.length >= 3) return notify('最多选择 3 个 PPT 模板');
+      const prompt = item.prompt || item.description || item.name;
+      function apply() {
+        const before = previousMode || host.mode;
+        for (const k of current) if (!retained.includes(k)) picked.delete(k);
+        picked.set(key, item);
         activate(modes[item.tab]);
-        const task = item.tab === 'design' ? '制作设计提案' : '撰写研究报告，并注明数据来源';
-        host.value = '请参考附件《' + item.name + '》的内容和版式，' + task + '。' + item.description;
-        addFiles([reference]);
-        host.updateComplete.then(() => field.focus({preventScroll: true}));
-      };
-      if (!host.value.trim()) return apply();
-      confirmAction('替换当前输入？', '将使用模板提示词和参考文件，保留其他附件。', '取消', '替换', apply);
+        previousMode = before;
+        if (!ppt) host.value = prompt;
+        render();
+        host.updateComplete.then(() => {
+          host.closest('.home')?.scrollTo({ top: 0, behavior: 'instant' });
+          field.focus({ preventScroll: true });
+        });
+      }
+      if (!ppt && (host.value.trim() || files.size || current.length) &&
+          !(picked.has(key) && host.value.trim() === prompt)) {
+        confirmAction('替换当前输入？', '将使用模板内容替换当前文字和模板引用，保留已上传的附件。', '取消', '替换', apply);
+      } else apply();
     }
     function select(type, item, key) {
       const fromSlash = !!slash;
@@ -386,9 +386,7 @@
         field.dispatchEvent(new Event('input', { bubbles: true }));
       }
       close();
-      if (home && type === 'template' && ['design', 'research'].includes(item.tab)) {
-        return applyBrief(item);
-      }
+      if (home && type === 'template') return useTemplate(item);
       if (type === 'project' && !item) {
         for (const k of picked.keys()) if (k.startsWith('project:')) picked.delete(k);
       } else if (picked.has(key) && !fromSlash && type !== 'project') removePick(key);
@@ -397,11 +395,6 @@
           for (const k of picked.keys()) if (k.startsWith(type + ':')) picked.delete(k);
         }
         picked.set(key, item);
-        if (home && type === 'template') {
-          const before = previousMode || host.mode;
-          activate(modes[item.tab]);
-          previousMode = before;
-        }
       }
       render();
       field.focus({ preventScroll: true });
@@ -445,6 +438,7 @@
           ? [...items].sort((a, b) => Number(pinned.has(b.id)) - Number(pinned.has(a.id)))
           : items;
         for (const item of ordered) {
+          if (item.homeOnly && !favoritesOnly) continue;
           if (favoritesOnly && !favorites.includes(item.id)) continue;
           const title = item.title || item.name;
           if (![title, item.alias, item.description, item.summary, item.tags].join(' ').toLowerCase().includes(q)) continue;
@@ -673,16 +667,14 @@
           index % 2 ? element('strong', '', text) : text));
       }
       const stage = host.closest('.home-stage');
-      function useCover(event) {
-        const tile = event.target.closest('[data-template-id]');
-        if (!tile || host.disabled) return;
-        const item = templates.find(t => t.id === tile.dataset.templateId);
-        if (item) select('template', item, 'template:' + item.id);
-      }
       stage?.addEventListener('click', event => {
-        if (event.target.closest('.tile')) useCover(event);
+        const tile = event.target.closest('.tile[data-template-id]');
+        if (!tile || event.defaultPrevented || host.disabled) return;
+        const item = templates.find(t => t.id === tile.dataset.templateId);
+        if (!item) return;
+        close();
+        window.MoreAIInspire.previewHomeTemplate(item, tile, useTemplate);
       });
-      stage?.addEventListener('activate', useCover);
       const refreshHeading = () => host.updateComplete.then(syncHeading);
       host.addEventListener('mode-change', refreshHeading);
       document.addEventListener('mai-locale', refreshHeading);
@@ -783,7 +775,6 @@
       detail.resources = Array.from(picked.values());
       detail.message = [...detail.resources.map(r => r.title || r.name), ...files.keys(), detail.value].filter(Boolean).join('\n');
       files.clear();
-      briefFile = null;
       const project = picked.get('project:' + detail.projectId);
       picked.clear();
       if (project) picked.set('project:' + detail.projectId, project);
