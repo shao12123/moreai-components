@@ -38,6 +38,11 @@
     }
     var projects = sidebar.querySelector('[data-collapsed-flyout="projects"]');
     if (projects) projects.setAttribute("aria-label", maiText("sidebar.projects", "项目列表", sidebar));
+    var toggle = sidebar.querySelector("[data-mobile-nav]");
+    if (toggle) {
+      toggle.setAttribute("aria-label", maiText("sidebar.nav", "主导航", sidebar));
+      sidebar.querySelector("[data-user-menu-trigger]").setAttribute("aria-label", maiText("sidebar.account", "个人中心", sidebar));
+    }
     var account = sidebar.querySelector(".user-menu");
     if (account) account.setAttribute("aria-label", maiText("sidebar.account", "个人中心", sidebar));
   }
@@ -51,7 +56,7 @@
 
   function setCollapsed(sidebar, collapsed) {
     if (!sidebar) return;
-    sidebar.classList.toggle("is-collapsed", collapsed);
+    sidebar.classList.toggle("is-collapsed", collapsed && !sidebar.hasAttribute("data-compact"));
     sidebar.setAttribute("data-state", collapsed ? "collapsed" : "expanded");
     var host = sidebar.closest("mai-toolbar");
     if (host && host.state !== sidebar.dataset.state) host.state = sidebar.dataset.state;
@@ -642,8 +647,115 @@
     render();
   }
 
+  // 桌面和小屏共用原有导航、账户节点，切换时保留分组、项目和桌面收起状态。
+  var compactScreen = window.matchMedia("(width < 640px)");
+
+  var compactId = 0;
+  function syncCompact(sidebar) {
+    // 系统设置页已有独立的移动端导航。
+    if (sidebar.closest("mai-app-shell")?.querySelector("#mobile")) return;
+    var compact = compactScreen.matches;
+    if (sidebar.hasAttribute("data-compact") === compact) return;
+    var org = sidebar.querySelector(".sidebar-org");
+    var user = sidebar.querySelector("[data-user-menu-trigger]");
+    if (!org || !user || !sidebar.querySelector("nav")) return;
+    var calendar = sidebar.querySelector(".nav-calendar");
+    closeUserMenus(sidebar);
+    sidebar.toggleAttribute("data-compact", compact);
+    if (compact) {
+      mountCompact(sidebar);
+      if (calendar) org.append(calendar);
+    } else {
+      if (calendar) user.after(calendar);
+      var panel = sidebar.querySelector(".sidebar-floating");
+      var launcher = panel.parentElement;
+      launcher.replaceWith(...panel.childNodes);
+      user.removeAttribute("aria-label");
+    }
+    setCollapsed(sidebar, sidebar.dataset.state === "collapsed");
+  }
+
+  function mountCompact(sidebar) {
+    var launcher = document.createElement("div");
+    launcher.className = "sidebar-launcher";
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.dataset.mobileNav = "";
+    toggle.setAttribute("aria-expanded", "false");
+    var glyph = sidebar.querySelector("[data-sidebar-collapse] svg");
+    if (glyph) toggle.append(glyph.cloneNode(true));
+    var panel = document.createElement("div");
+    panel.className = "sidebar-floating";
+    panel.id = "mai-floating-nav-" + ++compactId;
+    panel.hidden = true;
+    toggle.setAttribute("aria-controls", panel.id);
+    panel.append(...sidebar.childNodes);
+    launcher.append(toggle, panel);
+    sidebar.append(launcher);
+
+    var timer;
+    var hovered = false;
+    function display(open) {
+      clearTimeout(timer);
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      if (!open) closeUserMenus(sidebar);
+    }
+    toggle.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse" && panel.hidden) {
+        hovered = true;
+        display(true);
+      }
+    });
+    launcher.addEventListener("pointerenter", function () { clearTimeout(timer); });
+    launcher.addEventListener("pointerleave", function (event) {
+      if (event.pointerType === "mouse" && !panel.hidden) {
+        timer = setTimeout(function () { display(false); }, 180);
+      }
+    });
+    toggle.addEventListener("click", function (event) {
+      // 鼠标移入已打开面板，首次单击不应把它立即关掉。
+      display(panel.hidden || (hovered && event.pointerType === "mouse"));
+      hovered = false;
+    });
+    toggle.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowDown") return;
+      event.preventDefault();
+      display(true);
+      panel.querySelector("nav .nav-item")?.focus();
+    });
+    launcher.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !launcher.contains(event.relatedTarget)) display(false);
+    });
+    panel.addEventListener("click", function (event) {
+      if (event.target.closest("a[href], [data-destination], [data-demo-action], [data-project-chat]")) display(false);
+    });
+  }
+
+  function dismissCompact(event) {
+    document.querySelectorAll(".sidebar-floating:not([hidden])").forEach(function (panel) {
+      var launcher = panel.parentElement;
+      if (event.type === "pointerdown" && launcher.contains(event.target)) return;
+      var trigger = launcher.querySelector("[data-mobile-nav]");
+      var restoreFocus = event.key === "Escape" && launcher.contains(document.activeElement);
+      panel.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      closeUserMenus(closestSidebar(panel));
+      if (restoreFocus) trigger.focus({ preventScroll: true });
+    });
+  }
+  document.addEventListener("pointerdown", dismissCompact, true);
+
+  compactScreen.addEventListener("change", function () {
+    document.querySelectorAll("mai-toolbar [data-sidebar]").forEach(syncCompact);
+  });
+
   function initSidebar(sidebar) {
-    if (!sidebar || sidebar.dataset.sidebarReady === "1") return;
+    if (!sidebar) return;
+    if (sidebar.dataset.sidebarReady === "1") {
+      if (sidebar.closest("mai-toolbar")) syncCompact(sidebar);
+      return;
+    }
     sidebar.dataset.sidebarReady = "1";
     if (!sidebar.hasAttribute("data-state")) {
       sidebar.setAttribute("data-state", sidebar.classList.contains("is-collapsed") ? "collapsed" : "expanded");
@@ -689,6 +801,7 @@
     var trigger = userWrap.querySelector("[data-user-menu-trigger]");
     var menu = userWrap.querySelector(".user-menu");
     if (!trigger || !menu) return;
+    if (sidebar.closest("mai-toolbar")) syncCompact(sidebar);
 
     trigger.addEventListener("click", function (e) {
       e.stopPropagation();
@@ -771,6 +884,7 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
+      dismissCompact(e);
       closeUserMenus();
       closeAllFlyouts();
     }

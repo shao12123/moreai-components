@@ -601,28 +601,36 @@ html.theme-dark .sidebar {
 }
 
 @media (min-width: 801px) {
-  body[data-demo-nav] .app .sidebar[data-sidebar] {
+  body[data-demo-nav] .app .sidebar[data-sidebar]:where(:not([data-compact])) {
     position: sticky;
     top: 0;
     height: 100dvh;
   }
-  body[data-demo-nav]:has(> .kit-bar) .app .sidebar[data-sidebar] { height: calc(100dvh - 49px); }
+  body[data-demo-nav]:has(> .kit-bar) .app .sidebar[data-sidebar]:where(:not([data-compact])) { height: calc(100dvh - 49px); }
+}
+@media (640px <= width <= 800px) {
+  body[data-demo-nav] .app:where(:not(:has(#mobile))) mai-toolbar .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+  body[data-demo-nav]:has(> .kit-bar) .app mai-toolbar .sidebar { height: calc(100dvh - 49px); }
 }
 @media (max-width: 800px) {
-  .app:not(:has(#mobile)) .sidebar.is-collapsed .sidebar-user { display: none; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] nav { flex: none; align-items: center; overflow: auto hidden; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] :is(.sidebar-nav-primary, .sidebar-nav-secondary, .nav-group-body) {
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar.is-collapsed .sidebar-user { display: none; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] nav { flex: none; align-items: center; overflow: auto hidden; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] :is(.sidebar-nav-primary, .sidebar-nav-secondary, .nav-group-body) {
     flex-direction: row; align-items: center; width: max-content; padding-bottom: 0; margin: 0;
   }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-group { display: flex; align-items: center; width: auto; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-item { flex: none; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-text { overflow: visible; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-parent-main { min-width: max-content; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-label { width: auto; white-space: nowrap; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-group.is-closed .nav-group-body { display: none; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-project-label { flex: none; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-section-head,
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] [data-project-entry] { flex: none; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-group { display: flex; align-items: center; width: auto; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-item { flex: none; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-text { overflow: visible; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-parent-main { min-width: max-content; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-label { width: auto; white-space: nowrap; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-group.is-closed .nav-group-body { display: none; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-project-label { flex: none; }
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] .nav-section-head,
+  .app:not(:has(#mobile, > mai-toolbar)) .sidebar[data-sidebar] [data-project-entry] { flex: none; }
 }
 
 /* 收起态：对话历史 / 项目列表 hover 二级浮层（对照 SidebarCollapsedHoverButton） */
@@ -1123,36 +1131,16 @@ html.theme-dark .user-menu-cta.is-buy:hover {
   background: var(--background);
 }
 
+/* 静态侧栏保留原布局。mai-toolbar 通过 data-compact 控制手机顶栏。 */
 @media (max-width: 800px) {
-  .app {
-    flex-direction: column;
-  }
-
-  .sidebar {
+  .app:where(:not(:has(> mai-toolbar))) { flex-direction: column; }
+  .sidebar:where(:not(mai-toolbar *)) {
     width: 100%;
   }
-
-  .sidebar.is-collapsed {
-    width: 100%;
-  }
-
-  .sidebar nav {
-    flex-direction: row;
-    overflow: auto;
-  }
-
-  .nav-item {
-    width: auto;
-    flex: none;
-  }
-
-  .sidebar-user,
-  .sidebar-toggle,
-  .sidebar-expand,
-  .home-upgrade-wrap,
-  .user-menu {
-    display: none;
-  }
+  .sidebar.is-collapsed:where(:not(mai-toolbar *)) { width: 100%; }
+  .sidebar:where(:not(mai-toolbar *)) nav { flex-direction: row; overflow: auto; }
+  .sidebar:where(:not(mai-toolbar *)) .nav-item { width: auto; flex: none; }
+  .sidebar:where(:not(mai-toolbar *)) :is(.sidebar-user, .sidebar-toggle, .sidebar-expand, .home-upgrade-wrap, .user-menu) { display: none; }
 }
 
 .sidebar-notice {
@@ -1198,6 +1186,7 @@ html.theme-dark .user-menu-cta.is-buy:hover {
 html[data-palette="neutral"] .app {
   color: var(--text-color-primary);
 }
+.app:has(> mai-toolbar) > .main:not(.chat-pane-card),
 html[data-palette="neutral"] .main:not(.chat-pane-card) {
   background: var(--bg-color-page);
 }
@@ -1223,3 +1212,81 @@ html[data-palette="neutral"] {
     color: var(--toolbar-ink);
   }
 }
+
+/* 小屏只保留侧栏入口，浮窗不占用主区宽度。 */
+.app:has(> mai-toolbar > [data-compact]) { flex-direction: column; }
+.sidebar[data-compact] {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  height: 48px;
+  padding: 8px 12px;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--toolbar-divider);
+  background: var(--background);
+  transition: none;
+}
+.sidebar-launcher { position: relative; padding-bottom: 6px; }
+.sidebar-launcher > [data-mobile-nav] {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  color: var(--toolbar-ink);
+  background: transparent;
+  cursor: pointer;
+}
+.sidebar-launcher > [data-mobile-nav] svg { width: 20px; height: 20px; }
+.sidebar-launcher > [data-mobile-nav]:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--toolbar-active);
+}
+.sidebar-floating {
+  position: absolute;
+  top: 37px;
+  left: 0;
+  width: min(280px, 100vw - 24px);
+  height: min(578px, 100dvh - 60px);
+  border-radius: 16px;
+  border: 1px solid var(--toolbar-divider);
+  background: var(--bg-color-page);
+  color: var(--toolbar-ink);
+  box-shadow: var(--toolbar-flyout-shadow), var(--shadow-2);
+  flex-direction: column;
+}
+.sidebar-floating:not([hidden]) { display: flex; }
+.sidebar-floating .sidebar-org { min-height: 52px; padding: 8px 10px; }
+.sidebar-floating .sidebar-org-name { font-size: 16px; }
+.sidebar-floating .sidebar-toggle, .sidebar-floating .home-upgrade-art,
+.sidebar-floating .home-upgrade-glow, .sidebar-floating .sidebar-user-chevron { display: none; }
+.sidebar-floating nav { overscroll-behavior: contain; padding-block: 0 8px; }
+.sidebar-floating .nav-item.is-active { background: var(--toolbar-panel); box-shadow: 0 2px 6px rgb(from var(--color-black) r g b / 5%); }
+.sidebar-floating .sidebar-user {
+  height: 64px;
+  border-top: 1px solid var(--toolbar-divider);
+  padding: 0 16px;
+}
+.sidebar-floating .sidebar-user-avatar { width: 24px; height: 24px; border-radius: 50%; }
+.sidebar-floating .sidebar-user-trigger { max-width: calc(100% - 96px); }
+.sidebar-floating .home-upgrade-wrap { position: absolute; z-index: 1; right: 16px; bottom: 19px; margin: 0; }
+.sidebar[data-compact] .sidebar-floating .home-upgrade {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: var(--radius-pill);
+  color: var(--btn-primary-fg);
+  background: var(--btn-primary-bg);
+  box-shadow: none;
+}
+.sidebar-floating .user-menu {
+  inset: auto 8px 100%;
+  width: calc(100% - 16px);
+  max-height: min(490px, 100dvh - 140px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sidebar-floating .user-menu-item.is-open { flex-wrap: wrap; height: auto; }
+.sidebar-floating .user-menu-sub { position: static; width: 100%; box-shadow: none; }

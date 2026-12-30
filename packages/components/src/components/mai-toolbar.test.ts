@@ -96,6 +96,41 @@ describe('整页共用侧栏', () => {
     return el;
   }
 
+  it('小屏沿用同一份导航和账户，回到桌面保留收起状态', async () => {
+    const width = window.innerWidth;
+    const { happyDOM } = window as unknown as import("happy-dom").Window;
+    try {
+      happyDOM.setWindowSize({ width: 640 });
+      const el = await mount();
+      const nav = el.querySelector('nav');
+      const menu = el.querySelector('.user-menu');
+      el.querySelector<HTMLButtonElement>('[data-sidebar-collapse]')!.click();
+      happyDOM.setWindowSize({ width: 639 });
+      expect(el.querySelector('.sidebar-floating nav')).toBe(nav);
+      expect(el.querySelector('.sidebar-floating .user-menu')).toBe(menu);
+      expect(el.querySelector('.sidebar.is-collapsed')).toBeNull();
+      const trigger = el.querySelector<HTMLButtonElement>('[data-mobile-nav]')!;
+      const panel = el.querySelector<HTMLElement>('.sidebar-floating')!;
+      expect(panel.hidden).toBe(true);
+      trigger.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+      expect(panel.hidden).toBe(false);
+      expect(trigger.getAttribute('aria-expanded')).toBe('true');
+      document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      expect(panel.hidden).toBe(true);
+      trigger.click();
+      expect(panel.hidden).toBe(false);
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      expect(panel.hidden).toBe(true);
+      happyDOM.setWindowSize({ width: 640 });
+      expect(el.querySelector('.sidebar-floating')).toBeNull();
+      expect(el.querySelector('.sidebar.is-collapsed > nav')).toBe(nav);
+      expect(el.querySelector('.sidebar-user > .nav-calendar')).toBeTruthy();
+      expect(el.state).toBe('collapsed');
+    } finally {
+      happyDOM.setWindowSize({ width });
+    }
+  });
+
   it('按当前页面展开应用分组，箭头开合不切换选中项', async () => {
     const el = await mount();
     const group = el.querySelector<HTMLElement>('[data-section="apps"]')!;

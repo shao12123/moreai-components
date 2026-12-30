@@ -141,7 +141,6 @@
 }
 .cw .composer-plus-sub[data-sub=tools] .cw-more { height: 32px; padding-inline: 4px; }
 .cw .composer-plus-sub[data-sub=connector] { width: min(240px, var(--cw-side)); }
-.cw .composer-plus-sub[data-sub=skill] { max-height: min(405px, 100dvh - 24px); }
 .cw mai-search {
   width: 100%;
   min-width: 0;
@@ -340,3 +339,83 @@
     scrollbar-width: none;
   }
 }
+
+
+/* 输入框「＋」技能菜单。搜索和底部操作固定，仅中间列表滚动。 */
+.cw .composer-plus-sub[data-sub=skill] {
+  --cw-hover: var(--chat-resource-menu-hover);
+  --cw-fg: var(--chat-foreground);
+  box-sizing: border-box;
+  width: min(320px, 100vw - 24px);
+  max-height: min(405px, 100dvh - 24px);
+  padding: 10px;
+  gap: 4px;
+  border: 0;
+  border-radius: var(--chat-menu-radius);
+  background: var(--chat-surface);
+}
+.cw [data-sub=skill] mai-search {
+  --bg-color-container: var(--chat-resource-menu-search);
+  --text-color-placeholder: var(--chat-resource-menu-muted);
+}
+.cw [data-sub=skill] .mai-search__field {
+  height: 34px;
+  border: 0;
+  font: 400 14px/22px var(--font-sans);
+  color: var(--chat-foreground);
+}
+.cw [data-sub=skill] .mai-search__ico { left: 7px; }
+.cw [data-sub=skill] .cw-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 266px;
+  gap: 4px;
+  scrollbar-width: thin;
+}
+.cw [data-sub=skill] .cw-pinnable {
+  position: relative;
+  flex: none;
+  height: 50px;
+  border-radius: 6px;
+}
+.cw [data-sub=skill] .cw-pinnable:is(:hover, :focus-within) { background: var(--cw-hover); }
+.cw .composer-plus-sub[data-sub=skill] .cw-row {
+  align-items: flex-start;
+  height: 100%;
+  padding: 4px 8px;
+  text-align: left;
+  background: transparent;
+}
+.cw [data-sub=skill] .cw-row::after { content: none; }
+.cw [data-sub=skill] .cw-row > :first-child { margin-top: 4px; width: 16px; height: 16px; }
+.cw-skill-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
+.cw-skill-title { padding-right: 24px; font-size: 14px; font-weight: 400; line-height: 22px; }
+.cw-skill-description { height: 18px; color: var(--market-upload-help); font-size: 12px; line-height: 16px; }
+.cw [data-sub=skill] .cw-pin {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--chat-resource-menu-muted);
+}
+@media (hover: hover) {
+  .cw [data-sub=skill] .cw-pinnable:not(:hover, :focus-within) .cw-pin[aria-pressed=false] { pointer-events: none; }
+}
+.cw [data-sub=skill] .cw-empty {
+  justify-content: center;
+  height: auto;
+  padding: 20px;
+  font-size: 14px;
+  color: var(--chat-muted);
+}
+.cw-skill-footer { display: flex; flex: none; flex-direction: column; gap: 4px; }
+.cw-skill-footer .cw-divider {
+  height: 9px;
+  margin: 0;
+  border: 0;
+  background: linear-gradient(var(--chat-resource-menu-divider) 0 0) center 4px / 100% 0.5px no-repeat;
+}
+.cw .cw-skill-footer .cw-more { width: 100%; border-radius: 3px; font-weight: 400; line-height: 22px; }

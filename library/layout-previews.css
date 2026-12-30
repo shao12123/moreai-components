@@ -1,11 +1,20 @@
+.lib-page:has([data-layout-preview]) { max-width: 1080px; }
 /* Preview chrome only; component behavior and appearance come from the package. */
 .layout-preview { overflow: auto; border: 1px solid var(--component-border); border-radius: var(--radius-xl); background: var(--background); }
-.layout-preview iframe { display: block; width: 100%; min-width: 960px; height: 560px; border: 0; }
+.layout-preview iframe { display: block; width: 100%; min-width: 1024px; height: 560px; border: 0; }
 .layout-preview-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
 .layout-preview-controls button { padding: var(--space-2) var(--space-3); border: 1px solid var(--component-border); border-radius: var(--radius-md); background: var(--bg-color-container); color: var(--text-color-primary); }
 .layout-preview-controls button:hover { background: var(--bg-color-container-hover); }
 .layout-preview-status { min-height: 20px; font-size: var(--text-body-small-size); color: var(--text-color-secondary); }
 
 .layout-preview--resizable { width: fit-content; max-width: 100%; }
-.layout-preview--resizable iframe { width: 375px; min-width: 0; max-width: none; }
-.layout-preview-controls button[aria-pressed="true"] { background: var(--toolbar-selected); border-color: var(--ring); }
+.layout-preview--resizable iframe { transform-origin: top left; width: 375px; min-width: 0; max-width: none; }
+.layout-preview-controls button[aria-pressed="true"] { background: var(--toolbar-selected); border-color: var(--toolbar-ink); }
+
+#feature-narrow { scroll-margin-top: 68px; min-width: 0; }
+.layout-preview-controls button { cursor: pointer; }
+.layout-preview-jump { display: inline-flex; color: var(--text-color-primary); text-underline-offset: 4px; }
+.layout-preview-slider { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 14px; color: var(--text-color-secondary); }
+.layout-preview-slider input { min-width: 0; flex: 1; max-width: 360px; accent-color: var(--toolbar-ink); cursor: ew-resize; }
+.layout-preview-slider output { font-variant-numeric: tabular-nums; min-width: 56px; }
+.layout-preview--resizable { margin-inline: auto; box-sizing: border-box; box-shadow: var(--shadow-1); }

@@ -48,8 +48,8 @@
     glyph.size = 'sm';
     return glyph;
   }
-  function resourceIcon(type, item) {
-    if (type === 'connector' && !item.iconUrl) {
+  function resourceIcon(type, item, showSkillMark = false) {
+    if (!item.iconUrl && (type === 'connector' || (showSkillMark && item.iconColor && item.iconText))) {
       const mark = element('span', 'cw-letter', item.iconText || item.title[0]);
       mark.style.background = item.iconColor.replace(')', ', var(--color-blue-1))');
       mark.setAttribute('aria-hidden', 'true');
@@ -416,6 +416,7 @@
       } catch { notify('无法读取技能文件'); }
     };
     function fill(box, type, items, query) {
+      const skillMenu = type === 'skill' && query === undefined;
       const pinned = pins[type];
       let favoritesOnly = false;
       let favorites;
@@ -456,9 +457,16 @@
             img.src = item.cover;
             row.append(img);
           }
-          if (['expert', 'skill'].includes(type)) row.append(resourceIcon(type, item));
-          row.append(element('span', '', title));
-          if (item.description || item.summary) row.ariaDescription = item.description || item.summary;
+          if (['expert', 'skill'].includes(type)) row.append(resourceIcon(type, item, skillMenu));
+          if (skillMenu) {
+            const copy = element('span', 'cw-skill-copy');
+            copy.append(element('span', 'cw-skill-title', title),
+              element('span', 'cw-skill-description', item.description || item.summary || '暂无描述'));
+            row.append(copy);
+          } else {
+            row.append(element('span', '', title));
+            if (item.description || item.summary) row.ariaDescription = item.description || item.summary;
+          }
           if (pinned && query === undefined) {
             const line = element('div', 'cw-pinnable');
             const active = pinned.has(item.id);
@@ -499,6 +507,16 @@
         }
         input.setAttribute('aria-label', input.placeholder);
         input.oninput = () => filter(input.value);
+        if (skillMenu) {
+          new MutationObserver(() => {
+            if (!box.hidden) return;
+            list.scrollTop = 0;
+            if (input.value) {
+              input.value = '';
+              filter('');
+            }
+          }).observe(box, { attributes: true, attributeFilter: ['hidden'] });
+        }
         if (pinned) document.addEventListener('composer-' + type + '-change', input.oninput);
         input.onkeydown = e => {
           if (e.isComposing || e.key !== 'Enter') return;
@@ -511,17 +529,19 @@
       box.append(list);
       const tab = { expert: 'experts', skill: 'skills', connector: 'connectors' }[type];
       if (tab && query === undefined) {
-        box.append(element('hr', 'cw-divider'));
-        if (type === 'skill') {
+        const footer = skillMenu ? element('div', 'cw-skill-footer') : box;
+        if (skillMenu) box.append(footer);
+        footer.append(element('hr', 'cw-divider'));
+        if (skillMenu) {
           const add = button('cw-more', '从本地添加技能', () => {
             close();
             skillFile.click();
           });
           add.prepend(icon('shangchuan1'));
-          box.append(add);
+          footer.append(add);
         }
         const label = type === 'expert' ? '召唤更多专家' : '管理' + labels[type];
-        box.append(marketLink(tab, label, type === 'skill' ? 'shezhi1' : 'jiantouyoushangxiao'));
+        footer.append(marketLink(tab, label, type === 'skill' ? 'shezhi1' : 'jiantouyoushangxiao'));
       }
     }
     // The glass shell and chat dock create stacking contexts. Keep the whole
@@ -549,8 +569,15 @@
       const trigger = menu.querySelector('[data-plus="' + type + '"]');
       const align = () => {
         const bounds = menu.getBoundingClientRect();
-        const top = trigger.getBoundingClientRect().top;
-        sub.style.top = Math.max(12, Math.min(top, innerHeight - sub.offsetHeight - 12)) - bounds.top - 1 + 'px';
+        const anchor = trigger.getBoundingClientRect();
+        const viewport = document.documentElement;
+        if (type === 'skill') {
+          // 小屏允许覆盖一级菜单，保留视口两侧 12px。
+          const offset = viewport.clientWidth <= 575 ? -156 : 15;
+          const left = Math.max(12, Math.min(anchor.right + offset, viewport.clientWidth - sub.offsetWidth - 12));
+          sub.style.left = left - bounds.left - menu.clientLeft + 'px';
+        }
+        sub.style.top = Math.max(12, Math.min(anchor.top, viewport.clientHeight - sub.offsetHeight - 12)) - bounds.top - menu.clientTop + 'px';
       };
       new ResizeObserver(() => { if (!sub.hidden) align(); }).observe(sub);
     }

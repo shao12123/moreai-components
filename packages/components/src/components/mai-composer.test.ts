@@ -14,6 +14,23 @@ describe('mai-composer', () => {
     document.body.innerHTML = '';
   });
 
+  it('首页输入框重新挂载后，单击加号只切换一次菜单', async () => {
+    const el = make({ variant: 'home' });
+    await el.updateComplete;
+    const trigger = el.querySelector<HTMLButtonElement>('.composer-plus')!;
+    const menu = el.querySelector<HTMLElement>('.composer-plus-menu')!;
+    el.remove();
+    document.body.append(el);
+    el.requestUpdate();
+    await el.updateComplete;
+    trigger.click();
+    expect(menu.hidden).toBe(false);
+    menu.querySelector<HTMLButtonElement>('[data-plus=skill]')!.click();
+    expect(menu.querySelector<HTMLElement>('[data-sub=skill]')!.hidden).toBe(false);
+    trigger.click();
+    expect(menu.hidden).toBe(true);
+  });
+
   it('默认 chat：figma 壳 + textarea + 发送禁用', async () => {
     const el = make();
     await el.updateComplete;
