@@ -516,8 +516,6 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
 
 /* Keep the animation viewport usable when the sidebar moves above the page. */
 @media (max-width: 800px) {
-  /* Reserve the toolbar's two rows until the sidebar partial is mounted. */
-  .app:has(.home-stage) > [data-partial="toolbar"] { flex: 0 0 120px; }
   .home-stage { --wall-y: max(326px, 100% - clamp(96px, 50vh - 125px, 330px)); }
   .app:has(.home-stage) .sidebar nav {
     flex: none;
@@ -564,7 +562,6 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
 }
 @media (max-width: 800px) and (max-height: 510px) {
   .home-stage { --wall-y: max(326px, 100% - 60px); }
-  .app:has(.home-stage) > [data-partial="toolbar"] { flex-basis: 54px; }
   .app:has(.home-stage) .sidebar { flex-direction: row; height: 54px; }
   .app:has(.home-stage) .sidebar nav { flex: 1; min-width: 0; }
 }
@@ -576,7 +573,6 @@ html:not(.dark, .theme-dark) .home-inspiration .card {
   .home-stage { --wall-y: max(268px, 100% - 60px); }
 }
 @media (max-width: 800px) and (max-height: 390px) {
-  .app:has(.home-stage) > [data-partial="toolbar"] { flex-basis: 40px; }
   .app:has(.home-stage) .sidebar { height: 40px; }
   .app:has(.home-stage) .sidebar-org { min-height: 40px; padding-block: 0; }
 }

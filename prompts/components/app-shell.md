@@ -30,3 +30,7 @@ mai-app-shell
 1. 禁止去掉侧栏改顶栏。
 2. 首页 `.main` 与对话 `.chat-workspace` 不要混在同一页。
 3. 颜色只写 `var(--…)`。
+
+## 助手首页接入
+
+`demos/assistant-home/index.html` 使用 `mai-app-shell` 包含 `mai-toolbar` 和原有主区。先加载共享工具栏数据和组件包，再初始化首页动效；工具栏由组件挂载，无需页面额外调用 `partials.js`。主区保留首页与对话态布局。

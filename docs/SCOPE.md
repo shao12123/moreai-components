@@ -114,6 +114,8 @@
 
 ### 应用壳 App shell
 
+- 助手首页 `demos/assistant-home/index.html` 通过 `mai-app-shell` + `mai-toolbar` 接入正式组件；工具栏由组件挂载共享片段，保留首页画布与响应式布局。
+
 - 现网：`src/layouts/DashboardLayout/index.tsx`；对话主区对照 `workbench-pane-card.tsx`（`WorkbenchShell` + `WorkbenchPaneCard`）
 - 库：`mai-app-shell` 渲染 `.app` 并投影子节点（典型为 `mai-toolbar` + 主区）。宿主 `display: contents`。不含对话分栏 chrome。
 - 结构：`.app` > `.sidebar[data-sidebar]` + 主区（`.main` 或 `.chat-workspace`）。主区只有一块，占满工具栏以外的宽度。工具栏细节见上一节
