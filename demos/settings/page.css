@@ -614,7 +614,7 @@
   padding: 8px 16px;
 }
 #root #layout nav button[aria-current='page'] {
-  background: var(--menu-selected-bg);
+  background: var(--toolbar-selected);
   color: var(--accent-foreground);
 }
 #root #settingsAssistant {

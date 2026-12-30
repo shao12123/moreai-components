@@ -476,8 +476,10 @@
   --ring: var(--color-gray-6);
   --sidebar: var(--color-gray-1);
   --sidebar-canvas: var(--color-gray-2);
-  --menu-selected-bg: var(--color-gray-2);
+  --menu-selected-bg: var(--color-gray-1);
+  --chip-selected-bg: var(--menu-selected-bg);
   --composer-home-selection-bg: var(--menu-selected-bg);
+  --composer-menu-selected: var(--menu-selected-bg);
   --sidebar-foreground: var(--color-gray-14);
   --sidebar-accent: var(--color-gray-3);
   --sidebar-accent-active: var(--color-selection-neutral);
@@ -737,8 +739,10 @@ html.theme-dark,
   --composer-home-shell-shadow: 0 10px 10px rgb(40 80 160 / 4%), 0 2px 8px rgb(16 24 40 / 4%);
   --composer-home-mode-fg: var(--text-color-secondary);
   --composer-home-mode-fg-hover: var(--text-color-primary);
-  --menu-selected-bg: var(--color-gray-2);
+  --menu-selected-bg: var(--color-gray-1);
+  --chip-selected-bg: var(--menu-selected-bg);
   --composer-home-selection-bg: var(--menu-selected-bg);
+  --composer-menu-selected: var(--menu-selected-bg);
   --composer-home-mode-on-bg: var(--bg-color-secondarycontainer-hover);
   --composer-home-mode-on-shadow: none;
   --composer-home-panel-bg: var(--bg-color-container);
@@ -803,7 +807,9 @@ html.theme-dark,
   --composer-home-mode-fg: var(--text-color-secondary);
   --composer-home-mode-fg-hover: var(--text-color-primary);
   --menu-selected-bg: var(--color-gray-10);
+  --chip-selected-bg: var(--bg-color-secondarycontainer-active);
   --composer-home-selection-bg: var(--menu-selected-bg);
+  --composer-menu-selected: var(--composer-home-icon-hover);
   --composer-home-mode-on-bg: var(--sidebar-accent-active);
   --composer-home-mode-on-shadow: 0 1px 1.5px rgb(0 0 0 / 55%);
   --composer-home-panel-bg: var(--background);
@@ -1675,7 +1681,7 @@ html.theme-dark,
   --toolbar-paper: var(--color-white-1);
   --toolbar-canvas: var(--color-gray-2);
   --toolbar-active: var(--color-selection-neutral);
-  --toolbar-selected: var(--color-gray-1);
+  --toolbar-selected: var(--color-gray-3);
   --toolbar-foreground: var(--sidebar-foreground);
   --toolbar-nav: var(--sidebar-nav-fg);
   --toolbar-muted: var(--sidebar-muted-label);

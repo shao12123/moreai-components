@@ -110,7 +110,6 @@
 .cw .composer-plus-menu > button[data-plus] { border-radius: 6px; }
 
 .cw .composer-plus-sub .cw-row { height: 28px; padding: 3px 8px; gap: 8px; border-radius: 6px; }
-.cw .composer-plus-sub .cw-row[aria-pressed=true] { background: var(--cw-hover); }
 .cw .cw-pin { display: grid; place-items: center; width: 28px; }
 .cw .cw-pin[aria-pressed=false] { opacity: 0; }
 .cw .cw-pinnable:is(:hover, :focus-within) .cw-pin { opacity: 1; }
@@ -119,8 +118,7 @@
   .cw .cw-chip .cw-mark { display: flex; gap: 4px; }
   .cw .cw-chip .cw-remove { position: static; opacity: 1; }
 }
-.cw .cw-bound .cw-chip:is(:hover, :focus-within), .cw .cw-row:hover, .cw .cw-more:hover,
-.cw-row.is-current { background: var(--cw-hover); }
+.cw .cw-bound .cw-chip:is(:hover, :focus-within), .cw .cw-row:hover, .cw .cw-more:hover { background: var(--cw-hover); }
 .cw .cw-popup, .cw .composer-plus-menu, .cw .composer-plus-sub {
   color: var(--cw-fg);
   background: var(--cw-bg);
@@ -155,9 +153,14 @@
   border-radius: 8px;
   background: transparent;
 }
-.cw .composer-plus-menu > button[data-plus]:is(:hover, :focus-visible, .is-on),
+.cw .composer-plus-menu > button[data-plus]:is(:hover, :focus-visible),
 .cw .composer-plus-sub :is(.cw-tool, .cw-row, .cw-more, .cw-pin):is(:hover, :focus-visible) {
   background: var(--cw-hover);
+}
+.cw .composer-plus-menu > button[data-plus].is-on,
+.cw .composer-plus-sub .cw-row[aria-pressed=true],
+.cw-row.is-current {
+  background: var(--composer-menu-selected);
 }
 .cw .composer-plus-sub .cw-more {
   gap: 8px;

@@ -1284,7 +1284,7 @@ mai-chip > .mai-chip-btn:active:not(:disabled) {
 
 mai-chip[selected] > .mai-chip-btn,
 mai-chip.is-on > .mai-chip-btn {
-  background: var(--bg-color-secondarycontainer-active);
+  background: var(--chip-selected-bg);
   color: var(--text-color-primary);
   font-weight: var(--font-weight-medium);
 }

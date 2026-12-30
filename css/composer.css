@@ -291,9 +291,11 @@ mai-composer[variant="home"] .edge-light {
   cursor: pointer;
 }
 
-.home-menu button:hover,
-.home-menu button.is-on {
+.home-menu button:hover {
   background: var(--composer-home-icon-hover);
+}
+.home-menu button.is-on {
+  background: var(--composer-menu-selected);
 }
 
 .home-speed-menu {
