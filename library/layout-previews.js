@@ -21,7 +21,7 @@
       const narrow = toolbar.querySelector('.sidebar')?.hasAttribute('data-compact');
       const toolbarWidth = Math.round(toolbar.querySelector('.sidebar')?.getBoundingClientRect().width || 0);
       output.textContent = narrow
-        ? copy(`视口 ${width}px · 顶部导航 · 工具栏 ${toolbarWidth}px`, `Viewport ${width}px · Top navigation · Toolbar ${toolbarWidth}px`)
+        ? copy(`视口 ${width}px · 悬浮侧栏 · 悬停左上角按钮展开`, `Viewport ${width}px · Floating sidebar · Hover over the top-left button`)
         : copy(`视口 ${width}px · 左侧导航 · 工具栏 ${toolbarWidth}px`, `Viewport ${width}px · Side navigation · Toolbar ${toolbarWidth}px`);
       return;
     }
@@ -54,7 +54,7 @@
       if (frame.dataset.layoutPreview === 'narrow' && sidebar) new frame.contentWindow.ResizeObserver(() => status(frame)).observe(sidebar);
       syncFrame(frame);
     });
-    frame.srcdoc = `<!doctype html><html data-palette="neutral"><head><meta charset="utf-8"><link rel="stylesheet" href="${new URL('tokens/tokens.css',root)}"><link rel="stylesheet" href="${new URL('packages/components/dist/ui.css?v=tablet-nav-1',root)}"><style>body{margin:0}.toolbar-example{display:flex;height:100vh;overflow:hidden}.toolbar-example>.main{flex:1;min-width:0;background:var(--bg-color-page)}.sample-content{padding:32px;font-family:var(--font-sans);color:var(--text-color-primary)}.sample-content h2{margin:0 0 12px;font-size:var(--text-title-large-size)}.sample-content p{color:var(--text-color-secondary)}.sample-content label{display:grid;gap:8px;margin:24px 0}.sample-content input{font:inherit;padding:10px;border:1px solid var(--component-border);border-radius:var(--radius-md);background:var(--background);color:inherit}.sample-cards{display:flex;gap:16px}.sample-cards article{flex:1;padding:24px;background:var(--bg-color-container);border-radius:var(--radius-xl)}</style></head><body data-demo-nav="${frame.dataset.layoutPreview==='navigation'?'my-tasks':'assistant-home'}">${layout}<script src="${new URL('packages/components/dist/mai.iife.js?v=tablet-nav-1',root)}"><\/script></body></html>`;
+    frame.srcdoc = `<!doctype html><html data-palette="neutral"><head><meta charset="utf-8"><link rel="stylesheet" href="${new URL('tokens/tokens.css',root)}"><link rel="stylesheet" href="${new URL('packages/components/dist/ui.css?v=float-nav-1',root)}"><style>body{margin:0}.toolbar-example{display:flex;height:100vh;overflow:hidden}.toolbar-example>.main{flex:1;min-width:0;background:var(--bg-color-page)}.sample-content{padding:32px;font-family:var(--font-sans);color:var(--text-color-primary)}.sample-content h2{margin:0 0 12px;font-size:var(--text-title-large-size)}.sample-content p{color:var(--text-color-secondary)}.sample-content label{display:grid;gap:8px;margin:24px 0}.sample-content input{font:inherit;padding:10px;border:1px solid var(--component-border);border-radius:var(--radius-md);background:var(--background);color:inherit}.sample-cards{display:flex;gap:16px}.sample-cards article{flex:1;padding:24px;background:var(--bg-color-container);border-radius:var(--radius-xl)}</style></head><body data-demo-nav="${frame.dataset.layoutPreview==='navigation'?'my-tasks':'assistant-home'}">${layout}<script src="${new URL('packages/components/dist/mai.iife.js?v=float-nav-1',root)}"><\/script></body></html>`;
   }
   const narrow = frames.find(frame => frame.dataset.layoutPreview === 'narrow');
   const slider = document.querySelector('[data-preview-slider]');
@@ -80,6 +80,11 @@
       button.setAttribute('aria-pressed', String(Number(button.dataset.previewWidth) === width));
     });
   }
+  // 仅悬停时，键盘焦点可能仍留在外层的宽度控件上。
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !narrow.contentDocument?.querySelector('.sidebar-floating:not([hidden])')) return;
+    narrow.contentDocument.dispatchEvent(new narrow.contentWindow.KeyboardEvent('keydown', { key: 'Escape' }));
+  });
   slider.addEventListener('input', () => resizePreview(slider.valueAsNumber));
   document.querySelectorAll('[data-preview-width]').forEach(button => {
     button.addEventListener('click', () => resizePreview(Number(button.dataset.previewWidth)));
