@@ -1236,16 +1236,23 @@ mai-search > .mai-search__field:disabled {
 mai-chips {
   display: flex;
   align-items: center;
-  gap: 4px;
-  min-height: 28px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  flex: none;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--tab-track-bg);
+  box-shadow: var(--tab-track-shadow);
+  -webkit-backdrop-filter: var(--tab-track-filter);
+  backdrop-filter: var(--tab-track-filter);
   overflow-x: auto;
   scrollbar-width: none;
-  flex-shrink: 0;
 }
 
-mai-chips::-webkit-scrollbar {
-  display: none;
-}
+mai-chips[hidden] { display: none; }
+mai-chips::-webkit-scrollbar { display: none; }
 
 mai-chip {
   display: inline-flex;
@@ -1254,44 +1261,50 @@ mai-chip {
 }
 
 mai-chip > .mai-chip-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   height: 28px;
   padding: 0 10px;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--text-color-secondary);
-  font: inherit;
+  font-family: var(--font-inspire);
   font-size: var(--text-body-medium-size);
   line-height: var(--text-body-small-line);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-medium);
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-mai-chip > .mai-chip-btn:hover {
-  background: var(--bg-color-secondarycontainer);
+mai-chip > .mai-chip-btn:hover:not(:disabled),
+mai-chip:is([selected], .is-on) > .mai-chip-btn {
   color: var(--text-color-primary);
 }
 
-mai-chip > .mai-chip-btn:active:not(:disabled) {
-  background: var(--bg-color-secondarycontainer-active);
-  color: var(--text-color-primary);
-}
-
-mai-chip[selected] > .mai-chip-btn,
-mai-chip.is-on > .mai-chip-btn {
+/* 整页拖动时由独立高亮层承载选中底，避免透明色叠加。 */
+mai-chip:is([selected], .is-on) > .mai-chip-btn:not(:has(> [data-glass-highlight])),
+mai-chip > .mai-chip-btn > [data-glass-highlight] {
   background: var(--chip-selected-bg);
-  color: var(--text-color-primary);
-  font-weight: var(--font-weight-medium);
+  box-shadow: var(--tab-selected-shadow);
+}
+
+mai-chip > .mai-chip-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
 }
 
 mai-chip > .mai-chip-btn:disabled {
   opacity: var(--opacity-disabled);
   cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  mai-chip:is([selected], .is-on) > .mai-chip-btn { outline: 2px solid Highlight; }
 }
 
 /* —— Toast —— */

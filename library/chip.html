@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chip · 组件 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-nav-unified">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-glass-chip">
   <link rel="stylesheet" href="../css/base.css?v=20261230-tip">
-  <link rel="stylesheet" href="../css/shell.css?v=20261230-nav-unified">
+  <link rel="stylesheet" href="../css/shell.css?v=20261230-glass-chip">
   <link rel="stylesheet" href="../css/preview.css">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261230-tip">
-  <link rel="stylesheet" href="library.css?v=20261230-nav-unified">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261230-glass-chip">
+  <link rel="stylesheet" href="library.css?v=20261230-glass-chip">
 </head>
 <body data-lib-page="chip">
   <header class="kit-bar">
@@ -33,7 +33,7 @@
             <p class="lib-kicker">基础 · Chip</p>
             <h1 class="text-headlineSmall">Chip</h1>
           </div>
-          <p class="lib-lead"><code>mai-chips</code> + <code>mai-chip</code>。分类筛选横滑行。点击只派发内部原生 button 的 click，单选状态由页面接管；不做可关闭、多选状态机、图标前缀 API。</p>
+          <p class="lib-lead"><code>mai-chips</code> + <code>mai-chip</code>。灵感社区同款玻璃分类筛选条，整体高 36px，选项高 28px，左右内边距 10px。点击只派发内部原生 button 的 click，单选状态由页面接管；不做可关闭、多选状态机、图标前缀 API。</p>
         </header>
 
         <section aria-labelledby="chip-features">
@@ -42,8 +42,8 @@
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium" data-i18n="" data-i18n-en="States and disabled">状态与禁用</h3>
               <p data-i18n="" data-i18n-en="Unselected, selected, hover, pressed and disabled styles all come from the component CSS. Hover or press a chip to see hover / active; clicking switches the selected item, while a disabled chip cannot be clicked or change the selection.">未选、选中、悬停、按下与禁用样式均由组件 CSS 提供。悬停或按住可看到 hover / active；点击可切换选中项，禁用项不可点击也不改变选中态。</p>
-              <div class="lib-stage" style="align-items:stretch;width:100%">
-                <mai-chips id="demo-states" data-chip-radio style="width:100%">
+              <div class="lib-stage">
+                <mai-chips id="demo-states" data-chip-radio>
                   <mai-chip value="one" data-i18n="" data-i18n-en="Unselected">未选</mai-chip>
                   <mai-chip value="two" selected data-i18n="" data-i18n-en="Selected">已选中</mai-chip>
                   <mai-chip value="three" data-i18n="" data-i18n-en="Switch me">点我切换</mai-chip>
@@ -55,14 +55,17 @@
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Single-select with current value">单选切换与当前值</h3>
               <p data-i18n="" data-i18n-en="The component has no built-in single-select state machine: this page script toggles selected and shows the selected chip's visible label, including the empty-value All item. A disabled chip cannot change the selection.">组件本身不内置单选状态机：本页脚本切换 selected，并显示选中项的实际可见文案（空 value 的「全部」也照常显示）。禁用项不能改变选中态。</p>
-              <div class="lib-stage" style="align-items:stretch;width:100%">
-                <mai-chips id="demo-chips" data-chip-radio data-chip-output="chip-value" style="width:100%">
+              <div class="lib-stage">
+                <mai-chips id="demo-chips" data-chip-radio data-chip-output="chip-value">
                   <mai-chip value="" selected data-i18n="" data-i18n-en="All">全部</mai-chip>
-                  <mai-chip value="office" data-i18n="" data-i18n-en="Office collaboration">办公协作</mai-chip>
-                  <mai-chip value="dev" data-i18n="" data-i18n-en="Developer tools">开发者工具</mai-chip>
-                  <mai-chip value="content" data-i18n="" data-i18n-en="Content creation">内容创作</mai-chip>
-                  <mai-chip value="biz" data-i18n="" data-i18n-en="Business operations">商业运营</mai-chip>
-                  <mai-chip value="design" disabled data-i18n="" data-i18n-en="Design (disabled)">设计（禁用）</mai-chip>
+                  <mai-chip value="report" data-i18n="" data-i18n-en="Work reports">工作报告</mai-chip>
+                  <mai-chip value="plan" data-i18n="" data-i18n-en="Project plans">项目方案</mai-chip>
+                  <mai-chip value="minutes" data-i18n="" data-i18n-en="Meeting notes">会议纪要</mai-chip>
+                  <mai-chip value="email" data-i18n="" data-i18n-en="Email">电子邮件</mai-chip>
+                  <mai-chip value="notice" data-i18n="" data-i18n-en="Official notices">公文通知</mai-chip>
+                  <mai-chip value="research" data-i18n="" data-i18n-en="Research reports">调研报告</mai-chip>
+                  <mai-chip value="speech" data-i18n="" data-i18n-en="Speeches">演讲稿</mai-chip>
+                  <mai-chip value="copy" data-i18n="" data-i18n-en="Product copy">产品文案</mai-chip>
                 </mai-chips>
                 <span class="lib-note" aria-live="polite"><span data-i18n="" data-i18n-en="Selected">当前选中</span> <strong id="chip-value">全部</strong></span>
               </div>
@@ -73,7 +76,7 @@
               <p data-i18n="" data-i18n-en="mai-chips is a horizontal flex row with overflow-x auto and a hidden scrollbar. This row is limited to 360px and holds more chips than fit; scroll sideways to see the rest, and click a chip to select it.">mai-chips 是横向 flex 行，宽度不够时横向滚动并隐藏滚动条。这一行限定在 360px 内并放入足够多项，可左右滑动查看其余项，点击可切换选中。</p>
               <div class="lib-stage" style="display:block;width:100%">
                 <div style="max-width:360px;width:100%;min-width:0">
-                  <mai-chips id="demo-overflow" data-chip-radio data-chip-output="chip-overflow-value" style="width:100%">
+                  <mai-chips id="demo-overflow" data-chip-radio data-chip-output="chip-overflow-value">
                     <mai-chip value="recommend" selected data-i18n="" data-i18n-en="Recommended">推荐</mai-chip>
                     <mai-chip value="design" data-i18n="" data-i18n-en="Design">设计</mai-chip>
                     <mai-chip value="marketing" data-i18n="" data-i18n-en="Marketing">营销</mai-chip>
@@ -99,8 +102,8 @@
             <article class="lib-feature lib-feature--wide">
               <h3 class="text-titleMedium" data-i18n="" data-i18n-en="Rich child content">自定义子内容</h3>
               <p data-i18n="" data-i18n-en="Chip content is not limited to plain text: put inline SVG or other custom child nodes inside the chip. There is no icon-prefix attribute or API; SVG uses currentColor and follows the chip's selected / disabled color.">chip 内容不限于纯文本：直接把内联 SVG 或其他自定义子节点放进去即可，没有图标前缀属性或 API。SVG 用 currentColor，跟随 chip 的选中 / 禁用颜色。</p>
-              <div class="lib-stage" style="align-items:stretch;width:100%">
-                <mai-chips id="demo-rich" data-chip-radio style="width:100%">
+              <div class="lib-stage">
+                <mai-chips id="demo-rich" data-chip-radio>
                   <mai-chip value="star" selected>
                     <span style="display:inline-flex;align-items:center;gap:4px">
                       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2l1.7 3.5 3.8.5-2.8 2.7.7 3.8L8 11l-3.4 1.7.7-3.8L2.5 6.2l3.8-.5L8 2.2z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
@@ -166,14 +169,16 @@
               <tbody>
                 <tr data-token="--text-color-secondary" data-kind="color"><td><code>--text-color-secondary</code></td><td>默认文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-color-primary" data-kind="color"><td><code>--text-color-primary</code></td><td>悬停 / 按下 / 选中文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-secondarycontainer" data-kind="color"><td><code>--bg-color-secondarycontainer</code></td><td>悬停底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--bg-color-secondarycontainer-active" data-kind="color"><td><code>--bg-color-secondarycontainer-active</code></td><td>按下底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--chip-selected-bg" data-kind="color"><td><code>--chip-selected-bg</code></td><td>选中底</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--radius-md" data-kind="text"><td><code>--radius-md</code></td><td>圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tab-track-bg" data-kind="color"><td><code>--tab-track-bg</code></td><td>玻璃底色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tab-track-shadow" data-kind="text"><td><code>--tab-track-shadow</code></td><td>外层描边与阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tab-track-filter" data-kind="text"><td><code>--tab-track-filter</code></td><td>背景模糊与饱和度</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--chip-selected-bg" data-kind="color"><td><code>--chip-selected-bg</code></td><td>选中底色</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--tab-selected-shadow" data-kind="text"><td><code>--tab-selected-shadow</code></td><td>选中阴影</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td>外层和选项圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--space-1" data-kind="text"><td><code>--space-1</code></td><td>外层内边距和选项间距</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-body-medium-size" data-kind="text"><td><code>--text-body-medium-size</code></td><td>字号</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--text-body-small-line" data-kind="text"><td><code>--text-body-small-line</code></td><td>行高</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--font-weight-regular" data-kind="text"><td><code>--font-weight-regular</code></td><td>默认字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
-                <tr data-token="--font-weight-medium" data-kind="text"><td><code>--font-weight-medium</code></td><td>选中字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+                <tr data-token="--font-weight-medium" data-kind="text"><td><code>--font-weight-medium</code></td><td>选项字重</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
                 <tr data-token="--opacity-disabled" data-kind="text"><td><code>--opacity-disabled</code></td><td>禁用透明度</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
               </tbody>
             </table>

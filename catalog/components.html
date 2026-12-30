@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>组件画廊 · MOREAI</title>
-  <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-nav-unified">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=20261230-glass-chip">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261230-glass-chip">
   <link rel="stylesheet" href="../css/base.css?v=20261230-tip">
-  <link rel="stylesheet" href="../css/shell.css?v=20261230-nav-unified">
+  <link rel="stylesheet" href="../css/shell.css?v=20261230-glass-chip">
   <link rel="stylesheet" href="../css/conversation.css">
   <link rel="stylesheet" href="../css/settings.css">
   <link rel="stylesheet" href="../css/preview.css?v=20261230-nav-unified">
@@ -152,15 +153,18 @@
 
         <article class="page-card">
           <a class="page-card-thumb cmp-thumb" href="../library/chip.html">
-            <div class="cmp-thumb-stage" style="gap:8px">
-              <span class="tag">全部</span>
-              <span style="opacity:.65">办公协作</span>
+            <div class="cmp-thumb-stage" inert>
+              <mai-chips>
+                <mai-chip selected>全部</mai-chip>
+                <mai-chip>工作报告</mai-chip>
+                <mai-chip>项目方案</mai-chip>
+              </mai-chips>
             </div>
           </a>
           <div class="page-card-body">
             <span class="gallery-meta">基础 · Chip</span>
             <strong>Chip</strong>
-            <span>mai-chips / mai-chip。分类筛选横滑行。</span>
+            <span>mai-chips / mai-chip。玻璃胶囊分类筛选条。</span>
           </div>
           <div class="page-card-actions">
             <a class="btn btn-outline btn-sm" href="../library/chip.html">打开预览</a>
