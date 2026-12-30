@@ -42,6 +42,12 @@
     if (toggle) {
       toggle.setAttribute("aria-label", maiText("sidebar.nav", "主导航", sidebar));
       sidebar.querySelector("[data-user-menu-trigger]").setAttribute("aria-label", maiText("sidebar.account", "个人中心", sidebar));
+      sidebar.querySelectorAll(".sidebar-sheet").forEach(function (sheet) {
+        var label = sheet.dataset.panel === "nav" ? maiText("sidebar.nav", "主导航", sidebar) : maiText("sidebar.account", "个人中心", sidebar);
+        sheet.setAttribute("aria-label", label);
+        sheet.querySelector("strong").textContent = label;
+        sheet.querySelector("[data-sheet-close]").setAttribute("aria-label", maiText("dialog.close", "关闭", sidebar));
+      });
     }
     var account = sidebar.querySelector(".user-menu");
     if (account) account.setAttribute("aria-label", maiText("sidebar.account", "个人中心", sidebar));
@@ -64,7 +70,7 @@
     var expand = sidebar.querySelector("[data-sidebar-expand]");
     var collapse = sidebar.querySelector("[data-sidebar-collapse]");
     if (expand) expand.hidden = !collapsed;
-    if (collapse) collapse.hidden = collapsed && !sidebar.hasAttribute("data-compact");
+    if (collapse) collapse.hidden = collapsed;
     applySidebarLabels(sidebar);
     closeUserMenus(sidebar);
     closeAllFlyouts();
@@ -74,6 +80,7 @@
     (root || document).querySelectorAll("[data-user-menu].is-open, .user-menu.is-open").forEach(function (el) {
       el.classList.remove("is-open");
       if (el.hasAttribute("data-user-menu")) {
+        el.querySelector(".sidebar-sheet[open]")?.close();
         var trigger = el.querySelector("[data-user-menu-trigger]");
         if (trigger) trigger.setAttribute("aria-expanded", "false");
       }
@@ -648,105 +655,67 @@
   }
 
   // 桌面和小屏共用原有导航、账户节点，切换时保留分组、项目和桌面收起状态。
-  var compactScreen = window.matchMedia("(width < 640px)");
+  var compactScreen = window.matchMedia("(width < 1024px)");
 
-  var compactId = 0;
   function syncCompact(sidebar) {
-    // 系统设置页已有独立的移动端导航。
+    // 已提供 #mobile 抽屉的应用壳保留其独立导航入口。
     if (sidebar.closest("mai-app-shell")?.querySelector("#mobile")) return;
     var compact = compactScreen.matches;
     if (sidebar.hasAttribute("data-compact") === compact) return;
-    var org = sidebar.querySelector(".sidebar-org");
+    var nav = sidebar.querySelector("nav");
+    var account = sidebar.querySelector(".user-menu");
     var user = sidebar.querySelector("[data-user-menu-trigger]");
-    if (!org || !user || !sidebar.querySelector("nav")) return;
+    if (!nav || !account || !user) return;
+    var calendar = sidebar.querySelector(".nav-calendar");
     closeUserMenus(sidebar);
     sidebar.toggleAttribute("data-compact", compact);
     if (compact) {
-      mountCompact(sidebar);
+      var toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.dataset.mobileNav = "";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-haspopup", "dialog");
+      toggle.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>';
+      nav.before(toggle);
+      var sheet = wrapSheet(nav, toggle, "nav");
+      if (calendar) sheet.querySelector("[data-sheet-close]").before(calendar);
+      toggle.onclick = function () {
+        toggle.setAttribute("aria-expanded", "true");
+        sheet.showModal();
+      };
+      user.setAttribute("aria-haspopup", "dialog");
+      wrapSheet(account, user, "account");
     } else {
-      var panel = sidebar.querySelector(".sidebar-floating");
-      var launcher = panel.parentElement;
-      launcher.replaceWith(...panel.childNodes);
+      if (calendar) user.after(calendar);
+      sidebar.querySelectorAll(".sidebar-sheet").forEach(function (sheet) {
+        if (sheet.open) sheet.close();
+        sheet.replaceWith(sheet.querySelector("nav, .user-menu"));
+      });
+      sidebar.querySelector("[data-mobile-nav]").remove();
+      user.setAttribute("aria-haspopup", "menu");
       user.removeAttribute("aria-label");
     }
     setCollapsed(sidebar, sidebar.dataset.state === "collapsed");
   }
 
-  function mountCompact(sidebar) {
-    var launcher = document.createElement("div");
-    launcher.className = "sidebar-launcher";
-    var toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.dataset.mobileNav = "";
-    toggle.setAttribute("aria-expanded", "false");
-    var glyph = sidebar.querySelector("[data-sidebar-collapse] svg");
-    if (glyph) toggle.append(glyph.cloneNode(true));
-    var panel = document.createElement("div");
-    panel.className = "sidebar-floating";
-    panel.id = "mai-floating-nav-" + ++compactId;
-    panel.hidden = true;
-    toggle.setAttribute("aria-controls", panel.id);
-    panel.append(...sidebar.childNodes);
-    launcher.append(toggle, panel);
-    sidebar.append(launcher);
-
-    var timer;
-    var hovered = false;
-    function display(open) {
-      clearTimeout(timer);
-      panel.hidden = !open;
-      toggle.setAttribute("aria-expanded", String(open));
-      if (!open) closeUserMenus(sidebar);
-    }
-    toggle.addEventListener("pointerenter", function (event) {
-      if (event.pointerType === "mouse" && panel.hidden) {
-        hovered = true;
-        display(true);
-      }
+  function wrapSheet(content, trigger, panel) {
+    var sheet = document.createElement("dialog");
+    sheet.className = "sidebar-sheet";
+    sheet.dataset.panel = panel;
+    sheet.innerHTML = '<header><strong></strong><button type="button" data-sheet-close autofocus><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></header>';
+    content.before(sheet);
+    sheet.append(content);
+    sheet.querySelector("button").onclick = function () { sheet.close(); };
+    sheet.addEventListener("click", function (event) {
+      if (event.target === sheet || event.target.closest("a[href], [data-destination], [data-demo-action]")) sheet.close();
     });
-    launcher.addEventListener("pointerenter", function () { clearTimeout(timer); });
-    launcher.addEventListener("pointerleave", function (event) {
-      if (event.pointerType === "mouse" && !panel.hidden) {
-        timer = setTimeout(function () { display(false); }, 180);
-      }
-    });
-    toggle.addEventListener("click", function (event) {
-      // 鼠标移入已打开面板，首次单击不应把它立即关掉。
-      display(panel.hidden || (hovered && event.pointerType === "mouse"));
-      hovered = false;
-    });
-    toggle.addEventListener("keydown", function (event) {
-      if (event.key !== "ArrowDown") return;
-      event.preventDefault();
-      display(true);
-      panel.querySelector("nav .nav-item")?.focus();
-    });
-    launcher.addEventListener("focusout", function (event) {
-      if (event.relatedTarget && !launcher.contains(event.relatedTarget)) display(false);
-    });
-    panel.addEventListener("click", function (event) {
-      if (event.target.closest("[data-sidebar-collapse]")) {
-        display(false);
-        toggle.focus({ preventScroll: true });
-        return;
-      }
-      if (event.target.closest("a[href], [data-destination], [data-demo-action], [data-project-chat]")) display(false);
-    });
-  }
-
-  function dismissCompact(event) {
-    document.querySelectorAll(".sidebar-floating:not([hidden])").forEach(function (panel) {
-      var launcher = panel.parentElement;
-      if (event.type === "pointerdown" && launcher.contains(event.target)) return;
-      var trigger = launcher.querySelector("[data-mobile-nav]");
-      var restoreFocus = event.key === "Escape" && launcher.contains(document.activeElement);
-      panel.hidden = true;
+    sheet.onclose = function () {
+      if (!sheet.isConnected || sheet.open) return;
       trigger.setAttribute("aria-expanded", "false");
-      closeUserMenus(closestSidebar(panel));
-      if (restoreFocus) trigger.focus({ preventScroll: true });
-    });
+      if (panel === "account") closeUserMenus(closestSidebar(sheet));
+    };
+    return sheet;
   }
-  document.addEventListener("pointerdown", dismissCompact, true);
 
   compactScreen.addEventListener("change", function () {
     document.querySelectorAll("mai-toolbar [data-sidebar]").forEach(syncCompact);
@@ -770,7 +739,7 @@
     if (collapseBtn) {
       collapseBtn.addEventListener("click", function () {
         closeAllFlyouts();
-        if (!sidebar.hasAttribute("data-compact")) setCollapsed(sidebar, true);
+        setCollapsed(sidebar, true);
       });
     }
     if (expandBtn) {
@@ -813,6 +782,7 @@
         userWrap.classList.add("is-open");
         menu.classList.add("is-open");
         trigger.setAttribute("aria-expanded", "true");
+        menu.closest(".sidebar-sheet")?.showModal();
       }
     });
 
@@ -886,7 +856,6 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      dismissCompact(e);
       closeUserMenus();
       closeAllFlyouts();
     }
