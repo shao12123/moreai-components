@@ -1839,13 +1839,14 @@ mai-feed-connector[menu-open] .mai-feed-menu-anchor--hover {
 }
 
 .mai-feed-cover__frame {
+  --cover-border-width: 1px;
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
   width: 100%;
   aspect-ratio: 284 / 160;
   overflow: hidden;
-  border: 1px solid var(--feed-cover-border);
+  border: var(--cover-border-width) solid var(--feed-cover-border);
   border-radius: 12px;
   background: var(--feed-cover-surface);
   box-shadow: var(--feed-cover-shadow);
@@ -1970,8 +1971,9 @@ video.mai-feed-cover__motion.is-playing {
 
 .mai-feed-cover__fav {
   position: absolute;
-  top: 7px;
-  right: 9px;
+  /* 绝对定位从描边内侧起算，间距按封面外沿量取。 */
+  top: calc(var(--space-4) - var(--cover-border-width));
+  right: calc(var(--space-4) - var(--cover-border-width));
   z-index: 2;
   display: inline-flex;
   align-items: center;
