@@ -607,3 +607,5 @@ mai-composer .mai-composer-mention-remove mai-icon { font-size: 12px; }
 mai-composer .mai-composer-mention:is(:hover,:focus-within) .mai-composer-mention-remove { opacity: 1; }
 mai-composer .mai-composer-mention-remove[hidden] { display: none; }
 @media (hover: none) { mai-composer .mai-composer-mention-remove { position: static; transform: none; opacity: 1; flex: none; } }
+/* 选中资源的行内标签使用圆形图标；菜单资源图标由原资源实现提供。 */
+mai-composer .mai-composer-mention > .mai-composer-resource-icon { border-radius: 50%; }
