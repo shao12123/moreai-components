@@ -476,7 +476,8 @@
   --ring: var(--color-gray-6);
   --sidebar: var(--color-gray-1);
   --sidebar-canvas: var(--color-gray-2);
-  --composer-home-selection-bg: var(--color-selection-neutral);
+  --menu-selected-bg: var(--color-gray-2);
+  --composer-home-selection-bg: var(--menu-selected-bg);
   --sidebar-foreground: var(--color-gray-14);
   --sidebar-accent: var(--color-gray-3);
   --sidebar-accent-active: var(--color-selection-neutral);
@@ -736,7 +737,8 @@ html.theme-dark,
   --composer-home-shell-shadow: 0 10px 10px rgb(40 80 160 / 4%), 0 2px 8px rgb(16 24 40 / 4%);
   --composer-home-mode-fg: var(--text-color-secondary);
   --composer-home-mode-fg-hover: var(--text-color-primary);
-  --composer-home-selection-bg: var(--color-selection-neutral);
+  --menu-selected-bg: var(--color-gray-2);
+  --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-home-mode-on-bg: var(--bg-color-secondarycontainer-hover);
   --composer-home-mode-on-shadow: none;
   --composer-home-panel-bg: var(--bg-color-container);
@@ -800,7 +802,8 @@ html.theme-dark,
   --composer-home-shell-shadow: none;
   --composer-home-mode-fg: var(--text-color-secondary);
   --composer-home-mode-fg-hover: var(--text-color-primary);
-  --composer-home-selection-bg: var(--sidebar-accent-active);
+  --menu-selected-bg: var(--color-gray-10);
+  --composer-home-selection-bg: var(--menu-selected-bg);
   --composer-home-mode-on-bg: var(--sidebar-accent-active);
   --composer-home-mode-on-shadow: 0 1px 1.5px rgb(0 0 0 / 55%);
   --composer-home-panel-bg: var(--background);
@@ -1671,7 +1674,8 @@ html.theme-dark,
   --toolbar-ink: var(--color-gray-12);
   --toolbar-paper: var(--color-white-1);
   --toolbar-canvas: var(--color-gray-2);
-  --toolbar-active: var(--composer-home-selection-bg);
+  --toolbar-active: var(--color-selection-neutral);
+  --toolbar-selected: var(--color-gray-1);
   --toolbar-foreground: var(--sidebar-foreground);
   --toolbar-nav: var(--sidebar-nav-fg);
   --toolbar-muted: var(--sidebar-muted-label);
@@ -1689,6 +1693,7 @@ html.dark, html.theme-dark, .dark, .scope-dark {
   --toolbar-paper: var(--color-gray-14);
   --toolbar-canvas: var(--sidebar);
   --toolbar-active: var(--sidebar-accent-active);
+  --toolbar-selected: var(--color-gray-10);
   --toolbar-foreground: var(--toolbar-ink);
   --toolbar-nav: var(--sidebar-nav-fg);
   --toolbar-panel: var(--color-gray-12);

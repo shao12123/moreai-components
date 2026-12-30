@@ -46,7 +46,7 @@
   color: var(--foreground);
 }
 #root .bg-accent {
-  background: var(--accent);
+  background: var(--menu-selected-bg);
 }
 #root .text-accent-foreground {
   color: var(--accent-foreground);
@@ -614,7 +614,7 @@
   padding: 8px 16px;
 }
 #root #layout nav button[aria-current='page'] {
-  background: var(--accent);
+  background: var(--menu-selected-bg);
   color: var(--accent-foreground);
 }
 #root #settingsAssistant {
@@ -880,7 +880,7 @@ input:not(.mai-field):not(.mai-search__field):focus {
   --menu-edge: var(--color-gray-4);
   --menu-hover: var(--color-gray-1);
   --menu-press: var(--color-gray-3);
-  --menu-selection: var(--toolbar-active);
+  --menu-selection: var(--menu-selected-bg);
   --menu-ink: var(--text-color-primary);
   --menu-shadow: var(--shadow-tooltip);
 }
@@ -889,7 +889,7 @@ input:not(.mai-field):not(.mai-search__field):focus {
   --menu-edge: var(--border);
   --menu-hover: var(--bg-color-container-hover);
   --menu-press: var(--btn-secondary-active);
-  --menu-selection: var(--toolbar-active);
+  --menu-selection: var(--menu-selected-bg);
   --menu-ink: var(--text-color-primary);
 }
 #settingsModal,

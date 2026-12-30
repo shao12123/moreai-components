@@ -305,8 +305,7 @@ html.theme-dark .sidebar {
   transform: rotate(180deg);
 }
 
-.nav-item:hover,
-.nav-item.is-active {
+.nav-item:hover {
   background: var(--sidebar-accent-active);
   color: var(--brand-color);
 }
@@ -452,8 +451,12 @@ html.theme-dark .sidebar {
 .sidebar.is-collapsed .nav-disclosure,
 .sidebar.is-collapsed .nav-section-head { display: none; }
 .sidebar.is-collapsed .nav-parent-main { height: 34px; }
+.nav-item.is-active,
 .sidebar .nav-group.is-closed:has([aria-current="page"]) .nav-parent,
-.sidebar.is-collapsed .nav-group:has([aria-current="page"]) .nav-parent,
+.sidebar.is-collapsed .nav-group:has([aria-current="page"]) .nav-parent {
+  background: var(--toolbar-selected);
+  color: var(--brand-color);
+}
 .sidebar .nav-add:hover, .sidebar .nav-calendar:hover {
   background: var(--sidebar-accent-active);
   color: var(--brand-color);
@@ -505,6 +508,8 @@ html.theme-dark .sidebar {
   background: var(--sidebar-accent-active);
   color: var(--toolbar-ink);
 }
+.sidebar [data-project-entry]:has(.is-active) { background: var(--toolbar-selected); }
+:is(.dark, .theme-dark, .scope-dark) .sidebar [data-project-entry]:has(.is-active) > .nav-add:is(:hover, :focus-visible) { background: var(--color-gray-9); }
 .sidebar [data-project-entry] > .nav-item {
   flex: 1;
   min-width: 0;
@@ -670,7 +675,7 @@ html.theme-dark .sidebar {
 }
 
 .sidebar-flyout-item.is-on {
-  background: var(--sidebar-accent-active);
+  background: var(--menu-selected-bg);
   color: var(--brand-color);
 }
 
@@ -1209,10 +1214,13 @@ html[data-palette="neutral"] {
     border-color: var(--component-border);
     color: var(--toolbar-ink);
   }
-  & :is(.sidebar-org-main, .nav-label, .user-menu-cta.is-buy, .user-menu-item, .user-menu-sub-item):hover,
+  & :is(.sidebar-org-main, .nav-label, .user-menu-cta.is-buy, .user-menu-item, .user-menu-sub-item):hover {
+    background: var(--toolbar-active);
+    color: var(--toolbar-ink);
+  }
   & .user-menu-item.is-active,
   & .user-menu-sub-item.is-on {
-    background: var(--toolbar-active);
+    background: var(--menu-selected-bg);
     color: var(--toolbar-ink);
   }
   & .sidebar-user-avatar:has(img.is-light)::before {
