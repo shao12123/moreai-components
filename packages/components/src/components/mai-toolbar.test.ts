@@ -96,6 +96,31 @@ describe('整页共用侧栏', () => {
     return el;
   }
 
+  it('小屏沿用同一份导航和账户，回到桌面保留收起状态', async () => {
+    const width = window.innerWidth;
+    const { happyDOM } = window as unknown as import("happy-dom").Window;
+    try {
+      happyDOM.setWindowSize({ width: 1024 });
+      const el = await mount();
+      const nav = el.querySelector('nav');
+      const menu = el.querySelector('.user-menu');
+      el.querySelector<HTMLButtonElement>('[data-sidebar-collapse]')!.click();
+      happyDOM.setWindowSize({ width: 1023 });
+      expect(el.querySelector('.sidebar-sheet nav')).toBe(nav);
+      expect(el.querySelector('.sidebar-sheet .user-menu')).toBe(menu);
+      expect(el.querySelector('.sidebar.is-collapsed')).toBeNull();
+      el.querySelector<HTMLButtonElement>('[data-mobile-nav]')!.click();
+      expect(el.querySelector('dialog[open] nav')).toBe(nav);
+      happyDOM.setWindowSize({ width: 1024 });
+      expect(el.querySelector('.sidebar-sheet')).toBeNull();
+      expect(el.querySelector('.sidebar.is-collapsed > nav')).toBe(nav);
+      expect(el.querySelector('.sidebar-user > .nav-calendar')).toBeTruthy();
+      expect(el.state).toBe('collapsed');
+    } finally {
+      happyDOM.setWindowSize({ width });
+    }
+  });
+
   it('按当前页面展开应用分组，箭头开合不切换选中项', async () => {
     const el = await mount();
     const group = el.querySelector<HTMLElement>('[data-section="apps"]')!;

@@ -6,10 +6,10 @@
   <title>工具栏 · 组件 · MOREAI</title>
   <link rel="stylesheet" href="../tokens/tokens.css?v=neutral-avatar-2">
   <link rel="stylesheet" href="../css/base.css?v=20261230-tip">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=20261230-tip">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=mobile-nav-1">
   <link rel="stylesheet" href="../css/preview.css">
   <link rel="stylesheet" href="library.css?v=20261230-nav-unified">
-  <link rel="stylesheet" href="layout-previews.css">
+  <link rel="stylesheet" href="layout-previews.css?v=mobile-nav-1">
 </head>
 <body data-lib-page="sidebar">
   <header class="kit-bar">
@@ -34,11 +34,12 @@
 <p class="lib-kicker" data-i18n data-i18n-en="Toolbar">Toolbar</p>
 <h1 class="text-headlineSmall" data-i18n data-i18n-en="Toolbar">工具栏</h1>
 </div>
-<p class="lib-lead" data-i18n data-i18n-en="Navigation, projects and account controls with expanded and collapsed states.">左侧导航、项目与账户入口，支持展开和收起。</p>
+<p class="lib-lead" data-i18n data-i18n-en="Desktop sidebar and mobile header with navigation, projects and account controls.">桌面侧栏支持展开和收起，小屏顶栏可打开导航、项目和个人菜单。</p>
 </header>
 <section aria-labelledby="features">
 <h2 id="features" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Feature demos">特性演示</h2>
 <p  data-i18n data-i18n-en="Each specimen runs independently using only tokens, the shared stylesheet and the component script.">每个示例独立运行，页面只加载统一的 Token、组件样式和组件脚本。</p>
+<p><a class="layout-preview-jump" href="#feature-narrow" data-i18n data-i18n-en="Try the responsive toolbar ↓">查看小屏工具栏与响应式切换 ↓</a></p>
 <div class="lib-features">
 <article class="lib-feature lib-feature--wide" id="feature-expanded">
 <h3 class="text-titleMedium" data-i18n data-i18n-en="01 · Expanded">01 · 展开状态</h3>
@@ -88,15 +89,16 @@
 </p>
 </article>
 <article class="lib-feature lib-feature--wide" id="feature-narrow">
-<h3 class="text-titleMedium" data-i18n data-i18n-en="05 · Narrow screens">05 · 窄屏布局</h3>
-<p data-i18n data-i18n-en="View the toolbar inside the shell: navigation scrolls horizontally while account and collapse controls are hidden on narrow screens.">在应用壳中查看工具栏的窄屏布局：导航横向滚动，底部账户与展开/收起入口隐藏。</p>
+<h3 class="text-titleMedium" data-i18n data-i18n-en="05 · Responsive layout">05 · 响应式布局</h3>
+<p data-i18n data-i18n-en="Below 1024px, open navigation from the menu icon or account settings from the avatar. Drag the slider to switch back to the sidebar.">宽度小于 1024px 时，点击顶部菜单图标打开导航，点击头像打开个人菜单。拖动滑块可对比桌面侧栏。</p>
 <div class="layout-preview-controls" role="group" aria-label="预览宽度" data-i18n-aria-label data-i18n-aria-label-en="Preview width">
 <button type="button" data-preview-width="375" data-target="narrow" aria-pressed="true" data-i18n data-i18n-en="Phone · 375px">手机 · 375px</button>
 <button type="button" data-preview-width="768" data-target="narrow" aria-pressed="false" data-i18n data-i18n-en="Tablet · 768px">平板 · 768px</button>
 <button type="button" data-preview-width="1024" data-target="narrow" aria-pressed="false" data-i18n data-i18n-en="Desktop comparison · 1024px">桌面对照 · 1024px</button>
 </div>
+<label class="layout-preview-slider"><span data-i18n data-i18n-en="Viewport width">视口宽度</span><input type="range" min="320" max="1280" step="1" value="375" data-preview-slider><output>375px</output></label>
 <div class="layout-preview layout-preview--resizable">
-<iframe title="05 · 窄屏布局" data-i18n-title data-i18n-title-en="05 · Narrow screens" data-layout-preview="narrow" data-preview-page="sidebar" data-state="expanded"></iframe>
+<iframe title="05 · 响应式布局" data-i18n-title data-i18n-title-en="05 · Responsive layout" data-layout-preview="narrow" data-preview-page="sidebar" data-state="expanded"></iframe>
 </div>
 <p class="layout-preview-status" data-preview-status="narrow" role="status"></p>
 </article>
@@ -237,7 +239,7 @@
       </div>
 </main>
 </div>
-  <script src="../packages/components/dist/mai.iife.js?v=attach-28-1">
+  <script src="../packages/components/dist/mai.iife.js?v=mobile-nav-1">
 </script>
   <script src="../js/kit.js">
 </script>
@@ -245,7 +247,7 @@
 </script>
   <script src="spec.js?v=20261230-palette">
 </script>
-  <script src="layout-previews.js">
+  <script src="layout-previews.js?v=mobile-nav-1">
 </script>
 </body>
 </html>

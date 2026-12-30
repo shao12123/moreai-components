@@ -18,7 +18,7 @@
     const output = document.querySelector(`[data-preview-status="${frame.dataset.layoutPreview}"]`);
     if (frame.dataset.layoutPreview === 'narrow' && toolbar) {
       const width = frame.contentWindow.innerWidth;
-      const narrow = frame.contentWindow.matchMedia('(max-width: 800px)').matches;
+      const narrow = toolbar.querySelector('.sidebar')?.hasAttribute('data-compact');
       const toolbarWidth = Math.round(toolbar.querySelector('.sidebar')?.getBoundingClientRect().width || 0);
       output.textContent = narrow
         ? copy(`视口 ${width}px · 顶部导航 · 工具栏 ${toolbarWidth}px`, `Viewport ${width}px · Top navigation · Toolbar ${toolbarWidth}px`)
@@ -39,7 +39,14 @@
       const doc = frame.contentDocument;
       if (!doc) return;
       // Keep demo navigation inside the specimen; no real business navigation is performed.
-      doc.addEventListener('click', event => { if (event.target.closest('a[href]')) event.preventDefault(); });
+      doc.addEventListener('click', event => {
+        if (event.target.closest('a[href]')) event.preventDefault();
+        if (event.target.closest('[data-destination], [data-nav-settings]')) {
+          event.preventDefault();
+          event.stopPropagation();
+          event.target.closest('dialog')?.close();
+        }
+      }, true);
       const toolbar = doc.querySelector('mai-toolbar');
       if (toolbar) new frame.contentWindow.MutationObserver(() => status(frame)).observe(toolbar, { attributes: true, attributeFilter: ['state'] });
       frame.contentWindow.addEventListener('resize', () => status(frame));
@@ -47,14 +54,36 @@
       if (frame.dataset.layoutPreview === 'narrow' && sidebar) new frame.contentWindow.ResizeObserver(() => status(frame)).observe(sidebar);
       syncFrame(frame);
     });
-    frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${new URL('tokens/tokens.css',root)}"><link rel="stylesheet" href="${new URL('packages/components/dist/ui.css',root)}"><style>body{margin:0}.toolbar-example{display:flex;height:100vh;overflow:hidden}.toolbar-example>.main{flex:1;min-width:0;background:var(--background)}.sample-content{padding:32px;font-family:var(--font-sans);color:var(--text-color-primary)}.sample-content h2{margin:0 0 12px;font-size:var(--text-title-large-size)}.sample-content p{color:var(--text-color-secondary)}.sample-content label{display:grid;gap:8px;margin:24px 0}.sample-content input{font:inherit;padding:10px;border:1px solid var(--component-border);border-radius:var(--radius-md);background:var(--background);color:inherit}.sample-cards{display:flex;gap:16px}.sample-cards article{flex:1;padding:24px;background:var(--bg-color-container);border-radius:var(--radius-xl)}</style></head><body data-demo-nav="${frame.dataset.layoutPreview==='navigation'?'my-tasks':'assistant-home'}">${layout}<script src="${new URL('packages/components/dist/mai.iife.js',root)}"><\/script></body></html>`;
+    frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${new URL('tokens/tokens.css',root)}"><link rel="stylesheet" href="${new URL('packages/components/dist/ui.css?v=mobile-nav-1',root)}"><style>body{margin:0}.toolbar-example{display:flex;height:100vh;overflow:hidden}.toolbar-example>.main{flex:1;min-width:0;background:var(--background)}.sample-content{padding:32px;font-family:var(--font-sans);color:var(--text-color-primary)}.sample-content h2{margin:0 0 12px;font-size:var(--text-title-large-size)}.sample-content p{color:var(--text-color-secondary)}.sample-content label{display:grid;gap:8px;margin:24px 0}.sample-content input{font:inherit;padding:10px;border:1px solid var(--component-border);border-radius:var(--radius-md);background:var(--background);color:inherit}.sample-cards{display:flex;gap:16px}.sample-cards article{flex:1;padding:24px;background:var(--bg-color-container);border-radius:var(--radius-xl)}</style></head><body data-demo-nav="${frame.dataset.layoutPreview==='navigation'?'my-tasks':'assistant-home'}">${layout}<script src="${new URL('packages/components/dist/mai.iife.js?v=mobile-nav-1',root)}"><\/script></body></html>`;
   }
-  document.querySelectorAll('[data-preview-width]').forEach(button => button.addEventListener('click', () => {
-    const frame = frames.find(frame => frame.dataset.layoutPreview === button.dataset.target);
-    if (!frame) return;
-    frame.style.width = `${Number(button.dataset.previewWidth)}px`;
-    document.querySelectorAll(`[data-preview-width][data-target="${button.dataset.target}"]`).forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-  }));
+  const narrow = frames.find(frame => frame.dataset.layoutPreview === 'narrow');
+  const slider = document.querySelector('[data-preview-slider]');
+  // 保持 iframe 的真实视口尺寸，仅在预览区略窄时等比缩放。
+  function fitPreview() {
+    const panel = narrow.parentElement;
+    const width = Number(slider.value);
+    const available = panel.parentElement.clientWidth - 2;
+    const ratio = available / width;
+    const scale = ratio < 0.75 ? 1 : Math.min(1, ratio);
+    panel.style.width = Math.ceil(width * scale) + 2 + 'px';
+    narrow.style.transform = 'scale(' + scale + ')';
+    narrow.style.marginBottom = (narrow.offsetHeight * (scale - 1)) + 'px';
+    panel.style.overflow = scale < 1 ? 'hidden' : 'auto';
+  }
+  new ResizeObserver(fitPreview).observe(narrow.parentElement.parentElement);
+  function resizePreview(width) {
+    narrow.style.width = width + 'px';
+    slider.value = width;
+    slider.nextElementSibling.textContent = width + 'px';
+    fitPreview();
+    document.querySelectorAll('[data-preview-width]').forEach(button => {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.previewWidth) === width));
+    });
+  }
+  slider.addEventListener('input', () => resizePreview(slider.valueAsNumber));
+  document.querySelectorAll('[data-preview-width]').forEach(button => {
+    button.addEventListener('click', () => resizePreview(Number(button.dataset.previewWidth)));
+  });
   document.querySelectorAll('[data-toolbar-state]').forEach(button => button.addEventListener('click', () => {
     const frame = frames.find(frame => frame.dataset.layoutPreview === button.dataset.target);
     const toolbar = frame?.contentDocument?.querySelector('mai-toolbar');

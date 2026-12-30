@@ -38,6 +38,17 @@
     }
     var projects = sidebar.querySelector('[data-collapsed-flyout="projects"]');
     if (projects) projects.setAttribute("aria-label", maiText("sidebar.projects", "项目列表", sidebar));
+    var toggle = sidebar.querySelector("[data-mobile-nav]");
+    if (toggle) {
+      toggle.setAttribute("aria-label", maiText("sidebar.nav", "主导航", sidebar));
+      sidebar.querySelector("[data-user-menu-trigger]").setAttribute("aria-label", maiText("sidebar.account", "个人中心", sidebar));
+      sidebar.querySelectorAll(".sidebar-sheet").forEach(function (sheet) {
+        var label = sheet.dataset.panel === "nav" ? maiText("sidebar.nav", "主导航", sidebar) : maiText("sidebar.account", "个人中心", sidebar);
+        sheet.setAttribute("aria-label", label);
+        sheet.querySelector("strong").textContent = label;
+        sheet.querySelector("[data-sheet-close]").setAttribute("aria-label", maiText("dialog.close", "关闭", sidebar));
+      });
+    }
     var account = sidebar.querySelector(".user-menu");
     if (account) account.setAttribute("aria-label", maiText("sidebar.account", "个人中心", sidebar));
   }
@@ -51,7 +62,7 @@
 
   function setCollapsed(sidebar, collapsed) {
     if (!sidebar) return;
-    sidebar.classList.toggle("is-collapsed", collapsed);
+    sidebar.classList.toggle("is-collapsed", collapsed && !sidebar.hasAttribute("data-compact"));
     sidebar.setAttribute("data-state", collapsed ? "collapsed" : "expanded");
     var host = sidebar.closest("mai-toolbar");
     if (host && host.state !== sidebar.dataset.state) host.state = sidebar.dataset.state;
@@ -69,6 +80,7 @@
     (root || document).querySelectorAll("[data-user-menu].is-open, .user-menu.is-open").forEach(function (el) {
       el.classList.remove("is-open");
       if (el.hasAttribute("data-user-menu")) {
+        el.querySelector(".sidebar-sheet[open]")?.close();
         var trigger = el.querySelector("[data-user-menu-trigger]");
         if (trigger) trigger.setAttribute("aria-expanded", "false");
       }
@@ -642,8 +654,79 @@
     render();
   }
 
+  // 桌面和小屏共用原有导航、账户节点，切换时保留分组、项目和桌面收起状态。
+  var compactScreen = window.matchMedia("(width < 1024px)");
+
+  function syncCompact(sidebar) {
+    // 已提供 #mobile 抽屉的应用壳保留其独立导航入口。
+    if (sidebar.closest("mai-app-shell")?.querySelector("#mobile")) return;
+    var compact = compactScreen.matches;
+    if (sidebar.hasAttribute("data-compact") === compact) return;
+    var nav = sidebar.querySelector("nav");
+    var account = sidebar.querySelector(".user-menu");
+    var user = sidebar.querySelector("[data-user-menu-trigger]");
+    if (!nav || !account || !user) return;
+    var calendar = sidebar.querySelector(".nav-calendar");
+    closeUserMenus(sidebar);
+    sidebar.toggleAttribute("data-compact", compact);
+    if (compact) {
+      var toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.dataset.mobileNav = "";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-haspopup", "dialog");
+      toggle.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>';
+      nav.before(toggle);
+      var sheet = wrapSheet(nav, toggle, "nav");
+      if (calendar) sheet.querySelector("[data-sheet-close]").before(calendar);
+      toggle.onclick = function () {
+        toggle.setAttribute("aria-expanded", "true");
+        sheet.showModal();
+      };
+      user.setAttribute("aria-haspopup", "dialog");
+      wrapSheet(account, user, "account");
+    } else {
+      if (calendar) user.after(calendar);
+      sidebar.querySelectorAll(".sidebar-sheet").forEach(function (sheet) {
+        if (sheet.open) sheet.close();
+        sheet.replaceWith(sheet.querySelector("nav, .user-menu"));
+      });
+      sidebar.querySelector("[data-mobile-nav]").remove();
+      user.setAttribute("aria-haspopup", "menu");
+      user.removeAttribute("aria-label");
+    }
+    setCollapsed(sidebar, sidebar.dataset.state === "collapsed");
+  }
+
+  function wrapSheet(content, trigger, panel) {
+    var sheet = document.createElement("dialog");
+    sheet.className = "sidebar-sheet";
+    sheet.dataset.panel = panel;
+    sheet.innerHTML = '<header><strong></strong><button type="button" data-sheet-close autofocus><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></header>';
+    content.before(sheet);
+    sheet.append(content);
+    sheet.querySelector("button").onclick = function () { sheet.close(); };
+    sheet.addEventListener("click", function (event) {
+      if (event.target === sheet || event.target.closest("a[href], [data-destination], [data-demo-action]")) sheet.close();
+    });
+    sheet.onclose = function () {
+      if (!sheet.isConnected || sheet.open) return;
+      trigger.setAttribute("aria-expanded", "false");
+      if (panel === "account") closeUserMenus(closestSidebar(sheet));
+    };
+    return sheet;
+  }
+
+  compactScreen.addEventListener("change", function () {
+    document.querySelectorAll("mai-toolbar [data-sidebar]").forEach(syncCompact);
+  });
+
   function initSidebar(sidebar) {
-    if (!sidebar || sidebar.dataset.sidebarReady === "1") return;
+    if (!sidebar) return;
+    if (sidebar.dataset.sidebarReady === "1") {
+      if (sidebar.closest("mai-toolbar")) syncCompact(sidebar);
+      return;
+    }
     sidebar.dataset.sidebarReady = "1";
     if (!sidebar.hasAttribute("data-state")) {
       sidebar.setAttribute("data-state", sidebar.classList.contains("is-collapsed") ? "collapsed" : "expanded");
@@ -689,6 +772,7 @@
     var trigger = userWrap.querySelector("[data-user-menu-trigger]");
     var menu = userWrap.querySelector(".user-menu");
     if (!trigger || !menu) return;
+    if (sidebar.closest("mai-toolbar")) syncCompact(sidebar);
 
     trigger.addEventListener("click", function (e) {
       e.stopPropagation();
@@ -698,6 +782,7 @@
         userWrap.classList.add("is-open");
         menu.classList.add("is-open");
         trigger.setAttribute("aria-expanded", "true");
+        menu.closest(".sidebar-sheet")?.showModal();
       }
     });
 

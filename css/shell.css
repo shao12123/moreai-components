@@ -601,28 +601,28 @@ html.theme-dark .sidebar {
 }
 
 @media (min-width: 801px) {
-  body[data-demo-nav] .app .sidebar[data-sidebar] {
+  body[data-demo-nav] .app .sidebar[data-sidebar]:where(:not([data-compact])) {
     position: sticky;
     top: 0;
     height: 100dvh;
   }
-  body[data-demo-nav]:has(> .kit-bar) .app .sidebar[data-sidebar] { height: calc(100dvh - 49px); }
+  body[data-demo-nav]:has(> .kit-bar) .app .sidebar[data-sidebar]:where(:not([data-compact])) { height: calc(100dvh - 49px); }
 }
 @media (max-width: 800px) {
   .app:not(:has(#mobile)) .sidebar.is-collapsed .sidebar-user { display: none; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] nav { flex: none; align-items: center; overflow: auto hidden; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] :is(.sidebar-nav-primary, .sidebar-nav-secondary, .nav-group-body) {
+  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) nav { flex: none; align-items: center; overflow: auto hidden; }
+  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) :is(.sidebar-nav-primary, .sidebar-nav-secondary, .nav-group-body) {
     flex-direction: row; align-items: center; width: max-content; padding-bottom: 0; margin: 0;
   }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-group { display: flex; align-items: center; width: auto; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-item { flex: none; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-text { overflow: visible; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-parent-main { min-width: max-content; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-label { width: auto; white-space: nowrap; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-group.is-closed .nav-group-body { display: none; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-project-label { flex: none; }
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] .nav-section-head,
-  .app:not(:has(#mobile)) .sidebar[data-sidebar] [data-project-entry] { flex: none; }
+  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-group { display: flex; align-items: center; width: auto; }
+  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-item { flex: none; }
+  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-text { overflow: visible; }
+  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-parent-main { min-width: max-content; }
+  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-label { width: auto; white-space: nowrap; }
+  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-group.is-closed .nav-group-body { display: none; }
+  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-project-label { flex: none; }
+  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) .nav-section-head,
+  .app:not(:has(#mobile)) .sidebar[data-sidebar]:where(:not([data-compact])) [data-project-entry] { flex: none; }
 }
 
 /* 收起态：对话历史 / 项目列表 hover 二级浮层（对照 SidebarCollapsedHoverButton） */
@@ -1136,12 +1136,12 @@ html.theme-dark .user-menu-cta.is-buy:hover {
     width: 100%;
   }
 
-  .sidebar nav {
+  .sidebar:where(:not([data-compact])) nav {
     flex-direction: row;
     overflow: auto;
   }
 
-  .nav-item {
+  .sidebar:where(:not([data-compact])) .nav-item {
     width: auto;
     flex: none;
   }
@@ -1223,3 +1223,78 @@ html[data-palette="neutral"] {
     color: var(--toolbar-ink);
   }
 }
+
+
+/* mai-toolbar 窄屏：同一份导航和个人菜单从顶部展开。 */
+.app:has(> mai-toolbar > [data-compact]) { flex-direction: column; }
+.sidebar[data-compact] {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  gap: 8px;
+  border-bottom: 1px solid var(--toolbar-divider);
+  background: var(--background);
+  transition: none;
+}
+.sidebar[data-compact] .sidebar-org { flex: 1; min-width: 0; padding: 0; }
+.sidebar[data-compact] .sidebar-org-main { padding-inline: 0; }
+.sidebar[data-compact] :is(.sidebar-toggle, .sidebar-expand, .home-upgrade-wrap, .sidebar-user-meta, .sidebar-user-chevron) { display: none; }
+.sidebar[data-compact] .sidebar-user { display: flex; margin: 0; padding: 0; }
+.sidebar[data-compact] :is([data-mobile-nav], .sidebar-user-trigger, .sidebar-sheet header button) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  padding: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--toolbar-ink);
+  cursor: pointer;
+}
+.sidebar[data-compact] :is([data-mobile-nav], .sidebar-user-trigger, .sidebar-sheet header button):hover { background: var(--toolbar-active); }
+.sidebar[data-compact] .sidebar-user-avatar { width: 32px; height: 32px; border-radius: 50%; }
+.sidebar-sheet {
+  position: fixed;
+  inset: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  max-height: 90dvh;
+  border: 0;
+  border-bottom: 1px solid var(--toolbar-divider);
+  background: var(--toolbar-panel);
+  color: var(--toolbar-ink);
+  box-shadow: var(--shadow-2);
+  overscroll-behavior: contain;
+}
+.sidebar-sheet[open] { display: flex; flex-direction: column; }
+.sidebar-sheet::backdrop { background: rgb(from var(--color-black) r g b / 40%); }
+.sidebar-sheet > header strong { margin-right: auto; }
+.sidebar-sheet > header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 8px 16px;
+  border-bottom: 1px solid var(--toolbar-divider);
+}
+.sidebar .sidebar-sheet nav { flex: auto; padding: 16px; max-height: 80dvh; overscroll-behavior: contain; }
+.sidebar-sheet .user-menu.is-open {
+  position: static;
+  width: 100%;
+  padding: 16px;
+  box-shadow: none;
+  overflow-y: auto;
+}
+.sidebar-sheet .user-menu-head { flex-direction: column; height: auto; padding: 8px 0 16px; }
+.sidebar-sheet .sidebar-user-avatar.is-menu { width: 64px; height: 64px; }
+.sidebar-sheet .user-menu-item.is-open { flex-wrap: wrap; height: auto; }
+.sidebar-sheet .user-menu-sub { position: static; width: 100%; box-shadow: none; }
