@@ -4,10 +4,11 @@
   const editor = document.getElementById('host-editor');
   const tools = document.getElementById('host-tools');
   const meta = document.getElementById('host-meta');
+  meta.remove();
   const input = document.getElementById('host-input');
   const references = document.getElementById('host-references');
-  for (const node of [editor, tools, meta]) node.hidden = false;
-  Object.assign(composer, { editorContent: editor, toolsContent: tools, metaContent: meta,
+  for (const node of [editor, tools]) node.hidden = false;
+  Object.assign(composer, { editorContent: editor, toolsContent: tools, projects: [{ id: 'sample', label: 'Example project' }], projectCreateEnabled: true,
     suggestions: [], submitEnabled: false });
   const sync = () => {
     composer.value = input.value;
@@ -16,27 +17,17 @@
   input.addEventListener('input', sync);
   document.getElementById('host-add').addEventListener('click', () => {
     if (!references.childElementCount) {
-      const tag = document.createElement('mai-tag');
-      tag.textContent = 'Reference';
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.className = 'home-icon-btn';
-      remove.setAttribute('aria-label', 'Remove reference');
-      const icon = document.createElement('mai-icon');
-      icon.name = 'guanbi-xiao';
-      icon.size = 'sm';
-      remove.append(icon);
-      const reference = document.createElement('span');
-      reference.append(tag, remove);
-      remove.addEventListener('click', () => reference.remove());
-      references.append(reference);
+      const view = MoreAI.createComposerAttachment({ id: 'reference', label: 'Reference', icon: 'wendang-PPT' });
+      view.element.addEventListener('attachment-remove', () => { view.destroy(); view.element.remove(); });
+      references.append(view.element);
     }
     input.focus();
   });
-  document.getElementById('host-project').addEventListener('click', event => {
-    const button = event.currentTarget;
-    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
-    button.classList.toggle('is-on', button.getAttribute('aria-pressed') === 'true');
+  composer.addEventListener('project-change', event => { composer.projectId = event.detail.projectId; });
+  composer.addEventListener('project-create', () => {
+    const id = String(composer.projects.length + 1);
+    composer.projects = [...composer.projects, { id, label: 'Project ' + id }];
+    composer.projectId = id;
   });
   const submit = () => {
     if (!composer.submitEnabled || composer.disabled) return;
@@ -45,10 +36,16 @@
     sync();
   };
   composer.addEventListener('submit', submit);
-  input.addEventListener('keydown', event => {
-    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
-      event.preventDefault();
-      submit();
-    }
-  });
+  input.addEventListener('keydown', event => composer.handleEditorKeydown(event));
+  const states = document.getElementById('states-demo');
+  states.suggestions = [];
+  const reset = () => { states.attachments = [
+    { id: 'ready', label: 'Reference.pptx', icon: 'wendang-PPT' },
+    { id: 'upload', label: 'Uploading.pdf', icon: 'wendang-pdf', status: 'uploading' },
+    { id: 'error', label: 'Failed.csv', icon: 'wendang-xlsx', status: 'error' }
+  ]; };
+  reset();
+  states.addEventListener('attachment-remove', event => { states.attachments = states.attachments.filter(item => item.id !== event.detail.id); });
+  document.getElementById('composer-send-state').addEventListener('change', event => { states.sendState = event.target.value; });
+  document.getElementById('composer-reset-attachments').addEventListener('click', reset);
 })();

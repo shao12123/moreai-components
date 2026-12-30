@@ -152,6 +152,7 @@
 - 库：`mai-composer`（`variant` home|chat；展示页 [library/composer.html](../library/composer.html)）。样式 `css/composer.css` + `css/conversation.css`（figma 壳 / 加号）打进 `@moreai-carry/ui`；加号脚本 `js/composer-plus.js`
 - home：首页默认工作助手，内置七种模式的输入提示和建议词。创意设计和深度研究各有 8 个本地示例，页面按模式加载，选择后填入提示词和 HTML 参考文件。`modes` / `speeds` / `suggestions` 只用 JS property 传 `string[]`，不从 HTML attribute 解析 JSON 字符串；建议词 property 传 `[]` 可隐藏。浅色选中 Tab 底 `--bg-color-secondarycontainer-hover`，外壳为半透明玻璃，内面板描边 `--composer-home-panel-rim`。组件页和整页共用 `js/composer-workspace.js`、`css/composer-workspace.css` 和首页玻璃、边缘动效脚本。chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
 - 业务宿主可通过稳定 DOM 节点扩展编辑、工具、meta 和建议区，使用 submitEnabled 控制发送条件。原默认输入方式保持兼容，资源、权限和外部编辑器生命周期由宿主负责。
+- 项目菜单、附件标签和发送状态由 mai-composer 提供；项目/附件为受控数据，外部富文本通过同源标签工厂和发送方法接入。展示页与整页共用组件能力，业务请求留在宿主。
 - 状态：空 / 可发送、禁用、加号开合、home 模式与速度切换、建议词填入
 - 禁止：与 `mai-input` 混用；灵感网格 / 提及 / 技能面板 / 流式停止塞进本标签；library 与 demo 各抄半套输入框
 

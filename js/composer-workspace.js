@@ -160,7 +160,7 @@
     }
     document.addEventListener('demo-connectors-change', syncConnectors);
     syncConnectors();
-    const projectName = element('span', 'cw-project-name');
+    let attachmentViews = [];
     host.append(upload, status);
     host.classList.add('cw');
     const picked = new Map();
@@ -242,11 +242,25 @@
     function render() {
       host.hasAttachments = files.size > 0;
       hideHint();
+      attachmentViews.forEach(view => view.destroy());
+      attachmentViews = [];
       strip.replaceChildren();
       resources.replaceChildren();
       function chip(key, item, group) {
         const type = group === files ? 'file' : key.split(':')[0];
         const label = item.title || item.name;
+        if (type === 'file' || type === 'template') {
+          const view = window.MoreAI.createComposerAttachment({ id: key, label,
+            icon: resourceIcon(type, item).name || 'wendang', removable: true });
+          attachmentViews.push(view);
+          if (type === 'file') bindPreview(view.element, item);
+          view.element.addEventListener('attachment-remove', () => {
+            if (group === picked) removePick(key); else group.delete(key);
+            render(); field.focus();
+          });
+          strip.append(view.element);
+          return;
+        }
         const tag = element('span', 'cw-chip cw-' + type);
         tag.title = label;
         if (type === 'file') bindPreview(tag, item);
@@ -272,11 +286,7 @@
         if (key.startsWith('project:')) selected = item;
         else chip(key, item, picked);
       });
-      if (home) {
-        projectName.textContent = selected?.title || '选择项目';
-        projectName.parentElement.title = projectName.textContent;
-        projectName.parentElement.classList.toggle('is-selected', !!selected);
-      }
+      if (home) host.projectId = selected ? String(selected.id) : null;
       strip.scrollLeft = strip.scrollWidth;
       host.querySelectorAll('[data-cw-key]').forEach(row => {
         row.setAttribute('aria-pressed', String(picked.has(row.dataset.cwKey)));
@@ -338,7 +348,6 @@
       hideHint();
       slash = null;
       group.setAttribute('aria-expanded', 'false');
-      projectName.parentElement?.setAttribute('aria-expanded', 'false');
       if (popup.matches(':popover-open')) popup.hidePopover();
       if (!menu.hidden) plus.click();
     }
@@ -563,8 +572,7 @@
       new ResizeObserver(() => { if (!sub.hidden) align(); }).observe(sub);
     }
     function open(type, anchor, items = sources[type], query) {
-      popup.classList.remove('cw-project-menu');
-      popup.classList.toggle('cw-connector-menu', type === 'connector');
+            popup.classList.toggle('cw-connector-menu', type === 'connector');
       fill(popup, type, items, query);
       if (!popup.matches(':popover-open')) popup.showPopover();
       const search = popup.querySelector('mai-search');
@@ -594,21 +602,14 @@
     });
     document.addEventListener('pointerdown', e => {
       if (group.contains(e.target) && group.getAttribute('aria-expanded') === 'true') return;
-      if (popup.classList.contains('cw-project-menu') && projectName.parentElement?.contains(e.target)) return;
       if (!popup.contains(e.target) && popup.matches(':popover-open')) close();
     });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') hideHint();
       if (!popup.matches(':popover-open')) return;
-      const projectsOpen = popup.classList.contains('cw-project-menu');
       if (e.key === 'Escape') {
         close();
-        (projectsOpen ? projectName.parentElement : popup.classList.contains('cw-connector-menu') && !group.hidden ? group : field).focus();
-      } else if (projectsOpen && ['ArrowDown', 'ArrowUp'].includes(e.key)) {
-        e.preventDefault();
-        const options = Array.from(popup.querySelectorAll('button'));
-        const offset = e.key === 'ArrowDown' ? 1 : -1;
-        options[(options.indexOf(document.activeElement) + offset + options.length) % options.length].focus();
+        (popup.classList.contains('cw-connector-menu') && !group.hidden ? group : field).focus();
       }
     });
     window.addEventListener('resize', close);
@@ -718,55 +719,29 @@
         else picked.delete(key);
         render();
       });
-      const project = button('cw-project', '', () => {
-        if (popup.matches(':popover-open') && popup.classList.contains('cw-project-menu')) return close();
+      const syncProjects = () => { host.projects = projects().map(item => ({ id: String(item.id), label: item.title })); };
+      syncProjects();
+      host.projectCreateEnabled = true;
+      document.addEventListener('sidebar-projects-changed', syncProjects);
+      host.addEventListener('project-change', event => {
         close();
-        popup.replaceChildren();
-        popup.classList.remove('cw-connector-menu');
-        popup.classList.add('cw-project-menu');
-        const selected = Array.from(picked.keys()).find(key => key.startsWith('project:'));
-        for (const item of [null, ...projects()]) {
-          const key = item ? 'project:' + item.id : undefined;
-          const row = button('cw-row', '', () => select('project', item, key));
-          row.title = item?.title || '默认';
-          row.append(element('span', '', row.title));
-          row.setAttribute('aria-pressed', String(key === selected));
-          popup.append(row);
-        }
-        const create = button('cw-more', '新建项目', () => {
-          close();
-          const sidebar = document.querySelector('.sidebar[data-sidebar-ready]');
-          if (sidebar) {
-            sidebar.dispatchEvent(new CustomEvent('sidebar-create-project', {
-              detail: item => select('project', item, 'project:' + item.id)
-            }));
-            return;
-          }
-          window.MoreAISidebar.projectDialog('create', null, (title, description) => {
-            const item = { id: crypto.randomUUID(), title, description };
-            store.items.unshift(item);
-            store.save();
-            select('project', item, 'project:' + item.id);
-          });
-        });
-        create.prepend(icon('jia'));
-        popup.append(element('hr', 'cw-divider'), create);
-        project.setAttribute('aria-expanded', 'true');
-        popup.showPopover();
-        const rect = project.getBoundingClientRect();
-        const above = rect.top >= popup.offsetHeight + 20 || rect.top > innerHeight - rect.bottom;
-        const space = above ? rect.top : innerHeight - rect.bottom;
-        popup.style.maxHeight = 'min(320px, 42vh, ' + (space - 20) + 'px)';
-        popup.style.left = Math.max(12, rect.right - popup.offsetWidth) + 'px';
-        popup.style.top = (above ? rect.top - popup.offsetHeight - 8 : rect.bottom + 8) + 'px';
-        popup.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
+        const item = projects().find(item => String(item.id) === event.detail.projectId);
+        select('project', item || null, item ? 'project:' + item.id : undefined);
       });
-      projectName.textContent = '选择项目';
-      project.title = '选择项目';
-      project.setAttribute('aria-expanded', 'false');
-      project.innerHTML = '<svg class="cw-folder" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1.5 4a1 1 0 0 1 1-1H6l1.5 1.5h6a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1Z"/></svg>';
-      project.append(projectName);
-      host.querySelector('.home-speed').before(project);
+      host.addEventListener('project-create', () => {
+        close();
+        const sidebar = document.querySelector('.sidebar[data-sidebar-ready]');
+        if (sidebar) {
+          sidebar.dispatchEvent(new CustomEvent('sidebar-create-project', {
+            detail: item => { syncProjects(); select('project', item, 'project:' + item.id); }
+          }));
+          return;
+        }
+        window.MoreAISidebar.projectDialog('create', null, (title, description) => {
+          const item = { id: crypto.randomUUID(), title, description };
+          store.items.unshift(item); store.save(); syncProjects(); select('project', item, 'project:' + item.id);
+        });
+      });
       const params = new URLSearchParams(location.search);
       const template = templates.find(item => item.id === params.get('template'));
       if (template) {
@@ -795,6 +770,7 @@
     let cancel;
     host.setGenerating = callback => {
       cancel = callback;
+      host.sendState = callback ? 'sending' : 'idle';
       if (!callback) stopDialog?.close();
       stop.hidden = !callback;
       send.hidden = !!callback;

@@ -1,5 +1,6 @@
+import { setLocale } from '../i18n';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { MaiComposer } from './mai-composer';
+import { MaiComposer, createComposerAttachment } from './mai-composer';
 
 function make(attrs: Record<string, string> = {}): MaiComposer {
   const el = document.createElement('mai-composer') as MaiComposer;
@@ -281,6 +282,113 @@ describe('mai-composer', () => {
     expect(el.querySelector('textarea')).toBeTruthy();
     expect(el.querySelector('[data-composer-plus]')).toBeTruthy();
     expect(el.contains(editor)).toBe(false);
+  });
+
+  it('项目菜单受控选择，跳过禁用项，键盘导航与 Escape 回焦', async () => {
+    const el = make({ variant: 'home' });
+    el.projects = [{ id: 'p1', label: 'Project One' }, { id: 'p2', label: 'Locked', disabled: true }];
+    el.projectId = 'p1'; el.projectCreateEnabled = true;
+    const selected = vi.fn(); el.addEventListener('project-change', selected);
+    await el.updateComplete;
+    const trigger = el.querySelector<HTMLButtonElement>('[data-composer-project-trigger]')!;
+    trigger.click(); await el.updateComplete;
+    const menu = el.querySelector<HTMLElement>('[data-composer-project-menu]')!;
+    expect(menu.hidden).toBe(false);
+    expect(document.activeElement?.textContent).toContain('Project One');
+    menu.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    expect(document.activeElement?.getAttribute('role')).toBe('menuitem');
+    menu.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    (document.activeElement as HTMLButtonElement).click(); await el.updateComplete;
+    expect(selected).toHaveBeenCalledTimes(1);
+    expect(selected.mock.calls[0][0].detail).toEqual({ projectId: null });
+    expect(el.projectId).toBe('p1');
+    expect(menu.hidden).toBe(true);
+    trigger.click(); await el.updateComplete;
+    menu.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await el.updateComplete;
+    expect(document.activeElement).toBe(trigger);
+    expect(menu.hidden).toBe(true);
+  });
+
+  it('项目菜单支持新建事件、外部关闭、语言更新和卸载清理', async () => {
+    const el = make({ variant: 'home' }); el.projects = []; el.projectCreateEnabled = true;
+    const create = vi.fn(); el.addEventListener('project-create', create);
+    await el.updateComplete;
+    const trigger = el.querySelector<HTMLButtonElement>('[data-composer-project-trigger]')!;
+    trigger.click(); await el.updateComplete;
+    el.querySelector<HTMLButtonElement>('[data-composer-project-menu] [role=menuitem]')!.click(); await el.updateComplete;
+    expect(create).toHaveBeenCalledTimes(1);
+    trigger.click(); await el.updateComplete;
+    document.body.click(); await el.updateComplete;
+    expect(el.querySelector<HTMLElement>('[data-composer-project-menu]')!.hidden).toBe(true);
+    el.locale = 'en-US'; await el.updateComplete;
+    expect(trigger.textContent).toContain('Select project');
+    trigger.click(); await el.updateComplete;
+    el.disabled = true; await el.updateComplete;
+    expect(trigger.disabled).toBe(true);
+    expect(el.querySelector<HTMLElement>('[data-composer-project-menu]')!.hidden).toBe(true);
+    el.remove(); document.body.append(el); el.disabled = false; await el.updateComplete;
+    trigger.click(); await el.updateComplete;
+    document.body.click(); await el.updateComplete;
+    expect(el.querySelector<HTMLElement>('[data-composer-project-menu]')!.hidden).toBe(true);
+  });
+
+  it('默认附件区显示上传和失败状态，移除只派发请求，不擅自改业务数据', async () => {
+    const el = make({ variant: 'home' });
+    el.attachments = [{ id: 'a', label: 'file.pdf', status: 'uploading' }, { id: 'b', label: 'bad.csv', status: 'error' }];
+    const removed = vi.fn(); el.addEventListener('attachment-remove', removed);
+    await el.updateComplete;
+    expect(el.querySelector('[aria-busy=true]')).toBeTruthy();
+    expect(el.querySelector('[aria-invalid=true]')).toBeTruthy();
+    el.querySelector<HTMLButtonElement>('[data-composer-remove]')!.click();
+    expect(removed.mock.calls[0][0].detail).toEqual({ id: 'a' });
+    expect(el.attachments.length).toBe(2);
+    el.disabled = true; await el.updateComplete;
+    expect(el.querySelector('[data-composer-remove]')).toBeNull();
+  });
+
+  it('外部编辑器附件节点可更新，销毁后无残留内容或重复移除事件', () => {
+    const view = createComposerAttachment({ id: 'a', label: 'one', status: 'uploading' });
+    document.body.append(view.element);
+    const remove = vi.fn(); view.element.addEventListener('attachment-remove', remove);
+    view.update({ id: 'a', label: 'two', status: 'error' }, { locale: 'en-US' });
+    expect(view.element.textContent).toContain('two');
+    expect(view.element.querySelector('[aria-invalid=true]')).toBeTruthy();
+    expect(view.element.querySelector('button')?.getAttribute('aria-label')).toBe('Remove attachment');
+    view.element.querySelector('button')!.click(); expect(remove).toHaveBeenCalledTimes(1);
+    view.destroy(); view.update({ id: 'a', label: 'stale' });
+    expect(view.element.textContent).toBe('');
+  });
+
+  it('发送状态统一约束按钮与外部编辑器回车，并保护输入法和换行', async () => {
+    const el = make({ variant: 'home', value: 'message' }); const sent = vi.fn(); el.addEventListener('submit', sent);
+    await el.updateComplete;
+    for (const event of [new KeyboardEvent('keydown', { key: 'Enter', isComposing: true }), new KeyboardEvent('keydown', { key: 'Enter', shiftKey: true })]) {
+      expect(el.handleEditorKeydown(event)).toBe(false);
+    }
+    const consumed = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }); consumed.preventDefault();
+    expect(el.handleEditorKeydown(consumed)).toBe(false);
+    el.sendState = 'sending'; await el.updateComplete;
+    expect(el.querySelector('.home-send')?.getAttribute('aria-busy')).toBe('true');
+    expect(el.querySelector('.home-send .mai-composer-spin')).toBeTruthy();
+    expect(el.requestSubmit()).toBe(false);
+    el.sendState = 'blocked'; el.sendDisabledReason = 'Waiting for upload'; await el.updateComplete;
+    expect(el.querySelector('.home-send')?.getAttribute('title')).toBe('Waiting for upload');
+    expect(el.handleEditorKeydown(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }))).toBe(false);
+    el.sendState = 'idle'; await el.updateComplete;
+    expect(el.handleEditorKeydown(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }))).toBe(true);
+    expect(sent).toHaveBeenCalledTimes(1);
+  });
+
+  it('标签工厂跟随全局语言，销毁后取消语言订阅', () => {
+    const view = createComposerAttachment({ id: 'a', label: 'file' });
+    try {
+      setLocale('en-US');
+      expect(view.element.querySelector('button')?.getAttribute('aria-label')).toBe('Remove attachment');
+      setLocale('zh-CN');
+      expect(view.element.querySelector('button')?.getAttribute('aria-label')).toBe('移除附件');
+      view.destroy(); setLocale('en-US');
+      expect(view.element.textContent).toBe('');
+    } finally { view.destroy(); setLocale('zh-CN'); }
   });
 
 });

@@ -37,7 +37,7 @@
   max-height: 112px;
   overflow-y: auto;
 }
-.cw .cw-chip, .cw .cw-project, .cw .cw-row, .cw .cw-tab, .cw .cw-more, .cw-empty {
+.cw .cw-chip, .cw .cw-row, .cw .cw-tab, .cw .cw-more, .cw-empty {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -52,8 +52,8 @@
   padding: 0 8px;
   text-decoration: none;
 }
-.cw .cw-chip, .cw .cw-project, .cw .cw-row { min-width: 0; white-space: nowrap; }
-.cw-label, .cw-project-name, .cw-row span { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.cw .cw-chip, .cw .cw-row { min-width: 0; white-space: nowrap; }
+.cw-label, .cw-row span { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
 .cw .cw-icon { flex: none; font-size: 14px; line-height: 1; }
 .cw .cw-folder, .cw .cw-icon svg { display: block; width: 14px; height: 14px; flex: none; }
 .cw .cw-avatar { flex: none; width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
@@ -101,30 +101,6 @@
 .cw .cw-mark > mai-icon:is([name="wendang-PPT"], [name="wendang-pdf"]) { color: var(--chat-file-ppt-foreground); }
 .cw .cw-mark > mai-icon[name="wendang-md"] { color: var(--chat-file-md-foreground); }
 .cw .cw-mark > mai-icon:is([name="shipin"], [name="daima-wenjian"]) { color: var(--color-purple-1); }
-.cw .cw-project {
-  flex: 0 1 auto;
-  max-width: 180px;
-  height: 28px;
-  border-radius: 8px;
-  color: var(--text-color-secondary);
-  font-size: 12px;
-  line-height: 20px;
-  font-weight: 400;
-}
-.cw .cw-project::after {
-  content: "";
-  flex: none;
-  width: 10px;
-  height: 10px;
-  background: currentColor;
-  clip-path: polygon(18% 32%, 50% 64%, 82% 32%, 82% 46%, 50% 78%, 18% 46%);
-}
-.cw .cw-project:is(:hover, [aria-expanded=true]) { color: var(--cw-fg); background: var(--cw-hover); }
-.cw .cw-project.is-selected, .cw .cw-project-menu .cw-row[aria-pressed=true] {
-  color: var(--text-color-primary);
-  background: var(--composer-home-selection-bg, var(--sidebar-accent-active));
-  font-weight: 500;
-}
 .cw .home-meta { min-width: 0; flex-shrink: 1; }
 .cw .home-speed, .cw .home-suggest mai-icon { filter: grayscale(1); }
 :is(.dark, .theme-dark) .cw .home-speed { --composer-home-mode-fg-hover: var(--mono-ink); }
@@ -159,20 +135,6 @@
   flex-direction: column;
 }
 .cw-popup:popover-open { display: flex; position: fixed; inset: auto; margin: 0; }
-.cw .cw-popup.cw-project-menu {
-  width: min(220px, 94vw);
-  padding: 6px;
-  gap: 2px;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-}
-.cw .cw-project-menu :is(.cw-row, .cw-more) {
-  height: 34px;
-  padding: 6px 10px;
-  font-size: 13px;
-  border-radius: 8px;
-  color: var(--cw-fg);
-}
 .cw-divider { border: 0; border-top: 1px solid var(--cw-line); width: 100%; margin: 4px 0; }
 .cw .composer-plus-menu[popover] { position: fixed; inset: auto; margin: 0; overflow: visible; }
 .cw .composer-plus-sub[data-sub] { left: 100%; bottom: auto; width: var(--cw-side); max-height: min(310px, 100vh - 16px); }
@@ -405,3 +367,5 @@
     scrollbar-width: none;
   }
 }
+
+.cw-strip > .mai-composer-attachment-node { margin: 6px; max-width: min(calc(100% - 12px), 280px); }

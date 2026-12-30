@@ -66,7 +66,7 @@ export {
   type FileCardVariant,
 } from './components/mai-file-card';
 export { MaiErrorCard, type ErrorCardState } from './components/mai-error-card';
-export { MaiComposer, type ComposerVariant } from './components/mai-composer';
+export { createComposerAttachment, type ComposerAttachment, type ComposerAttachmentOptions, type ComposerProject, type ComposerSendState, MaiComposer, type ComposerVariant } from './components/mai-composer';
 export { MaiChatStage } from './components/mai-chat-stage';
 export { MaiToolbar, type ToolbarState } from './components/mai-toolbar';
 export { MaiAppShell } from './components/mai-app-shell';

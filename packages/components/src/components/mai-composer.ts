@@ -1,10 +1,17 @@
 import { html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
+import { repeat } from 'lit/directives/repeat.js';
+import { composerAttachmentTemplate, type ComposerAttachment } from '../composer-attachment';
+export { createComposerAttachment, type ComposerAttachment, type ComposerAttachmentOptions } from '../composer-attachment';
 import { MaiElement } from '../mai-element';
 import './mai-icon';
 import '../../../../js/composer-plus.js';
 
 export type ComposerVariant = 'home' | 'chat';
+
+export interface ComposerProject { id: string; label: string; disabled?: boolean; }
+export type ComposerSendState = 'idle' | 'sending' | 'blocked';
+let nextProjectMenuId = 0;
 
 const VARIANTS = new Set<ComposerVariant>(['home', 'chat']);
 
@@ -129,6 +136,16 @@ export class MaiComposer extends MaiElement {
   @property({ attribute: false })
   submitEnabled?: boolean;
 
+  /** undefined 隐藏项目入口；空数组仍允许选择默认项目和新建。选择由宿主写回。 */
+  @property({ attribute: false }) projects?: readonly ComposerProject[];
+  @property({ attribute: false }) projectId: string | null = null;
+  @property({ type: Boolean, attribute: 'project-create-enabled' }) projectCreateEnabled = false;
+  @property({ attribute: false }) attachments: readonly ComposerAttachment[] = [];
+  @property({ attribute: 'send-state', reflect: true }) sendState: ComposerSendState = 'idle';
+  @property({ attribute: 'send-disabled-reason' }) sendDisabledReason = '';
+  @state() private _projectOpen = false;
+  #projectMenuId = `mai-composer-project-${++nextProjectMenuId}`;
+
   @state()
   private _speedOpen = false;
 
@@ -138,11 +155,16 @@ export class MaiComposer extends MaiElement {
     return null;
   }
 
+  protected override willUpdate(): void {
+    if (this.disabled || this.projects === undefined) this.#closeProjectMenu();
+  }
+
   protected override updated(): void {
     super.updated();
     const ta = this.editorContent ? null : this.querySelector('textarea');
     if (ta && ta.value !== this.value) ta.value = this.value;
     this.#bindPlus();
+    if (this._projectOpen) this.#positionProjectMenu();
   }
 
 
@@ -188,7 +210,7 @@ export class MaiComposer extends MaiElement {
   }
 
   #canSubmit(): boolean {
-    return !this.disabled && (this.submitEnabled ?? (this.hasAttachments || this.value.trim().length > 0));
+    return !this.disabled && this.sendState === 'idle' && (this.submitEnabled ?? (this.hasAttachments || this.attachments.length > 0 || this.value.trim().length > 0));
   }
 
   #placeholder(): string {
@@ -231,11 +253,7 @@ export class MaiComposer extends MaiElement {
   }
 
   #onKeydown(event: KeyboardEvent): void {
-    if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
-    if (event.key === 'Enter' && !event.shiftKey) {
-      event.preventDefault();
-      this.#submit();
-    }
+    this.handleEditorKeydown(event);
   }
 
   #setMode(next: string): void {
@@ -264,8 +282,116 @@ export class MaiComposer extends MaiElement {
   }
 
   #closeMenus(): void {
+    this.#closeProjectMenu();
     this.#plusApi?.close();
     this._speedOpen = false;
+  }
+
+  #projectMenu() { return this.querySelector<HTMLElement>('[data-composer-project-menu]'); }
+  #projectTrigger() { return this.querySelector<HTMLButtonElement>('[data-composer-project-trigger]'); }
+
+  #positionProjectMenu = () => {
+    const menu = this.#projectMenu(), trigger = this.#projectTrigger();
+    if (!this._projectOpen || !menu || !trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const above = rect.top >= menu.offsetHeight + 20 || rect.top > innerHeight - rect.bottom;
+    menu.style.maxHeight = `min(320px, 42vh, ${Math.max(40, (above ? rect.top : innerHeight - rect.bottom) - 20)}px)`;
+    menu.style.left = `${Math.max(12, Math.min(rect.right - menu.offsetWidth, innerWidth - menu.offsetWidth - 12))}px`;
+    menu.style.top = `${Math.max(12, above ? rect.top - menu.offsetHeight - 8 : rect.bottom + 8)}px`;
+  };
+
+  async #openProjectMenu() {
+    if (this.disabled || this.projects === undefined) return;
+    this.#closeMenus();
+    this._projectOpen = true;
+    await this.updateComplete;
+    if (!this.isConnected || !this._projectOpen || this.disabled) return;
+    const menu = this.#projectMenu();
+    if (!menu) return;
+    if (typeof menu.showPopover === 'function') menu.showPopover();
+    this.#positionProjectMenu();
+    window.addEventListener('resize', this.#positionProjectMenu);
+    document.addEventListener('scroll', this.#positionProjectMenu, true);
+    (menu.querySelector<HTMLButtonElement>('[aria-checked="true"]:not(:disabled)') || menu.querySelector<HTMLButtonElement>('button:not(:disabled)'))?.focus({ preventScroll: true });
+  }
+
+  #closeProjectMenu(restoreFocus = false) {
+    const menu = this.#projectMenu();
+    if (this._projectOpen && typeof menu?.hidePopover === 'function') menu.hidePopover();
+    this._projectOpen = false;
+    window.removeEventListener('resize', this.#positionProjectMenu);
+    document.removeEventListener('scroll', this.#positionProjectMenu, true);
+    if (restoreFocus) this.#projectTrigger()?.focus({ preventScroll: true });
+  }
+
+  #projectKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); this.#closeProjectMenu(true); return; }
+    if (event.key === 'Tab') { this.#closeProjectMenu(); return; }
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const buttons = Array.from(this.#projectMenu()?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)') || []);
+    if (!buttons.length) return;
+    const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1
+      : (index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length;
+    buttons[next].focus();
+  }
+
+  #renderProjects() {
+    if (this.projects === undefined) return nothing;
+    const selected = this.projects.find(item => item.id === this.projectId);
+    const choose = (id: string | null) => {
+      if (this.disabled || this.projects?.find(item => item.id === id)?.disabled) return;
+      this.#closeProjectMenu(true);
+      this.#emit('project-change', { projectId: id });
+    };
+    return html`<div class="mai-composer-project">
+      <button type="button" class="mai-composer-project-trigger ${selected ? 'is-selected' : ''}" data-composer-project-trigger
+        title=${selected?.label || this.maiText('composer.project.select')} ?disabled=${this.disabled}
+        aria-haspopup="menu" aria-expanded=${String(this._projectOpen)} aria-controls=${this.#projectMenuId}
+        @click=${() => this._projectOpen ? this.#closeProjectMenu() : this.#openProjectMenu()}
+        @keydown=${(e: KeyboardEvent) => { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); void this.#openProjectMenu(); } }}>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1.5 4a1 1 0 0 1 1-1H6l1.5 1.5h6a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1Z"/></svg>
+        <span>${selected?.label || this.maiText('composer.project.select')}</span>
+      </button>
+      <div id=${this.#projectMenuId} class="mai-composer-project-menu" data-composer-project-menu popover=${typeof HTMLElement.prototype.showPopover === 'function' ? 'manual' : nothing}
+        role="menu" aria-label=${this.maiText('composer.project.select')} ?hidden=${!this._projectOpen}
+        @keydown=${this.#projectKeydown}>
+        <button type="button" role="menuitemradio" tabindex="-1" aria-checked=${String(this.projectId === null)}
+          ?disabled=${this.disabled} @click=${() => choose(null)}>${this.maiText('composer.project.default')}</button>
+        ${this.projects.length ? this.projects.map(item => html`<button type="button" role="menuitemradio" tabindex="-1"
+          title=${item.label} aria-checked=${String(item.id === this.projectId)} ?disabled=${this.disabled || item.disabled}
+          @click=${() => choose(item.id)}><span>${item.label}</span></button>`) : html`<span class="mai-composer-project-empty">${this.maiText('composer.project.empty')}</span>`}
+        ${this.projectCreateEnabled ? html`<hr/><button type="button" role="menuitem" tabindex="-1" ?disabled=${this.disabled}
+          @click=${() => { if (this.disabled) return; this.#closeProjectMenu(true); this.#emit('project-create', {}); }}>
+          ${PLUS_ICON}<span>${this.maiText('composer.project.create')}</span></button>` : nothing}
+      </div>
+    </div>`;
+  }
+
+  #renderAttachments() {
+    if (this.editorContent || !this.attachments.length) return nothing;
+    return html`<div class="mai-composer-attachments">${repeat(this.attachments, item => item.id,
+      item => html`<span class="mai-composer-attachment-node">${composerAttachmentTemplate(item, { disabled: this.disabled, locale: this.locale || undefined })}</span>`)}</div>`;
+  }
+
+  /** 外部编辑器复用与内置发送按钮一致的状态判定和事件。 */
+  requestSubmit(): boolean {
+    if (!this.#canSubmit()) return false;
+    this.#submit();
+    return true;
+  }
+
+  /** 宿主先处理提及候选；已消费事件、输入法选词和 Shift+Enter 不触发发送。 */
+  handleEditorKeydown(event: KeyboardEvent): boolean {
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.key !== 'Enter' || event.shiftKey) return false;
+    event.preventDefault();
+    return this.requestSubmit();
+  }
+
+  #sendLabel() {
+    return this.sendState === 'sending' ? this.maiText('composer.sending')
+      : this.sendState === 'blocked' ? this.sendDisabledReason || this.maiText('composer.blocked') : this.maiText(this.variant === 'chat' ? 'composer.aria.sendMessage' : 'composer.aria.send');
   }
 
   protected override render() {
@@ -307,6 +433,7 @@ export class MaiComposer extends MaiElement {
         <div class="home-panel">
           <div class="home-field">
             <slot name="top"></slot>
+            ${this.#renderAttachments()}
             ${this.editorContent ?? html`<textarea
               rows="2"
               aria-label=${this.maiText('composer.aria.message')}
@@ -362,6 +489,7 @@ export class MaiComposer extends MaiElement {
                       </button>
                     </span>
                   `}
+              ${this.#renderProjects()}
               <div class="home-speed" @keydown=${(event: KeyboardEvent) => {
                 if (event.key === 'Escape') {
                   this.#closeMenus();
@@ -376,6 +504,7 @@ export class MaiComposer extends MaiElement {
                   @click=${(event: Event) => {
                     event.stopPropagation();
                     this.#plusApi?.close();
+                    this.#closeProjectMenu();
                     this._speedOpen = !this._speedOpen;
                   }}
                 >
@@ -400,11 +529,11 @@ export class MaiComposer extends MaiElement {
               <button
                 type="button"
                 class="home-send ${ready ? '' : 'is-off'}"
-                aria-label=${this.maiText('composer.aria.send')}
+                aria-label=${this.#sendLabel()} title=${this.#sendLabel()} aria-busy=${String(this.sendState === 'sending')}
                 ?disabled=${!ready}
                 @click=${() => this.#submit()}
               >
-                ${SEND_ICON}
+                ${this.sendState === 'sending' ? html`<mai-icon class="mai-composer-spin" name="jiazai" size="sm"></mai-icon>` : SEND_ICON}
               </button>
             </div>
           </div>
@@ -450,6 +579,7 @@ export class MaiComposer extends MaiElement {
         }}
       >
         <slot name="top"></slot>
+            ${this.#renderAttachments()}
         ${this.editorContent ?? html`<textarea
           rows="2"
           data-composer-input
@@ -475,24 +605,27 @@ export class MaiComposer extends MaiElement {
             </button>
           </div>`}
           ${this.metaContent ?? html`<slot name="meta"></slot>`}
+          ${this.#renderProjects()}
           <button
             class="composer-send"
             type="submit"
-            aria-label=${this.maiText('composer.aria.sendMessage')}
+            aria-label=${this.#sendLabel()} title=${this.#sendLabel()} aria-busy=${String(this.sendState === 'sending')}
             ?disabled=${!ready}
           >
-            ${SEND_ICON}
+            ${this.sendState === 'sending' ? html`<mai-icon class="mai-composer-spin" name="jiazai" size="sm"></mai-icon>` : SEND_ICON}
           </button>
         </div>
       </form>
     `;
   }
 
-  protected override firstUpdated(): void {
+  override connectedCallback(): void {
+    super.connectedCallback();
     document.addEventListener('click', this.#onDocClick);
   }
 
   #onDocClick = (event: MouseEvent): void => {
+    if (this._projectOpen && !event.composedPath().some(node => node instanceof Element && node.classList.contains('mai-composer-project') && this.contains(node))) this.#closeProjectMenu();
     if (!this._speedOpen) return;
     const path = event.composedPath();
     if (!path.includes(this)) this.#closeMenus();
@@ -503,6 +636,7 @@ export class MaiComposer extends MaiElement {
   };
 
   override disconnectedCallback(): void {
+    this.#closeProjectMenu();
     document.removeEventListener('click', this.#onDocClick);
     this.#plusApi = null;
     const plus = this.querySelector('[data-composer-plus]');

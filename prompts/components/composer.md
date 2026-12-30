@@ -54,3 +54,15 @@
 React 等框架可以创建一次容器，用 portal 在容器内部渲染。不要每次更新创建新容器，也不要改写组件内部 HTML；组件只挂载容器，不读写宿主子树。模式、语言、value 更新不重建容器。宿主负责外部编辑器的输入、禁用、粘贴、键盘、焦点与卸载。`disabled` 仍控制组件自身的按钮，不能自动禁用宿主子树。
 
 `submitEnabled` 为可选 boolean property：省略时按文字/附件判断；false/true 接管发送可用状态，disabled 始终优先。外部编辑器的 Enter 由宿主处理；内置发送按钮仍派发 submit，由宿主完成业务校验与提交。真实积分可通过 credits-text 传入；使用自定义积分入口时设 credits-hidden。
+
+
+## 项目、附件和发送状态
+
+- `projects?: readonly { id: string; label: string; disabled?: boolean }[]`：undefined 隐藏，空列表仍有默认项目入口。`projectId: string | null` 为受控值。`projectCreateEnabled` 开启新建入口。`project-change` 的 detail 为 `{ projectId }`，`project-create` 无业务数据；组件不请求接口，也不自动写回选择。
+- 菜单支持上下方向键、Home/End、Escape 回焦、外部点击关闭，滚动和窗口尺寸变化时重定位；使用 popover 顶层避免场景裁切。默认项目、空列表、新建入口跟随组件语言。
+- `attachments: ComposerAttachment[]` 为受控列表，默认编辑器显示附件区；外部编辑器模式不重复显示。标签展示图标、文件名、上传中/失败状态和移除入口；`attachment-remove` detail `{ id }`，由宿主删除对应业务引用。
+- 富文本编辑器用 `createComposerAttachment(item, options)` 获得 `{ element, update, destroy }`，与默认区共享同一渲染模板。item 支持 id/label/icon/iconColor/status/removable；options 支持 disabled/locale/removeLabel/uploadingLabel/errorLabel/title。不要每次更新重建 element。媒体或粘贴文本预览由宿主包装，组件不请求文件 URL。
+- `sendState`：idle/sending/blocked；发送中显示加载图标，blocked 可用 `sendDisabledReason` 解释。两者均禁止组件按钮和公开发送方法提交。
+- `requestSubmit(): boolean` 统一判断 disabled、sendState 和 submitEnabled（省略则按文字/附件判断），通过后发 submit。`handleEditorKeydown(event): boolean` 供外部编辑器使用：宿主先处理提及候选，已消费事件、输入法选词、Shift+Enter 不发送。积分、只读权限和最终接口校验仍由宿主执行。
+
+组件展示页与 assistant-home / conversation-detail 的共享演示脚本使用同一项目菜单和标签工厂，演示脚本只提供数据、上传示例和预览。
