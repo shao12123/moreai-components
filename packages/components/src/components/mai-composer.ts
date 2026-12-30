@@ -3,8 +3,8 @@ import { customElement, property, state } from 'lit/decorators.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { composerAttachmentTemplate, type ComposerAttachment } from '../composer-attachment';
 export { createComposerAttachment, type ComposerAttachment, type ComposerAttachmentOptions } from '../composer-attachment';
-import { ComposerRichEditor, type ComposerMention, type ComposerEditorSnapshot, type ComposerEditor } from '../composer-rich-editor';
-export type { ComposerMention, ComposerEditorSnapshot, ComposerEditor } from '../composer-rich-editor';
+import { ComposerRichEditor, type ComposerMention, type ComposerEditorSnapshot, type ComposerEditor, type ComposerMentionIconRenderer } from '../composer-rich-editor';
+export type { ComposerMention, ComposerEditorSnapshot, ComposerEditor, ComposerMentionIconRenderer, ComposerMentionIconView } from '../composer-rich-editor';
 import { MaiElement } from '../mai-element';
 import './mai-icon';
 import '../../../../js/composer-plus.js';
@@ -122,6 +122,7 @@ export class MaiComposer extends MaiElement {
 
   @property({ attribute: 'editor-mode', reflect: true }) editorMode: 'plain' | 'rich' = 'plain';
   @property({ attribute: false }) mentions: readonly ComposerMention[] = [];
+  @property({ attribute: false }) renderMentionIcon?: ComposerMentionIconRenderer;
   @property({ attribute: 'mention-trigger' }) mentionTrigger: '@' | '/' = '/';
   #rich: ComposerRichEditor | null = null;
   get editor(): ComposerEditor | null { return this.#rich; }
@@ -185,7 +186,7 @@ export class MaiComposer extends MaiElement {
     if (this.editorMode !== 'rich' || this.editorContent || !mount) { this.#rich?.destroy(); this.#rich = null; return; }
     if (this.#rich && this.#rich.element.parentElement !== mount) { this.#rich.destroy(); this.#rich = null; }
     const options = {
-      value: this.value, attachments: this.attachments, mentions: this.mentions, disabled: this.disabled,
+      value: this.value, attachments: this.attachments, mentions: this.mentions, renderMentionIcon: this.renderMentionIcon, disabled: this.disabled,
       placeholder: this.#placeholder(), locale: this.locale || undefined, trigger: this.mentionTrigger,
       onChange: (snapshot: ComposerEditorSnapshot) => {
         this.value = snapshot.value; this.attachments = snapshot.attachments;

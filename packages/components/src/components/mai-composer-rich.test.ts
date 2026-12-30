@@ -98,7 +98,7 @@ describe('mai-composer rich editor', () => {
       expect(host.querySelector<HTMLElement>('.mai-composer-mentions')!.hidden).toBe(true);
     },
   );
-  it('候选与已选标签保留图标，类型标签随语言切换，键盘选择不改变引用 ID', async () => {
+  it('候选与已选标签保留图标，不附加类型徽标，键盘选择不改变引用 ID', async () => {
     const host = await make(), editor = host.editor!;
     host.mentions = [{ id: 'skill', label: 'Analyze', kind: 'skill', iconText: 'Al' },
       { id: 'file', label: 'report.csv', kind: 'file', description: 'data/report.csv', icon: 'wendang-xlsx' }];
@@ -106,14 +106,54 @@ describe('mai-composer rich editor', () => {
     editor.replaceValue('请使用/', 4); editor.focus(); editor.setSelectionRange(4, 4);
     const rows = Array.from(host.querySelectorAll<HTMLElement>('[role=option]'));
     expect(rows[0].querySelector('.mai-composer-resource-icon')?.textContent).toBe('Al');
-    expect(rows[0].querySelector('.mai-composer-candidate-badge')?.textContent).toBe('技能');
+    expect(rows[0].querySelector('.mai-composer-candidate-badge')).toBeNull();
     expect(rows[1].querySelector('.mai-composer-candidate-description')?.textContent).toBe('data/report.csv');
     host.locale = 'en-US'; await host.updateComplete;
-    expect(host.querySelector('.mai-composer-candidate-badge')?.textContent).toBe('Skill');
+    expect(host.querySelector('.mai-composer-candidate-badge')).toBeNull();
     editor.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
     editor.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await host.updateComplete;
     expect(editor.snapshot().mentionIds).toEqual(['file']);
     expect(host.querySelector('[data-composer-mention] mai-icon')?.getAttribute('name')).toBe('wendang-xlsx');
+  });
+
+  it('复用宿主真实图标，方向键移动时保持节点，关闭和卸载时释放', async () => {
+    const host = await make(), editor = host.editor!;
+    const destroy = vi.fn();
+    const renderer = vi.fn(() => { const element = document.createElement('span'); element.dataset.realResourceIcon = 'true'; return { element, destroy }; });
+    host.renderMentionIcon = renderer;
+    host.mentions = [{ id: 'a', label: 'Alpha', kind: 'skill' }, { id: 'b', label: 'Beta', kind: 'skill' }];
+    await host.updateComplete;
+    editor.replaceValue('请使用/', 4); editor.focus(); editor.setSelectionRange(4, 4);
+    const icons = [...host.querySelectorAll('[data-real-resource-icon]')];
+    expect(icons).toHaveLength(2);
+    const count = renderer.mock.calls.length;
+    editor.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+    expect(renderer).toHaveBeenCalledTimes(count);
+    expect([...host.querySelectorAll('[data-real-resource-icon]')]).toEqual(icons);
+    editor.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(destroy).toHaveBeenCalledTimes(count);
+    editor.setSelectionRange(4, 4);
+    host.remove();
+    expect(destroy.mock.calls.length).toBe(renderer.mock.calls.length);
+  });
+
+  it('资源标签提供删除入口，删除回焦并可撤销，禁用时不可删除', async () => {
+    const host = await make(), editor = host.editor!;
+    editor.replaceValue('请使用/分析', 6); editor.focus(); editor.setSelectionRange(6, 6);
+    editor.element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await host.updateComplete;
+    const remove = host.querySelector<HTMLButtonElement>('[data-composer-mention] [data-composer-remove]')!;
+    expect(remove.getAttribute('aria-label')).toBe('移除资源');
+    remove.click(); await host.updateComplete;
+    expect(host.value).toBe('请使用');
+    expect(editor.snapshot().mentionIds).toEqual([]);
+    expect(document.activeElement).toBe(editor.element);
+    host.undo(); await host.updateComplete;
+    expect(editor.snapshot().mentionIds).toEqual(['skill']);
+    host.locale = 'en-US'; host.disabled = true; await host.updateComplete;
+    const locked = host.querySelector<HTMLButtonElement>('[data-composer-mention] [data-composer-remove]')!;
+    expect(locked.hidden).toBe(true); expect(locked.disabled).toBe(true);
+    expect(locked.getAttribute('aria-label')).toBe('Remove resource');
+    locked.click(); expect(editor.snapshot().mentionIds).toEqual(['skill']);
   });
 
 });

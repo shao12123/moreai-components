@@ -1,9 +1,9 @@
+import { t } from './i18n';
 import { Schema, Fragment, type Node as PMNode } from 'prosemirror-model';
 import { EditorState, TextSelection, type Transaction } from 'prosemirror-state';
 import { EditorView, type NodeView } from 'prosemirror-view';
 import { history, undo, redo, closeHistory } from 'prosemirror-history';
 import { keymap } from 'prosemirror-keymap';
-import { t } from './i18n';
 import { createComposerAttachment, type ComposerAttachment } from './composer-attachment';
 
 export interface ComposerMention {
@@ -12,6 +12,8 @@ export interface ComposerMention {
   icon?: string; iconUrl?: string; iconText?: string;
   group?: string; description?: string; disabled?: boolean;
 }
+export interface ComposerMentionIconView { element: HTMLElement; destroy?: () => void; }
+export type ComposerMentionIconRenderer = (mention: ComposerMention) => ComposerMentionIconView;
 export interface ComposerEditorSnapshot {
   value: string; attachmentIds: string[]; attachments: ComposerAttachment[]; mentionIds: string[];
   selectionStart: number; selectionEnd: number;
@@ -33,6 +35,7 @@ export interface ComposerEditor {
 }
 export interface RichEditorOptions {
   value: string; attachments: readonly ComposerAttachment[]; mentions: readonly ComposerMention[];
+  renderMentionIcon?: ComposerMentionIconRenderer;
   disabled: boolean; placeholder: string; locale?: string; trigger: '@' | '/';
   onChange: (snapshot: ComposerEditorSnapshot) => void;
   onSelection: (snapshot: ComposerEditorSnapshot) => void;
@@ -62,6 +65,9 @@ export class ComposerRichEditor {
   private query: { from: number; to: number; text: string } | null = null;
   private candidates: ComposerMention[] = [];
   private active = 0;
+  private candidateSignature = '';
+  private candidateRenderer?: ComposerMentionIconRenderer;
+  private candidateIcons: ComposerMentionIconView[] = [];
   private composing = false;
   private disposed = false;
   private pending: RichEditorOptions | null = null;
@@ -229,14 +235,34 @@ export class ComposerRichEditor {
   }
   private mentionView(node: PMNode, view: EditorView, getPos: () => number | undefined): NodeView {
     const dom = document.createElement('span'); dom.className = 'mai-composer-mention'; dom.dataset.composerMention = node.attrs.id;
+    const remove = document.createElement('button'); remove.type = 'button';
+    remove.className = 'mai-composer-mention-remove'; remove.dataset.composerRemove = '';
+    const closeIcon = document.createElement('mai-icon'); closeIcon.setAttribute('name', 'guanbi-xiao'); closeIcon.setAttribute('size', 'sm'); remove.append(closeIcon);
+    remove.addEventListener('mousedown', event => event.preventDefault());
+    remove.addEventListener('click', event => {
+      event.stopPropagation(); if (this.options.disabled) return;
+      const start = getPos(); if (start === undefined) return;
+      const end = start + node.nodeSize;
+      const trailingSpace = view.state.doc.nodeAt(end)?.text?.startsWith(' ') ? 1 : 0;
+      view.dispatch(closeHistory(view.state.tr).delete(start, end + trailingSpace).scrollIntoView()); view.focus();
+    });
+    let icons: ComposerMentionIconView[] = [];
+    let identity = '';
+    let renderer: ComposerMentionIconRenderer | undefined;
     const refresh = () => {
+      remove.disabled = this.options.disabled; remove.hidden = this.options.disabled;
+      const removeLabel = t('composer.mention.remove', undefined, this.options.locale);
+      remove.setAttribute('aria-label', removeLabel); remove.title = removeLabel;
       const item = this.options.mentions.find(item => item.id === node.attrs.id) || [...this.mentionAliases.values()].find(item => item.id === node.attrs.id);
+      const next = JSON.stringify(item);
+      if (next === identity && renderer === this.options.renderMentionIcon) return;
+      icons.forEach(view => view.destroy?.()); icons = []; identity = next; renderer = this.options.renderMentionIcon;
       const label = document.createElement('span'); label.textContent = node.attrs.label;
-      dom.replaceChildren(...(item ? [this.mentionIcon(item), label] : [label]));
+      dom.replaceChildren(...(item ? [this.mentionIcon(item, icons), label, remove] : [label, remove]));
     };
     refresh(); this.refresh.add(refresh);
-    dom.addEventListener('mousedown', event => { if (this.options.disabled) return; const pos = getPos(); if (pos === undefined) return; event.preventDefault(); const box = dom.getBoundingClientRect(); view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, pos + (event.clientX > box.left + box.width / 2 ? 1 : 0)))); view.focus(); });
-    return { dom, ignoreMutation: () => true, destroy: () => this.refresh.delete(refresh) };
+    dom.addEventListener('mousedown', event => { if (this.options.disabled || (event.target instanceof Element && event.target.closest('button'))) return; const pos = getPos(); if (pos === undefined) return; event.preventDefault(); const box = dom.getBoundingClientRect(); view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, pos + (event.clientX > box.left + box.width / 2 ? 1 : 0)))); view.focus(); });
+    return { dom, ignoreMutation: () => true, stopEvent: event => event.target instanceof Element && Boolean(event.target.closest('button')), destroy: () => { this.refresh.delete(refresh); icons.forEach(view => view.destroy?.()); } };
   }
   private detectMention() {
     if (this.disposed || this.composing || this.view.composing || this.options.disabled || !this.view.hasFocus() || !this.view.state.selection.empty) { this.closeCandidates(); return; }
@@ -250,9 +276,10 @@ export class ComposerRichEditor {
     this.candidates = this.options.mentions.filter(item => !item.disabled && `${item.label} ${item.value || ''}`.toLowerCase().includes(query.toLowerCase())).slice(0, 30);
     this.active = Math.min(this.active, Math.max(0, this.candidates.length - 1)); this.renderCandidates();
   }
-  private mentionIcon(item: ComposerMention): HTMLElement {
+  private mentionIcon(item: ComposerMention, views: ComposerMentionIconView[]): HTMLElement {
     const icon = document.createElement('span');
     icon.className = 'mai-composer-resource-icon'; icon.setAttribute('aria-hidden', 'true');
+    if (this.options.renderMentionIcon) { const view = this.options.renderMentionIcon(item); views.push(view); icon.append(view.element); return icon; }
     const fallback = () => {
       if (item.iconText) icon.textContent = item.iconText;
       else {
@@ -267,27 +294,39 @@ export class ComposerRichEditor {
     } else fallback();
     return icon;
   }
+  private clearCandidateViews() {
+    this.candidateIcons.forEach(view => view.destroy?.()); this.candidateIcons = [];
+    this.popup.replaceChildren(); this.candidateSignature = '';
+  }
   private renderCandidates() {
-    this.popup.replaceChildren();
-    this.candidates.forEach((item, i) => {
-      const row = document.createElement('button'); row.type = 'button'; row.role = 'option';
-      row.id = `${this.popupId}-${i}`; row.tabIndex = -1; row.setAttribute('aria-selected', String(i === this.active));
-      const content = document.createElement('span'); content.className = 'mai-composer-candidate-content';
-      const label = document.createElement('span'); label.className = 'mai-composer-candidate-label'; label.textContent = item.label;
-      content.append(label);
-      if (item.description) { const description = document.createElement('span'); description.className = 'mai-composer-candidate-description'; description.textContent = item.description; content.append(description); }
-      const badge = document.createElement('span'); badge.className = 'mai-composer-candidate-badge';
-      badge.textContent = item.group || t(`composer.mention.${item.kind || 'mention'}`, undefined, this.options.locale);
-      row.title = item.description ? `${item.label} — ${item.description}` : item.label;
-      row.append(this.mentionIcon(item), content, badge);
-      row.addEventListener('mousedown', e => e.preventDefault()); row.addEventListener('click', () => this.pickMention(item));
-      this.popup.append(row);
-    });
+    const signature = JSON.stringify(this.candidates);
+    if (signature !== this.candidateSignature || this.candidateRenderer !== this.options.renderMentionIcon) {
+      this.clearCandidateViews(); this.candidateSignature = signature; this.candidateRenderer = this.options.renderMentionIcon;
+      this.candidates.forEach((item, i) => {
+        if (item.group && item.group !== this.candidates[i - 1]?.group) {
+          const heading = document.createElement('div'); heading.className = 'mai-composer-candidate-group'; heading.textContent = item.group;
+          this.popup.append(heading);
+        }
+        const row = document.createElement('button'); row.type = 'button'; row.role = 'option'; row.dataset.kind = item.kind || 'mention';
+        row.id = `${this.popupId}-${i}`; row.tabIndex = -1;
+        const label = document.createElement('span'); label.className = 'mai-composer-candidate-label'; label.textContent = item.label;
+        row.title = item.description ? `${item.label} — ${item.description}` : item.label;
+        row.append(this.mentionIcon(item, this.candidateIcons), label);
+        if (item.description && item.kind === 'file') {
+          const description = document.createElement('span'); description.className = 'mai-composer-candidate-description'; description.textContent = item.description; row.append(description);
+        }
+        row.addEventListener('mousedown', e => { e.preventDefault(); this.pickMention(item); });
+        // Keyboard and assistive activation may emit click without mousedown.
+        row.addEventListener('click', () => this.pickMention(item)); this.popup.append(row);
+      });
+    }
+    const rows = Array.from(this.popup.querySelectorAll<HTMLElement>('[role=option]'));
+    rows.forEach((row, index) => row.setAttribute('aria-selected', String(index === this.active)));
     if (!this.candidates.length) { this.closeCandidates(false); return; }
     this.popup.hidden = false;
     if (this.popup.showPopover && !this.popup.matches(':popover-open')) this.popup.showPopover();
     this.view.dom.setAttribute('aria-controls', this.popupId); this.view.dom.setAttribute('aria-expanded', 'true'); this.view.dom.setAttribute('aria-activedescendant', `${this.popupId}-${this.active}`); this.positionCandidates();
-    this.popup.children[this.active]?.scrollIntoView?.({ block: 'nearest' });
+    rows[this.active]?.scrollIntoView?.({ block: 'nearest' });
   }
   private pickMention(item: ComposerMention) {
     if (!this.query || this.options.disabled || !this.options.onMention(item)) return;
@@ -297,12 +336,15 @@ export class ComposerRichEditor {
   }
   private positionCandidates = () => {
     if (this.popup.hidden || !this.query) return;
-    const box = this.view.coordsAtPos(this.view.state.selection.head);
-    this.popup.style.left = `${Math.max(8, Math.min(box.left, innerWidth - 328))}px`;
-    this.popup.style.top = `${box.bottom + 250 > innerHeight ? Math.max(8, box.top - Math.min(240, this.popup.offsetHeight) - 4) : box.bottom + 4}px`;
+    const box = this.view.coordsAtPos(this.position(this.query.from));
+    const rect = this.popup.getBoundingClientRect();
+    const above = box.top - rect.height - 6;
+    const top = above >= 8 ? above : box.top + 22 + 6;
+    this.popup.style.left = `${Math.max(8, Math.min(box.left, innerWidth - rect.width - 8))}px`;
+    this.popup.style.top = `${Math.max(8, Math.min(top, innerHeight - rect.height - 8))}px`;
   };
   private closeCandidates(clear = true) {
-    if (clear) this.query = null;
+    if (clear) { this.query = null; this.clearCandidateViews(); }
     if (this.popup.hidePopover && this.popup.matches(':popover-open')) this.popup.hidePopover();
     this.popup.hidden = true;
     this.view?.dom.setAttribute('aria-expanded', 'false'); this.view?.dom.removeAttribute('aria-activedescendant'); this.view?.dom.removeAttribute('aria-controls');
