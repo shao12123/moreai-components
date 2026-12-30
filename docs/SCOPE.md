@@ -66,7 +66,7 @@
 ### Chip
 
 - 现网：灵感分类 / 市场分类筛选
-- 库：`mai-chips` 横滑宿主 + `mai-chip`（`value` / `selected` / `disabled`）；预览 [`library/chip.html`](../library/chip.html)
+- 库：`mai-chips` 横滑宿主 + `mai-chip`（`value` / `selected` / `disabled`）；用户激活时派发冒泡、composed 的 `select`，detail 为 `{value,label}`，target 为当前 Chip。禁用不派发、属性写回不派发、重复激活仍派发；选中态由宿主控制，原生 click 保留。预览 [`library/chip.html`](../library/chip.html)
 - 样式与灵感社区共用玻璃胶囊底色和选中阴影，外层高 36px，内边距与间距 4px，选项高 28px，左右内边距 10px，文字 14px / 20px、字重 500。悬停仅加深文字，禁用时降低透明度。
 - 禁止：可关闭 Chip、多选状态机做成公共 API
 

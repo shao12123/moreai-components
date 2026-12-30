@@ -75,7 +75,7 @@ export { MaiAppShell } from './components/mai-app-shell';
 export { MaiTabs } from './components/mai-tabs';
 export { MaiTab } from './components/mai-tab';
 export { MaiSearch } from './components/mai-search';
-export { MaiChip } from './components/mai-chip';
+export { MaiChip, type ChipSelectDetail } from './components/mai-chip';
 export { MaiChips } from './components/mai-chips';
 export {
   MaiToast,

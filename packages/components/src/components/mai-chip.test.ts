@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { MaiChip } from './mai-chip';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { MaiChip, type ChipSelectDetail } from './mai-chip';
 import './mai-chips';
 
 describe('mai-chip', () => {
@@ -90,5 +90,60 @@ describe('mai-chip', () => {
     el.querySelector('button')?.click();
     expect(clicked).toBe(false);
     expect(el.selected).toBe(false);
+  });
+});
+
+
+describe('mai-chip select event', () => {
+  beforeEach(() => { document.body.innerHTML = ''; });
+  async function mount() {
+    const row = document.createElement('mai-chips');
+    row.innerHTML = '<mai-chip value="" selected>全部</mai-chip><mai-chip value="office"><span><svg aria-hidden="true"><path /></svg>办公协作</span></mai-chip><mai-chip value="blocked" disabled>禁用</mai-chip>';
+    document.body.append(row);
+    const chips = [...row.querySelectorAll('mai-chip')];
+    await Promise.all(chips.map(chip => chip.updateComplete));
+    return { row, chips };
+  }
+  it('nested content activates once with a stable chip target and a directly usable payload', async () => {
+    const { row, chips } = await mount();
+    const listener = vi.fn(); row.addEventListener('select', listener);
+    const click = vi.fn(); row.addEventListener('click', click);
+    chips[1]!.querySelector('path')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(listener).toHaveBeenCalledTimes(1);
+    const event = listener.mock.calls[0]![0] as CustomEvent<ChipSelectDetail>;
+    expect(event.target).toBe(chips[1]);
+    expect(event.detail).toEqual({ value: 'office', label: '办公协作' });
+    expect(event.bubbles).toBe(true); expect(event.composed).toBe(true);
+    expect(click).toHaveBeenCalledTimes(1);
+    expect(chips.map(chip => chip.selected)).toEqual([true, false, false]);
+  });
+  it('keeps the empty value, supports repeated activation and does not emit for property updates', async () => {
+    const { row, chips } = await mount(); const listener = vi.fn();row.addEventListener('select', listener);
+    chips[0]!.querySelector('button')!.click(); chips[0]!.querySelector('button')!.click();
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect((listener.mock.calls[0]![0] as CustomEvent<ChipSelectDetail>).detail).toEqual({ value: '', label: '全部' });
+    chips[1]!.selected = true; await chips[1]!.updateComplete;
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
+  it('does not emit for disabled items, including before the next render', async () => {
+    const { row, chips } = await mount(); const listener = vi.fn();row.addEventListener('select', listener);
+    chips[2]!.querySelector('button')!.click();
+    chips[1]!.disabled = true; chips[1]!.querySelector('button')!.click();
+    expect(listener).not.toHaveBeenCalled();
+  });
+  it('lets a row manage single selection directly from the custom event', async () => {
+    const { row, chips } = await mount();
+    row.addEventListener('select', event => chips.forEach(chip => { chip.selected = chip === event.target; }));
+    chips[1]!.querySelector('button')!.click();
+    await Promise.all(chips.map(chip => chip.updateComplete));
+    expect(chips.map(chip => chip.selected)).toEqual([false, true, false]);
+    expect(chips[1]!.querySelector('button')!.getAttribute('aria-pressed')).toBe('true');
+  });
+  it('supports standalone chips and reads the current label after content changes', async () => {
+    const chip = document.createElement('mai-chip');chip.textContent='原文';chip.value='one';document.body.append(chip);await chip.updateComplete;
+    const listener=vi.fn();chip.addEventListener('select',listener);
+    chip.querySelector('.mai-chip__content')!.textContent='Translated label';
+    chip.querySelector('button')!.click();
+    expect((listener.mock.calls[0]![0] as CustomEvent<ChipSelectDetail>).detail).toEqual({value:'one',label:'Translated label'});
   });
 });

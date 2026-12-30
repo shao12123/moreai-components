@@ -33,7 +33,7 @@
             <p class="lib-kicker">基础 · Chip</p>
             <h1 class="text-headlineSmall">Chip</h1>
           </div>
-          <p class="lib-lead"><code>mai-chips</code> + <code>mai-chip</code>。灵感社区同款玻璃分类筛选条，整体高 36px，选项高 28px，左右内边距 10px。点击只派发内部原生 button 的 click，单选状态由页面接管；不做可关闭、多选状态机、图标前缀 API。</p>
+          <p class="lib-lead"><code>mai-chips</code> + <code>mai-chip</code>。灵感社区同款玻璃分类筛选条，整体高 36px，选项高 28px，左右内边距 10px。激活时派发 select 事件，直接提供 value 和 label；单选状态由页面接管；不做可关闭、多选状态机、图标前缀 API。</p>
         </header>
 
         <section aria-labelledby="chip-features">
@@ -126,6 +126,18 @@
                 </mai-chips>
               </div>
             </article>
+            <article class="lib-feature lib-feature--wide" id="feature-select-event">
+              <h3 class="text-titleMedium" data-i18n data-i18n-en="Custom select event">自定义选中事件</h3>
+              <p data-i18n data-i18n-en="Click a chip, or focus it and press Enter / Space. The event provides value and label directly. Disabled items emit nothing; activating the same item again still emits an event.">点击选项，或聚焦后按 Enter / Space，可直接获得 value 和 label。禁用项不派发；再次激活同一项仍会派发事件。</p>
+              <div class="lib-stage">
+                <mai-chips id="demo-event" data-chip-radio>
+                  <mai-chip value="" selected data-i18n data-i18n-en="All">全部</mai-chip>
+                  <mai-chip value="office" data-i18n data-i18n-en="Office">办公协作</mai-chip>
+                  <mai-chip value="blocked" disabled data-i18n data-i18n-en="Disabled">禁用项</mai-chip>
+                </mai-chips>
+              </div>
+              <p class="lib-note" aria-live="polite"><code id="chip-event-detail" data-count="0" data-i18n data-i18n-en="Waiting for select">等待 select 事件</code></p>
+            </article>
           </div>
         </section>
 
@@ -140,17 +152,16 @@
 
 &lt;script&gt;
   const row = document.getElementById("categories");
-  row.addEventListener("click", (event) =&gt; {
-    const chip = event.target.closest("mai-chip");
-    if (!chip || chip.disabled) return;
+  row.addEventListener("select", (event) =&gt; {
+    const { value, label } = event.detail;
     row.querySelectorAll("mai-chip").forEach((item) =&gt; {
-      item.selected = item === chip;
+      item.selected = item === event.target;
     });
-    console.log(chip.value, chip.textContent.trim());
+    console.log(value, label);
   });
 &lt;/script&gt;</code></pre>
           <p class="lib-usage-copy"><button type="button" class="btn btn-outline btn-sm" data-copy-usage>复制用法</button></p>
-          <p><code>mai-chip</code> 只负责 <code>selected</code> 的样式与 <code>aria-pressed</code> 反射，不内置单选状态机。点击内部原生 <code>button</code> 的 click 会冒泡到 <code>mai-chips</code>，用 <code>closest("mai-chip")</code> 找项；禁用项不可点击。要显示当前值请用选中项的可见文案 <code>textContent.trim()</code>，不要直接显示 <code>value</code>（空 <code>value</code> 的「全部」也能显示）。</p>
+          <p><code>mai-chip</code> 只负责 <code>selected</code> 的样式与 <code>aria-pressed</code> 反射，不内置单选状态机。监听 <code>select</code> 即可通过 <code>event.detail.value</code> 与 <code>event.detail.label</code> 获取选项值和显示文案；<code>event.target</code> 固定为触发的 Chip，可直接写回单选状态。单个 Chip 与 Chips 行均可监听；禁用项不派发，空值也原样保留。</p>
         </section>
 
         <section class="lib-spec" aria-labelledby="chip-spec">
@@ -187,7 +198,7 @@
 
         <section class="lib-api" aria-labelledby="chip-api">
           <h2 id="chip-api" class="text-titleLarge lib-section-title">参数与事件</h2>
-          <p>以下只说明接口，不放演示。当前实现没有自定义事件、单选状态机、可关闭或图标前缀 API。</p>
+          <p>以下只说明接口，不放演示。提供自定义 select 事件；不内置单选状态机、可关闭或图标前缀 API。</p>
           <h3 class="text-titleMedium">mai-chip 属性</h3>
           <div class="lib-table-wrap">
             <table class="lib-table">
@@ -236,8 +247,8 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td>无自定义事件</td><td>—</td><td>—</td><td><code>mai-chip</code> 与 <code>mai-chips</code> 都不派发自定义事件，也没有内置单选或关闭事件。</td></tr>
-                <tr><td><code>click</code></td><td>原生 <code>MouseEvent</code>（冒泡）</td><td>—（原生事件，无自定义 detail）</td><td>点击内部原生 <code>button</code> 后冒泡经过 <code>mai-chip</code>、<code>mai-chips</code> 及外层；页面用 <code>closest("mai-chip")</code> 取项。键盘 Enter / Space 也会触发；<code>disabled</code> 时不触发。</td></tr>
+                <tr><td><code>select</code></td><td><code>CustomEvent&lt;ChipSelectDetail&gt;</code>（冒泡、跨 Shadow DOM）</td><td><code>{ value: string, label: string }</code></td><td>点击或通过 Enter / Space 激活时派发，target 为当前 Chip。禁用时不派发；重复激活已选项仍派发；写入 selected 不派发。仅通知选中意图，不自动改变 selected。</td></tr>
+                <tr><td><code>click</code></td><td>原生 <code>MouseEvent</code>（冒泡）</td><td>—（原生事件，无自定义 detail）</td><td>点击内部原生 <code>button</code> 后冒泡经过 <code>mai-chip</code>、<code>mai-chips</code> 及外层；保留旧用法兼容；新接入优先监听 <code>select</code>。键盘 Enter / Space 也会触发；<code>disabled</code> 时不触发。</td></tr>
               </tbody>
             </table>
           </div>
@@ -273,14 +284,20 @@
       }
 
       rows.forEach(function (row) {
-        row.addEventListener("click", function (event) {
-          var chip = event.target.closest("mai-chip");
-          if (!chip || !row.contains(chip)) return;
-          if (chip.disabled || chip.hasAttribute("disabled")) return;
+        row.addEventListener("select", function (event) {
+          var chip = event.target;
+          if (!(event instanceof CustomEvent) || chip.localName !== "mai-chip") return;
           row.querySelectorAll("mai-chip").forEach(function (item) {
             item.selected = item === chip;
           });
           render(row);
+          if (row.id === 'demo-event') {
+            var output = document.getElementById('chip-event-detail');
+            var count = Number(output.dataset.count || 0) + 1;
+            output.removeAttribute('data-i18n');
+            output.dataset.count = String(count);
+            output.textContent = 'select #' + count + ' ' + JSON.stringify(event.detail);
+          }
         });
       });
 
