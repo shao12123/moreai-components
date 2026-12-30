@@ -152,6 +152,8 @@
 
 ### 对话输入 Composer
 
+- 助手首页与共享 composer-workspace 演示接入内置富文本编辑器：正文内附件/技能标签、资源候选、删除撤销与重做由组件管理；页面只维护本地资源、文件对象和模板应用规则，保留专家/连接器工具区。
+
 - 现网：首页 `AssistantPptLanding`；内页 `ConversationInput variant=figma` + `MessageInputBase`；加号 `composer-plus-menu.tsx` / `assistant-plus-menu.tsx`
 - 库：`mai-composer`（`variant` home|chat；展示页 [library/composer.html](../library/composer.html)）。样式 `css/composer.css` + `css/conversation.css`（figma 壳 / 加号）打进 `@moreai-carry/ui`；加号脚本 `js/composer-plus.js`
 - home：首页默认工作助手，内置七种模式的输入提示和建议词。首页模板墙使用 `mai-feeds` 的 sm 封面流和 `mai-feed-cover`，只传单张封面，悬停显示标题，不轮播、不显示收藏按钮。点击后在独立预览弹窗中翻页、收藏。确认使用后，PPT 保留草稿并支持最多 3 份模板引用，其他类型按本地模板简介回填文字和一份模板引用，已有草稿、文件或模板时先确认替换。上传附件保留。收藏与灵感社区共享，下载导出本地 HTML 预览。`modes` / `speeds` 只用 JS property 传 `string[]`，`suggestions` 还可传 `{label,value}[]`，不从 HTML attribute 解析 JSON 字符串；建议词 property 传 `[]` 可隐藏。浅色选中 Tab 底 `--bg-color-secondarycontainer-hover`，外壳为半透明玻璃，内面板描边 `--composer-home-panel-rim`。首页整页通过 `js/composer-workspace.js`、`css/composer-workspace.css` 接入演示数据和场景光效；组件预览页独立使用公开接口逐项演示。chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现

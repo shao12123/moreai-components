@@ -120,9 +120,12 @@
     return dialog;
   }
 
-  function attach(host) {
+  async function attach(host) {
+    host.editorMode = 'rich';
+    await host.updateComplete;
+    const editor = host.editor;
     const home = host.variant === 'home';
-    const field = host.querySelector('textarea');
+    const field = editor.element;
     const send = host.querySelector('.home-send,.composer-send');
     const plus = host.querySelector('.composer-plus');
     plus.ariaDescription = home ? '可添加文件、专家、技能、连接器' : '可添加文件、模板、专家、技能、连接器';
@@ -130,8 +133,6 @@
     menu.addEventListener('click', event => {
       if (event.target.closest('a.cw-more')) close();
     });
-    const panel = host.querySelector('.home-panel,form');
-    const strip = element('div', 'cw-strip');
     const status = element('div', 'cw-status');
     const upload = document.createElement('input');
     upload.type = 'file';
@@ -139,8 +140,6 @@
     upload.accept = formats.replaceAll(' ', ',');
     upload.hidden = true;
     status.role = 'status';
-    if (home) field.before(strip);
-    else panel.prepend(strip);
     const resources = element('div', 'cw-bound');
     const group = button('cw-connectors', '', () => {
       if (group.getAttribute('aria-expanded') === 'true') return close();
@@ -163,23 +162,42 @@
     }
     document.addEventListener('demo-connectors-change', syncConnectors);
     syncConnectors();
-    let attachmentViews = [];
     host.append(upload, status);
     host.classList.add('cw');
     const picked = new Map();
     const files = new Map();
+    const fileArchive = new Map();
+    const templateArchive = new Map();
+    const previewUrls = new Map();
+    let fileSequence = 0;
+    const mentionKey = (type, item) => `${type}:${item.id || item.title}`;
+    function syncMentions() {
+      host.mentions = ['skill', 'kb'].flatMap(type => sources[type].map(item => ({
+        id: mentionKey(type, item), label: item.title, kind: type,
+        icon: type === 'skill' ? 'jineng' : 'wenjian2',
+      })));
+    }
+    host.mentionTrigger = '/';
+    host.renderMentionIcon = mention => {
+      const [type] = mention.id.split(':');
+      const item = sources[type]?.find(item => mentionKey(type, item) === mention.id);
+      const mark = item ? resourceIcon(type, item) : icon(mention.icon);
+      if (mark.tagName === 'IMG') { mark.style.width = '100%'; mark.style.height = '100%'; }
+      return { element: mark };
+    };
+    syncMentions();
+    document.addEventListener('composer-skill-change', syncMentions);
+    window.addEventListener('pagehide', () => previewUrls.forEach(url => URL.revokeObjectURL(url)), { once: true });
     const pasted = new WeakMap();
     const hint = element('div', 'cw-hint');
     hint.popover = 'manual';
     hint.role = 'tooltip';
     host.append(hint);
-    let hintTimer, mediaURL;
+    let hintTimer;
     function hideHint() {
       clearTimeout(hintTimer);
       if (hint.matches(':popover-open')) hint.hidePopover();
       hint.replaceChildren();
-      if (mediaURL) URL.revokeObjectURL(mediaURL);
-      mediaURL = null;
     }
     function bindHint(anchor, content, right = false) {
       function show() {
@@ -211,21 +229,6 @@
         element('div', '', '其他支持的图片每张最多 5 MB'),
         element('div', '', '纯文本每份最多 5 MB，源代码每份最多 2 MB'));
     }, true);
-    function bindPreview(tag, file) {
-      const text = pasted.get(file);
-      const video = file.type === 'video/mp4';
-      if (!text && !video && !file.type.startsWith('image/')) return;
-      bindHint(tag, () => {
-        if (text) {
-          hint.append(element('strong', '', Array.from(text).length + ' 字符'), element('pre', '', text.slice(0, 500)));
-        } else {
-          const media = element(video ? 'video' : 'img', 'cw-preview');
-          mediaURL = URL.createObjectURL(file);
-          media.src = mediaURL;
-          hint.append(media);
-        }
-      });
-    }
     let timer, previousMode;
     function activate(label) {
       const tab = Array.from(host.querySelectorAll('.home-mode')).find(t => t.textContent.trim() === label || modes[t.dataset.modeKey] === label);
@@ -241,66 +244,68 @@
       clearTimeout(timer);
       timer = setTimeout(() => status.textContent = '', 3500);
     }
-    function render() {
-      host.hasAttachments = files.size > 0 || (home && selectedTemplates().length > 0);
-      hideHint();
-      attachmentViews.forEach(view => view.destroy());
-      attachmentViews = [];
-      strip.replaceChildren();
-      resources.replaceChildren();
-      function chip(key, item, group) {
-        const type = group === files ? 'file' : key.split(':')[0];
-        const label = item.title || item.name;
-        if (type === 'file' || type === 'template') {
-          const view = window.MoreAI.createComposerAttachment({ id: key, label,
-            icon: resourceIcon(type, item).name || 'wendang', removable: true });
-          attachmentViews.push(view);
-          if (type === 'file') bindPreview(view.element, item);
-          view.element.addEventListener('attachment-remove', () => {
-            if (group === picked) removePick(key); else group.delete(key);
-            render(); field.focus();
-          });
-          strip.append(view.element);
-          return;
+    function attachment(id, item, type) {
+      let preview;
+      if (type === 'file') {
+        if (pasted.has(item)) preview = { type: 'text', text: pasted.get(item) };
+        else if (item.type.startsWith('image/') || item.type === 'video/mp4') {
+          if (!previewUrls.has(id)) previewUrls.set(id, URL.createObjectURL(item));
+          preview = { type: item.type.startsWith('image/') ? 'image' : 'video', src: previewUrls.get(id) };
         }
-        const tag = element('span', 'cw-chip cw-' + type);
-        if (type === 'file') bindPreview(tag, item);
-        const mark = element('span', 'cw-mark');
-        const remove = button('cw-remove', '', () => {
-          if (group === picked) removePick(key);
-          else group.delete(key);
-          render();
-          field.focus();
-        });
-        remove.append(icon('guanbi-xiao'));
-        remove.setAttribute('aria-label', '移除' + label);
-        mark.append(resourceIcon(type, item), remove);
-        tag.append(mark, element('span', 'cw-label', label));
-        const target = type === 'expert' ? resources : strip;
-        if (type === 'expert') target.prepend(tag);
-        else target.append(tag);
       }
-      files.forEach(file => chip(file.name, file, files));
+      return { id, label: item.title || item.name, icon: resourceIcon(type, item).name || 'wendang', preview };
+    }
+    function render() {
+      hideHint();
+      syncMentions();
+      resources.replaceChildren();
+      const attachments = [...files].map(([id, file]) => attachment(id, file, 'file'));
       let selected;
       picked.forEach((item, key) => {
-        if (key.startsWith('project:')) selected = item;
-        else chip(key, item, picked);
+        const type = key.split(':')[0];
+        if (type === 'project') { selected = item; return; }
+        if (type === 'template') { templateArchive.set(key, item); attachments.push(attachment(key, item, type)); return; }
+        if (type !== 'expert') return;
+        const tag = element('span', 'cw-chip cw-expert');
+        const mark = element('span', 'cw-mark');
+        const remove = button('cw-remove', '', () => { removePick(key); render(); editor.focus(); });
+        remove.append(icon('guanbi-xiao')); remove.setAttribute('aria-label', '移除' + item.title);
+        mark.append(resourceIcon(type, item), remove); tag.append(mark, element('span', 'cw-label', item.title)); resources.append(tag);
       });
+      host.attachments = attachments;
       if (home) host.projectId = selected ? String(selected.id) : null;
-      strip.scrollLeft = strip.scrollWidth;
-      host.querySelectorAll('[data-cw-key]').forEach(row => {
-        row.setAttribute('aria-pressed', String(picked.has(row.dataset.cwKey)));
-      });
+      host.querySelectorAll('[data-cw-key]').forEach(row => row.setAttribute('aria-pressed', String(picked.has(row.dataset.cwKey))));
     }
+    host.addEventListener('editor-change', event => {
+      if (event.target !== host) return;
+      const snapshot = event.detail;
+      const beforeTemplates = selectedTemplates().length;
+      files.clear();
+      for (const key of [...picked.keys()]) if (/^(template|skill|kb):/.test(key)) picked.delete(key);
+      for (const id of snapshot.attachmentIds) {
+        if (fileArchive.has(id)) files.set(id, fileArchive.get(id));
+        if (templateArchive.has(id)) picked.set(id, templateArchive.get(id));
+      }
+      for (const id of snapshot.mentionIds) {
+        const type = id.split(':')[0], item = sources[type]?.find(item => mentionKey(type, item) === id);
+        if (item) picked.set(id, item);
+      }
+      if (beforeTemplates && !selectedTemplates().length && previousMode) activate(previousMode);
+      render();
+    });
+    host.addEventListener('files-add', event => { if (event.target === host) addFiles(event.detail.files); });
     function addFiles(list) {
+      if (host.disabled || host.sendState !== 'idle') return;
       let total = Array.from(files.values()).reduce((sum, f) => sum + f.size, 0);
       for (const file of list) {
         const limit = fileLimit(file);
-        if (files.has(file.name)) notify('已添加同名文件，请移除后重新选择');
+        if ([...files.values()].some(item => item.name === file.name)) notify('已添加同名文件，请移除后重新选择');
         else if (file.size > limit * 1024 ** 2) notify(file.name + ' 超过 ' + limit + ' MB');
         else if (total + file.size > 200 * 1024 ** 2) notify('附件总大小不能超过 200 MB');
         else {
-          files.set(file.name, file);
+          const id = `file:${++fileSequence}:${file.name}`;
+          files.set(id, file); fileArchive.set(id, file);
+          host.insertAttachment(attachment(id, file, 'file'));
           total += file.size;
         }
       }
@@ -311,42 +316,21 @@
     field.addEventListener('paste', e => {
       const data = e.clipboardData;
       if (!data) return;
-      if (data.files.length) {
-        e.preventDefault();
-        addFiles(data.files);
-        return;
-      }
+      if (data.files.length) return; // Native editor emits files-add for clipboard files.
       const text = data.getData('text/plain').trim();
       if (Array.from(text).length <= 3000) return;
       e.preventDefault();
       let name = '粘贴文本.txt';
-      for (let i = 2; files.has(name); i++) name = '粘贴文本 (' + i + ').txt';
+      for (let i = 2; [...files.values()].some(item => item.name === name); i++) name = '粘贴文本 (' + i + ').txt';
       const file = new File([text], name, { type: 'text/plain' });
       pasted.set(file, text);
       addFiles([file]);
-    });
-    panel.addEventListener('dragover', e => {
-      if (!e.dataTransfer.types.includes('Files')) return;
-      e.preventDefault();
-      panel.classList.add('cw-drag');
-    });
-    panel.addEventListener('dragleave', e => {
-      if (!panel.contains(e.relatedTarget)) panel.classList.remove('cw-drag');
-    });
-    panel.addEventListener('drop', e => {
-      panel.classList.remove('cw-drag');
-      if (!e.dataTransfer.types.includes('Files')) return;
-      e.preventDefault();
-      addFiles(e.dataTransfer.files);
-    });
-
+    }, true);
     const popup = element('div', 'cw-popup');
     popup.popover = 'manual';
     host.append(popup);
-    let slash, current = 0;
     function close() {
       hideHint();
-      slash = null;
       group.setAttribute('aria-expanded', 'false');
       if (popup.matches(':popover-open')) popup.hidePopover();
       if (!menu.hidden) plus.click();
@@ -380,16 +364,25 @@
       } else apply();
     }
     function select(type, item, key) {
-      const fromSlash = !!slash;
-      if (slash) {
-        field.setRangeText('', slash.start, slash.end, 'end');
-        field.dispatchEvent(new Event('input', { bubbles: true }));
-      }
       close();
       if (home && type === 'template') return useTemplate(item);
+      if (type === 'skill' || type === 'kb') {
+        const id = mentionKey(type, item);
+        if (editor.snapshot().mentionIds.includes(id)) {
+          [...host.querySelectorAll('[data-composer-mention]')].find(node => node.dataset.composerMention === id)?.querySelector('[data-composer-remove]')?.click();
+        } else {
+          syncMentions();
+          const start = editor.selectionStart, end = editor.selectionEnd;
+          void host.updateComplete.then(() => {
+            const value = editor.value, text = '@' + item.title + ' ';
+            editor.replaceValue(value.slice(0, start) + text + value.slice(end), start + text.length); editor.focus();
+          });
+        }
+        return;
+      }
       if (type === 'project' && !item) {
         for (const k of picked.keys()) if (k.startsWith('project:')) picked.delete(k);
-      } else if (picked.has(key) && !fromSlash && type !== 'project') removePick(key);
+      } else if (picked.has(key) && type !== 'project') removePick(key);
       else {
         if (type === 'expert' || type === 'template' || type === 'project') {
           for (const k of picked.keys()) if (k.startsWith(type + ':')) picked.delete(k);
@@ -606,37 +599,6 @@
     document.addEventListener('scroll', event => {
       if (!host.contains(event.target) && (!menu.hidden || popup.matches(':popover-open'))) close();
     }, true);
-    function highlight(rows) {
-      rows.forEach((row, i) => row.classList.toggle('is-current', current === i));
-      rows[current]?.scrollIntoView({ block: 'nearest' });
-    }
-    field.addEventListener('input', e => {
-      if (e.isComposing) return;
-      const end = field.selectionStart;
-      const match = field.value.slice(0, end).match(/(?:^|\s)\/([^\s/]*)$/);
-      if (!match) return close();
-      slash = { start: end - match[1].length - 1, end };
-      open('skill', field, skills, match[1]);
-      current = 0;
-      highlight(popup.querySelectorAll('button'));
-    });
-    field.addEventListener('keydown', e => {
-      if (e.isComposing || e.keyCode === 229) return;
-      if (home && e.key === 'Backspace' && !e.repeat && !field.selectionEnd && strip.lastElementChild?.classList.contains('cw-file')) {
-        e.preventDefault();
-        strip.lastElementChild.querySelector('.cw-remove').click();
-        return;
-      }
-      if (!slash) return;
-      const rows = popup.querySelectorAll('button');
-      if (!rows.length || !['ArrowUp', 'ArrowDown', 'Enter', 'Tab'].includes(e.key) || e.shiftKey) return close();
-      e.preventDefault();
-      if (e.key === 'Enter' || e.key === 'Tab') rows[current].click();
-      else {
-        current = (current + (e.key === 'ArrowUp' ? -1 : 1) + rows.length) % rows.length;
-        highlight(rows);
-      }
-    }, true);
 
     if (home) {
       const headlines = {
@@ -681,14 +643,14 @@
       new ResizeObserver(syncHeading).observe(host.querySelector('.home-modes'));
       syncHeading();
       const suggestions = host.querySelector('.home-suggest');
+      let confirmedSuggestion = false;
       suggestions?.addEventListener('click', event => {
         const target = event.target.closest('button');
-        if (!target || !field.value.trim() || target.textContent.trim() === field.value.trim()) return;
+        if (confirmedSuggestion || !target || !editor.value.trim() || target.textContent.trim() === editor.value.trim()) return;
         event.stopPropagation();
         confirmAction('替换当前输入？', '输入框里已有内容。替换后原文不会保留。', '取消', '替换', () => {
-          host.value = '';
-          field.value = '';
-          target.click();
+          confirmedSuggestion = true;
+          try { target.click(); } finally { confirmedSuggestion = false; }
         });
       }, true);
       host.addEventListener('suggest', () => host.updateComplete.then(() => field.focus()));
@@ -696,7 +658,7 @@
       // and session data, without mounting a second navigation tree.
       const sample = document.createElement('template');
       sample.innerHTML = window.MoreAIPartialSources?.toolbar || '';
-      const store = window.MoreAISidebar.projectStore(sample.content);
+      const store = window.MoreAISidebar.projectStore(document.querySelector('.sidebar[data-sidebar-ready]') || sample.content);
       const projects = () => store.items;
       document.addEventListener('sidebar-projects-changed', event => {
         store.items = event.detail;
@@ -773,12 +735,13 @@
       detail.files = Array.from(files.values());
       detail.projectId = Array.from(picked.keys()).find(key => key.startsWith('project:'))?.slice(8);
       detail.resources = Array.from(picked.values());
-      detail.message = [...detail.resources.map(r => r.title || r.name), ...files.keys(), detail.value].filter(Boolean).join('\n');
+      detail.message = [...detail.resources.map(r => r.title || r.name), ...Array.from(files.values(), file => file.name), detail.value.replaceAll('\uFFFC', '')].filter(Boolean).join('\n');
       files.clear();
       const project = picked.get('project:' + detail.projectId);
       picked.clear();
       if (project) picked.set('project:' + detail.projectId, project);
       previousMode = null;
+      host.value = '';
       render();
     }, true);
   }

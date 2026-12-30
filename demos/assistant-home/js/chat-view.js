@@ -123,7 +123,7 @@ window.createChatView = function(main,home,composer) {
     appendTurn(text);
     follow.value='';
     follow.updateComplete.then(resizeInput);
-    follow.querySelector('textarea').focus();
+    (follow.editor || follow.querySelector('textarea'))?.focus();
   });
   back.addEventListener('click',()=>history.back());
   document.addEventListener('click',event=>{

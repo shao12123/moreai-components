@@ -653,11 +653,11 @@
   }
 
   const mount=main.querySelector('.home-composer-mount');
-  const editor='.home-panel textarea';
+  const editor='.home-panel [data-composer-rich-editor], .home-panel textarea';
   const composer=mount.querySelector('mai-composer');
   function canShowRim(){
     const field=mount.querySelector(editor);
-    return !away && !inChat && field && !field.matches(':focus') && !field.value && !composer.value;
+    return !away && !inChat && field && !field.matches(':focus') && !(field.value ?? field.textContent).trim() && !composer.value.trim() && !composer.attachments.length;
   }
 
   const edgeLight=window.createEdgeLight(mount,reduce);

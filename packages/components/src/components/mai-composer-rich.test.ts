@@ -157,3 +157,19 @@ describe('mai-composer rich editor', () => {
   });
 
 });
+
+
+it('recreates the native editor after a layout host moves the component', async () => {
+  const host = document.createElement('mai-composer');
+  host.editorMode = 'rich'; host.value = '保留草稿';
+  document.body.append(host); await host.updateComplete;
+  host.insertAttachment({ id: 'move-file', label: 'Reference.txt' }); await host.updateComplete;
+  const value = host.value;
+  const layout = document.createElement('div'); document.body.append(layout); layout.append(host);
+  await host.updateComplete;
+  expect(host.editor).not.toBeNull();
+  expect(host.querySelectorAll('[data-composer-rich-editor]')).toHaveLength(1);
+  expect(host.value).toBe(value);
+  expect(host.editor!.snapshot().attachmentIds).toEqual(['move-file']);
+  host.remove(); layout.remove();
+});

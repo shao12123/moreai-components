@@ -683,6 +683,8 @@ export class MaiComposer extends MaiElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
+    // A layout host may move an already-rendered composer while projecting its children.
+    if (this.hasUpdated) this.requestUpdate();
     document.addEventListener('click', this.#onDocClick);
   }
 

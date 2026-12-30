@@ -4,39 +4,9 @@
   --cw-line: var(--mono-line, var(--border));
   --cw-hover: var(--composer-home-icon-hover);
 }
-.cw [hidden], .cw-strip:empty, .cw-status:empty { display: none !important; }
+.cw [hidden], .cw-status:empty { display: none !important; }
 .cw button { cursor: pointer; }
 .cw .cw-drag { outline: 2px dashed var(--cw-fg); }
-.cw-strip {
-  display: flex;
-  gap: 6px;
-  width: 100%;
-  min-width: 0;
-  flex: none;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-/* Files share the first line with the prompt and wrap within the editor. */
-.cw .home-panel .home-field:has(.cw-strip:not(:empty)) {
-  flex-flow: row wrap;
-  align-items: center;
-  align-content: flex-start;
-  gap: 0;
-  overflow-y: auto;
-  max-height: 160px;
-}
-.cw .home-field .cw-strip:not(:empty) { display: contents; }
-.cw .home-field .cw-strip:not(:empty) + textarea { flex: 1 0 min(150px, 100%); }
-.cw .cw-strip .cw-chip { margin: 6px; max-width: min(calc(100% - 12px), 280px); }
-.cw .cw-strip .cw-file { background: var(--composer-home-icon-hover); }
-.cw .composer-figma > .cw-strip { padding: 6px 10px 0; gap: 0; flex-wrap: wrap; max-height: 160px; overflow-y: auto; }
-.chat-view .cw .composer-figma { flex-wrap: wrap; }
-.chat-view .cw .composer-figma > .cw-strip { padding: 0 0 6px; }
-.cw .composer-figma textarea {
-  field-sizing: content;
-  max-height: 112px;
-  overflow-y: auto;
-}
 .cw .cw-chip, .cw .cw-row, .cw .cw-tab, .cw .cw-more, .cw-empty {
   display: flex;
   align-items: center;
@@ -370,5 +340,3 @@
     scrollbar-width: none;
   }
 }
-
-.cw-strip > .mai-composer-attachment-node { margin: 6px; max-width: min(calc(100% - 12px), 280px); }
