@@ -10,6 +10,7 @@ import './mai-icon';
 import '../../../../js/composer-plus.js';
 
 export type ComposerVariant = 'home' | 'chat';
+export interface ComposerSuggestion { label: string; value: string; }
 
 export interface ComposerProject { id: string; label: string; disabled?: boolean; }
 export type ComposerSendState = 'idle' | 'sending' | 'blocked';
@@ -66,7 +67,7 @@ const ZAP_ICON = html`<mai-icon name="shandian" size="sm"></mai-icon>`;
  * <mai-composer variant="home" credits-text="还剩 90 积分"></mai-composer>
  * <mai-composer variant="chat" placeholder="有什么想问的"></mai-composer>
  *
- * 列表参数通过 JS property 传字符串数组，不接受 HTML attribute 的 JSON 字符串：
+ * 列表参数通过 JS property 传数组，不接受 HTML attribute 的 JSON 字符串；建议词也支持 {label,value}：
  *
  * ```js
  * const composer = document.querySelector('mai-composer');
@@ -112,9 +113,9 @@ export class MaiComposer extends MaiElement {
   @property({ attribute: false })
   modes?: string[];
 
-  /** 建议词列表；不传（undefined）时按当前模式用内置建议词，传 `[]` 隐藏 */
+  /** 建议词支持字符串或 {label,value}；省略用内置列表，[] 隐藏。 */
   @property({ attribute: false })
-  suggestions?: string[];
+  suggestions?: readonly (string | ComposerSuggestion)[];
 
   /** 速度列表；不传（undefined）时用内置快速 / 深度 */
   @property({ attribute: false })
@@ -130,10 +131,7 @@ export class MaiComposer extends MaiElement {
   undo() { return this.#rich?.undo() ?? false; }
   redo() { return this.#rich?.redo() ?? false; }
 
-  /** 宿主管理的稳定节点；框架可在节点内部渲染，组件不读写其子树。 */
-  @property({ attribute: false })
-  editorContent?: HTMLElement;
-
+  /** 宿主管理的工具节点；框架可在节点内部渲染，组件不读写其子树。 */
   @property({ attribute: false })
   toolsContent?: HTMLElement;
 
@@ -158,6 +156,9 @@ export class MaiComposer extends MaiElement {
   @state() private _projectOpen = false;
   #projectMenuId = `mai-composer-project-${++nextProjectMenuId}`;
 
+  @state() private _hoveredSuggestion?: string;
+  @state() private _focusedSuggestion?: string;
+
   @state()
   private _speedOpen = false;
 
@@ -168,13 +169,16 @@ export class MaiComposer extends MaiElement {
   }
 
   protected override willUpdate(): void {
+    const suggestions = this.#suggestList();
+    if (this.disabled || !suggestions.some(item => item.value === this._hoveredSuggestion)) this._hoveredSuggestion = undefined;
+    if (this.disabled || !suggestions.some(item => item.value === this._focusedSuggestion)) this._focusedSuggestion = undefined;
     if (this.disabled || this.projects === undefined) this.#closeProjectMenu();
   }
 
   protected override updated(): void {
     super.updated();
     this.#syncRichEditor();
-    const ta = this.editorContent || this.editorMode === 'rich' ? null : this.querySelector('textarea');
+    const ta = this.editorMode === 'rich' ? null : this.querySelector('textarea');
     if (ta && ta.value !== this.value) ta.value = this.value;
     this.#bindPlus();
     if (this._projectOpen) this.#positionProjectMenu();
@@ -183,7 +187,7 @@ export class MaiComposer extends MaiElement {
 
   #syncRichEditor() {
     const mount = this.querySelector<HTMLElement>('[data-composer-editor-mount]');
-    if (this.editorMode !== 'rich' || this.editorContent || !mount) { this.#rich?.destroy(); this.#rich = null; return; }
+    if (this.editorMode !== 'rich' || !mount) { this.#rich?.destroy(); this.#rich = null; return; }
     if (this.#rich && this.#rich.element.parentElement !== mount) { this.#rich.destroy(); this.#rich = null; }
     const options = {
       value: this.value, attachments: this.attachments, mentions: this.mentions, renderMentionIcon: this.renderMentionIcon, disabled: this.disabled,
@@ -240,11 +244,32 @@ export class MaiComposer extends MaiElement {
     return match?.[1].split('.').pop();
   }
 
-  #suggestList(): string[] {
-    const custom = customList(this.suggestions);
-    if (custom !== null) return custom;
+  #suggestList(): ComposerSuggestion[] {
+    if (Array.isArray(this.suggestions)) {
+      return this.suggestions.flatMap(item => {
+        if (typeof item === 'string') return item.length ? [{ label: item, value: item }] : [];
+        return item && typeof item.label === 'string' && item.label.length && typeof item.value === 'string' && item.value.length ? [item] : [];
+      });
+    }
     const preset = this.#preset();
-    return preset ? this.maiList('composer.examples.' + preset) : [];
+    return preset ? this.maiList('composer.examples.' + preset).map(value => ({ label: value, value })) : [];
+  }
+
+  async #applySuggestion(value: string) {
+    if (this.disabled) return;
+    this._hoveredSuggestion = this._focusedSuggestion = undefined;
+    if (this.#rich) this.#rich.replaceValue(value);
+    else { this.value = value; this.#emit('input', { value }); }
+    this.#emit('suggest', { value });
+    await this.updateComplete;
+    if (!this.isConnected || this.disabled) return;
+    if (this.#rich) {
+      const end = this.#rich.value.length;
+      this.#rich.focus(); this.#rich.setSelectionRange(end, end);
+    } else {
+      const textarea = this.querySelector('textarea');
+      textarea?.focus(); textarea?.setSelectionRange(textarea.value.length, textarea.value.length);
+    }
   }
 
   #canSubmit(): boolean {
@@ -252,6 +277,8 @@ export class MaiComposer extends MaiElement {
   }
 
   #placeholder(): string {
+    const preview = this._hoveredSuggestion ?? this._focusedSuggestion;
+    if (!this.disabled && !this.value.trim() && !this.hasAttachments && !this.attachments.length && preview !== undefined) return preview;
     if (this.hasAttribute('placeholder') || this.placeholder.trim()) return this.placeholder;
     const preset = this.#preset();
     return this.variant === 'home'
@@ -408,7 +435,7 @@ export class MaiComposer extends MaiElement {
   }
 
   #renderAttachments() {
-    if (this.editorContent || this.editorMode === 'rich' || !this.attachments.length) return nothing;
+    if (this.editorMode === 'rich' || !this.attachments.length) return nothing;
     return html`<div class="mai-composer-attachments">${repeat(this.attachments, item => item.id,
       item => html`<span class="mai-composer-attachment-node">${composerAttachmentTemplate(item, { disabled: this.disabled, locale: this.locale || undefined })}</span>`)}</div>`;
   }
@@ -472,7 +499,7 @@ export class MaiComposer extends MaiElement {
           <div class="home-field">
             <slot name="top"></slot>
             ${this.#renderAttachments()}
-            ${this.editorContent ?? (this.editorMode === 'rich' ? html`<div data-composer-editor-mount></div>` : html`<textarea
+            ${this.editorMode === 'rich' ? html`<div data-composer-editor-mount></div>` : html`<textarea
               rows="2"
               aria-label=${this.maiText('composer.aria.message')}
               placeholder=${this.#placeholder()}
@@ -481,7 +508,7 @@ export class MaiComposer extends MaiElement {
               @input=${this.#onInput}
               @change=${this.#onChange}
               @keydown=${this.#onKeydown}
-            ></textarea>`) }
+            ></textarea>`}
           </div>
           <div class="home-tools">
             ${this.toolsContent ?? html`<div class="home-plus" data-composer-plus data-composer-plus-manual>
@@ -581,18 +608,15 @@ export class MaiComposer extends MaiElement {
         ? html`
             <ul class="home-suggest">
               ${suggestions.map(
-                (label) => html`
+                (item) => html`
                   <li>
-                    <button
-                      type="button"
-                      ?disabled=${this.disabled}
-                      @click=${() => {
-                        this.value = label;
-                        this.#emit('suggest', { value: label });
-                        this.#emit('input', { value: label });
-                      }}
-                    >
-                      ${label}${SUGGEST_ICON}
+                    <button type="button" ?disabled=${this.disabled}
+                      @mouseenter=${() => { if (!this.disabled) this._hoveredSuggestion = item.value; }}
+                      @mouseleave=${() => { this._hoveredSuggestion = undefined; }}
+                      @focus=${() => { if (!this.disabled) this._focusedSuggestion = item.value; }}
+                      @blur=${() => { this._focusedSuggestion = undefined; }}
+                      @click=${() => this.#applySuggestion(item.value)}>
+                      ${item.label}${SUGGEST_ICON}
                     </button>
                   </li>
                 `,
@@ -618,7 +642,7 @@ export class MaiComposer extends MaiElement {
       >
         <slot name="top"></slot>
             ${this.#renderAttachments()}
-        ${this.editorContent ?? (this.editorMode === 'rich' ? html`<div data-composer-editor-mount></div>` : html`<textarea
+        ${this.editorMode === 'rich' ? html`<div data-composer-editor-mount></div>` : html`<textarea
           rows="2"
           data-composer-input
           aria-label=${this.maiText('composer.aria.message')}
@@ -628,7 +652,7 @@ export class MaiComposer extends MaiElement {
           @input=${this.#onInput}
           @change=${this.#onChange}
           @keydown=${this.#onKeydown}
-        ></textarea>`) }
+        ></textarea>`}
         <div class="composer-tools">
           ${this.toolsContent ?? html`<div class="composer-plus-wrap" data-composer-plus data-composer-plus-manual>
             <button

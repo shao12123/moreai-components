@@ -57,7 +57,7 @@
       const value = event.detail.value;
       result(key, () => copy('已记录演示发送：', 'Demo submission recorded: ') + value.replaceAll('\uFFFC', copy('［附件］', '[attachment]')));
     });
-    if (['inline', 'history', 'mention', 'attachment', 'preview'].includes(key)) {
+    if (['inline', 'history', 'mention', 'skill', 'attachment', 'preview'].includes(key)) {
       host.addEventListener('editor-change', event => {
         if (!ownEvent(host, event)) return;
         const { attachmentIds, mentionIds } = event.detail;
@@ -66,14 +66,8 @@
     }
   }
 
-  // Plain-text and host-editor examples deliberately do not mix in attachments.
+  // The plain-text example deliberately does not mix in attachments.
   hosts.get('text').toolsContent = document.createElement('span');
-  hosts.get('host').toolsContent = document.createElement('span');
-  const external = document.createElement('textarea'); external.rows = 2;
-  hosts.get('host').editorContent = external;
-  external.addEventListener('input', () => { hosts.get('host').value = external.value; });
-  external.addEventListener('keydown', event => hosts.get('host').handleEditorKeydown(event));
-
   hosts.get('mode').addEventListener('mode-change', event => {
     void hosts.get('mode').updateComplete.then(() => result('mode', () => copy('当前模式：', 'Current mode: ') + (hosts.get('mode').querySelector('.home-mode[aria-selected=true]')?.textContent.trim() || event.detail.mode)));
   });
@@ -132,9 +126,93 @@
   hosts.get('credits').addEventListener('credits-dismiss', () => result('credits', () => copy('积分提示已关闭。', 'Credits notice dismissed.')));
   hosts.get('credits').addEventListener('upgrade', () => result('credits', () => copy('已触发升级入口，本例不发起购买。', 'Upgrade was requested; this example does not start a purchase.')));
 
+  const connectorData = [
+    { id: 'docs', zh: '团队文档', en: 'Team documents', glyph: 'D', tone: 'blue' },
+    { id: 'database', zh: '业务数据库', en: 'Database', glyph: 'B', tone: 'green' },
+    { id: 'messages', zh: '消息服务', en: 'Messages', glyph: 'M', tone: 'purple' },
+    { id: 'search', zh: '搜索服务', en: 'Search', glyph: 'S', tone: 'orange' },
+  ];
+  const experts = [{ id: 'writing', zh: '写作专家', en: 'Writing expert', glyph: 'W' }, { id: 'data', zh: '数据分析专家', en: 'Data expert', glyph: 'D' }];
+  const enabled = new Set(['docs']);
+  let selectedExpert = 'writing';
+  const toolAreas = new Map();
+  const glyph = name => { const node = document.createElement('mai-icon'); node.name = name; node.size = 'sm'; return node; };
+  const avatar = (letter, tone = 'blue') => { const node = document.createElement('span'); node.className = 'composer-demo-resource-avatar'; node.dataset.tone = tone; node.textContent = letter; node.setAttribute('aria-hidden', 'true'); return node; };
+  hosts.get('skill').renderMentionIcon = item => {
+    const element = avatar(item.id === 'analysis' ? 'D' : 'W', item.id === 'analysis' ? 'orange' : 'blue');
+    element.style.width = element.style.height = '14px';
+    return { element };
+  };
+  const syncCustomTools = () => {
+    for (const [key, { root, bound, button, action }] of toolAreas) {
+      root.setAttribute('aria-label', copy('自定义工具区', 'Custom tool area'));
+      button.setAttribute('aria-label', copy('自定义工具菜单', 'Custom tools menu'));
+      action.textContent = copy('添加示例附件', 'Add a sample attachment');
+      bound.replaceChildren();
+      if (key === 'tools') {
+        const note = document.createElement('span'); note.className = 'composer-demo-tools-label'; note.textContent = copy('自定义工具区', 'Custom tool area'); bound.append(note);
+      }
+      if (key === 'connectors' && enabled.size) {
+        const group = document.createElement('button'); group.type = 'button'; group.className = 'composer-demo-connectors';
+        group.setAttribute('aria-label', copy('已开启的连接器', 'Enabled connectors'));
+        group.title = connectorData.filter(item => enabled.has(item.id)).map(item => copy(item.zh, item.en)).join(' / ');
+        const icons = document.createElement('span'); icons.className = 'composer-demo-connector-stack';
+        connectorData.filter(item => enabled.has(item.id)).slice(0, 3).forEach(item => icons.append(avatar(item.glyph, item.tone)));
+        group.append(icons);
+        if (enabled.size > 3) { const count = document.createElement('span'); count.textContent = `+${enabled.size - 3}`; group.append(count); }
+        group.addEventListener('click', () => { document.querySelector('[data-demo-connector]').focus(); result(key, () => copy('可通过上方开关调整连接器开启状态。', 'Use the switches above to change enabled connectors.')); });
+        bound.append(group);
+      }
+      if (key === 'expert' && selectedExpert) {
+        const expert = experts.find(item => item.id === selectedExpert);
+        const chip = document.createElement('span'); chip.className = 'composer-demo-expert';
+        const mark = document.createElement('span'); mark.className = 'composer-demo-expert-mark'; mark.append(avatar(expert.glyph));
+        const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'composer-demo-expert-remove';
+        remove.setAttribute('aria-label', copy('移除专家', 'Remove expert')); remove.append(glyph('guanbi-xiao'));
+        remove.addEventListener('mousedown', event => event.preventDefault());
+        remove.addEventListener('click', () => { selectedExpert = ''; document.getElementById('demo-expert-select').value = ''; syncCustomTools(); hosts.get(key).editor.focus(); result(key, () => copy('专家已移除，正文保持不变。', 'Expert removed; the message is unchanged.')); });
+        mark.append(remove); const label = document.createElement('span'); label.textContent = copy(expert.zh, expert.en); chip.append(mark, label); bound.append(chip);
+      }
+    }
+  };
+  for (const key of ['tools', 'connectors', 'expert']) {
+    const root = document.createElement('div'); root.className = 'composer-demo-custom-tools'; root.setAttribute('role', 'group');
+    root.setAttribute('aria-label', copy('自定义工具区', 'Custom tool area'));
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'home-icon-btn'; button.setAttribute('aria-haspopup', 'menu'); button.setAttribute('aria-expanded', 'false'); button.append(glyph('jia'));
+    const menu = document.createElement('div'); menu.className = 'composer-demo-tool-menu'; menu.popover = 'auto'; menu.hidden = true; menu.role = 'menu';
+    const action = document.createElement('button'); action.type = 'button'; action.role = 'menuitem'; menu.append(action);
+    button.addEventListener('click', () => {
+      if (menu.matches(':popover-open')) { menu.hidePopover(); return; }
+      menu.hidden = false; menu.showPopover(); const box = button.getBoundingClientRect();
+      menu.style.left = Math.max(8, Math.min(box.left, innerWidth - menu.offsetWidth - 8)) + 'px';
+      menu.style.top = (box.top >= menu.offsetHeight + 8 ? box.top - menu.offsetHeight - 8 : box.bottom + 8) + 'px';
+    });
+    menu.addEventListener('toggle', event => { const open = event.newState === 'open'; button.setAttribute('aria-expanded', String(open)); if (!open) menu.hidden = true; });
+    action.addEventListener('click', () => { menu.hidePopover(); hosts.get(key).insertAttachment({ id: `${key}:sample:${nextId(key)}`, label: 'Sample.txt', icon: 'wendang' }); });
+    const bound = document.createElement('div'); bound.className = 'composer-demo-bound-resources'; root.append(button, bound, menu);
+    hosts.get(key).toolsContent = root; toolAreas.set(key, { root, bound, button, action });
+  }
+  document.querySelectorAll('[data-demo-connector]').forEach(control => control.addEventListener('change', () => {
+    if (control.checked) enabled.add(control.dataset.demoConnector); else enabled.delete(control.dataset.demoConnector);
+    syncCustomTools(); result('connectors', () => copy(`已开启 ${enabled.size} 个连接器。`, `${enabled.size} connector(s) enabled.`));
+  }));
+  document.getElementById('demo-expert-select').addEventListener('change', event => { selectedExpert = event.target.value; syncCustomTools(); result('expert', () => copy('专家选择已更新，正文保持不变。', 'Expert selection updated; the message is unchanged.')); });
+  document.getElementById('demo-skill-select').addEventListener('change', event => {
+    const host = hosts.get('skill'), item = host.mentions.find(item => item.id === event.target.value);
+    event.target.value = ''; if (!item) return;
+    if (!host.editor.snapshot().mentionIds.includes(item.id)) {
+      const editor = host.editor, token = `@${item.label} `;
+      const value = editor.value.slice(0, editor.selectionStart) + token + editor.value.slice(editor.selectionEnd);
+      editor.replaceValue(value, editor.selectionStart + token.length);
+    }
+    host.editor.focus(); result('skill', () => copy('技能已作为正文标签插入，可删除并撤销。', 'The skill is an inline tag; remove it or restore it with undo.'));
+  });
+
   function applyLocale() {
+    syncCustomTools();
+    hosts.get('skill').mentions = [{ id: 'analysis', kind: 'skill', icon: 'jineng', label: copy('数据分析', 'Data analysis') }, { id: 'writing', kind: 'skill', icon: 'wendang', label: copy('文档写作', 'Document writing') }];
     syncProjects();
-    hosts.get('suggestion').suggestions = [copy('整理会议要点', 'Summarize meeting notes'), copy('写一份项目计划', 'Draft a project plan')];
+    hosts.get('suggestion').suggestions = [{ label: copy('整理会议要点', 'Summarize meeting notes'), value: copy('请将会议记录整理为关键结论、待办事项和负责人。', 'Organize the meeting notes into key decisions, action items and owners.') }, { label: copy('写一份项目计划', 'Draft a project plan'), value: copy('请撰写一份包含目标、里程碑、分工和风险的项目计划。', 'Draft a project plan with goals, milestones, responsibilities and risks.') }];
     hosts.get('mention').mentions = [
       { id: 'analysis', kind: 'skill', icon: 'jineng', label: copy('数据分析', 'Data analysis') },
       { id: 'documents', kind: 'connector', icon: 'lianjie', label: copy('团队文档', 'Team documents') },
@@ -142,11 +220,10 @@
     hosts.get('mention').placeholder = copy('输入 / 或“请使用/”选择资源', 'Type / to select a resource');
     hosts.get('send').sendDisabledReason = copy('演示：等待前置条件', 'Demo: waiting for a prerequisite');
     hosts.get('credits').creditsText = copy('还剩 90 积分', '90 credits remaining');
-    external.placeholder = copy('由宿主提供的普通文本编辑区', 'Plain text editor supplied by the host');
-    external.setAttribute('aria-label', external.placeholder);
     void Promise.all([...hosts.values()].map(host => host.updateComplete)).then(() => { for (const [key, message] of statuses) result(key, message); });
   }
   applyLocale();
+  hosts.get('skill').value = `@${copy('数据分析', 'Data analysis')} `;
   hosts.get('inline').value = copy('请在这段文字中插入参考模板。', 'Insert a reference within this sentence.');
   hosts.get('history').value = copy('删除附件后，试试撤销与重做。', 'Remove the attachment, then try undo and redo.');
   hosts.get('history').attachments = [{ id: 'history:reference', label: 'Reference.pptx', icon: 'wendang-PPT' }];
@@ -169,7 +246,7 @@
   };
   const rimListeners = [];
   rims.forEach((_rim, host) => {
-    const update = () => queueMicrotask(() => syncRim(host));
+    const update = () => requestAnimationFrame(() => syncRim(host));
     for (const event of ['focusin', 'focusout', 'input', 'change', 'editor-change', 'suggest', 'files-add', 'submit']) {
       host.addEventListener(event, update); rimListeners.push(() => host.removeEventListener(event, update));
     }

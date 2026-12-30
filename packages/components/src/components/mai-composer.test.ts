@@ -213,37 +213,22 @@ describe('mai-composer', () => {
     expect(el.querySelector('.home-suggest')).toBeNull();
     expect(el.querySelector('textarea')!.placeholder).toBe('自定义输入');
   });
-  it('宿主编辑器和工具节点在模式、语言、输入和禁用更新后保持身份与内容', async () => {
+  it('保留工具区扩展，编辑区只使用内置编辑器', async () => {
     const el = make({ variant: 'home' });
-    const editor = document.createElement('div');
-    const input = document.createElement('textarea');
-    input.value = '正文与标签';
-    editor.append(input);
-    const tools = document.createElement('button');
-    tools.type = 'button';
-    const pick = vi.fn();
-    tools.addEventListener('click', pick);
-    const meta = document.createElement('div');
-    const suggestions = document.createElement('div');
-    Object.assign(el, { editorContent: editor, toolsContent: tools, metaContent: meta,
-      suggestionsContent: suggestions, value: '同步值' });
+    const tools = document.createElement('button'); tools.type = 'button';
+    const pick = vi.fn(); tools.addEventListener('click', pick);
+    const meta = document.createElement('div'), suggestions = document.createElement('div');
+    Object.assign(el, { toolsContent: tools, metaContent: meta, suggestionsContent: suggestions, value: '正文' });
     await el.updateComplete;
-    input.focus();
-    input.setSelectionRange(2, 4);
+    expect('editorContent' in el).toBe(false);
+    const input = el.querySelector('textarea');
     for (const change of [{ mode: '文档写作' }, { locale: 'en-US' }, { value: '新值' }, { disabled: true }]) {
-      Object.assign(el, change);
-      await el.updateComplete;
-      expect(el.querySelector('.home-field')?.contains(editor)).toBe(true);
-      expect(input.value).toBe('正文与标签');
-      expect(input.selectionStart).toBe(2);
-      expect(input.selectionEnd).toBe(4);
-      expect(document.activeElement).toBe(input);
+      Object.assign(el, change); await el.updateComplete;
+      expect(el.querySelector('textarea')).toBe(input);
+      expect(el.contains(tools)).toBe(true); expect(el.contains(meta)).toBe(true); expect(el.contains(suggestions)).toBe(true);
     }
-    expect(el.querySelector('[data-composer-plus]')).toBeNull();
-    expect(el.querySelector('.home-meta')?.contains(meta)).toBe(true);
-    expect(el.contains(suggestions)).toBe(true);
-    tools.click();
-    expect(pick).toHaveBeenCalledTimes(1);
+    expect(input?.value).toBe('新值');
+    tools.click(); expect(pick).toHaveBeenCalledTimes(1);
   });
 
   it('宿主独立控制发送条件，disabled 优先，点击只发送一次', async () => {
@@ -266,22 +251,13 @@ describe('mai-composer', () => {
     expect(send).toHaveBeenCalledTimes(1);
   });
 
-  it('chat 支持宿主区域，清除扩展后恢复默认输入和工具', async () => {
-    const el = make();
-    const editor = document.createElement('div');
-    const tools = document.createElement('div');
-    const meta = document.createElement('div');
-    Object.assign(el, { editorContent: editor, toolsContent: tools, metaContent: meta });
-    await el.updateComplete;
-    expect(el.querySelector('textarea')).toBeNull();
-    expect(el.contains(editor)).toBe(true);
-    expect(el.contains(tools)).toBe(true);
-    expect(el.contains(meta)).toBe(true);
-    Object.assign(el, { editorContent: undefined, toolsContent: undefined, metaContent: undefined });
-    await el.updateComplete;
-    expect(el.querySelector('textarea')).toBeTruthy();
-    expect(el.querySelector('[data-composer-plus]')).toBeTruthy();
-    expect(el.contains(editor)).toBe(false);
+  it('chat 的工具和 meta 扩展不替换内置文本域', async () => {
+    const el = make(); const tools = document.createElement('div'), meta = document.createElement('div');
+    Object.assign(el, { toolsContent: tools, metaContent: meta }); await el.updateComplete;
+    const editor = el.querySelector('textarea'); expect(editor).toBeTruthy();
+    expect(el.contains(tools)).toBe(true); expect(el.contains(meta)).toBe(true);
+    Object.assign(el, { toolsContent: undefined, metaContent: undefined }); await el.updateComplete;
+    expect(el.querySelector('textarea')).toBe(editor); expect(el.querySelector('[data-composer-plus]')).toBeTruthy();
   });
 
   it('项目菜单受控选择，跳过禁用项，键盘导航与 Escape 回焦', async () => {
@@ -389,6 +365,44 @@ describe('mai-composer', () => {
       view.destroy(); setLocale('en-US');
       expect(view.element.textContent).toBe('');
     } finally { view.destroy(); setLocale('zh-CN'); }
+  });
+
+  it.each(['plain', 'rich'] as const)('%s 建议词悬浮仅预览空框，点击后聚焦并把光标放到末尾', async editorMode => {
+    const el = make({ variant: 'home', placeholder: '默认提示' }); el.editorMode = editorMode;
+    el.suggestions = [{ label: '写方案', value: '请写一份完整的项目方案。' }]; await el.updateComplete;
+    const button = el.querySelector<HTMLButtonElement>('.home-suggest button')!;
+    const placeholder = () => el.editor?.element.getAttribute('data-placeholder') ?? el.querySelector('textarea')?.placeholder;
+    button.dispatchEvent(new MouseEvent('mouseenter')); await el.updateComplete;
+    expect(placeholder()).toBe('请写一份完整的项目方案。'); expect(el.value).toBe('');
+    button.dispatchEvent(new MouseEvent('mouseleave')); await el.updateComplete;
+    expect(placeholder()).toBe('默认提示');
+    el.value = '已有文字'; await el.updateComplete;
+    button.dispatchEvent(new MouseEvent('mouseenter')); await el.updateComplete;
+    expect(el.value).toBe('已有文字'); expect(placeholder()).toBe('默认提示');
+    button.click(); await el.updateComplete; await Promise.resolve();
+    const editor = el.editor || el.querySelector('textarea')!;
+    expect(el.value).toBe('请写一份完整的项目方案。');
+    expect(document.activeElement).toBe(el.editor?.element || editor);
+    expect(editor.selectionStart).toBe(el.value.length); expect(editor.selectionEnd).toBe(el.value.length);
+  });
+  it('富文本建议填入保留附件，光标落在完整正文末尾，并可撤销', async () => {
+    const el = make({ variant: 'home' }); el.editorMode = 'rich'; el.value = '\uFFFC原有正文';
+    el.attachments = [{ id: 'ref', label: 'Reference' }]; el.suggestions = ['新的建议正文']; await el.updateComplete;
+    el.querySelector<HTMLButtonElement>('.home-suggest button')!.click(); await el.updateComplete; await Promise.resolve();
+    expect(el.value).toBe('\uFFFC新的建议正文'); expect(el.attachments[0].id).toBe('ref');
+    expect(el.editor?.selectionEnd).toBe(el.value.length);
+    el.undo(); await el.updateComplete; expect(el.value).toBe('\uFFFC原有正文');
+  });
+  it('建议词禁用时不预览不填入，替换列表后清理旧预览', async () => {
+    const el = make({ variant: 'home', placeholder: '默认提示' }); el.suggestions = ['建议一']; await el.updateComplete;
+    const button = el.querySelector<HTMLButtonElement>('.home-suggest button')!;
+    button.dispatchEvent(new MouseEvent('mouseenter')); await el.updateComplete;
+    el.suggestions = ['建议二']; await el.updateComplete;
+    expect(el.querySelector('textarea')?.placeholder).toBe('默认提示');
+    el.disabled = true; await el.updateComplete;
+    el.querySelector('.home-suggest button')!.dispatchEvent(new MouseEvent('mouseenter')); await el.updateComplete;
+    el.querySelector<HTMLButtonElement>('.home-suggest button')!.click(); await el.updateComplete;
+    expect(el.value).toBe(''); expect(el.querySelector('textarea')?.placeholder).toBe('默认提示');
   });
 
 });

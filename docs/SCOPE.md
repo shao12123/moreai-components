@@ -150,10 +150,10 @@
 
 - 现网：首页 `AssistantPptLanding`；内页 `ConversationInput variant=figma` + `MessageInputBase`；加号 `composer-plus-menu.tsx` / `assistant-plus-menu.tsx`
 - 库：`mai-composer`（`variant` home|chat；展示页 [library/composer.html](../library/composer.html)）。样式 `css/composer.css` + `css/conversation.css`（figma 壳 / 加号）打进 `@moreai-carry/ui`；加号脚本 `js/composer-plus.js`
-- home：首页默认工作助手，内置七种模式的输入提示和建议词。创意设计和深度研究各有 8 个本地示例，页面按模式加载，选择后填入提示词和 HTML 参考文件。`modes` / `speeds` / `suggestions` 只用 JS property 传 `string[]`，不从 HTML attribute 解析 JSON 字符串；建议词 property 传 `[]` 可隐藏。浅色选中 Tab 底 `--bg-color-secondarycontainer-hover`，外壳为半透明玻璃，内面板描边 `--composer-home-panel-rim`。首页整页通过 `js/composer-workspace.js`、`css/composer-workspace.css` 接入演示数据和场景光效；组件预览页独立使用公开接口逐项演示。chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
-- 业务宿主可通过稳定 DOM 节点扩展编辑、工具、meta 和建议区，使用 submitEnabled 控制发送条件。原默认输入方式保持兼容，资源、权限和外部编辑器生命周期由宿主负责。
+- home：首页默认工作助手，内置七种模式的输入提示和建议词。创意设计和深度研究各有 8 个本地示例，页面按模式加载，选择后填入提示词和 HTML 参考文件。`modes` / `speeds` 只用 JS property 传 `string[]`，`suggestions` 还可传 `{label,value}[]`，不从 HTML attribute 解析 JSON 字符串；建议词 property 传 `[]` 可隐藏。浅色选中 Tab 底 `--bg-color-secondarycontainer-hover`，外壳为半透明玻璃，内面板描边 `--composer-home-panel-rim`。首页整页通过 `js/composer-workspace.js`、`css/composer-workspace.css` 接入演示数据和场景光效；组件预览页独立使用公开接口逐项演示。chat：figma 壳 + 加号 + 发送。整页 `demos/assistant-home`、`demos/conversation-detail` 挂同一实现
+- 业务宿主可通过稳定 DOM 节点扩展工具、meta 和建议区，使用 submitEnabled 控制发送条件。原默认输入方式保持兼容，资源、权限和扩展区生命周期由宿主负责。
 - 项目菜单、附件标签和发送状态由 mai-composer 提供；项目/附件为受控数据，外部富文本通过同源标签工厂和发送方法接入。展示页与整页共用组件能力，业务请求留在宿主。
-- 内置 rich 编辑模式承载正文与标签/资源混排、光标、撤销重做和候选键盘交互。候选按前端主干展示真实资源图标、分组标题和文件路径，不附加逐项类型徽标；选中资源标签的图标为圆形，支持中文后直接输入 /，网址/日期/路径不误触发。组件页按特性提供独立标本，同类首页统一外观，附件示例全部使用支持撤销的内置编辑器；所有 Home 示例复用同一渐变边框绘制，仅在空内容且失焦时显示；页面背景和卡片墙光效在整页展示。plain 与外部编辑器入口保持兼容。
+- 内置 rich 编辑模式承载正文与标签/资源混排、光标、撤销重做和候选键盘交互。候选按前端主干展示真实资源图标、分组标题和文件路径，不附加逐项类型徽标；选中资源标签的图标为圆形，支持中文后直接输入 /，网址/日期/路径不误触发。组件页按特性提供独立标本，同类首页统一外观，附件示例全部使用支持撤销的内置编辑器；所有 Home 示例复用同一渐变边框绘制，仅在空内容且失焦时显示；页面背景和卡片墙光效在整页展示。编辑区仅使用内置 plain/rich 模式。
 - 状态：空 / 可发送、禁用、加号开合、home 模式与速度切换、建议词填入
 - 禁止：与 `mai-input` 混用；灵感网格 / 提及 / 技能面板 / 流式停止塞进本标签；library 与 demo 各抄半套输入框
 
@@ -250,3 +250,5 @@
 ## 对照表怎么用
 
 开发落地时按上表的「现网」路径找实现，按库里的 class 和 token 名对齐外观。交付格式见 [HANDOFF.md](HANDOFF.md)。
+
+- Composer 预览补齐左下角自定义工具区、开启连接器、已选专家和正文技能标签示例。前端工具区保持业务实现，组件编辑区不支持替换。建议词空框悬浮预览，点击填入后聚焦并置尾。

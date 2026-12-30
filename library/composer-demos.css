@@ -7,3 +7,25 @@ body[data-lib-page="composer"] .composer-demo-stage { flex-direction: column; al
 body[data-lib-page="composer"] .composer-demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 body[data-lib-page="composer"] .composer-demo-controls label { display: inline-flex; align-items: center; gap: var(--space-2); }
 body[data-lib-page="composer"] .composer-demo-result { min-height: 20px; margin: 0; font-size: var(--text-body-small-size); overflow-wrap: anywhere; }
+/* 业务工具区示例仅通过 toolsContent 接入，不替换编辑器。 */
+body[data-lib-page="composer"] .composer-demo-custom-tools, body[data-lib-page="composer"] .composer-demo-bound-resources { display: flex; align-items: center; min-width: 0; gap: 4px; }
+body[data-lib-page="composer"] .composer-demo-tools-label { color: var(--text-color-secondary); font-size: 12px; white-space: nowrap; }
+body[data-lib-page="composer"] .composer-demo-resource-avatar { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; border-radius: 50%; color: var(--color-white-1); background: var(--color-blue-1); font-size: 10px; line-height: 16px; }
+body[data-lib-page="composer"] .composer-demo-resource-avatar[data-tone=green] { background: var(--color-green-1); }
+body[data-lib-page="composer"] .composer-demo-resource-avatar[data-tone=purple] { background: var(--color-purple-1); }
+body[data-lib-page="composer"] .composer-demo-resource-avatar[data-tone=orange] { background: var(--color-orange-1); }
+body[data-lib-page="composer"] .composer-demo-connectors { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 8px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text-color-secondary); cursor: pointer; }
+body[data-lib-page="composer"] .composer-demo-connector-stack { display: flex; }
+body[data-lib-page="composer"] .composer-demo-connector-stack > span { box-shadow: 0 0 0 2px var(--chat-surface); }
+body[data-lib-page="composer"] .composer-demo-connector-stack > span + span { margin-left: -4px; }
+body[data-lib-page="composer"] .composer-demo-expert { display: inline-flex; align-items: center; height: 28px; gap: 8px; max-width: 216px; padding: 0 8px; border-radius: 6px; font-size: 14px; color: var(--chat-foreground); }
+body[data-lib-page="composer"] .composer-demo-expert > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body[data-lib-page="composer"] .composer-demo-expert-mark { position: relative; display: inline-flex; flex: none; }
+body[data-lib-page="composer"] .composer-demo-expert-remove { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: inherit; opacity: 0; cursor: pointer; }
+body[data-lib-page="composer"] .composer-demo-expert:is(:hover,:focus-within) .composer-demo-expert-remove { opacity: 1; }
+body[data-lib-page="composer"] .composer-demo-expert:is(:hover,:focus-within) .composer-demo-resource-avatar { visibility: hidden; }
+body[data-lib-page="composer"] :is(.composer-demo-connectors,.composer-demo-expert):is(:hover,:focus-within) { background: var(--chat-resource-menu-hover); }
+body[data-lib-page="composer"] .composer-demo-tool-menu { position: fixed; inset: auto; margin: 0; display: flex; flex-direction: column; min-width: 180px; padding: 6px; border: 1px solid var(--component-border); border-radius: var(--radius-xl); background: var(--popover); color: var(--popover-foreground); box-shadow: var(--chat-menu-shadow); }
+body[data-lib-page="composer"] .composer-demo-tool-menu[hidden] { display: none; }
+body[data-lib-page="composer"] .composer-demo-tool-menu button { min-height: 30px; padding: 4px 8px; border: 0; border-radius: 6px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+body[data-lib-page="composer"] .composer-demo-tool-menu button:hover { background: var(--chat-resource-menu-hover); }
