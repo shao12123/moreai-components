@@ -4,7 +4,7 @@ import type { MaiDialog } from './mai-dialog';
 
 const initial = ():ToolbarData => ({navigation:[],projects:{items:[{id:'p',label:'Project',children:[{id:'child',label:'Child session'}]}]},recent:{items:[{id:'recent',label:'Recent session'}]}});
 async function mount(data=initial()) { const host=document.createElement('mai-toolbar') as MaiToolbar;host.data=data;document.body.append(host);await host.updateComplete;return host; }
-function startRename(host:MaiToolbar,id='p',menu=false) {
+function startRename(host:MaiToolbar,id='p',menu=true) {
   host.querySelector<HTMLButtonElement>(`${menu?'[role=menuitem]':''}[data-toolbar-builtin="rename"][data-toolbar-owner="${id}"]`)!.click();
   return host.querySelector<HTMLInputElement>('[data-toolbar-rename-input]')!;
 }
@@ -16,12 +16,12 @@ async function openDelete(host:MaiToolbar,id='p') {
 function submit(dialog:MaiDialog) {dialog.querySelector('form')!.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}
 afterEach(()=>{document.body.innerHTML='';vi.restoreAllMocks();});
 describe('built-in toolbar item operations',()=>{
-  it('keeps menu ordering and exposes a separate project rename icon',async()=>{
+  it('keeps menu ordering and reserves row shortcuts for host actions',async()=>{
     const host=await mount();const ids=()=>[...host.querySelectorAll('[data-project-entry=p] [role=menuitem]')].map(n=>(n as HTMLElement).dataset.toolbarId);
-    expect(ids()).toEqual(['rename','delete']);expect(host.querySelectorAll('[data-toolbar-rename-trigger]')).toHaveLength(1);
-    const data=initial();data.projects!.items[0].actions=['delete',{id:'share',label:'Share'},'rename','delete'];host.data=data;await host.updateComplete;
+    expect(ids()).toEqual(['rename','delete']);expect(host.querySelector('[data-toolbar-rename-trigger]')).toBeNull();
+    const data=initial();data.projects!.items[0].quickActions=[{id:'new-chat',label:'New chat',icon:'bianji'}];data.projects!.items[0].actions=['delete',{id:'share',label:'Share'},'rename','delete'];host.data=data;await host.updateComplete;
     expect(ids()).toEqual(['delete','share','rename']);
-    const row=host.querySelector('[data-project-entry=p]')!;expect(row.querySelector('[data-toolbar-rename-trigger]')?.nextElementSibling?.hasAttribute('data-toolbar-more')).toBe(true);
+    const row=host.querySelector('[data-project-entry=p]')!;expect(row.querySelector('[data-toolbar-shortcut]')?.nextElementSibling?.hasAttribute('data-toolbar-more')).toBe(true);
     data.projects!.items[0].actions=[];host.data={...data};await host.updateComplete;
     expect(host.querySelector('[data-toolbar-rename-trigger]')).toBeNull();expect(host.querySelector('[data-project-entry=p] [data-toolbar-more]')).toBeNull();
   });
