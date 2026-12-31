@@ -121,3 +121,12 @@ t('dialog.close'); // 'Close'
 `work-type` 与前端一致：`doc-writing` 文档和 `data-analysis` 数据报告纵向慢滚到底（每像素 15ms、至少 10s），停在底部，手动滚动接管；只有旧装裱文档做 A4 裁边，数据报告不裁边。`ppt-making` 为横向翻页，支持缩略图、拖动、触控板和方向键 / Home / End；`creative-design`、`deep-research` 只铺一张视频 / GIF / 封面。空类型保留既有 motion-src / slides 识别。
 
 `detailPages`（仅 JS 数组）可传独立于列表封面的完整预览页；为空时用 cover + slides。`preview-only` 仅禁用使用按钮。详情按前端 1060×550 尺寸约束，右侧栏 275px；媒体铺满左侧画布，收藏 / 下载在说明下方，使用按钮在侧栏底部。数据标签固定左上；图片、视频、滚动动画在关闭时清理。减少动态效果时长页直接停到底部。
+
+
+## 工具栏接入前端
+
+`mai-toolbar` 提供业务模式：请先设置 `mode="app"`，再通过 `data` 传入组织、导航、项目/会话和账户数据。数据还未加载时也保持 app 模式；省略 mode/data 的旧用法仍为演示模式。业务模式不读写演示存储、不跳转路由、不请求或保存业务数据。
+
+`activeId` 由宿主控制选中项；`state` 和 `expandedGroups` 管理展开状态；`footerContent` 可承载稳定的 React portal 节点。监听 `navigate`、`action` 处理路由/接口，监听 `state-change`、`group-change` 同步视图状态，路由完成后可调用 `closePanels()`。
+
+相关类型：`ToolbarData`、`ToolbarItem`、`ToolbarNavItem`、`ToolbarProject`、`ToolbarCollection`、`ToolbarAction`、`ToolbarNavigateDetail`、`ToolbarActionDetail`、`ToolbarStateChangeDetail`、`ToolbarGroupChangeDetail`。完整参数与事件 payload 见工具栏预览页；仍只需要统一的 Token、ui.css 与组件脚本。

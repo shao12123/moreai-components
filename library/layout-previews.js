@@ -1,11 +1,13 @@
 (async () => {
   const root = new URL('../', location.href);
+  const appLocales = new WeakMap();
   const frames = [...document.querySelectorAll('[data-layout-preview]')];
   const copy = (zh, en) => MoreAI.getLocale() === 'en-US' ? en : zh;
   function syncFrame(frame) {
     const doc = frame.contentDocument, win = frame.contentWindow;
     if (!doc || !win?.MoreAI) return;
     win.MoreAI.setLocale(MoreAI.getLocale());
+    appLocales.get(frame)?.();
     doc.documentElement.classList.toggle('dark', document.documentElement.classList.contains('dark') || document.documentElement.classList.contains('theme-dark'));
     doc.querySelectorAll('[data-copy-zh]').forEach(el => { el.textContent = copy(el.dataset.copyZh, el.dataset.copyEn); });
     const title = copy(frame.getAttribute('data-i18n-title') || frame.title, frame.getAttribute('data-i18n-title-en'));
@@ -33,8 +35,8 @@
     const custom = frame.dataset.layoutPreview === 'content';
     const heading = custom ? ['我的工作区', 'My workspace'] : ['主内容区', 'Main content'];
     const content = `<main class="main"><section class="sample-content"><h2 data-copy-zh="${heading[0]}" data-copy-en="${heading[1]}">${heading[0]}</h2><p data-copy-zh="由页面提供业务内容，自动占满剩余空间。" data-copy-en="Page content fills the remaining space.">由页面提供业务内容，自动占满剩余空间。</p>${custom ? '<label><span data-copy-zh="草稿标题" data-copy-en="Draft title">草稿标题</span><input aria-label="Draft title" value="Quarterly plan"></label><div class="sample-cards"><article data-copy-zh="项目进度" data-copy-en="Project progress">项目进度</article><article data-copy-zh="待办事项" data-copy-en="Action items">待办事项</article></div>' : ''}</section></main>`;
-    const tools = `<mai-toolbar state="${frame.dataset.state}"></mai-toolbar>`;
-    const layout = (frame.dataset.previewPage === 'shell' || frame.dataset.layoutPreview === 'narrow') ? `<mai-app-shell>${tools}${content}</mai-app-shell>` : `<div class="toolbar-example">${tools}${content}</div>`;
+    const tools = `<mai-toolbar mode="${frame.dataset.layoutPreview === 'application' ? 'app' : 'demo'}" state="${frame.dataset.state}"></mai-toolbar>`;
+    const layout = (frame.dataset.previewPage === 'shell' || ['narrow', 'application'].includes(frame.dataset.layoutPreview)) ? `<mai-app-shell>${tools}${content}</mai-app-shell>` : `<div class="toolbar-example">${tools}${content}</div>`;
     frame.addEventListener('load', () => {
       const doc = frame.contentDocument;
       if (!doc) return;
@@ -48,6 +50,7 @@
         }
       }, true);
       const toolbar = doc.querySelector('mai-toolbar');
+      if (frame.dataset.layoutPreview === 'application') appLocales.set(frame, setupToolbarAppDemo(frame, copy));
       if (toolbar) new frame.contentWindow.MutationObserver(() => status(frame)).observe(toolbar, { attributes: true, attributeFilter: ['state'] });
       frame.contentWindow.addEventListener('resize', () => status(frame));
       const sidebar = toolbar?.querySelector('.sidebar');

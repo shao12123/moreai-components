@@ -3,8 +3,12 @@ import { customElement, property } from 'lit/decorators.js';
 import { LitElement } from 'lit';
 import '../../../../js/sidebar.js';
 import { toolbarMarkup, toolbarIcons } from '../toolbar-resources';
+import { subscribeLocale } from '../i18n';
+import { renderToolbarData, syncToolbarSelection, syncToolbarGroups, syncToolbarText, type ToolbarData, type ToolbarNavigateDetail, type ToolbarActionDetail, type ToolbarStateChangeDetail, type ToolbarGroupChangeDetail } from '../toolbar-data';
+export type { ToolbarData, ToolbarItem, ToolbarNavItem, ToolbarProject, ToolbarCollection, ToolbarAction, ToolbarSection, ToolbarNavigateDetail, ToolbarActionDetail, ToolbarStateChangeDetail, ToolbarGroupChangeDetail } from '../toolbar-data';
 
 export type ToolbarState = 'expanded' | 'collapsed';
+export type ToolbarMode = 'demo' | 'app';
 
 const STATES = new Set<ToolbarState>(['expanded', 'collapsed']);
 
@@ -21,6 +25,8 @@ type PartialsGlobal = {
 type SidebarGlobal = {
   init?: (sidebar: Element) => void;
   setCollapsed?: (sidebar: Element, collapsed: boolean) => void;
+  destroy?: (sidebar: Element) => void;
+  closeUserMenus?: (sidebar: Element) => void;
 };
 
 function partialRoot(): string {
@@ -44,8 +50,8 @@ function rewriteAssets(html: string): string {
   return html.split('__ROOT__/').join(partialRoot());
 }
 
-function ensureToolbarIcons(): void {
-  const source = window.MoreAIPartialSources?.['toolbar-icons'] ?? toolbarIcons;
+function ensureToolbarIcons(bundled = false): void {
+  const source = bundled ? toolbarIcons : window.MoreAIPartialSources?.['toolbar-icons'] ?? toolbarIcons;
   const template = document.createElement('template');
   template.innerHTML = source;
   let sprite: Element | null = document.getElementById('mai-toolbar-icons');
@@ -90,8 +96,8 @@ function sidebarApi(): SidebarGlobal | undefined {
   return window.MoreAISidebar;
 }
 
-function toolbarHtml(): string {
-  return rewriteAssets(window.MoreAIPartialSources?.toolbar ?? toolbarMarkup);
+function toolbarHtml(bundled = false): string {
+  return rewriteAssets(bundled ? toolbarMarkup : window.MoreAIPartialSources?.toolbar ?? toolbarMarkup);
 }
 
 /**
@@ -106,101 +112,157 @@ function toolbarHtml(): string {
  */
 @customElement('mai-toolbar')
 export class MaiToolbar extends LitElement {
-  @property({ reflect: true })
-  state: ToolbarState = 'expanded';
+  @property({ reflect: true }) state: ToolbarState = 'expanded';
+  /** Demo preserves legacy fixtures. Use app before asynchronously loading data. */
+  @property({ reflect: true }) mode: ToolbarMode = 'demo';
+  /** Supplying data also opts into application mode. Never mutates the supplied object. */
+  @property({ attribute: false }) data?: ToolbarData;
+  @property({ attribute: 'active-id', reflect: true }) activeId = '';
+  /** Stable host-owned footer node, e.g. a React portal for check-in or billing. */
+  @property({ attribute: false }) footerContent?: HTMLElement;
+  /** Omit to let the toolbar keep group expansion locally. */
+  @property({ attribute: false }) expandedGroups?: readonly string[];
+  @property({ reflect: true }) locale = '';
 
-  /** 单实例语言。空字符串继承全局。工具栏不重渲染，标签由侧栏脚本刷新。 */
-  @property({
-    reflect: true,
-    converter: {
-      fromAttribute: (value: string | null) => value ?? '',
-      toAttribute: (value: string) => (value ? value : null),
-    },
-  })
-  locale = '';
+  #sidebar: HTMLElement | null = null;
+  #app = false;
+  #unsubscribe?: () => void;
+  #localeChanged = false;
 
-  #mounted = false;
-  #mounting: Promise<void> | null = null;
+  protected override createRenderRoot(): HTMLElement { return this; }
+  protected override render() { return nothing; }
 
-  protected override createRenderRoot(): HTMLElement | DocumentFragment {
-    return this;
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.addEventListener('click', this.#onClick, true);
+    this.addEventListener('sidebar-state-change', this.#onState);
+    this.addEventListener('sidebar-group-change', this.#onGroup);
+    this.#unsubscribe ??= subscribeLocale(() => { if (!this.locale) { this.#localeChanged = true; this.requestUpdate(); } });
+    if (this.hasUpdated) this.requestUpdate();
   }
-
-  protected override render() {
-    return nothing;
+  override disconnectedCallback(): void {
+    this.removeEventListener('click', this.#onClick, true);
+    this.removeEventListener('sidebar-state-change', this.#onState);
+    this.removeEventListener('sidebar-group-change', this.#onGroup);
+    this.#unsubscribe?.(); this.#unsubscribe = undefined;
+    if (this.#sidebar) sidebarApi()?.destroy?.(this.#sidebar);
+    super.disconnectedCallback();
   }
-
-  /** 仅首帧 render；避免 Lit 清空已注入的 partial 树 */
-  protected override shouldUpdate(changed: PropertyValues<this>): boolean {
-    if (this.hasUpdated && (changed.has('state') || changed.has('locale'))) {
-      if (changed.has('locale')) {
-        if (this.locale) this.setAttribute('locale', this.locale);
-        else this.removeAttribute('locale');
+  protected override updated(changed: PropertyValues<this>): void {
+    const app = this.mode === 'app' || this.data !== undefined;
+    const fresh = !this.#sidebar || this.#app !== app;
+    if (fresh) {
+      if (this.#sidebar) { sidebarApi()?.destroy?.(this.#sidebar); this.#sidebar.remove(); }
+      ensureToolbarIcons(app);
+      const existing = this.querySelector<HTMLElement>('[data-sidebar]');
+      if (existing && !app) this.#sidebar = existing;
+      else {
+        existing?.remove();
+        const wrap = document.createElement('template'); wrap.innerHTML = toolbarHtml(app).trim();
+        this.#sidebar = wrap.content.firstElementChild as HTMLElement;
+        applyToolbarState(this.#sidebar, STATES.has(this.state) ? this.state : 'expanded');
       }
-      void this.#whenMounted().then(() => this.#syncState());
+      this.#app = app;
     }
-    return !this.hasUpdated;
+    const sidebar = this.#sidebar!;
+    if (app) {
+      sidebar.setAttribute('data-toolbar-managed', '');
+      if (fresh || changed.has('data') || changed.has('footerContent')) {
+        renderToolbarData(sidebar, this.data ?? { navigation: [] }, {
+          activeId: this.activeId, expandedGroups: this.expandedGroups, footerContent: this.footerContent,
+          text: (key, fallback) => chromeText(key, fallback, this),
+        });
+        sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
+        sidebar.dispatchEvent(new Event('sidebar-history-changed'));
+      } else {
+        if (changed.has('locale') || this.#localeChanged) {
+          syncToolbarText(sidebar, this.data ?? { navigation: [] }, (key, fallback) => chromeText(key, fallback, this));
+          sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
+          sidebar.dispatchEvent(new Event('sidebar-history-changed'));
+        }
+        if (changed.has('activeId')) {
+          syncToolbarSelection(sidebar, this.activeId);
+          sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
+          sidebar.dispatchEvent(new Event('sidebar-history-changed'));
+        }
+        if (changed.has('expandedGroups')) syncToolbarGroups(sidebar, this.expandedGroups);
+      }
+    }
+    this.#localeChanged = false;
+    if (sidebar.parentElement !== this) this.append(sidebar);
+    if (changed.has('state') && !fresh) this.#syncState();
+    sidebarApi()?.init?.(sidebar);
+    if (changed.has('locale')) this.#syncState();
   }
 
-  protected override firstUpdated(): void {
-    void this.#ensureMounted();
-  }
-
-  async #whenMounted(): Promise<void> {
-    if (this.#mounted) return;
-    if (this.#mounting) await this.#mounting;
-  }
-
-  #ensureMounted(): Promise<void> {
-    if (this.#mounted) return Promise.resolve();
-    if (this.#mounting) return this.#mounting;
-    this.#mounting = this.#mount().finally(() => {
-      this.#mounted = true;
-      this.#mounting = null;
+  /** Close account, mobile and item-action panels, for example after a router transition. */
+  closePanels(): void {
+    const sidebar = this.#sidebar;
+    if (!sidebar) return;
+    sidebarApi()?.closeUserMenus?.(sidebar);
+    sidebar.querySelectorAll<HTMLDialogElement>('.sidebar-sheet[open]').forEach(panel => panel.close());
+    sidebar.querySelectorAll<HTMLElement>('[popover]').forEach(panel => {
+      if (panel.matches(':popover-open')) panel.hidePopover();
+      panel.hidden = true;
     });
-    return this.#mounting;
-  }
-
-  async #mount(): Promise<void> {
-    ensureToolbarIcons();
-    const existing = this.querySelector<HTMLElement>('[data-sidebar]');
-    if (existing) {
-      this.#initSidebar(existing);
-      this.#syncStateOn(existing);
-      return;
-    }
-
-    const html = toolbarHtml();
-
-    const wrap = document.createElement('div');
-    wrap.innerHTML = html.trim();
-    const root = wrap.firstElementChild;
-    if (!(root instanceof HTMLElement)) return;
-    applyToolbarState(root, STATES.has(this.state) ? this.state : 'expanded');
-    this.append(root);
-    this.#initSidebar(root);
-  }
-
-  #initSidebar(sidebar: HTMLElement): void {
-    const api = sidebarApi();
-    if (api && typeof api.init === 'function') api.init(sidebar);
+    sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
+    sidebar.dispatchEvent(new Event('sidebar-history-changed'));
   }
 
   #syncState(): void {
-    const sidebar = this.querySelector<HTMLElement>('[data-sidebar]');
-    if (!sidebar) return;
-    this.#syncStateOn(sidebar);
-  }
-
-  #syncStateOn(sidebar: HTMLElement): void {
+    if (!this.#sidebar) return;
     const state = STATES.has(this.state) ? this.state : 'expanded';
-    const api = sidebarApi();
-    if (api && typeof api.setCollapsed === 'function') {
-      api.setCollapsed(sidebar, state === 'collapsed');
-      return;
-    }
-    applyToolbarState(sidebar, state);
+    if (sidebarApi()?.setCollapsed) sidebarApi()!.setCollapsed!(this.#sidebar, state === 'collapsed');
+    else applyToolbarState(this.#sidebar, state);
   }
+  #emit<T>(name: string, detail: T, cancelable = false) {
+    return this.dispatchEvent(new CustomEvent<T>(name, { detail, bubbles: true, composed: true, cancelable }));
+  }
+  #onState = (event: Event) => {
+    if (!(event instanceof CustomEvent) || event.target !== this.#sidebar) return;
+    event.stopPropagation();
+    const detail = event.detail as ToolbarStateChangeDetail;
+    this.#emit('state-change', detail);
+  };
+  #onGroup = (event: Event) => {
+    if (!(event instanceof CustomEvent) || !(event.target instanceof Element) || event.target.closest('mai-toolbar') !== this) return;
+    event.stopPropagation();
+    const groups = [...this.querySelectorAll<HTMLElement>('[data-toolbar-group]:not(.is-closed)')].map(group => group.dataset.toolbarGroup!);
+    if (this.expandedGroups !== undefined) this.expandedGroups = groups;
+    this.#emit<ToolbarGroupChangeDetail>('group-change', { id: event.detail.id, expanded: event.detail.expanded, expandedGroups: groups });
+  };
+  #onClick = (event: MouseEvent) => {
+    if (!this.#app || !(event.target instanceof Element) || event.target.closest('mai-toolbar') !== this) return;
+    const more = event.target.closest<HTMLButtonElement>('[data-toolbar-more]');
+    if (more) {
+      event.preventDefault(); event.stopPropagation(); if (more.disabled) return;
+      const panel = more.nextElementSibling as HTMLElement;
+      if (panel.matches(':popover-open')) { panel.hidePopover(); return; }
+      panel.hidden = false; panel.showPopover();
+      const box = more.getBoundingClientRect();
+      panel.style.left = Math.max(8, Math.min(box.left, innerWidth - panel.offsetWidth - 8)) + 'px';
+      panel.style.top = (box.bottom + panel.offsetHeight + 8 > innerHeight ? Math.max(8, box.top - panel.offsetHeight) : box.bottom) + 'px';
+      panel.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus(); return;
+    }
+    const node = event.target.closest<HTMLElement>('[data-toolbar-request]');
+    if (!node) return;
+    if (node.hasAttribute('disabled') || node.closest('[aria-disabled="true"]')) { event.preventDefault(); event.stopPropagation(); return; }
+    // In collapsed desktop layout the organization button remains the existing expand control.
+    if (node.hasAttribute('data-sidebar-org') && this.#sidebar?.classList.contains('is-collapsed')) return;
+    event.preventDefault();
+    if (node.dataset.toolbarRequest === 'navigate') {
+      const detail: ToolbarNavigateDetail = { id: node.dataset.toolbarId!, section: node.dataset.toolbarSection as ToolbarNavigateDetail['section'] };
+      if (node.dataset.toolbarHref) detail.href = node.dataset.toolbarHref;
+      if (node.dataset.toolbarProject) detail.projectId = node.dataset.toolbarProject;
+      if (this.#emit('navigate', detail, true)) this.closePanels();
+    } else {
+      const detail: ToolbarActionDetail = { action: node.dataset.toolbarId!, section: node.dataset.toolbarSection as ToolbarActionDetail['section'], anchor: node };
+      if (node.dataset.toolbarOwner) detail.id = node.dataset.toolbarOwner;
+      if (node.dataset.toolbarProject) detail.projectId = node.dataset.toolbarProject;
+      if (node.dataset.toolbarValue !== undefined) detail.value = node.dataset.toolbarValue;
+      if (this.#emit('action', detail, true)) this.closePanels();
+    }
+  };
 }
 
 declare global {

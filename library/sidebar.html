@@ -102,23 +102,58 @@
 </div>
 <p class="layout-preview-status" data-preview-status="narrow" role="status"></p>
 </article>
+<article class="lib-feature lib-feature--wide" id="feature-application">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="06 · Application data and events">06 · 前端数据与事件</h3>
+<p data-i18n data-i18n-en="The host supplies navigation, projects and account data, then handles requested actions. This specimen simulates host updates locally and never calls a service.">由前端提供导航、项目和账户数据，并处理操作事件。此示例在本地模拟前端回写，不连接业务服务。</p>
+<div class="layout-preview-controls">
+<button type="button" data-app-update data-i18n data-i18n-en="Update data">更新数据</button>
+<button type="button" data-app-loading data-i18n data-i18n-en="Show loading">显示加载状态</button>
+<button type="button" data-app-empty data-i18n data-i18n-en="Clear lists">清空列表</button>
+<button type="button" data-app-footer data-i18n data-i18n-en="Toggle host footer">切换业务扩展区</button>
+</div>
+<div class="layout-preview"><iframe title="前端数据与事件" data-i18n-title data-i18n-title-en="Application data and events" data-layout-preview="application" data-preview-page="sidebar" data-state="expanded"></iframe></div>
+<p class="layout-preview-status" data-preview-status="application" role="status"></p>
+<pre class="lib-code" id="toolbar-event-log" role="status" data-i18n data-i18n-en="Select a navigation item or action to inspect its event.">点击导航或操作查看事件。</pre>
+</article>
 </div>
 </section>
 <section class="lib-usage" aria-labelledby="usage">
 <h2 id="usage" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Usage">用法</h2>
 <p  data-i18n data-i18n-en="All components share these three resources; include them once per page.">所有组件共用下面三项资源，整页只需引入一次。</p>
-<pre class="lib-code">
-<code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
+<pre class="lib-code"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens/tokens.css&quot;&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;packages/components/dist/ui.css&quot;&gt;
 &lt;script src=&quot;packages/components/dist/mai.iife.js&quot;&gt;&lt;/script&gt;
 
-&lt;mai-toolbar state=&quot;expanded&quot;&gt;&lt;/mai-toolbar&gt;
-
+&lt;mai-toolbar id=&quot;toolbar&quot; mode=&quot;app&quot; active-id=&quot;home&quot;&gt;&lt;/mai-toolbar&gt;
 &lt;script&gt;
-  const toolbar = document.querySelector(&quot;mai-toolbar&quot;);
-  toolbar.state = &quot;collapsed&quot;;
-&lt;/script&gt;</code>
-</pre>
+  const toolbar = document.getElementById(&#x27;toolbar&#x27;);
+  toolbar.data = {
+    organization: { id: &#x27;org-1&#x27;, name: &#x27;团队空间&#x27; },
+    navigation: [
+      { id: &#x27;home&#x27;, label: &#x27;首页&#x27;, icon: &#x27;AIzhushou&#x27;, href: &#x27;/dashboard&#x27; },
+      { id: &#x27;apps&#x27;, label: &#x27;应用&#x27;, children: [
+        { id: &#x27;inspire&#x27;, label: &#x27;灵感社区&#x27;, href: &#x27;/dashboard/inspire&#x27; }
+      ] }
+    ],
+    projects: { items: [], createEnabled: true },
+    recent: { items: [], loading: true },
+    user: { id: &#x27;user-1&#x27;, name: &#x27;用户&#x27;, plan: &#x27;Pro&#x27;, credits: 100,
+      actions: [{ id: &#x27;settings&#x27;, label: &#x27;设置&#x27; }, { id: &#x27;logout&#x27;, label: &#x27;退出登录&#x27; }] }
+  };
+  toolbar.addEventListener(&#x27;navigate&#x27;, ({ detail }) =&gt; {
+    // 前端完成路由跳转后回写当前选中项。
+    toolbar.activeId = detail.id;
+    console.log(detail.section, detail.id, detail.href);
+  });
+  toolbar.addEventListener(&#x27;action&#x27;, ({ detail }) =&gt; {
+    // 由前端打开组织切换器、创建项目弹窗或调用业务接口。
+    // detail.anchor 可用来定位弹层。
+    console.log(detail.action, detail.id);
+  });
+  toolbar.addEventListener(&#x27;state-change&#x27;, ({ detail }) =&gt; {
+    console.log(detail.state, detail.reason);
+  });
+&lt;/script&gt;</code></pre>
 <p  data-i18n data-i18n-en="You can use the equivalent npm imports. The shell and toolbar need no extra stylesheets, partial scripts or image resources.">也可通过 npm 引入相同的 Token、ui.css 和组件入口。应用壳与工具栏不需要额外的样式、片段脚本或图片资源。</p>
 </section>
 <section class="lib-spec" aria-labelledby="spec">
@@ -188,54 +223,49 @@
 </table>
 </div>
 </section>
-<section class="lib-api" aria-labelledby="api">
-<h2 id="api" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Parameters and events">参数与事件</h2>
-<div class="lib-table-wrap">
-<table class="lib-table">
-<thead>
-<tr>
-<th  data-i18n data-i18n-en="Parameter">参数</th>
-<th  data-i18n data-i18n-en="Type">类型</th>
-<th  data-i18n data-i18n-en="Default">默认值</th>
-<th  data-i18n data-i18n-en="Description">说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<code>state</code>
-</td>
-<td>
-<code>&quot;expanded&quot; | &quot;collapsed&quot;</code>
-</td>
-<td>expanded</td>
-<td data-i18n data-i18n-en="Controls expansion; reflected to the attribute and updated by built-in controls.">控制展开状态，属性与标记同步；内置按钮也会更新此状态。</td>
-</tr>
-<tr>
-<td>
-<code>locale</code>
-</td>
-<td>
-<code>string</code>
-</td>
-<td data-i18n data-i18n-en="Global locale">继承全局</td>
-<td data-i18n data-i18n-en="Overrides the toolbar locale without rebuilding navigation nodes.">覆盖当前工具栏语言，不重建导航节点。</td>
-</tr>
-<tr>
-<td>
-<code>children</code>
-</td>
-<td>
-<code>HTMLElement[]</code>
-</td>
-<td data-i18n data-i18n-en="Built-in toolbar">内置工具栏</td>
-<td data-i18n data-i18n-en="Optionally provide existing toolbar markup; otherwise the component uses its built-in content.">可提供已有工具栏结构；省略时直接使用组件内置内容。</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p  data-i18n data-i18n-en="The toolbar currently emits no dedicated business events. State is a property; built-in navigation and project actions are demo behavior, not a service connection.">工具栏目前不派发专属业务事件。state 是状态属性；组件内置导航和项目行为为演示交互，不代表已连接业务服务。</p>
-</section>
+<section class="lib-api" aria-labelledby="api"><h2 id="api" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Parameters and events">参数与事件</h2><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th data-i18n data-i18n-en="Name">名称</th><th data-i18n data-i18n-en="Type / payload">类型 / 数据</th><th data-i18n data-i18n-en="Default / flags">默认 / 行为</th><th data-i18n data-i18n-en="Description">说明</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td><code>&quot;app&quot; | &quot;demo&quot;</code></td><td>demo</td><td data-i18n data-i18n-en="Use app in production, including before data arrives. Demo mode preserves legacy fixtures and interactions.">前端明确设 app；数据未到时显示空态，不启用演示路由、缓存或项目操作。demo 保留现有演示兼容。</td></tr>
+<tr><td><code>data</code></td><td><code>ToolbarData</code></td><td>undefined</td><td data-i18n data-i18n-en="JS property. Supplying data opts into app mode. Update with new objects/arrays; the component never mutates them.">JS 属性。传入数据也会进入业务模式。使用新对象/数组更新；组件不修改调用方数据。</td></tr>
+<tr><td><code>activeId / active-id</code></td><td><code>string</code></td><td>&#x27;&#x27;</td><td data-i18n data-i18n-en="Controlled selection. Navigation clicks request a change; the host writes back the active ID.">当前选中 ID，完全由前端回写。点击导航只发出请求，不自行更改。</td></tr>
+<tr><td><code>state</code></td><td><code>&quot;expanded&quot; | &quot;collapsed&quot;</code></td><td>expanded</td><td data-i18n data-i18n-en="Reflected expansion state. User and responsive changes emit state-change; property writes do not.">双向展开状态，反射到 attribute。用户操作或响应式切换发出 state-change；JS 写回不发出。</td></tr>
+<tr><td><code>expandedGroups</code></td><td><code>readonly string[]</code></td><td>undefined</td><td data-i18n data-i18n-en="JS property. Expanded group IDs; omit for local state. Group changes include the complete list. Collection IDs are projects/recent.">JS 属性。分组 ID 列表；省略时组件维护展开状态。用户切换时发出 group-change，提供完整列表。集合分组 ID 为 projects/recent。</td></tr>
+<tr><td><code>locale</code></td><td><code>string</code></td><td>&#x27;&#x27;</td><td data-i18n data-i18n-en="Locale for built-in copy; empty inherits global locale. The host translates data labels. Locale updates preserve navigation nodes.">内置文案语言；空值跟随全局。业务数据中的名称由前端翻译，不因语言变更重建导航节点。</td></tr>
+<tr><td><code>footerContent</code></td><td><code>HTMLElement</code></td><td>undefined</td><td data-i18n data-i18n-en="JS property. A stable host-owned node replacing the promotion area, suitable for check-in/billing React portals.">JS 属性。签到/套餐等业务区的稳定 DOM 节点，替换升级卡位置，可挂载 React portal。</td></tr>
+<tr><td><code>children</code></td><td><code>HTMLElement[]</code></td><td>—</td><td data-i18n data-i18n-en="Legacy demo markup only. Application mode uses the built-in structure and data.">仅用于旧演示模式接入已有侧栏结构；业务模式使用内置结构与 data。</td></tr>
+</tbody></table></div><h3 class="text-titleMedium" data-i18n data-i18n-en="Application data">业务数据</h3><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th data-i18n data-i18n-en="Name">名称</th><th data-i18n data-i18n-en="Type / payload">类型 / 数据</th><th data-i18n data-i18n-en="Default / flags">默认 / 行为</th><th data-i18n data-i18n-en="Description">说明</th></tr></thead><tbody>
+<tr><td><code>data.organization</code></td><td><code>{ id, name, avatarUrl? }</code></td><td>undefined</td><td data-i18n data-i18n-en="Organization identity; clicking requests organization-switch with an anchor for the host popup.">组织名称与可选头像；点击发出 organization-switch 操作，前端可用 anchor 定位切换器。</td></tr>
+<tr><td><code>data.navigation</code></td><td><code>readonly ToolbarNavItem[]</code></td><td>[]</td><td data-i18n data-i18n-en="Navigation and one-level groups. Groups may provide children and a defaultId.">导航与一级分组。项目字段见下表，分组可有 children 和 defaultId。</td></tr>
+<tr><td><code>data.projects</code></td><td><code>ToolbarCollection&lt;ToolbarProject&gt; &amp; { createEnabled? }</code></td><td>undefined</td><td data-i18n data-i18n-en="Omit to hide; an empty list shows the empty state. Creation, renaming and deletion are host-owned actions.">省略隐藏；空数组显示空态。新建、重命名、删除等操作只发事件，前端负责确认、接口和回写。</td></tr>
+<tr><td><code>data.recent</code></td><td><code>ToolbarCollection</code></td><td>undefined</td><td data-i18n data-i18n-en="Recent sessions; loading and pagination belong to the host.">最近会话，加载和分页由前端管理。</td></tr>
+<tr><td><code>data.user</code></td><td><code>{ id, name, avatarUrl?, plan?, credits?, upgradeLabel?, purchaseLabel?, actions? }</code></td><td>undefined</td><td data-i18n data-i18n-en="Account, plan, credits and menu. Omit to hide; zero credits is valid.">账户、套餐、积分和菜单。省略隐藏账户区；0 积分正常显示。</td></tr>
+<tr><td><code>data.promotion</code></td><td><code>{ label, action? }</code></td><td>undefined</td><td data-i18n data-i18n-en="Promotion card; action defaults to upgrade. Replaced when footerContent is supplied.">升级卡；默认 action 为 upgrade。footerContent 存在时由业务扩展区替代。</td></tr>
+<tr><td><code>data.calendar</code></td><td><code>boolean</code></td><td>false</td><td data-i18n data-i18n-en="Calendar control emitting a calendar action.">日历入口，点击发出 calendar 操作。</td></tr>
+<tr><td><code>collection.items</code></td><td><code>readonly ToolbarItem[]</code></td><td>[]</td><td data-i18n data-i18n-en="Host-provided ordered items. Projects may contain child sessions.">前端提供的有序列表。项目还可包含会话 children。</td></tr>
+<tr><td><code>collection.label</code></td><td><code>string</code></td><td>内置文案</td><td data-i18n data-i18n-en="Overrides the collection heading.">覆盖项目/最近分组标题。</td></tr>
+<tr><td><code>collection.total</code></td><td><code>number</code></td><td>items.length</td><td data-i18n data-i18n-en="Total count, optionally different from the loaded count.">总数，可不同于已加载条目数。</td></tr>
+<tr><td><code>collection.loading</code></td><td><code>boolean</code></td><td>false</td><td data-i18n data-i18n-en="Displays loading and aria-busy without requesting data.">显示加载状态及 aria-busy，不发起网络请求。</td></tr>
+<tr><td><code>collection.hasMore</code></td><td><code>boolean</code></td><td>false</td><td data-i18n data-i18n-en="Shows a more button requesting projects-more/recent-more.">显示查看更多，发出 projects-more/recent-more 操作。</td></tr>
+</tbody></table></div><h3 class="text-titleMedium" data-i18n data-i18n-en="Items and actions">条目与操作</h3><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th data-i18n data-i18n-en="Name">名称</th><th data-i18n data-i18n-en="Type / payload">类型 / 数据</th><th data-i18n data-i18n-en="Default / flags">默认 / 行为</th><th data-i18n data-i18n-en="Description">说明</th></tr></thead><tbody>
+<tr><td><code>item.id</code></td><td><code>string</code></td><td>必填</td><td data-i18n data-i18n-en="Stable business ID used by selection and events.">稳定业务 ID，用于选择与事件识别。</td></tr>
+<tr><td><code>item.label</code></td><td><code>string</code></td><td>必填</td><td data-i18n data-i18n-en="Rendered as text, never HTML.">按纯文本展示，不插入 HTML。</td></tr>
+<tr><td><code>item.icon</code></td><td><code>string</code></td><td>undefined</td><td data-i18n data-i18n-en="Library icon name.">组件库图标名称。</td></tr>
+<tr><td><code>item.href</code></td><td><code>string</code></td><td>undefined</td><td data-i18n data-i18n-en="Passed to navigate; the component never follows the URL.">只通过 navigate 事件交给前端，不自动跳转。</td></tr>
+<tr><td><code>item.disabled</code></td><td><code>boolean</code></td><td>false</td><td data-i18n data-i18n-en="Disabled items emit no navigation or action events.">禁用项不发出导航/操作事件。</td></tr>
+<tr><td><code>item.badge</code></td><td><code>string | number</code></td><td>undefined</td><td data-i18n data-i18n-en="Optional count or unread indicator.">可选计数/未读提示。</td></tr>
+<tr><td><code>item.actions</code></td><td><code>readonly ToolbarAction[]</code></td><td>[]</td><td data-i18n data-i18n-en="More menu for a project or recent session.">项目或最近会话的更多菜单。</td></tr>
+<tr><td><code>navigation.children / project.children</code></td><td><code>readonly ToolbarItem[]</code></td><td>undefined</td><td data-i18n data-i18n-en="Navigation children or project sessions.">导航子项或项目会话。</td></tr>
+<tr><td><code>navigation.defaultId</code></td><td><code>string</code></td><td>undefined</td><td data-i18n data-i18n-en="Default child requested by the group label; omit to toggle the group.">点击分组文字时请求该子项；省略则展开/收起分组。</td></tr>
+<tr><td><code>action.id / action.label</code></td><td><code>string</code></td><td>必填</td><td data-i18n data-i18n-en="Action identifier and label; account actions can use host IDs such as settings/logout.">操作标识与显示文本。账户可传 settings、logout 等业务标识。</td></tr>
+<tr><td><code>action.icon / action.disabled</code></td><td><code>string / boolean</code></td><td>undefined / false</td><td data-i18n data-i18n-en="Action icon and disabled state.">操作图标及可用状态。</td></tr>
+<tr><td><code>action.options</code></td><td><code>readonly { id, label, disabled? }[]</code></td><td>undefined</td><td data-i18n data-i18n-en="Account submenu options such as language/theme; selection is supplied through action.value.">账户二级选项，例如语言或主题；结果由 action.value 回写。</td></tr>
+<tr><td><code>action.value</code></td><td><code>string</code></td><td>undefined</td><td data-i18n data-i18n-en="Controlled current account submenu value.">账户二级选项当前值，组件不自行修改。</td></tr>
+</tbody></table></div><h3 class="text-titleMedium" data-i18n data-i18n-en="Events and methods">事件与方法</h3><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th data-i18n data-i18n-en="Name">名称</th><th data-i18n data-i18n-en="Type / payload">类型 / 数据</th><th data-i18n data-i18n-en="Default / flags">默认 / 行为</th><th data-i18n data-i18n-en="Description">说明</th></tr></thead><tbody>
+<tr><td><code>navigate</code></td><td><code>{ id, section, href?, projectId? }</code></td><td>bubbles / composed / cancelable</td><td data-i18n data-i18n-en="Navigation request for navigation/projects/recent. preventDefault keeps panels open; the host owns routing and selection.">导航请求；section 为 navigation/projects/recent。preventDefault 可保留打开的面板；路由与选中项始终由前端处理。</td></tr>
+<tr><td><code>action</code></td><td><code>{ action, section, id?, value?, projectId?, anchor? }</code></td><td>bubbles / composed / cancelable</td><td data-i18n data-i18n-en="Business request, including organization-switch, project-create, recent-more, projects-more, calendar, upgrade, buy-credits and host-defined actions.">业务操作请求。包括 organization-switch、project-create、recent-more、projects-more、calendar、upgrade、buy-credits 和调用方自定义操作。</td></tr>
+<tr><td><code>state-change</code></td><td><code>{ state, reason }</code></td><td>bubbles / composed</td><td data-i18n data-i18n-en="Reason is user or responsive; the state is already updated.">reason 为 user 或 responsive。事件发出时状态已更新。</td></tr>
+<tr><td><code>group-change</code></td><td><code>{ id, expanded, expandedGroups }</code></td><td>bubbles / composed</td><td data-i18n data-i18n-en="Notification after a user toggles a group. Property writes emit nothing.">用户展开/收起分组后的通知。属性更新不派发。</td></tr>
+<tr><td><code>closePanels()</code></td><td><code>() =&gt; void</code></td><td>方法</td><td data-i18n data-i18n-en="Closes account, mobile and item-action panels, e.g. after routing.">关闭账户、移动端和条目操作面板，可在路由完成后调用。</td></tr>
+</tbody></table></div><p data-i18n data-i18n-en="TypeScript exports include ToolbarData, ToolbarNavigateDetail, ToolbarActionDetail, ToolbarStateChangeDetail and ToolbarGroupChangeDetail. Application mode does not fetch data, read demo storage, navigate or save changes.">TypeScript 导出 ToolbarData、ToolbarNavigateDetail、ToolbarActionDetail、ToolbarStateChangeDetail 和 ToolbarGroupChangeDetail。业务模式不请求接口、不读写演示缓存、不自行跳转或保存业务数据。</p></section>
       </div>
 </main>
 </div>
@@ -247,6 +277,7 @@
 </script>
   <script src="spec.js?v=20261230-palette">
 </script>
+  <script src="toolbar-app-demo.js"></script>
   <script src="layout-previews.js?v=expand-icon-1">
 </script>
 </body>

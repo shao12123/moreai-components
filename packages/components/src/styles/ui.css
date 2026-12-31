@@ -696,6 +696,11 @@ mai-toolbar {
   display: contents;
 }
 
+/* Business visibility must win over the shared skeleton's flex/grid display. */
+mai-toolbar [data-toolbar-managed] [hidden] {
+  display: none !important;
+}
+
 mai-dialog .mai-dialog__close:hover {
   background: var(--btn-ghost-hover);
   color: var(--text-color-primary);

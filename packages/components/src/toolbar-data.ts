@@ -1,0 +1,204 @@
+import './components/mai-icon';
+
+export type ToolbarSection = 'navigation' | 'projects' | 'recent' | 'account' | 'organization' | 'promotion';
+export interface ToolbarAction { id: string; label: string; icon?: string; disabled?: boolean; value?: string; options?: readonly { id: string; label: string; disabled?: boolean }[]; }
+export interface ToolbarItem { id: string; label: string; icon?: string; href?: string; disabled?: boolean; badge?: string | number; actions?: readonly ToolbarAction[]; }
+export interface ToolbarNavItem extends ToolbarItem { children?: readonly ToolbarItem[]; defaultId?: string; }
+export interface ToolbarProject extends ToolbarItem { children?: readonly ToolbarItem[]; }
+export interface ToolbarCollection<T extends ToolbarItem = ToolbarItem> { items: readonly T[]; label?: string; total?: number; loading?: boolean; hasMore?: boolean; }
+export interface ToolbarData {
+  organization?: { id: string; name: string; avatarUrl?: string };
+  navigation: readonly ToolbarNavItem[];
+  projects?: ToolbarCollection<ToolbarProject> & { createEnabled?: boolean };
+  recent?: ToolbarCollection;
+  user?: { id: string; name: string; avatarUrl?: string; plan?: string; credits?: string | number; upgradeLabel?: string; purchaseLabel?: string; actions?: readonly ToolbarAction[] };
+  promotion?: { label: string; action?: string };
+  calendar?: boolean;
+}
+export interface ToolbarNavigateDetail { id: string; section: 'navigation' | 'projects' | 'recent'; href?: string; projectId?: string; }
+export interface ToolbarActionDetail { action: string; section: ToolbarSection; id?: string; value?: string; projectId?: string; anchor?: HTMLElement; }
+export interface ToolbarStateChangeDetail { state: 'expanded' | 'collapsed'; reason: 'user' | 'responsive'; }
+export interface ToolbarGroupChangeDetail { id: string; expanded: boolean; expandedGroups: readonly string[]; }
+
+type Translate = (key: string, fallback: string) => string;
+type Options = { activeId: string; expandedGroups?: readonly string[]; footerContent?: HTMLElement; text: Translate };
+const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) => {
+  const node = document.createElement(tag); node.className = className; if (text !== undefined) node.textContent = text; return node;
+};
+function glyph(name: string) { const node = element('mai-icon', 'nav-glyph'); node.name = name; node.size = 'sm'; return node; }
+function setText(root: Element, selector: string, text: string) { const node = root.querySelector(selector); if (node) node.textContent = text; }
+function imageUrl(value?: string): string | null {
+  if (!value) return null;
+  try { const url = new URL(value, document.baseURI); return /^(https?:|blob:)$/.test(url.protocol) || value.startsWith('data:image/') ? value : null; } catch { return null; }
+}
+function avatar(root: Element, selector: string, url?: string) {
+  const src = imageUrl(url);
+  root.querySelectorAll<HTMLElement>(selector).forEach(node => {
+    if (!node.dataset.fallbackMarkup) node.dataset.fallbackMarkup = node.innerHTML;
+    node.innerHTML = node.dataset.fallbackMarkup;
+    if (src) { const img = document.createElement('img'); img.src = src; img.alt = ''; img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:inherit'; node.replaceChildren(img); }
+  });
+}
+function request(node: HTMLElement, kind: 'navigate' | 'action', id: string, section: ToolbarSection, extra?: string) {
+  node.dataset.toolbarRequest = kind; node.dataset.toolbarId = id; node.dataset.toolbarSection = section;
+  if (extra !== undefined) node.dataset.toolbarValue = extra;
+}
+function itemButton(item: ToolbarItem, section: ToolbarNavigateDetail['section'], nested = false, projectId?: string) {
+  const button = element('button', `nav-item${nested ? ' nav-sub' : ''}`); button.type = 'button'; button.disabled = Boolean(item.disabled);
+  button.classList.toggle('is-disabled', button.disabled); button.dataset.navId = item.id;
+  request(button, 'navigate', item.id, section); if (item.href) button.dataset.toolbarHref = item.href;
+  if (projectId) button.dataset.toolbarProject = projectId;
+  if (item.icon) button.append(glyph(item.icon));
+  button.append(element('span', 'nav-text', item.label));
+  if (item.badge !== undefined && item.badge !== '') button.append(element('span', 'nav-count', String(item.badge)));
+  return button;
+}
+function actionButton(action: ToolbarAction, section: ToolbarSection, id?: string) {
+  const button = element('button', 'user-menu-sub-item'); button.type = 'button'; button.disabled = Boolean(action.disabled);
+  request(button, 'action', action.id, section); if (id !== undefined) button.dataset.toolbarOwner = id;
+  if (action.icon) button.append(glyph(action.icon)); button.append(element('span', '', action.label)); return button;
+}
+function withActions(item: ToolbarItem, button: HTMLElement, section: 'projects' | 'recent', moreLabel: string) {
+  if (!item.actions?.length) return button;
+  const row = element('div', 'nav-recent-entry');
+  if (section === 'projects') row.dataset.projectEntry = item.id;
+  const more = element('button', 'nav-add'); more.type = 'button'; more.disabled = Boolean(item.disabled); more.dataset.toolbarMore = ''; more.dataset.toolbarLabel = item.label;
+  more.setAttribute('aria-label', `${moreLabel} · ${item.label}`); more.setAttribute('aria-haspopup', 'menu'); more.setAttribute('aria-expanded', 'false'); more.append(glyph('gengduo'));
+  const menu = element('div', 'sidebar-recent-menu'); menu.setAttribute('popover', 'auto'); menu.setAttribute('role', 'menu'); menu.hidden = true;
+  for (const action of item.actions) { const node = actionButton({ ...action, disabled: item.disabled || action.disabled }, section, item.id); node.setAttribute('role', 'menuitem'); if (button.dataset.toolbarProject) node.dataset.toolbarProject = button.dataset.toolbarProject; menu.append(node); }
+  menu.addEventListener('toggle', event => { const open = (event as ToggleEvent).newState === 'open'; more.setAttribute('aria-expanded', String(open)); if (!open) menu.hidden = true; });
+  row.append(button, more, menu); return row;
+}
+export function syncToolbarSelection(sidebar: HTMLElement, activeId: string) {
+  sidebar.querySelectorAll<HTMLElement>('[data-toolbar-request="navigate"]').forEach(node => {
+    const active = node.dataset.toolbarId === activeId;
+    node.classList.toggle('is-active', active);
+    if (active) node.setAttribute('aria-current', 'page'); else node.removeAttribute('aria-current');
+  });
+}
+export function syncToolbarGroups(sidebar: HTMLElement, expanded?: readonly string[]) {
+  if (!expanded) return;
+  const ids = new Set(expanded);
+  sidebar.querySelectorAll<HTMLElement>('[data-toolbar-group]').forEach(group => {
+    const open = ids.has(group.dataset.toolbarGroup!); group.classList.toggle('is-closed', !open);
+    group.querySelectorAll('[data-nav-group-toggle]').forEach(button => button.setAttribute('aria-expanded', String(open)));
+    group.querySelector('.nav-chevron')?.classList.toggle('is-open', open);
+  });
+}
+/** Hydrate the shared toolbar skeleton; no routing, persistence or API calls live here. */
+export function renderToolbarData(sidebar: HTMLElement, data: ToolbarData, options: Options) {
+  const { text } = options;
+  const previous = new Map([...sidebar.querySelectorAll<HTMLElement>('[data-toolbar-group]')].map(group => [group.dataset.toolbarGroup!, !group.classList.contains('is-closed')]));
+  const focused = sidebar.contains(document.activeElement) ? (document.activeElement as HTMLElement)?.dataset.toolbarId : undefined;
+  const nav = sidebar.querySelector('nav')!; const scroll = nav.scrollTop;
+  // Preserve source markup as reusable prototypes, including the same SVG disclosure icons.
+  const templates = (sidebar as HTMLElement & { toolbarTemplates?: Record<string, HTMLElement> }).toolbarTemplates ??= {
+    group: sidebar.querySelector<HTMLElement>('.sidebar-nav-primary [data-nav-group]')!.cloneNode(true) as HTMLElement,
+    submenu: sidebar.querySelector<HTMLElement>('[data-user-submenu]')!.cloneNode(true) as HTMLElement,
+  };
+  const org = sidebar.querySelector<HTMLButtonElement>('[data-sidebar-org]')!;
+  org.dataset.toolbarRequest = 'action'; org.dataset.toolbarId = 'organization-switch'; org.dataset.toolbarSection = 'organization';
+  org.dataset.toolbarOwner = data.organization?.id ?? ''; org.disabled = !data.organization;
+  setText(sidebar, '.sidebar-org-name', data.organization?.name ?? '');
+  setText(sidebar, '.sidebar-mark', data.organization?.name.slice(0, 1) ?? '');
+  const orgLogo = imageUrl(data.organization?.avatarUrl);
+  if (orgLogo) { const img = document.createElement('img'); img.src = orgLogo; img.alt = ''; img.style.cssText = 'width:100%;height:100%;object-fit:cover'; sidebar.querySelector('.sidebar-mark')!.replaceChildren(img); }
+  const primary = sidebar.querySelector('.sidebar-nav-primary')!; primary.replaceChildren();
+  for (const item of data.navigation) {
+    if (!item.children) { primary.append(itemButton(item, 'navigation')); continue; }
+    const group = templates.group.cloneNode(true) as HTMLElement; group.removeAttribute('data-nav-group-ready'); group.dataset.section = item.id; group.dataset.toolbarGroup = item.id;
+    const main = group.querySelector<HTMLButtonElement>('.nav-parent-main')!; main.removeAttribute('data-nav-default'); main.disabled = Boolean(item.disabled); main.replaceChildren();
+    if (item.icon) main.append(glyph(item.icon)); main.append(element('span', 'nav-text', item.label));
+    if (item.defaultId) { request(main, 'navigate', item.defaultId, 'navigation'); const target = item.children.find(child => child.id === item.defaultId); if (target?.href) main.dataset.toolbarHref = target.href; main.disabled ||= Boolean(target?.disabled); }
+    else main.setAttribute('data-nav-group-toggle', '');
+    const toggle = group.querySelector<HTMLButtonElement>('.nav-disclosure')!; toggle.disabled = Boolean(item.disabled); toggle.setAttribute('aria-label', item.label);
+    const body = group.querySelector('.nav-group-body')!; body.replaceChildren(...item.children.map(child => itemButton({ ...child, disabled: item.disabled || child.disabled }, 'navigation', true)));
+    const open = previous.get(item.id) ?? item.children.some(child => child.id === options.activeId);
+    group.classList.toggle('is-closed', !open); primary.append(group);
+  }
+  function collection(section: 'projects' | 'recent', value?: ToolbarCollection<ToolbarProject> & { createEnabled?: boolean }) {
+    const source = section === 'projects' ? 'projects' : 'history';
+    const group = sidebar.querySelector<HTMLElement>(`[data-flyout-source="${source}"]`)!;
+    const trigger = sidebar.querySelector<HTMLElement>(`[data-collapsed-flyout="${source}"]`)!;
+    group.hidden = trigger.hidden = !value; group.dataset.toolbarGroup = section;
+    group.classList.toggle('is-closed', previous.get(section) === false);
+    const label = value?.label ?? text(`sidebar.${section === 'projects' ? 'projects' : 'recent'}`, section === 'projects' ? '项目列表' : '最近');
+    setText(group, section === 'projects' ? '[data-project-count]' : '[data-recent-count]', `${label}(${value?.total ?? value?.items.length ?? 0})`);
+    const create = group.querySelector<HTMLButtonElement>('[data-project-add]');
+    if (create) { create.hidden = !value?.createEnabled; create.setAttribute('aria-label', text('toolbar.createProject', '新建项目')); request(create, 'action', 'project-create', 'projects'); }
+    const body = group.querySelector<HTMLElement>('.nav-group-body')!; body.replaceChildren(); group.setAttribute('aria-busy', String(Boolean(value?.loading)));
+    if (!value) return;
+    if (value.loading || !value.items.length) { const placeholder = element('div', 'nav-project-empty', text(value.loading ? 'toolbar.loading' : 'sidebar.empty', value.loading ? '加载中…' : '暂无内容')); placeholder.dataset.toolbarText = value.loading ? 'loading' : 'empty'; if (value.loading) placeholder.setAttribute('role', 'status'); body.append(placeholder); }
+    if (!value.loading) for (const item of value.items) {
+      const button = itemButton({ ...item, icon: item.icon || (section === 'projects' ? 'wenjian2' : undefined) }, section, true);
+      if (section === 'projects') button.setAttribute('data-project', '');
+      body.append(withActions(item, button, section, text('toolbar.more', '更多操作')));
+      if (item.children?.length) {
+        const children = element('div', ''); children.dataset.projectChats = '';
+        for (const child of item.children) children.append(withActions({ ...child, disabled: item.disabled || child.disabled }, itemButton({ ...child, disabled: item.disabled || child.disabled }, section, true, item.id), section, text('toolbar.more', '更多操作')));
+        body.append(children);
+      }
+    }
+    if (value.hasMore && !value.loading) { const more = element('button', 'nav-item nav-sub', text('toolbar.loadMore', '查看更多')); more.type = 'button'; request(more, 'action', `${section}-more`, section); body.append(more); }
+  }
+  collection('projects', data.projects); collection('recent', data.recent);
+  const user = data.user; const account = sidebar.querySelector<HTMLElement>('[data-user-menu]')!; account.hidden = !user;
+  setText(account, '.sidebar-user-meta b', user?.name ?? ''); setText(account, '.user-menu-name', user?.name ?? ''); avatar(account, '.sidebar-user-avatar', user?.avatarUrl);
+  const stats = account.querySelectorAll<HTMLElement>('.user-menu-stat');
+  if (stats[0]) { stats[0].hidden = user?.plan === undefined; setText(stats[0], 'span', text('toolbar.plan', '套餐')); setText(stats[0], 'strong', user?.plan ?? ''); }
+  if (stats[1]) { stats[1].hidden = user?.credits === undefined; setText(stats[1], 'span', text('toolbar.credits', '积分余额')); setText(stats[1], 'strong', String(user?.credits ?? '')); }
+  const upgrade = account.querySelector<HTMLButtonElement>('[data-pricing-open]')!; upgrade.hidden = !user?.upgradeLabel; upgrade.textContent = user?.upgradeLabel ?? ''; request(upgrade, 'action', 'upgrade', 'account');
+  const purchase = account.querySelector<HTMLButtonElement>('[data-pricing-buy]')!; purchase.hidden = !user?.purchaseLabel; purchase.textContent = user?.purchaseLabel ?? ''; request(purchase, 'action', 'buy-credits', 'account');
+  account.querySelector<HTMLElement>('.user-menu-plan')!.hidden = !user || (user.plan === undefined && user.credits === undefined && !user.upgradeLabel && !user.purchaseLabel);
+  const menu = account.querySelector('.user-menu-list')!; menu.replaceChildren();
+  for (const action of user?.actions ?? []) {
+    if (!action.options) { const button = actionButton(action, 'account'); button.className = 'user-menu-item'; button.setAttribute('role', 'menuitem'); menu.append(button); continue; }
+    const row = templates.submenu.cloneNode(true) as HTMLElement; row.removeAttribute('data-toolbar-submenu-ready');
+    row.replaceChildren(); row.setAttribute('aria-disabled', String(Boolean(action.disabled))); if (action.icon) row.append(glyph(action.icon)); row.append(element('span', '', action.label));
+    const selected = action.options.find(option => option.id === action.value); const meta = element('span', 'user-menu-item-meta'); meta.append(element('span', '', selected?.label ?? '')); meta.append(glyph('you')); row.append(meta);
+    const list = element('div', 'user-menu-sub'); list.setAttribute('role', 'menu');
+    for (const option of action.options) {
+      const button = actionButton({ ...action, icon: undefined, label: option.label, disabled: action.disabled || option.disabled }, 'account');
+      const checked = option.id === action.value;
+      button.dataset.toolbarValue = option.id;
+      button.setAttribute('role', 'menuitemradio');
+      button.setAttribute('aria-checked', String(checked));
+      button.classList.toggle('is-on', checked);
+      const checkmark = templates.submenu.querySelector('.user-menu-sub-item.is-on svg');
+      if (checked && checkmark) button.append(checkmark.cloneNode(true));
+      list.append(button);
+    }
+    row.append(list); menu.append(row);
+  }
+  const promotion = sidebar.querySelector<HTMLElement>('.home-upgrade-wrap')!; promotion.hidden = !data.promotion && !options.footerContent;
+  let footer = promotion.querySelector<HTMLElement>('[data-toolbar-footer]');
+  if (!footer) { footer = element('div', ''); footer.dataset.toolbarFooter = ''; promotion.append(footer); }
+  if (options.footerContent && footer.firstChild !== options.footerContent) footer.replaceChildren(options.footerContent);
+  if (!options.footerContent) footer.replaceChildren();
+  footer.hidden = !options.footerContent;
+  promotion.querySelector<HTMLElement>('.home-upgrade-glow')!.hidden = Boolean(options.footerContent);
+  const promote = promotion.querySelector<HTMLElement>('.home-upgrade')!; promote.hidden = Boolean(options.footerContent); promote.removeAttribute('data-destination'); request(promote, 'action', data.promotion?.action || 'upgrade', 'promotion'); setText(promote, ':scope > span', data.promotion?.label ?? '');
+  const calendar = sidebar.querySelector<HTMLButtonElement>('.nav-calendar')!; calendar.hidden = !data.calendar; calendar.removeAttribute('data-demo-action'); request(calendar, 'action', 'calendar', 'account');
+  syncToolbarText(sidebar, data, text); syncToolbarSelection(sidebar, options.activeId); syncToolbarGroups(sidebar, options.expandedGroups); nav.scrollTop = scroll;
+  if (focused) [...sidebar.querySelectorAll<HTMLElement>('[data-toolbar-id]')].find(node => node.dataset.toolbarId === focused)?.focus({ preventScroll: true });
+}
+
+
+export function syncToolbarText(sidebar: HTMLElement, data: ToolbarData, text: Translate) {
+  for (const section of ['projects', 'recent'] as const) {
+    const value = data[section], key = section === 'projects' ? 'projects' : 'history';
+    const group = sidebar.querySelector(`[data-flyout-source="${key}"]`);
+    if (group && value) {
+      const label = value.label ?? text(`sidebar.${section}`, section === 'projects' ? '项目列表' : '最近');
+      setText(group, section === 'projects' ? '[data-project-count]' : '[data-recent-count]', `${label}(${value.total ?? value.items.length})`);
+    }
+  }
+  sidebar.querySelectorAll<HTMLElement>('[data-toolbar-text]').forEach(node => {
+    const loading = node.dataset.toolbarText === 'loading'; node.textContent = text(loading ? 'toolbar.loading' : 'sidebar.empty', loading ? '加载中…' : '暂无内容');
+  });
+  sidebar.querySelectorAll<HTMLElement>('[data-toolbar-more]').forEach(node => node.setAttribute('aria-label', `${text('toolbar.more', '更多操作')} · ${node.dataset.toolbarLabel}`));
+  const create = sidebar.querySelector('[data-project-add]'); create?.setAttribute('aria-label', text('toolbar.createProject', '新建项目'));
+  sidebar.querySelectorAll<HTMLElement>('[data-toolbar-id="projects-more"], [data-toolbar-id="recent-more"]').forEach(node => { node.textContent = text('toolbar.loadMore', '查看更多'); });
+  const stats = sidebar.querySelectorAll('.user-menu-stat'); if (stats[0]) setText(stats[0], 'span', text('toolbar.plan', '套餐')); if (stats[1]) setText(stats[1], 'span', text('toolbar.credits', '积分余额'));
+  sidebar.querySelector('.nav-calendar')?.setAttribute('aria-label', text('toolbar.calendar', '日历'));
+}

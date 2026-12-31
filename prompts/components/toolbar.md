@@ -32,6 +32,20 @@ mai-app-shell
 ## 硬约束
 
 1. 收起宽 64；收起方钮 34×34；子项缩进 34。
-2. 颜色只写 `var(--…)`；禁止接真实路由/API。
+2. 颜色只写 `var(--…)`；组件不直接调用真实路由/API，由宿主通过事件接入。
 3. `.kit-bar` 不是产品界面。
 预览包含独立窄屏示例：375 / 600 / 1024px 真实视口切换，支持拖动调整宽度。在 560–1023px 时左侧导航默认收起为 64px，可手动展开。小于 560px 时使用 56px 顶栏，菜单和头像分别打开导航和个人面板，支持中英与明暗切换。
+
+
+## 前端业务模式
+
+先设置 `mode="app"`，再提供 `data: ToolbarData`；数据尚未加载时允许不提供 data。不要把演示模式作为真实前端的初始状态。默认 demo 用于兼容原来的静态页面。
+
+- 业务数据：organization、navigation、projects、recent、user、promotion、calendar。所有名称由前端翻译；loading、total、hasMore 和可用动作由前端提供。
+- 状态：activeId 为前端控制的选中 ID；state 为展开/收起；expandedGroups 为分组展开列表，可省略以使用组件本地状态。用新对象/数组更新 data，不修改已传入对象。
+- navigate detail：id、section、可选 href/projectId。组件不会自行路由跳转或改 activeId。
+- action detail：action、section、可选 id/value/projectId、anchor。组织切换、创建项目、分页、账户动作及自定义操作统一由前端处理；anchor 可定位弹层。
+- state-change / group-change：只报告用户操作和响应式变化，属性回写不重复派发。navigate/action 的 preventDefault 仅阻止默认关闭面板。
+- footerContent：稳定 HTMLElement，可挂载 React portal 的签到/账单内容。数据与语言更新不重建此节点；closePanels() 可在路由完成后调用。
+
+保持现有 DOM class、Token 和响应式行为，不改样式。预览页的“前端数据与事件”独立演示加载/空态、数据更新、操作事件和业务扩展节点，不连接服务。

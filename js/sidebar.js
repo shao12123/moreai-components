@@ -60,8 +60,9 @@
     });
   }
 
-  function setCollapsed(sidebar, collapsed) {
+  function setCollapsed(sidebar, collapsed, reason) {
     if (!sidebar) return;
+    var before = sidebar.getAttribute("data-state");
     sidebar.classList.toggle("is-collapsed", collapsed && !sidebar.hasAttribute("data-compact"));
     sidebar.setAttribute("data-state", collapsed ? "collapsed" : "expanded");
     var host = sidebar.closest("mai-toolbar");
@@ -74,6 +75,7 @@
     applySidebarLabels(sidebar);
     closeUserMenus(sidebar);
     closeAllFlyouts();
+    if (reason && before !== sidebar.dataset.state) sidebar.dispatchEvent(new CustomEvent("sidebar-state-change", { bubbles: true, detail: { state: sidebar.dataset.state, reason: reason } }));
   }
 
   function closeUserMenus(root) {
@@ -181,8 +183,11 @@
         btn.className = "sidebar-flyout-item" + (item.classList.contains("is-active") ? " is-on" : "");
         btn.setAttribute("role", "menuitem");
         btn.textContent = (item.querySelector(".nav-text") || item).textContent.trim();
+        btn.disabled = item.disabled || item.getAttribute("aria-disabled") === "true";
         btn.addEventListener("click", function () {
-          if (item.hasAttribute("data-project")) {
+          if (sidebar.hasAttribute("data-toolbar-managed")) {
+            item.click();
+          } else if (item.hasAttribute("data-project")) {
             item.parentElement.querySelector("[data-project-chat]").click();
           } else {
             item.click();
@@ -197,8 +202,12 @@
       var empty = document.createElement("div");
       empty.className = "sidebar-flyout-item";
       empty.style.cursor = "default";
-      empty.setAttribute("data-sidebar-empty", "");
-      empty.textContent = sourceKey === "projects" ? "暂无项目" : maiText("sidebar.empty", "暂无内容", sidebar);
+      if (sidebar.hasAttribute("data-toolbar-managed")) {
+        empty.textContent = source?.querySelector('[data-toolbar-text]')?.textContent || maiText("sidebar.empty", "暂无内容", sidebar);
+      } else {
+        empty.setAttribute("data-sidebar-empty", "");
+        empty.textContent = sourceKey === "projects" ? "暂无项目" : maiText("sidebar.empty", "暂无内容", sidebar);
+      }
       panel.appendChild(empty);
     } else {
       panel.appendChild(list);
@@ -212,7 +221,8 @@
     if (!triggers.length) return;
     triggers.forEach(function (trigger) {
       var id = trigger.getAttribute("data-collapsed-flyout");
-      if (!id) return;
+      if (!id || trigger.dataset.sidebarFlyoutReady) return;
+      trigger.dataset.sidebarFlyoutReady = "1";
       var panel;
       function getPanel() {
         if (panel) return panel;
@@ -227,6 +237,9 @@
         panel.querySelector("button")?.focus();
       });
       sidebar.addEventListener("sidebar-" + id + "-changed", function () {
+        clearFlyoutTimers();
+        trigger.classList.remove("is-flyout-open");
+        trigger.setAttribute("aria-expanded", "false");
         if (panel) {
           panel.remove();
           panel = null;
@@ -242,16 +255,18 @@
     });
   }
 
-  function setGroupOpen(group, open) {
+  function setGroupOpen(group, open, reason) {
     group.classList.toggle("is-closed", !open);
     group.querySelectorAll("[data-nav-group-toggle]").forEach(function (toggle) {
       toggle.setAttribute("aria-expanded", String(open));
     });
     var chevron = group.querySelector(".nav-chevron");
     if (chevron) chevron.classList.toggle("is-open", open);
+    if (reason === "user") group.dispatchEvent(new CustomEvent("sidebar-group-change", { bubbles: true, detail: { id: group.dataset.toolbarGroup || group.dataset.section || group.dataset.flyoutSource, expanded: open } }));
   }
 
   function initNavigation(sidebar) {
+    if (sidebar.hasAttribute("data-toolbar-managed")) return;
     var current = document.body.dataset.demoNav;
     var home = sidebar.querySelector('[data-nav-id="assistant-home"]');
     if (!home) return;
@@ -704,7 +719,7 @@
       user.setAttribute("aria-haspopup", "menu");
       user.removeAttribute("aria-label");
     }
-    setCollapsed(sidebar, collapsed);
+    setCollapsed(sidebar, collapsed, "responsive");
   }
 
   function wrapSheet(content, trigger, panel) {
@@ -735,7 +750,11 @@
   function initSidebar(sidebar) {
     if (!sidebar) return;
     if (sidebar.dataset.sidebarReady === "1") {
+      bindNavGroups(sidebar);
+      initCollapsedFlyouts(sidebar);
+      bindUserSubmenus(sidebar.querySelector(".user-menu"));
       if (sidebar.closest("mai-toolbar")) syncCompact(sidebar);
+      applySidebarLabels(sidebar);
       return;
     }
     sidebar.dataset.sidebarReady = "1";
@@ -750,13 +769,13 @@
     if (collapseBtn) {
       collapseBtn.addEventListener("click", function () {
         closeAllFlyouts();
-        setCollapsed(sidebar, true);
+        setCollapsed(sidebar, true, "user");
       });
     }
     if (expandBtn) {
       expandBtn.addEventListener("click", function () {
         closeAllFlyouts();
-        setCollapsed(sidebar, false);
+        setCollapsed(sidebar, false, "user");
       });
     }
     // 收起态：整栏 hover 切换字标/展开图标；点组织钮展开（对齐线上 OrganizationSwitcher）
@@ -770,7 +789,7 @@
       orgBtn.addEventListener("click", function () {
         if (!sidebar.classList.contains("is-collapsed")) return;
         closeAllFlyouts();
-        setCollapsed(sidebar, false);
+        setCollapsed(sidebar, false, "user");
       });
     }
 
@@ -797,9 +816,16 @@
       }
     });
 
+    bindUserSubmenus(menu);
+  }
+
+  function bindUserSubmenus(menu) {
+    if (!menu) return;
     menu.querySelectorAll("[data-user-submenu]").forEach(function (row) {
+      if (row.dataset.toolbarSubmenuReady) return;
+      row.dataset.toolbarSubmenuReady = "1";
       function toggleSub(e) {
-        if (e.target.closest(".user-menu-sub")) return;
+        if (row.getAttribute("aria-disabled") === "true" || e.target.closest(".user-menu-sub")) return;
         e.stopPropagation();
         var wasOpen = row.classList.contains("is-open");
         menu.querySelectorAll(".user-menu-item.is-open").forEach(function (el) {
@@ -818,6 +844,8 @@
     });
 
     menu.querySelectorAll("[data-menu-value]").forEach(function (btn) {
+      if (btn.dataset.sidebarValueReady) return;
+      btn.dataset.sidebarValueReady = "1";
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
         var row = btn.closest("[data-user-submenu]");
@@ -842,11 +870,11 @@
       setGroupOpen(group, !group.classList.contains("is-closed"));
       toggles.forEach(function (toggle) {
         toggle.addEventListener("click", function () {
-          if (group.dataset.section === "apps" && group.closest(".is-collapsed")) {
+          if (!group.closest("[data-toolbar-managed]") && group.dataset.section === "apps" && group.closest(".is-collapsed")) {
             group.querySelector('[data-nav-id="inspire"]').click();
             return;
           }
-          setGroupOpen(group, group.classList.contains("is-closed"));
+          setGroupOpen(group, group.classList.contains("is-closed"), "user");
         });
       });
     });
@@ -857,7 +885,7 @@
     bindNavGroups(document);
     // 页面上还有未展开的 data-partial 时，交给 js/partials.js 插入后再 init
     if (document.querySelector("[data-partial]")) return;
-    document.querySelectorAll("[data-sidebar]").forEach(initSidebar);
+    document.querySelectorAll("[data-sidebar]").forEach(function (sidebar) { if (!sidebar.closest('mai-toolbar[mode="app"]')) initSidebar(sidebar); });
   }
 
   document.addEventListener("click", function (e) {
@@ -886,6 +914,12 @@
 
   window.MoreAISidebar = {
     init: initSidebar,
+    destroy: function (sidebar) {
+      closeUserMenus(sidebar);
+      sidebar.querySelectorAll('.sidebar-sheet[open]').forEach(function (sheet) { sheet.close(); });
+      sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
+      sidebar.dispatchEvent(new Event('sidebar-history-changed'));
+    },
     projectStore: projectStore,
     projectDialog: projectDialog,
     setCollapsed: setCollapsed,
