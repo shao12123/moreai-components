@@ -18,3 +18,9 @@
 .layout-preview-slider input { min-width: 0; flex: 1; max-width: 360px; accent-color: var(--toolbar-ink); cursor: ew-resize; }
 .layout-preview-slider output { font-variant-numeric: tabular-nums; min-width: 56px; }
 .layout-preview--resizable { margin-inline: auto; box-sizing: border-box; box-shadow: var(--shadow-1); }
+
+/* Minimal toolbar specimens keep the desktop viewport, with room for its menus. */
+.layout-preview--minimal { max-width: 560px; overflow: hidden; }
+.layout-preview--minimal iframe { height: 320px; }
+.layout-preview--minimal iframe[data-layout-preview="account"] { height: 400px; }
+.layout-preview--minimal iframe:is([data-layout-preview="footer"], [data-layout-preview="states"]) { height: 240px; }

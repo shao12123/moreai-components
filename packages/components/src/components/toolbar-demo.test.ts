@@ -35,3 +35,32 @@ describe('page-owned toolbar demonstrations', () => {
     const host=await mount();expect(host.textContent).toContain('Previous project');expect(host.data?.projects?.items.some(item=>item.id==='2')).toBe(true);
   });
 });
+
+describe('complete-demo business dialogs stay outside the component preview',()=>{
+  it('opens project details and persists rename, while cancel leaves data unchanged',async()=>{
+    const host=await mount();
+    const action=(id:string)=>host.querySelector<HTMLButtonElement>(`[data-toolbar-id="${id}"][data-toolbar-owner="0"]`)!.click();
+    action('detail');let dialog=document.querySelector<HTMLDialogElement>('dialog[open]')!;
+    expect(dialog.textContent).toContain('会话数量：2');dialog.close();dialog.remove();
+    action('rename');dialog=document.querySelector<HTMLDialogElement>('dialog[open]')!;const input=dialog.querySelector('input')!;
+    input.value='Updated project';input.dispatchEvent(new Event('input'));dialog.querySelector<HTMLButtonElement>('[type=submit]')!.click();await host.updateComplete;
+    expect(host.data?.projects?.items.find(item=>item.id==='0')?.label).toBe('Updated project');
+    action('delete');dialog=document.querySelector<HTMLDialogElement>('dialog[open]')!;dialog.querySelector<HTMLButtonElement>('[type=button]')!.click();
+    expect(host.data?.projects?.items.some(item=>item.id==='0')).toBe(true);
+    dialog.remove();host.activeId='conversation-detail';action('delete');dialog=document.querySelector<HTMLDialogElement>('dialog[open]')!;
+    dialog.querySelector<HTMLButtonElement>('[type=submit]')!.click();await host.updateComplete;
+    expect(host.data?.recent?.items).toHaveLength(0);expect(host.activeId).toBe('assistant-home');
+    expect(JSON.parse(sessionStorage.getItem('moreai.demo.recent')!)['conversation-detail']).toBeNull();
+  });
+  it('uses conversation-specific rename, share, usage and delete dialogs',async()=>{
+    const host=await mount();const action=(id:string)=>host.querySelector<HTMLButtonElement>(`[data-toolbar-id="${id}"][data-toolbar-owner="conversation-detail"]`)!.click();
+    action('rename');let dialog=document.querySelector<HTMLDialogElement>('dialog[open]')!;expect(dialog.getAttribute('aria-label')).toBe('重命名会话');
+    const input=dialog.querySelector('input')!;input.value='Renamed conversation';input.dispatchEvent(new Event('input'));dialog.querySelector<HTMLButtonElement>('[type=submit]')!.click();await host.updateComplete;
+    expect(host.data?.recent?.items[0].label).toBe('Renamed conversation');expect(host.data?.projects?.items[0].children?.[0].label).toBe('Renamed conversation');
+    action('share');dialog=document.querySelector<HTMLDialogElement>('dialog[open]')!;expect(dialog.querySelector('input')!.readOnly).toBe(true);expect(dialog.querySelector('input')!.value).toContain('/demos/conversation-detail/');dialog.close();dialog.remove();
+    action('usage');dialog=document.querySelector<HTMLDialogElement>('dialog[open]')!;expect(dialog.textContent).toContain('不代表真实账单');dialog.close();dialog.remove();
+    action('delete');dialog=document.querySelector<HTMLDialogElement>('dialog[open]')!;expect(dialog.textContent).toContain('删除这条演示会话');dialog.querySelector<HTMLButtonElement>('[type=submit]')!.click();await host.updateComplete;
+    expect(host.data?.recent?.items.some(item=>item.id==='conversation-detail')).toBe(false);
+    expect(host.data?.projects?.items[0].children?.some(item=>item.id==='conversation-detail')).toBe(false);
+  });
+});

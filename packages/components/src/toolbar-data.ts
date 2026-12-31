@@ -60,13 +60,23 @@ function actionButton(action: ToolbarAction, section: ToolbarSection, id?: strin
 }
 function withActions(item: ToolbarItem, button: HTMLElement, section: 'projects' | 'recent', moreLabel: string) {
   if (!item.actions?.length) return button;
-  const row = element('div', 'nav-recent-entry');
-  if (section === 'projects') row.dataset.projectEntry = item.id;
+  const project = section === 'projects' && !button.dataset.toolbarProject;
+  const row = element('div', project ? '' : 'nav-recent-entry');
+  if (project) row.dataset.projectEntry = item.id;
   const more = element('button', 'nav-add'); more.type = 'button'; more.disabled = Boolean(item.disabled); more.dataset.toolbarMore = ''; more.dataset.toolbarLabel = item.label;
   more.setAttribute('aria-label', `${moreLabel} · ${item.label}`); more.setAttribute('aria-haspopup', 'menu'); more.setAttribute('aria-expanded', 'false'); more.append(glyph('gengduo'));
-  const menu = element('div', 'sidebar-recent-menu'); menu.setAttribute('popover', 'auto'); menu.setAttribute('role', 'menu'); menu.hidden = true;
+  const menu = element('div', `sidebar-recent-menu${project ? ' project-actions' : ''}`); menu.setAttribute('popover', 'auto'); menu.setAttribute('role', 'menu'); menu.hidden = true;
   for (const action of item.actions) { const node = actionButton({ ...action, disabled: item.disabled || action.disabled }, section, item.id); node.setAttribute('role', 'menuitem'); if (button.dataset.toolbarProject) node.dataset.toolbarProject = button.dataset.toolbarProject; menu.append(node); }
   menu.addEventListener('toggle', event => { const open = (event as ToggleEvent).newState === 'open'; more.setAttribute('aria-expanded', String(open)); if (!open) menu.hidden = true; });
+  menu.addEventListener('keydown', event => {
+    const items = [...menu.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
+    const index = items.indexOf(document.activeElement as HTMLButtonElement);
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+      : event.key === 'ArrowDown' ? (index + 1) % items.length
+      : event.key === 'ArrowUp' ? (index - 1 + items.length) % items.length : -1;
+    if (next >= 0) { event.preventDefault(); items[next]?.focus(); }
+    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); menu.hidePopover(); more.focus(); }
+  });
   row.append(button, more, menu); return row;
 }
 export function syncToolbarSelection(sidebar: HTMLElement, activeId: string) {
@@ -133,9 +143,10 @@ export function renderToolbarData(sidebar: HTMLElement, data: ToolbarData, optio
       const button = itemButton({ ...item, icon: item.icon || (section === 'projects' ? 'wenjian2' : undefined) }, section, true);
       if (section === 'projects') button.setAttribute('data-project', '');
       body.append(withActions(item, button, section, text('toolbar.more', '更多操作')));
-      if (item.children?.length) {
+      if (item.children) {
         const children = element('div', ''); children.dataset.projectChats = '';
         for (const child of item.children) children.append(withActions({ ...child, disabled: item.disabled || child.disabled }, itemButton({ ...child, disabled: item.disabled || child.disabled }, section, true, item.id), section, text('toolbar.more', '更多操作')));
+        if (!item.children.length) { children.dataset.toolbarText = 'empty'; children.textContent = text('sidebar.empty', '暂无内容'); }
         body.append(children);
       }
     }

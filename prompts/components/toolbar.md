@@ -39,7 +39,7 @@ mai-app-shell
 
 ## 前端接入
 
-直接提供 `data: ToolbarData`；数据尚未加载时允许不提供 data。无模式参数，组件永远不携带演示数据。预览和整页示例由页面脚本提供数据、缓存和操作，同样使用 data 与公开事件。
+直接提供 `data: ToolbarData`；数据尚未加载时允许不提供 data。无模式参数，组件永远不携带演示数据。组件预览只提供最小数据与参数切换，操作仅记录事件；业务缓存、弹窗和保存流程仅在整页 demo 中实现。
 
 - 业务数据：organization、navigation、projects、recent、user、promotion、calendar。所有名称由前端翻译；loading、total、hasMore 和可用动作由前端提供。
 - 状态：activeId 为前端控制的选中 ID；state 为展开/收起；expandedGroups 为分组展开列表，可省略以使用组件本地状态。用新对象/数组更新 data，不修改已传入对象。
@@ -48,4 +48,4 @@ mai-app-shell
 - state-change / group-change：只报告用户操作和响应式变化，属性回写不重复派发。navigate/action 的 preventDefault 仅阻止默认关闭面板。
 - footerContent：稳定 HTMLElement，可挂载 React portal 的签到/账单内容。数据与语言更新不重建此节点；closePanels() 可在路由完成后调用。
 
-保持现有 DOM class、Token 和响应式行为，不改样式。预览页的“前端数据与事件”独立演示加载/空态、数据更新、操作事件和业务扩展节点，不连接服务。
+保持现有 DOM class、Token 和响应式行为。预览页按导航与分组、列表与菜单、账户菜单、静态底部扩展、加载空态、响应式布局拆分最小示例。禁止在组件预览中展示项目详情、重命名、分享、用量、签到等非内置流程；完整业务演示放在整页 demo。

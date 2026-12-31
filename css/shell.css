@@ -539,7 +539,7 @@ html.theme-dark .sidebar {
 }
 .sidebar .nav-project-empty { padding: 8px 12px; }
 .sidebar .nav-project-empty, .sidebar [data-project-chats] { color: var(--text-color-secondary); font-size: 12px; }
-.sidebar [data-project-chats]:not(:has(a)) { padding: 4px 8px 4px 30px; line-height: 18px; }
+.sidebar [data-project-chats]:not(:has(.nav-item)) { padding: 4px 8px 4px 30px; line-height: 18px; }
 .sidebar [data-project-chats] .nav-recent-entry > .nav-add { top: 5px; color: var(--toolbar-muted); }
 .sidebar [data-project-chats] .nav-sub { height: 32px; padding-left: 30px; font-size: 13px; line-height: 20px; }
 .sidebar [data-project-chats][hidden], .sidebar.is-collapsed :is([data-project-entry], [data-project-chats]) { display: none; }

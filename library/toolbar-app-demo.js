@@ -1,52 +1,41 @@
-// Local host simulation: demonstrates the production API without contacting services.
+// Minimal component specimens: data/properties/events only; no business handlers.
 window.setupToolbarAppDemo = function (frame, copy) {
   const doc = frame.contentDocument, toolbar = doc.querySelector('mai-toolbar');
-  const output = document.getElementById('toolbar-event-log');
-  let count = 1;
-  const model = {
-    organization: { id: 'workspace', name: 'MoreAI Workspace' },
-    navigation: [],
-    projects: { createEnabled: true, items: [{ id: 'p1', label: 'Design system', children: [{ id: 's1', label: 'Sprint planning' }], actions: [] }] },
-    recent: { items: [{ id: 's1', label: 'Sprint planning' }], hasMore: true },
-    user: { id: 'user', name: 'Alex', plan: 'Pro', credits: 100, actions: [] },
-    calendar: true,
-  };
-  function update() { toolbar.data = { ...model }; }
-  function translate() {
-    model.navigation = [
-      { id: 'home', label: copy('工作助手', 'Assistant'), icon: 'AIzhushou', href: '/dashboard/conversations' },
-      { id: 'apps', label: copy('应用与资源', 'Apps and resources'), icon: 'gaishu', children: [
-        { id: 'inspire', label: copy('灵感社区', 'Inspiration'), href: '/dashboard/inspire' },
-        { id: 'disabled', label: copy('暂不可用', 'Unavailable'), disabled: true },
-      ] },
-    ];
-    model.promotion = { label: copy('升级套餐', 'Upgrade plan') };
-    model.user.actions = [{ id: 'settings', label: copy('系统设置', 'Settings') }, { id: 'logout', label: copy('退出登录', 'Sign out') }];
-    model.projects.items = model.projects.items.map(item => ({ ...item, actions: [{ id: 'rename', label: copy('重命名', 'Rename') }, { id: 'delete', label: copy('删除', 'Delete') }] }));
-    update();
-  }
-  function log(name, detail) {
-    const { anchor, ...payload } = detail;
-    output.removeAttribute('data-i18n'); output.textContent = `${name}: ${JSON.stringify(payload)}`;
-  }
-  toolbar.activeId = 'home'; translate();
-  toolbar.addEventListener('navigate', event => { toolbar.activeId = event.detail.id; log('navigate', event.detail); });
-  toolbar.addEventListener('action', event => {
-    log('action', event.detail);
-    if (event.detail.action === 'project-create') {
-      model.projects = { ...model.projects, loading: false, items: [...model.projects.items, { id: `p${++count}`, label: `Project ${count}` }] }; translate();
+  const article = frame.closest('article'), kind = frame.dataset.layoutPreview;
+  const output = article.querySelector('[data-toolbar-events]');
+  let state = 'populated';
+  const footer = doc.createElement('div');
+  footer.className = 'nav-project-empty';
+  const actions = () => [
+    {id:'action-1',label:copy('操作一','Action one')},
+    {id:'action-disabled',label:copy('禁用操作','Disabled action'),disabled:true},
+  ];
+  function render() {
+    toolbar.data = {
+      organization:{id:'workspace',name:copy('工作空间','Workspace')},
+      navigation:kind==='navigation' ? [
+        {id:'home',label:copy('首页','Home'),icon:'AIzhushou'},
+        {id:'group',label:copy('导航分组','Navigation group'),icon:'gaishu',children:[{id:'child',label:copy('子项','Child item')},{id:'disabled',label:copy('禁用项','Disabled item'),disabled:true}]},
+      ] : kind==='narrow' ? [{id:'home',label:copy('首页','Home'),icon:'AIzhushou'}] : [],
+      projects:kind==='lists' ? {createEnabled:true,items:[{id:'project',label:copy('项目','Project'),actions:actions(),children:[{id:'session',label:copy('项目内会话','Project conversation'),actions:actions()}]}]}
+        :kind==='states' ? {loading:state==='loading',items:state==='populated'?[{id:'item',label:copy('列表项','List item')}]:[]} :undefined,
+      recent:kind==='lists' ? {items:[{id:'recent',label:copy('最近会话','Recent conversation'),actions:actions()}]}:undefined,
+      user:['account','narrow'].includes(kind) ? {id:'user',name:copy('用户','User'),...(kind==='account'?{plan:'Pro',credits:100,actions:[
+        {id:'menu-item',label:copy('菜单项','Menu item')},
+        {id:'submenu',label:copy('二级菜单','Submenu'),value:'one',options:[{id:'one',label:copy('选项一','Option one')},{id:'two',label:copy('选项二','Option two')}]},
+      ]}:{})}:undefined,
+    };
+    if(kind==='footer'){
+      footer.textContent=copy('自定义内容','Custom content');toolbar.footerContent=footer;
     }
+  }
+  for(const name of ['navigate','action','state-change','group-change'])toolbar.addEventListener(name,event=>{
+    if(!output)return;const {anchor,...detail}=event.detail;
+    output.removeAttribute('data-i18n');output.textContent=`${name}: ${JSON.stringify(detail)}`;
   });
-  for (const name of ['state-change', 'group-change']) toolbar.addEventListener(name, event => log(name, event.detail));
-  document.querySelector('[data-app-update]').addEventListener('click', () => {
-    model.user = { ...model.user, credits: model.user.credits + 10 };
-    model.projects = { ...model.projects, loading: false, items: [{ id: 'p1', label: 'Design system', children: [{ id: 's1', label: 'Sprint planning' }] }] };
-    model.recent = { ...model.recent, loading: false, items: [{ id: 's1', label: 'Sprint planning' }] };translate();
-  });
-  document.querySelector('[data-app-loading]').addEventListener('click', () => { model.projects = { ...model.projects, loading: true };model.recent = { ...model.recent, loading: true };update(); });
-  document.querySelector('[data-app-empty]').addEventListener('click', () => { model.projects = { ...model.projects, loading: false, items: [] };model.recent = { ...model.recent, loading: false, hasMore: false, items: [] };update(); });
-  const footer = doc.createElement('button');footer.type = 'button';footer.className = 'home-upgrade';footer.textContent = copy('签到获取积分', 'Check in for credits');
-  footer.addEventListener('click', () => { model.user = { ...model.user, credits: model.user.credits + 10 };update();log('host-footer', { credits: model.user.credits }); });
-  document.querySelector('[data-app-footer]').addEventListener('click', () => { toolbar.footerContent = toolbar.footerContent ? undefined : footer; });
-  return () => { footer.textContent = copy('签到获取积分', 'Check in for credits');translate(); };
+  article.querySelectorAll('[data-select-item]').forEach(button=>button.addEventListener('click',()=>{toolbar.activeId=button.dataset.selectItem;}));
+  article.querySelectorAll('[data-list-state]').forEach(button=>button.addEventListener('click',()=>{state=button.dataset.listState;render();}));
+  toolbar.activeId=kind==='navigation'?'home':'';
+  if(kind==='navigation')toolbar.expandedGroups=['group'];
+  render();return render;
 };

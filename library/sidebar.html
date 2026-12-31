@@ -36,61 +36,36 @@
 </div>
 <p class="lib-lead" data-i18n data-i18n-en="Desktop sidebar and mobile header with navigation, projects and account controls.">桌面侧栏支持展开和收起，小屏顶栏可打开导航、项目和个人菜单。</p>
 </header>
-<section aria-labelledby="features">
-<h2 id="features" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Feature demos">特性演示</h2>
-<p  data-i18n data-i18n-en="Each specimen runs independently using only tokens, the shared stylesheet and the component script.">每个示例独立运行，页面只加载统一的 Token、组件样式和组件脚本。</p>
-<p><a class="layout-preview-jump" href="#feature-narrow" data-i18n data-i18n-en="Try the responsive toolbar ↓">查看小屏工具栏与响应式切换 ↓</a></p>
-<div class="lib-features">
-<article class="lib-feature lib-feature--wide" id="feature-expanded">
-<h3 class="text-titleMedium" data-i18n data-i18n-en="01 · Expanded">01 · 展开状态</h3>
-<p  data-i18n data-i18n-en="Show organization, navigation, projects and account controls.">完整展示组织、导航、项目与个人入口。</p>
-<div class="layout-preview">
-<iframe title="01 · 展开状态" data-i18n-title data-i18n-title-en="01 · Expanded" data-layout-preview="expanded" data-preview-page="sidebar" data-state="expanded">
-</iframe>
-</div>
-<p class="layout-preview-status" data-preview-status="expanded" role="status">
-</p>
+<section aria-labelledby="features"><h2 id="features" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Feature demos">特性演示</h2><p data-i18n data-i18n-en="Each specimen demonstrates one built-in feature. Menu actions only emit events. Full business flows belong to the complete demo.">每例仅展示一个内置功能点。菜单操作只输出事件，不执行业务。项目详情、重命名等完整流程请查看整页 demo。</p>
+<p><a href="../demos/assistant-home/index.html" data-i18n data-i18n-en="Open the complete demo">查看完整 demo</a></p>
+<div class="lib-features"><article class="lib-feature lib-feature--wide" id="feature-navigation"><h3 class="text-titleMedium" data-i18n data-i18n-en="01 · Navigation and groups">01 · 导航与分组</h3>
+<p data-i18n data-i18n-en="Selection, disabled navigation and group disclosure. Buttons set selection; navigation clicks only emit events.">只展示导航选中、禁用和分组开合。按钮切换选中参数；点击导航仅触发事件。</p>
+<div class="layout-preview-controls"><button type="button" data-select-item="home" data-i18n data-i18n-en="Select home">选中首页</button><button type="button" data-select-item="child" data-i18n data-i18n-en="Select child">选中子项</button></div><div class="layout-preview layout-preview--minimal"><iframe title="01 · 导航与分组" data-i18n-title data-i18n-title-en="01 · Navigation and groups" data-layout-preview="navigation" data-preview-page="sidebar" data-state="expanded"></iframe></div><p class="layout-preview-status" data-preview-status="navigation" role="status"></p>
+<details><summary data-i18n data-i18n-en="Emitted events">查看触发事件</summary><pre class="lib-code" data-toolbar-events="navigation" role="status" data-i18n data-i18n-en="Interact with the component to inspect an event.">操作组件后查看事件。</pre></details>
 </article>
-<article class="lib-feature lib-feature--wide" id="feature-collapsed">
-<h3 class="text-titleMedium" data-i18n data-i18n-en="02 · Collapsed">02 · 收起状态</h3>
-<p  data-i18n data-i18n-en="Use the organization button to expand. Projects and history open in flyouts.">点击组织图标展开。项目和最近会话可在浮层中访问。</p>
-<div class="layout-preview-controls">
-<button type="button" data-target="collapsed" data-toolbar-state="expanded" data-i18n data-i18n-en="Expand">展开</button>
-<button type="button" data-target="collapsed" data-toolbar-state="collapsed" data-i18n data-i18n-en="Collapse">收起</button>
-</div>
-<div class="layout-preview">
-<iframe title="02 · 收起状态" data-i18n-title data-i18n-title-en="02 · Collapsed" data-layout-preview="collapsed" data-preview-page="sidebar" data-state="collapsed">
-</iframe>
-</div>
-<p class="layout-preview-status" data-preview-status="collapsed" role="status">
-</p>
+<article class="lib-feature lib-feature--wide" id="feature-lists"><h3 class="text-titleMedium" data-i18n data-i18n-en="02 · Lists and action menus">02 · 列表与操作菜单</h3>
+<p data-i18n data-i18n-en="One project, one child conversation and one recent item. Hover for the action menu; actions and the create control only emit events.">一个项目、一条子会话和一条最近会话。悬浮条目打开更多菜单；操作和新建入口只触发事件。</p>
+<div class="layout-preview layout-preview--minimal"><iframe title="02 · 列表与操作菜单" data-i18n-title data-i18n-title-en="02 · Lists and action menus" data-layout-preview="lists" data-preview-page="sidebar" data-state="expanded"></iframe></div><p class="layout-preview-status" data-preview-status="lists" role="status"></p>
+<details><summary data-i18n data-i18n-en="Emitted events">查看触发事件</summary><pre class="lib-code" data-toolbar-events="lists" role="status" data-i18n data-i18n-en="Interact with the component to inspect an event.">操作组件后查看事件。</pre></details>
 </article>
-<article class="lib-feature lib-feature--wide" id="feature-navigation">
-<h3 class="text-titleMedium" data-i18n data-i18n-en="03 · Navigation groups">03 · 导航分组</h3>
-<p  data-i18n data-i18n-en="Arrows toggle groups; labels select their destinations.">点击分组箭头只展开或收起子项；点击文字选择对应入口。</p>
-<div class="layout-preview">
-<iframe title="03 · 导航分组" data-i18n-title data-i18n-title-en="03 · Navigation groups" data-layout-preview="navigation" data-preview-page="sidebar" data-state="expanded">
-</iframe>
-</div>
-<p class="layout-preview-status" data-preview-status="navigation" role="status">
-</p>
+<article class="lib-feature lib-feature--wide" id="feature-account"><h3 class="text-titleMedium" data-i18n data-i18n-en="03 · Account menu">03 · 账户菜单</h3>
+<p data-i18n data-i18n-en="Open the avatar menu and its submenu. Only account data, menu interaction and events are demonstrated.">点击头像打开菜单，展开二级选项。只展示账户信息、菜单交互和事件。</p>
+<div class="layout-preview layout-preview--minimal"><iframe title="03 · 账户菜单" data-i18n-title data-i18n-title-en="03 · Account menu" data-layout-preview="account" data-preview-page="sidebar" data-state="expanded"></iframe></div><p class="layout-preview-status" data-preview-status="account" role="status"></p>
+<details><summary data-i18n data-i18n-en="Emitted events">查看触发事件</summary><pre class="lib-code" data-toolbar-events="account" role="status" data-i18n data-i18n-en="Interact with the component to inspect an event.">操作组件后查看事件。</pre></details>
 </article>
-<article class="lib-feature lib-feature--wide" id="feature-account">
-<h3 class="text-titleMedium" data-i18n data-i18n-en="04 · Account menu">04 · 个人菜单</h3>
-<p  data-i18n data-i18n-en="Open the account menu from the avatar and click outside to close.">点击底部头像查看个人菜单，点击外部区域关闭。</p>
-<div class="layout-preview-controls">
-<button type="button" data-account-target="account" data-i18n data-i18n-en="Open account menu">打开个人菜单</button>
-</div>
-<div class="layout-preview">
-<iframe title="04 · 个人菜单" data-i18n-title data-i18n-title-en="04 · Account menu" data-layout-preview="account" data-preview-page="sidebar" data-state="expanded">
-</iframe>
-</div>
-<p class="layout-preview-status" data-preview-status="account" role="status">
-</p>
+<article class="lib-feature lib-feature--wide" id="feature-footer"><h3 class="text-titleMedium" data-i18n data-i18n-en="04 · Custom footer">04 · 自定义底部区域</h3>
+<p data-i18n data-i18n-en="Supply one static node to show the custom footer placement.">传入一个静态节点，演示组件承载自定义内容的位置。</p>
+<div class="layout-preview layout-preview--minimal"><iframe title="04 · 自定义底部区域" data-i18n-title data-i18n-title-en="04 · Custom footer" data-layout-preview="footer" data-preview-page="sidebar" data-state="expanded"></iframe></div><p class="layout-preview-status" data-preview-status="footer" role="status"></p>
+</article>
+<article class="lib-feature lib-feature--wide" id="feature-states"><h3 class="text-titleMedium" data-i18n data-i18n-en="05 · Loading and empty states">05 · 加载与空态</h3>
+<p data-i18n data-i18n-en="Switch one list between populated, loading and empty states.">同一个列表切换有数据、加载中和空态。</p>
+<div class="layout-preview-controls"><button type="button" data-list-state="populated" data-i18n data-i18n-en="Populated">有数据</button><button type="button" data-list-state="loading" data-i18n data-i18n-en="Loading">加载中</button><button type="button" data-list-state="empty" data-i18n data-i18n-en="Empty">空列表</button></div><div class="layout-preview layout-preview--minimal"><iframe title="05 · 加载与空态" data-i18n-title data-i18n-title-en="05 · Loading and empty states" data-layout-preview="states" data-preview-page="sidebar" data-state="expanded"></iframe></div><p class="layout-preview-status" data-preview-status="states" role="status"></p>
 </article>
 <article class="lib-feature lib-feature--wide" id="feature-narrow">
-<h3 class="text-titleMedium" data-i18n data-i18n-en="05 · Responsive layout">05 · 响应式布局</h3>
+<h3 class="text-titleMedium" data-i18n data-i18n-en="06 · Responsive layout">06 · 响应式布局</h3>
+
 <p data-i18n data-i18n-en="From 560 to 1023px, the sidebar starts collapsed at 64px. Click the workspace icon to expand it. Below 560px, navigation moves to the top.">560–1023px 时，左侧导航默认收起为 64px，点击空间图标可展开。小于 560px 时切换为顶部导航。</p>
+
 <div class="layout-preview-controls" role="group" aria-label="预览宽度" data-i18n-aria-label data-i18n-aria-label-en="Preview width">
 <button type="button" data-preview-width="375" data-target="narrow" aria-pressed="true" data-i18n data-i18n-en="Phone · 375px">手机 · 375px</button>
 <button type="button" data-preview-width="600" data-target="narrow" aria-pressed="false" data-i18n data-i18n-en="Tablet · 600px">平板 · 600px</button>
@@ -98,25 +73,12 @@
 </div>
 <label class="layout-preview-slider"><span data-i18n data-i18n-en="Viewport width">视口宽度</span><input type="range" min="320" max="1280" step="1" value="375" data-preview-slider><output>375px</output></label>
 <div class="layout-preview layout-preview--resizable">
-<iframe title="05 · 响应式布局" data-i18n-title data-i18n-title-en="05 · Responsive layout" data-layout-preview="narrow" data-preview-page="sidebar" data-state="expanded"></iframe>
+<iframe title="06 · 响应式布局" data-i18n-title data-i18n-title-en="06 · Responsive layout" data-layout-preview="narrow" data-preview-page="sidebar" data-state="expanded"></iframe>
 </div>
 <p class="layout-preview-status" data-preview-status="narrow" role="status"></p>
+
 </article>
-<article class="lib-feature lib-feature--wide" id="feature-application">
-<h3 class="text-titleMedium" data-i18n data-i18n-en="06 · Application data and events">06 · 前端数据与事件</h3>
-<p data-i18n data-i18n-en="The host supplies navigation, projects and account data, then handles requested actions. This specimen simulates host updates locally and never calls a service.">由前端提供导航、项目和账户数据，并处理操作事件。此示例在本地模拟前端回写，不连接业务服务。</p>
-<div class="layout-preview-controls">
-<button type="button" data-app-update data-i18n data-i18n-en="Update data">更新数据</button>
-<button type="button" data-app-loading data-i18n data-i18n-en="Show loading">显示加载状态</button>
-<button type="button" data-app-empty data-i18n data-i18n-en="Clear lists">清空列表</button>
-<button type="button" data-app-footer data-i18n data-i18n-en="Toggle host footer">切换业务扩展区</button>
-</div>
-<div class="layout-preview"><iframe title="前端数据与事件" data-i18n-title data-i18n-title-en="Application data and events" data-layout-preview="application" data-preview-page="sidebar" data-state="expanded"></iframe></div>
-<p class="layout-preview-status" data-preview-status="application" role="status"></p>
-<pre class="lib-code" id="toolbar-event-log" role="status" data-i18n data-i18n-en="Select a navigation item or action to inspect its event.">点击导航或操作查看事件。</pre>
-</article>
-</div>
-</section>
+</div></section>
 <section class="lib-usage" aria-labelledby="usage">
 <h2 id="usage" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Usage">用法</h2>
 <p  data-i18n data-i18n-en="All components share these three resources; include them once per page.">所有组件共用下面三项资源，整页只需引入一次。</p>

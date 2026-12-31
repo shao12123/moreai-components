@@ -112,6 +112,7 @@
 - 顺序：Chat、仪表盘、任务、消息通知、云文档、应用与资源。项目列表在最近对话之前。日历在账户旁，收起时在头像上方。
 - 库：`mai-toolbar`（`state` expanded|collapsed）。结构仍以 `partials/toolbar.html` 为源，构建时打包结构、图标与内联插图；交互打包 `js/sidebar.js`。应用壳和工具栏样式收进统一 `ui.css`，限定于组件及其浮层；宿主只引入 tokens、ui.css 和组件入口。静态 `data-partial="toolbar"` 仅作过渡。
 - 库预览：[`library/sidebar.html`](../library/sidebar.html)；集成标本：[`demos/conversation-detail/index.html`](../demos/conversation-detail/index.html)、[`demos/assistant-home/index.html`](../demos/assistant-home/index.html)
+- 预览只做内置功能点的最小演示：导航/分组、列表/菜单、账户、静态扩展节点、加载/空态、响应式。操作只记录事件，不加载业务演示控制器；项目详情、重命名、分享和用量等完整流程留在整页 demo。
 - 结构源：改 partial 后跑 `python3 scripts/sync-partial-sources.py`。禁止在整页/「整栏」再手写一份侧栏树。
 - 库：整栏 `.sidebar[data-sidebar]`；`.sidebar-nav-primary` + `.sidebar-nav-secondary`（收起态 gap 16）；导航 `.nav-item` / `.is-active` / `.is-disabled`；可展开 `.nav-group` + `data-nav-group-toggle`；历史/项目 `.nav-label` / `.nav-sub`；收起位 `.nav-collapsed-only[data-collapsed-flyout]` + `.sidebar-flyout`
 - 状态：导航默认/悬停/选中/禁用；分组开合；侧栏展开/收起；收起态整栏 hover 时组织钮 36×36 内字标↔展开图标（对齐线上）；历史/项目 hover 浮层；升级区（展开可见）；底部个人中心
