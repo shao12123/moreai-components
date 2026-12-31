@@ -13,6 +13,7 @@ window.setupToolbarAppDemo = function (frame, copy) {
   function render() {
     const builtinActions = order === 'default' ? undefined : order === 'delete-first' ? ['delete','rename'] : ['rename',{id:'custom',label:copy('自定义操作','Custom action')},'delete'];
     toolbar.data = {
+      calendar:true,
       organization:{id:'workspace',name:copy('工作空间','Workspace')},
       navigation:kind==='navigation' ? [
         {id:'home',label:copy('首页','Home'),icon:'AIzhushou'},

@@ -6,10 +6,10 @@
   <title>工具栏 · 组件 · MOREAI</title>
   <link rel="stylesheet" href="../tokens/tokens.css?v=neutral-avatar-2">
   <link rel="stylesheet" href="../css/base.css?v=20261230-tip">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=expand-icon-1">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=toolbar-entries-20261231">
   <link rel="stylesheet" href="../css/preview.css">
   <link rel="stylesheet" href="library.css?v=20261230-nav-unified">
-  <link rel="stylesheet" href="layout-previews.css?v=tablet-rail-1">
+  <link rel="stylesheet" href="layout-previews.css?v=toolbar-entries-20261231">
 </head>
 <body data-lib-page="sidebar">
   <header class="kit-bar">
@@ -37,7 +37,7 @@
 <p class="lib-lead" data-i18n data-i18n-en="Desktop sidebar and mobile header with navigation, projects and account controls.">桌面侧栏支持展开和收起，小屏顶栏可打开导航、项目和个人菜单。</p>
 </header>
 <section aria-labelledby="features"><h2 id="features" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Feature demos">特性演示</h2><p data-i18n data-i18n-en="Each specimen demonstrates one built-in feature. Project/recent/account areas are always present. Rename edits the item in place; delete uses confirmation. Requests are persisted by the host.">每例仅展示一个内置功能点，项目列表、最近会话与用户菜单常驻。重命名在条目内编辑，删除使用确认弹窗；提交后只发事件，保存由前端处理。</p>
-<p><a href="../demos/assistant-home/index.html" data-i18n data-i18n-en="Open the complete demo">查看完整 demo</a></p>
+<p><a href="#feature-account" data-i18n data-i18n-en="Find the calendar control">定位日历入口</a> · <a href="../demos/assistant-home/index.html" data-i18n data-i18n-en="Open the complete demo">查看完整 demo</a></p>
 <div class="lib-features"><article class="lib-feature lib-feature--wide" id="feature-navigation"><h3 class="text-titleMedium" data-i18n data-i18n-en="01 · Navigation and groups">01 · 导航与分组</h3>
 <p data-i18n data-i18n-en="Selection, disabled navigation and group disclosure. Buttons set selection; navigation clicks only emit events.">只展示导航选中、禁用和分组开合。按钮切换选中参数；点击导航仅触发事件。</p>
 <div class="layout-preview-controls"><button type="button" data-select-item="home" data-i18n data-i18n-en="Select home">选中首页</button><button type="button" data-select-item="child" data-i18n data-i18n-en="Select child">选中子项</button></div><div class="layout-preview layout-preview--minimal"><iframe title="01 · 导航与分组" data-i18n-title data-i18n-title-en="01 · Navigation and groups" data-layout-preview="navigation" data-preview-page="sidebar" data-state="expanded"></iframe></div><p class="layout-preview-status" data-preview-status="navigation" role="status"></p>
@@ -60,9 +60,9 @@
 <p class="layout-preview-status" data-preview-status="builtin" role="status"></p>
 <details><summary data-i18n data-i18n-en="Confirmed events">查看确认事件</summary><pre class="lib-code" data-toolbar-events="builtin" data-i18n data-i18n-en="Confirm an operation to inspect its event.">确认操作后查看事件。</pre></details>
 </article>
-<article class="lib-feature lib-feature--wide" id="feature-account"><h3 class="text-titleMedium" data-i18n data-i18n-en="04 · Account menu">04 · 账户菜单</h3>
-<p data-i18n data-i18n-en="Open the avatar menu and its submenu. Only account data, menu interaction and events are demonstrated.">点击头像打开菜单，展开二级选项。只展示账户信息、菜单交互和事件。</p>
-<div class="layout-preview layout-preview--minimal"><iframe title="04 · 账户菜单" data-i18n-title data-i18n-title-en="04 · Account menu" data-layout-preview="account" data-preview-page="sidebar" data-state="expanded"></iframe></div><p class="layout-preview-status" data-preview-status="account" role="status"></p>
+<article class="lib-feature lib-feature--wide" id="feature-account"><h3 class="text-titleMedium" data-i18n data-i18n-en="04 · Account and calendar">04 · 用户菜单与日历入口</h3>
+<p data-i18n data-i18n-en="Click the avatar to open the account menu. The calendar icon sits to its right; clicking it only emits an action event.">点击头像打开用户菜单；头像右侧为日历入口，点击仅展示触发事件。</p>
+<div class="layout-preview layout-preview--minimal"><iframe title="04 · 用户菜单与日历入口" data-i18n-title data-i18n-title-en="04 · Account and calendar" data-layout-preview="account" data-preview-page="sidebar" data-state="expanded"></iframe></div><p class="layout-preview-status" data-preview-status="account" role="status"></p>
 <details><summary data-i18n data-i18n-en="Emitted events">查看触发事件</summary><pre class="lib-code" data-toolbar-events="account" role="status" data-i18n data-i18n-en="Interact with the component to inspect an event.">操作组件后查看事件。</pre></details>
 </article>
 <article class="lib-feature lib-feature--wide" id="feature-footer"><h3 class="text-titleMedium" data-i18n data-i18n-en="05 · Custom footer">05 · 自定义底部区域</h3>
@@ -255,7 +255,7 @@
       </div>
 </main>
 </div>
-  <script src="../packages/components/dist/mai.iife.js?v=expand-icon-1">
+  <script src="../packages/components/dist/mai.iife.js?v=toolbar-entries-20261231">
 </script>
   <script src="../js/kit.js">
 </script>
@@ -263,8 +263,8 @@
 </script>
   <script src="spec.js?v=20261230-palette">
 </script>
-  <script src="toolbar-app-demo.js"></script>
-  <script src="layout-previews.js?v=expand-icon-1">
+  <script src="toolbar-app-demo.js?v=toolbar-entries-20261231"></script>
+  <script src="layout-previews.js?v=toolbar-entries-20261231">
 </script>
 </body>
 </html>

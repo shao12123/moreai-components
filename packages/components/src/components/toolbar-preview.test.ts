@@ -26,6 +26,9 @@ describe('minimal toolbar feature previews',()=>{
     const children=toolbar.querySelector('[data-project-chats]')!;
     expect(children.querySelector('[data-project-entry]')).toBeNull();
     expect(children.querySelector('.nav-recent-entry')).toBeTruthy();
+    const calendar=toolbar.querySelector<HTMLButtonElement>('.nav-calendar')!;
+    expect(calendar.hidden).toBe(false);calendar.click();
+    expect(document.querySelector('[data-toolbar-events]')!.textContent).toContain('calendar');expect(toolbar.data).toBe(data);
   });
   it('shows a static footer and independently changes collection states',async()=>{
     const footer=await mount('footer');expect(footer.footerContent?.textContent).toBe('自定义内容');expect(footer.footerContent?.querySelector('button')).toBeNull();
