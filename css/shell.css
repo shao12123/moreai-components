@@ -598,6 +598,9 @@ html.theme-dark .sidebar {
   border: 1px solid var(--component-border);
   border-radius: 8px;
 }
+.sidebar :is([data-project-entry], .nav-recent-entry).is-renaming > :not([data-toolbar-rename-input]) { display: none !important; }
+.sidebar [data-toolbar-rename-input] { min-width: 0; flex: 1; outline: none; color: var(--text-color-primary); border-color: var(--ring); }
+.sidebar [data-project-chats] [data-toolbar-rename-input] { height: 32px; padding-left: 30px; font-size: 13px; line-height: 20px; }
 
 @media (min-width: 801px) {
   body[data-demo-nav] .app .sidebar[data-sidebar]:where(:not([data-compact])) {

@@ -112,8 +112,8 @@
 - 顺序：Chat、仪表盘、任务、消息通知、云文档、应用与资源。项目列表在最近对话之前。日历在账户旁，收起时在头像上方。
 - 库：`mai-toolbar`（`state` expanded|collapsed）。结构仍以 `partials/toolbar.html` 为源，构建时打包结构、图标与内联插图；交互打包 `js/sidebar.js`。应用壳和工具栏样式收进统一 `ui.css`，限定于组件及其浮层；宿主只引入 tokens、ui.css 和组件入口。静态 `data-partial="toolbar"` 仅作过渡。
 - 库预览：[`library/sidebar.html`](../library/sidebar.html)；集成标本：[`demos/conversation-detail/index.html`](../demos/conversation-detail/index.html)、[`demos/assistant-home/index.html`](../demos/assistant-home/index.html)
-- 项目列表、最近会话和账户入口为常驻结构，缺少数据时展示空态或通用账户占位。项目/会话默认带内置重命名与删除；actions 数组以字符串或 builtin 配置项排列内置操作，可穿插自定义项，显式 [] 隐藏菜单。内置确认后发出 rename/delete 请求，组件不修改数据或保存。
-- 预览只做内置功能点的最小演示，包含重命名/删除确认与排序；确认只记录事件。项目详情、分享、用量和持久化流程留在整页 demo。
+- 项目列表、最近会话和账户入口为常驻结构，缺少数据时展示空态或通用账户占位。项目/会话默认带内置重命名与删除；actions 数组以字符串或 builtin 配置项排列内置操作，可穿插自定义项，显式 [] 隐藏菜单。重命名由 Enter/失焦提交，Escape 取消；删除弹窗确认后发出请求。分别使用 rename/delete 事件，组件不修改数据或保存。
+- 预览只做内置功能点的最小演示，包含项目右侧重命名图标、条目内编辑、删除确认与排序；确认只记录事件。项目详情、分享、用量和持久化流程留在整页 demo。
 - 结构源：改 partial 后跑 `python3 scripts/sync-partial-sources.py`。禁止在整页/「整栏」再手写一份侧栏树。
 - 库：整栏 `.sidebar[data-sidebar]`；`.sidebar-nav-primary` + `.sidebar-nav-secondary`（收起态 gap 16）；导航 `.nav-item` / `.is-active` / `.is-disabled`；可展开 `.nav-group` + `data-nav-group-toggle`；历史/项目 `.nav-label` / `.nav-sub`；收起位 `.nav-collapsed-only[data-collapsed-flyout]` + `.sidebar-flyout`
 - 状态：导航默认/悬停/选中/禁用；分组开合；侧栏展开/收起；收起态整栏 hover 时组织钮 36×36 内字标↔展开图标（对齐线上）；历史/项目 hover 浮层；升级区（展开可见）；底部个人中心

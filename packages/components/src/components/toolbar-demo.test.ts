@@ -39,7 +39,11 @@ describe('page-owned toolbar demonstrations', () => {
 async function builtin(host:MaiToolbar,action:string,id:string) {
   host.querySelector<HTMLButtonElement>(`[data-toolbar-builtin="${action}"][data-toolbar-owner="${id}"]`)!.click();
   const dialog=host.querySelector<HTMLElementTagNameMap['mai-dialog']>('[data-toolbar-item-dialog]')!;
-  await dialog.updateComplete;await dialog.querySelector('mai-input')?.updateComplete;return dialog;
+  await dialog.updateComplete;return dialog;
+}
+function rename(host:MaiToolbar,id:string,value:string) {
+  host.querySelector<HTMLButtonElement>(`[data-toolbar-builtin=rename][data-toolbar-owner="${id}"]`)!.click();
+  const input=host.querySelector<HTMLInputElement>('[data-toolbar-rename-input]')!;input.value=value;input.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
 }
 function confirm(dialog:HTMLElement) { dialog.querySelector('form')!.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})); }
 describe('full demo persists requests from the built-in operation UI',()=>{
@@ -47,20 +51,19 @@ describe('full demo persists requests from the built-in operation UI',()=>{
     const host=await mount();
     host.querySelector<HTMLButtonElement>('[data-toolbar-id="detail"][data-toolbar-owner="0"]')!.click();
     const details=document.querySelector<HTMLDialogElement>('.sidebar-project-dialog[open]')!;expect(details.textContent).toContain('会话数量：2');details.close();details.remove();
-    let dialog=await builtin(host,'rename','0');const input=dialog.querySelector('input')!;input.value='Updated project';input.dispatchEvent(new Event('input',{bubbles:true}));confirm(dialog);await host.updateComplete;
+    rename(host,'0','Updated project');await host.updateComplete;
     expect(host.data?.projects?.items.find(item=>item.id==='0')?.label).toBe('Updated project');
-    dialog=await builtin(host,'delete','0');dialog.close();expect(host.data?.projects?.items.some(item=>item.id==='0')).toBe(true);
+    let dialog=await builtin(host,'delete','0');dialog.close();expect(host.data?.projects?.items.some(item=>item.id==='0')).toBe(true);
     host.activeId='conversation-detail';dialog=await builtin(host,'delete','0');confirm(dialog);await host.updateComplete;
     expect(host.data?.recent?.items).toHaveLength(0);expect(host.activeId).toBe('assistant-home');
     expect(JSON.parse(sessionStorage.getItem('moreai.demo.recent')!)['conversation-detail']).toBeNull();
   });
   it('synchronizes session rename/delete across project and recent lists',async()=>{
-    const host=await mount();let dialog=await builtin(host,'rename','conversation-detail');expect(dialog.heading).toBe('重命名会话');
-    const input=dialog.querySelector('input')!;input.value='Renamed conversation';input.dispatchEvent(new Event('input',{bubbles:true}));confirm(dialog);await host.updateComplete;
+    const host=await mount();rename(host,'conversation-detail','Renamed conversation');await host.updateComplete;
     expect(host.data?.recent?.items[0].label).toBe('Renamed conversation');expect(host.data?.projects?.items[0].children?.[0].label).toBe('Renamed conversation');
     host.querySelector<HTMLButtonElement>('[data-toolbar-id="share"][data-toolbar-owner="conversation-detail"]')!.click();
     const share=document.querySelector<HTMLDialogElement>('.sidebar-project-dialog[open]')!;expect(share.querySelector('input')!.readOnly).toBe(true);share.close();share.remove();
-    dialog=await builtin(host,'delete','conversation-detail');confirm(dialog);await host.updateComplete;
+    const dialog=await builtin(host,'delete','conversation-detail');confirm(dialog);await host.updateComplete;
     expect(host.data?.recent?.items.some(item=>item.id==='conversation-detail')).toBe(false);
     expect(host.data?.projects?.items[0].children?.some(item=>item.id==='conversation-detail')).toBe(false);
   });

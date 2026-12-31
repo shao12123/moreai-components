@@ -102,7 +102,16 @@ function withActions(item: ToolbarItem, button: HTMLElement, section: 'projects'
     if (next >= 0) { event.preventDefault(); items[next]?.focus(); }
     if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); menu.hidePopover(); more.focus(); }
   });
-  row.append(button, more, menu); return row;
+  row.append(button);
+  const rename = actions.find(action => action.builtin === 'rename');
+  if (project && rename) {
+    const edit = actionButton({ ...rename, disabled: item.disabled || rename.disabled }, section, item.id);
+    edit.className = 'nav-add'; edit.dataset.toolbarBuiltin = 'rename'; edit.dataset.toolbarRenameTrigger = ''; edit.dataset.toolbarLabel = item.label;
+    edit.setAttribute('aria-label', `${text('toolbar.rename', '重命名')} · ${item.label}`);
+    edit.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14l3-1 9-9-2-2-9 9-1 3ZM10 4l2 2"/></svg>';
+    row.append(edit);
+  }
+  row.append(more, menu); return row;
 }
 export function syncToolbarSelection(sidebar: HTMLElement, activeId: string) {
   sidebar.querySelectorAll<HTMLElement>('[data-toolbar-request="navigate"]').forEach(node => {
@@ -242,6 +251,7 @@ export function syncToolbarText(sidebar: HTMLElement, data: ToolbarData, text: T
     const loading = node.dataset.toolbarText === 'loading'; node.textContent = text(loading ? 'toolbar.loading' : 'sidebar.empty', loading ? '加载中…' : '暂无内容');
   });
   sidebar.querySelectorAll<HTMLElement>('[data-toolbar-more]').forEach(node => node.setAttribute('aria-label', `${text('toolbar.more', '更多操作')} · ${node.dataset.toolbarLabel}`));
+  sidebar.querySelectorAll<HTMLElement>('[data-toolbar-rename-trigger]').forEach(node => node.setAttribute('aria-label', `${text('toolbar.rename', '重命名')} · ${node.dataset.toolbarLabel}`));
   const create = sidebar.querySelector('[data-project-add]'); create?.setAttribute('aria-label', text('toolbar.createProject', '新建项目'));
   sidebar.querySelectorAll<HTMLElement>('[data-toolbar-id="projects-more"], [data-toolbar-id="recent-more"]').forEach(node => { node.textContent = text('toolbar.loadMore', '查看更多'); });
   const stats = sidebar.querySelectorAll('.user-menu-stat'); if (stats[0]) setText(stats[0], 'span', text('toolbar.plan', '套餐')); if (stats[1]) setText(stats[1], 'span', text('toolbar.credits', '积分余额'));

@@ -133,4 +133,4 @@ t('dialog.close'); // 'Close'
 
 项目列表、最近会话与用户入口常驻；未传数据时为零条目和通用账户占位。项目/会话的 `actions` 默认 `['rename', 'delete']`，顺序即菜单位置，可插入自定义动作对象；`[]` 隐藏菜单，`{ builtin: 'delete', disabled: true }` 禁用内置项。
 
-内置重命名和删除复用 `mai-dialog`，确认后分别发出 `rename`（id/section/projectId?/previousLabel/label）和 `delete`（id/section/projectId?/label）。组件不改输入对象、不保存、不级联删除。事件可取消以保持弹窗打开，保存完成后可调用 `closePanels()`；数据项被移除、禁用或改名时关闭过期弹窗。
+项目内置重命名在右侧提供图标按钮，菜单中的重命名顺序仍由 actions 控制。项目/会话重命名在条目内直接编辑，自动聚焦全选，Enter 或失焦提交、Escape 取消；空值和未改变名称只退出、不发事件。删除复用 `mai-dialog` 确认，分别发出 `rename`（id/section/projectId?/previousLabel/label）和 `delete`（id/section/projectId?/label）。组件不改输入对象、不保存、不级联删除。事件可取消以保持行内编辑或删除弹窗打开，保存完成后可调用 `closePanels()`；数据项被移除、禁用或改名时取消过期编辑/弹窗；无关数据刷新保留行内输入与光标。

@@ -4,8 +4,8 @@ import { LitElement } from 'lit';
 import '../../../../js/sidebar.js';
 import { toolbarMarkup, toolbarIcons } from '../toolbar-resources';
 import { subscribeLocale } from '../i18n';
-import { openToolbarItemDialog, type ToolbarItemDialog } from '../toolbar-item-dialog';
-import type { ToolbarBuiltinAction, ToolbarItemRef } from '../toolbar-data';
+import { openToolbarInlineRename, openToolbarDeleteDialog, type ToolbarItemInteraction } from '../toolbar-item-actions';
+import type { ToolbarItemRef } from '../toolbar-data';
 import { renderToolbarData, syncToolbarSelection, syncToolbarGroups, syncToolbarText, type ToolbarData, type ToolbarNavigateDetail, type ToolbarActionDetail, type ToolbarStateChangeDetail, type ToolbarGroupChangeDetail } from '../toolbar-data';
 export type { ToolbarData, ToolbarItem, ToolbarNavItem, ToolbarProject, ToolbarCollection, ToolbarAction, ToolbarSection, ToolbarNavigateDetail, ToolbarActionDetail, ToolbarStateChangeDetail, ToolbarGroupChangeDetail, ToolbarBuiltinAction, ToolbarBuiltinActionConfig, ToolbarItemAction, ToolbarItemRef, ToolbarRenameDetail, ToolbarDeleteDetail } from '../toolbar-data';
 
@@ -91,7 +91,7 @@ export class MaiToolbar extends LitElement {
   #sidebar: HTMLElement | null = null;
   #unsubscribe?: () => void;
   #localeChanged = false;
-  #itemDialog?: ToolbarItemDialog;
+  #itemInteraction?: ToolbarItemInteraction;
 
   protected override createRenderRoot(): HTMLElement { return this; }
   protected override render() { return nothing; }
@@ -109,7 +109,7 @@ export class MaiToolbar extends LitElement {
     this.removeEventListener('sidebar-state-change', this.#onState);
     this.removeEventListener('sidebar-group-change', this.#onGroup);
     this.#unsubscribe?.(); this.#unsubscribe = undefined;
-    this.#itemDialog?.close(); this.#itemDialog = undefined;
+    this.#itemInteraction?.close(); this.#itemInteraction = undefined;
     if (this.#sidebar) sidebarApi()?.destroy?.(this.#sidebar);
     super.disconnectedCallback();
   }
@@ -126,6 +126,7 @@ export class MaiToolbar extends LitElement {
     }
     const sidebar = this.#sidebar!;
     if (fresh || changed.has('data') || changed.has('footerContent')) {
+      this.#itemInteraction?.beforeRender?.();
       renderToolbarData(sidebar, this.data ?? { navigation: [] }, {
         activeId: this.activeId, expandedGroups: this.expandedGroups, footerContent: this.footerContent,
         text: (key, fallback) => chromeText(key, fallback, this),
@@ -146,26 +147,30 @@ export class MaiToolbar extends LitElement {
       if (changed.has('expandedGroups')) syncToolbarGroups(sidebar, this.expandedGroups);
     }
     this.#localeChanged = false;
-    this.#itemDialog?.refresh();
     if (sidebar.parentElement !== this) this.append(sidebar);
     if (changed.has('state') && !fresh) this.#syncState();
     sidebarApi()?.init?.(sidebar);
     if (changed.has('locale')) this.#syncState();
+    this.#itemInteraction?.refresh();
   }
 
   /** Close account, mobile and item-action panels, for example after a router transition. */
   closePanels(): void {
-    this.#itemDialog?.close(); this.#itemDialog = undefined;
+    this.#itemInteraction?.close(); this.#itemInteraction = undefined;
     const sidebar = this.#sidebar;
     if (!sidebar) return;
     sidebarApi()?.closeUserMenus?.(sidebar);
     sidebar.querySelectorAll<HTMLDialogElement>('.sidebar-sheet[open]').forEach(panel => panel.close());
-    sidebar.querySelectorAll<HTMLElement>('[popover]').forEach(panel => {
+    this.#closeItemMenus();
+    sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
+    sidebar.dispatchEvent(new Event('sidebar-history-changed'));
+  }
+
+  #closeItemMenus(): void {
+    this.#sidebar?.querySelectorAll<HTMLElement>('[popover]').forEach(panel => {
       if (panel.matches(':popover-open')) panel.hidePopover();
       panel.hidden = true;
     });
-    sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
-    sidebar.dispatchEvent(new Event('sidebar-history-changed'));
   }
 
   #syncState(): void {
@@ -214,8 +219,13 @@ export class MaiToolbar extends LitElement {
       const ref: ToolbarItemRef = { id: node.dataset.toolbarOwner!, section: node.dataset.toolbarSection as ToolbarItemRef['section'] };
       if (node.dataset.toolbarProject) ref.projectId = node.dataset.toolbarProject;
       const anchor = node.closest('.sidebar-recent-menu')?.previousElementSibling as HTMLElement || node;
-      this.closePanels();
-      this.#itemDialog = openToolbarItemDialog(this, node.dataset.toolbarBuiltin as ToolbarBuiltinAction, ref, (key, fallback) => chromeText(key, fallback, this), anchor);
+      if (node.dataset.toolbarBuiltin === 'rename') {
+        this.#itemInteraction?.close(); this.#closeItemMenus();
+        this.#itemInteraction = openToolbarInlineRename(this, ref, (key, fallback) => chromeText(key, fallback, this));
+      } else {
+        this.closePanels();
+        this.#itemInteraction = openToolbarDeleteDialog(this, ref, (key, fallback) => chromeText(key, fallback, this), anchor);
+      }
       return;
     }
     if (node.dataset.toolbarRequest === 'navigate') {
