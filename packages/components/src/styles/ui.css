@@ -3600,9 +3600,11 @@ mai-tooltip {
   line-height: var(--text-body-medium-line);
   font-weight: var(--font-weight-regular);
 }
+/* Host-owned main/header/footer content keeps its own typography and layout rules. */
 :where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]),
-:where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]) *,
-:where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]) *::before,
-:where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]) *::after { box-sizing: border-box; }
-:where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]) :is(button, input, textarea) { font: inherit; color: inherit; }
-:where(mai-app-shell, mai-toolbar, [data-mai-toolbar-overlay]) img { display: block; max-width: 100%; }
+mai-app-shell > .app,
+:where(mai-toolbar, [data-mai-toolbar-overlay]) :where(:not([data-toolbar-header] *, [data-toolbar-footer] *)),
+:where(mai-toolbar, [data-mai-toolbar-overlay]) :where(:not([data-toolbar-header] *, [data-toolbar-footer] *))::before,
+:where(mai-toolbar, [data-mai-toolbar-overlay]) :where(:not([data-toolbar-header] *, [data-toolbar-footer] *))::after { box-sizing: border-box; }
+:where(mai-toolbar, [data-mai-toolbar-overlay]) :is(button, input, textarea):where(:not([data-toolbar-header] *, [data-toolbar-footer] *)) { font: inherit; color: inherit; }
+:where(mai-toolbar, [data-mai-toolbar-overlay]) img:where(:not([data-toolbar-header] *, [data-toolbar-footer] *)) { display: block; max-width: 100%; }
