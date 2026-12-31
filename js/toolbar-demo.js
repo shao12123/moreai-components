@@ -195,7 +195,7 @@
     };
     const navigation = items => items.map(item => ({ ...item, label: copy(item.label, english[item.label] || item.label), href: absolute(item.href), children: item.children && navigation(item.children) }));
     function update() {
-      const actions = [{ id:'rename',label:copy('重命名','Rename') },{ id:'delete',label:copy('删除','Delete') }];
+      const actions = ['rename', 'delete'];
       const recent = navigation(fixtures.recent).filter(item => recentEdits[item.id] !== null).map(item => ({ ...item, label:recentEdits[item.id] || item.label, actions:[actions[0],{ id:'share',label:copy('分享','Share') },{ id:'usage',label:copy('查看用量','Usage') },actions[1]] }));
       toolbar.data = {
         organization:fixtures.organization, navigation:navigation(fixtures.navigation),
@@ -235,36 +235,50 @@
       if (section === 'projects' && !event.detail.projectId && projects.items.some(item => item.id === id)) {
         const item = projects.items.find(item => item.id === id);
         if (action === 'new-chat') return enter(item);
-        if (['rename','delete','detail'].includes(action)) return projectDialog(action,item,title => {
-          if (action === 'detail') return enter(item);
-          if (action === 'rename') item.title = title; else {
-            const removed = [id, ...(id === '0' ? fixtures.recent.map(session => session.id) : []), ...(liveChat?.id === id ? ['live-chat'] : [])];
-            projects.items.splice(projects.items.indexOf(item),1);
-            if (id === '0') for (const session of fixtures.recent) recentEdits[session.id] = null;
-            if (liveChat?.id === id) liveChat = undefined;
-            if (removed.includes(toolbar.activeId)) toolbar.activeId='assistant-home';
-            try { sessionStorage.setItem('moreai.demo.recent',JSON.stringify(recentEdits)); } catch (_) {}
-          }
-          announceProjects();
-        }, { sessionCount: id === '0' ? toolbar.data.recent.items.length : liveChat?.id === id ? 1 : 0 });
+        if (action === 'detail') return projectDialog('detail',item,()=>enter(item),{sessionCount:id === '0' ? toolbar.data.recent.items.length : liveChat?.id === id ? 1 : 0});
       }
       if (section === 'recent' || event.detail.projectId) {
         const item = toolbar.data.recent.items.find(item => item.id === id);
         if (!item) return;
         if (action === 'share') return projectDialog('share',{title:item.label},null,{kind:'session',href:item.href});
         if (action === 'usage') return projectDialog('usage',{title:item.label},null,{kind:'session'});
-        if (action === 'rename' || action === 'delete') return projectDialog(action,{title:item.label},title => {
-          recentEdits[id] = action === 'delete' ? null:title;
-          try { sessionStorage.setItem('moreai.demo.recent',JSON.stringify(recentEdits)); } catch (_) {}
-          if (action === 'delete' && toolbar.activeId === id) toolbar.activeId='assistant-home';
-          update();
-        },{kind:'session'});
       }
       if (action === 'language') { window.MoreAI.setLocale(value);return; }
       if (action === 'theme') { document.documentElement.classList.toggle('dark',value === 'dark');update();return; }
       if (action === 'settings') return go(absolute('demos/settings/index.html'));
       if (action === 'upgrade') return go(absolute('demos/pricing/index.html'));
       notify(copy('请在 MoreAI 客户端中使用此功能','Use this feature in the MoreAI client'));
+    });
+    // Built-in dialogs emit confirmed requests; this page alone persists their effects.
+    toolbar.addEventListener('rename', event => {
+      const {id,section,projectId,label} = event.detail;
+      if (section === 'projects' && !projectId) {
+        const item = projects.items.find(item => item.id === id);
+        if (item) { item.title = label;announceProjects(); }
+      } else {
+        if (id === 'live-chat' && liveChat) liveChat.title = label;
+        else { recentEdits[id] = label;try { sessionStorage.setItem('moreai.demo.recent',JSON.stringify(recentEdits)); } catch (_) {} }
+        update();
+      }
+    });
+    toolbar.addEventListener('delete', event => {
+      const {id,section,projectId} = event.detail;
+      if (section === 'projects' && !projectId) {
+        const index = projects.items.findIndex(item => item.id === id);
+        if (index < 0) return;
+        const removed = [id, ...(id === '0' ? fixtures.recent.map(item => item.id) : []), ...(liveChat?.id === id ? ['live-chat'] : [])];
+        projects.items.splice(index,1);
+        if (id === '0') for (const item of fixtures.recent) recentEdits[item.id] = null;
+        if (liveChat?.id === id) liveChat = undefined;
+        if (removed.includes(toolbar.activeId)) toolbar.activeId='assistant-home';
+        try { sessionStorage.setItem('moreai.demo.recent',JSON.stringify(recentEdits)); } catch (_) {}
+        announceProjects();
+      } else {
+        if (id === 'live-chat') liveChat = undefined;
+        else { recentEdits[id] = null;try { sessionStorage.setItem('moreai.demo.recent',JSON.stringify(recentEdits)); } catch (_) {} }
+        if (toolbar.activeId === id) toolbar.activeId='assistant-home';
+        update();
+      }
     });
     const controller = {update,create};controllers.set(toolbar,controller);
     document.addEventListener('mai-locale', () => { if(toolbar.isConnected) update(); });

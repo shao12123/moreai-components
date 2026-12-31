@@ -4,8 +4,10 @@ import { LitElement } from 'lit';
 import '../../../../js/sidebar.js';
 import { toolbarMarkup, toolbarIcons } from '../toolbar-resources';
 import { subscribeLocale } from '../i18n';
+import { openToolbarItemDialog, type ToolbarItemDialog } from '../toolbar-item-dialog';
+import type { ToolbarBuiltinAction, ToolbarItemRef } from '../toolbar-data';
 import { renderToolbarData, syncToolbarSelection, syncToolbarGroups, syncToolbarText, type ToolbarData, type ToolbarNavigateDetail, type ToolbarActionDetail, type ToolbarStateChangeDetail, type ToolbarGroupChangeDetail } from '../toolbar-data';
-export type { ToolbarData, ToolbarItem, ToolbarNavItem, ToolbarProject, ToolbarCollection, ToolbarAction, ToolbarSection, ToolbarNavigateDetail, ToolbarActionDetail, ToolbarStateChangeDetail, ToolbarGroupChangeDetail } from '../toolbar-data';
+export type { ToolbarData, ToolbarItem, ToolbarNavItem, ToolbarProject, ToolbarCollection, ToolbarAction, ToolbarSection, ToolbarNavigateDetail, ToolbarActionDetail, ToolbarStateChangeDetail, ToolbarGroupChangeDetail, ToolbarBuiltinAction, ToolbarBuiltinActionConfig, ToolbarItemAction, ToolbarItemRef, ToolbarRenameDetail, ToolbarDeleteDetail } from '../toolbar-data';
 
 export type ToolbarState = 'expanded' | 'collapsed';
 
@@ -72,7 +74,7 @@ function sidebarApi(): SidebarGlobal | undefined {
  * <mai-toolbar state="collapsed"></mai-toolbar>
  *
  * 宿主 `display: contents`，注入的 `aside.sidebar` 仍参与 `.app` flex。
- * 所有业务内容由 data 提供；未提供数据时只保留空的工具栏结构。
+ * 所有业务内容由 data 提供；未提供数据时保留项目、最近和账户区域，展示空态。
  */
 @customElement('mai-toolbar')
 export class MaiToolbar extends LitElement {
@@ -89,6 +91,7 @@ export class MaiToolbar extends LitElement {
   #sidebar: HTMLElement | null = null;
   #unsubscribe?: () => void;
   #localeChanged = false;
+  #itemDialog?: ToolbarItemDialog;
 
   protected override createRenderRoot(): HTMLElement { return this; }
   protected override render() { return nothing; }
@@ -106,6 +109,7 @@ export class MaiToolbar extends LitElement {
     this.removeEventListener('sidebar-state-change', this.#onState);
     this.removeEventListener('sidebar-group-change', this.#onGroup);
     this.#unsubscribe?.(); this.#unsubscribe = undefined;
+    this.#itemDialog?.close(); this.#itemDialog = undefined;
     if (this.#sidebar) sidebarApi()?.destroy?.(this.#sidebar);
     super.disconnectedCallback();
   }
@@ -142,6 +146,7 @@ export class MaiToolbar extends LitElement {
       if (changed.has('expandedGroups')) syncToolbarGroups(sidebar, this.expandedGroups);
     }
     this.#localeChanged = false;
+    this.#itemDialog?.refresh();
     if (sidebar.parentElement !== this) this.append(sidebar);
     if (changed.has('state') && !fresh) this.#syncState();
     sidebarApi()?.init?.(sidebar);
@@ -150,6 +155,7 @@ export class MaiToolbar extends LitElement {
 
   /** Close account, mobile and item-action panels, for example after a router transition. */
   closePanels(): void {
+    this.#itemDialog?.close(); this.#itemDialog = undefined;
     const sidebar = this.#sidebar;
     if (!sidebar) return;
     sidebarApi()?.closeUserMenus?.(sidebar);
@@ -203,6 +209,15 @@ export class MaiToolbar extends LitElement {
     // In collapsed desktop layout the organization button remains the existing expand control.
     if (node.hasAttribute('data-sidebar-org') && this.#sidebar?.classList.contains('is-collapsed')) return;
     event.preventDefault();
+    if (node.dataset.toolbarBuiltin) {
+      event.stopPropagation();
+      const ref: ToolbarItemRef = { id: node.dataset.toolbarOwner!, section: node.dataset.toolbarSection as ToolbarItemRef['section'] };
+      if (node.dataset.toolbarProject) ref.projectId = node.dataset.toolbarProject;
+      const anchor = node.closest('.sidebar-recent-menu')?.previousElementSibling as HTMLElement || node;
+      this.closePanels();
+      this.#itemDialog = openToolbarItemDialog(this, node.dataset.toolbarBuiltin as ToolbarBuiltinAction, ref, (key, fallback) => chromeText(key, fallback, this), anchor);
+      return;
+    }
     if (node.dataset.toolbarRequest === 'navigate') {
       const detail: ToolbarNavigateDetail = { id: node.dataset.toolbarId!, section: node.dataset.toolbarSection as ToolbarNavigateDetail['section'] };
       if (node.dataset.toolbarHref) detail.href = node.dataset.toolbarHref;

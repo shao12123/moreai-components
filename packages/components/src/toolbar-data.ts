@@ -2,7 +2,10 @@ import './components/mai-icon';
 
 export type ToolbarSection = 'navigation' | 'projects' | 'recent' | 'account' | 'organization' | 'promotion';
 export interface ToolbarAction { id: string; label: string; icon?: string; disabled?: boolean; value?: string; options?: readonly { id: string; label: string; disabled?: boolean }[]; }
-export interface ToolbarItem { id: string; label: string; icon?: string; href?: string; disabled?: boolean; badge?: string | number; actions?: readonly ToolbarAction[]; }
+export type ToolbarBuiltinAction = 'rename' | 'delete';
+export interface ToolbarBuiltinActionConfig { builtin: ToolbarBuiltinAction; disabled?: boolean; }
+export type ToolbarItemAction = ToolbarAction | ToolbarBuiltinAction | ToolbarBuiltinActionConfig;
+export interface ToolbarItem { id: string; label: string; icon?: string; href?: string; disabled?: boolean; badge?: string | number; actions?: readonly ToolbarItemAction[]; }
 export interface ToolbarNavItem extends ToolbarItem { children?: readonly ToolbarItem[]; defaultId?: string; }
 export interface ToolbarProject extends ToolbarItem { children?: readonly ToolbarItem[]; }
 export interface ToolbarCollection<T extends ToolbarItem = ToolbarItem> { items: readonly T[]; label?: string; total?: number; loading?: boolean; hasMore?: boolean; }
@@ -19,8 +22,29 @@ export interface ToolbarNavigateDetail { id: string; section: 'navigation' | 'pr
 export interface ToolbarActionDetail { action: string; section: ToolbarSection; id?: string; value?: string; projectId?: string; anchor?: HTMLElement; }
 export interface ToolbarStateChangeDetail { state: 'expanded' | 'collapsed'; reason: 'user' | 'responsive'; }
 export interface ToolbarGroupChangeDetail { id: string; expanded: boolean; expandedGroups: readonly string[]; }
+export interface ToolbarItemRef { id: string; section: 'projects' | 'recent'; projectId?: string; }
+export interface ToolbarRenameDetail extends ToolbarItemRef { label: string; previousLabel: string; }
+export interface ToolbarDeleteDetail extends ToolbarItemRef { label: string; }
 
 type Translate = (key: string, fallback: string) => string;
+/** Input order is menu order. An explicit empty array hides the menu. */
+export function toolbarItemActions(item: ToolbarItem, text: Translate): (ToolbarAction & { builtin?: ToolbarBuiltinAction })[] {
+  const seen = new Set<ToolbarBuiltinAction>();
+  return (item.actions ?? ['rename', 'delete']).flatMap(action => {
+    if (typeof action !== 'string' && !('builtin' in action)) return [action];
+    const builtin = typeof action === 'string' ? action : action.builtin;
+    if ((builtin !== 'rename' && builtin !== 'delete') || seen.has(builtin)) return [];
+    seen.add(builtin);
+    return [{ id: builtin, builtin, label: text(`toolbar.${builtin}`, builtin === 'rename' ? '重命名' : '删除'), disabled: typeof action !== 'string' && action.disabled }];
+  });
+}
+export function findToolbarItem(data: ToolbarData | undefined, ref: ToolbarItemRef): ToolbarItem | undefined {
+  if (ref.section === 'recent') return data?.recent?.items.find(item => item.id === ref.id);
+  const project = data?.projects?.items.find(item => item.id === (ref.projectId ?? ref.id));
+  if (!ref.projectId) return project;
+  const child = project?.children?.find(item => item.id === ref.id);
+  return child && { ...child, disabled: project?.disabled || child.disabled };
+}
 type Options = { activeId: string; expandedGroups?: readonly string[]; footerContent?: HTMLElement; text: Translate };
 const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) => {
   const node = document.createElement(tag); node.className = className; if (text !== undefined) node.textContent = text; return node;
@@ -58,15 +82,16 @@ function actionButton(action: ToolbarAction, section: ToolbarSection, id?: strin
   request(button, 'action', action.id, section); if (id !== undefined) button.dataset.toolbarOwner = id;
   if (action.icon) button.append(glyph(action.icon)); button.append(element('span', '', action.label)); return button;
 }
-function withActions(item: ToolbarItem, button: HTMLElement, section: 'projects' | 'recent', moreLabel: string) {
-  if (!item.actions?.length) return button;
+function withActions(item: ToolbarItem, button: HTMLElement, section: 'projects' | 'recent', text: Translate) {
+  const actions = toolbarItemActions(item, text);
+  if (!actions.length) return button;
   const project = section === 'projects' && !button.dataset.toolbarProject;
   const row = element('div', project ? '' : 'nav-recent-entry');
   if (project) row.dataset.projectEntry = item.id;
   const more = element('button', 'nav-add'); more.type = 'button'; more.disabled = Boolean(item.disabled); more.dataset.toolbarMore = ''; more.dataset.toolbarLabel = item.label;
-  more.setAttribute('aria-label', `${moreLabel} · ${item.label}`); more.setAttribute('aria-haspopup', 'menu'); more.setAttribute('aria-expanded', 'false'); more.append(glyph('gengduo'));
+  more.setAttribute('aria-label', `${text('toolbar.more', '更多操作')} · ${item.label}`); more.setAttribute('aria-haspopup', 'menu'); more.setAttribute('aria-expanded', 'false'); more.append(glyph('gengduo'));
   const menu = element('div', `sidebar-recent-menu${project ? ' project-actions' : ''}`); menu.setAttribute('popover', 'auto'); menu.setAttribute('role', 'menu'); menu.hidden = true;
-  for (const action of item.actions) { const node = actionButton({ ...action, disabled: item.disabled || action.disabled }, section, item.id); node.setAttribute('role', 'menuitem'); if (button.dataset.toolbarProject) node.dataset.toolbarProject = button.dataset.toolbarProject; menu.append(node); }
+  for (const action of actions) { const node = actionButton({ ...action, disabled: item.disabled || action.disabled }, section, item.id); node.setAttribute('role', 'menuitem'); if (action.builtin) node.dataset.toolbarBuiltin = action.builtin; if (button.dataset.toolbarProject) node.dataset.toolbarProject = button.dataset.toolbarProject; menu.append(node); }
   menu.addEventListener('toggle', event => { const open = (event as ToggleEvent).newState === 'open'; more.setAttribute('aria-expanded', String(open)); if (!open) menu.hidden = true; });
   menu.addEventListener('keydown', event => {
     const items = [...menu.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
@@ -127,10 +152,11 @@ export function renderToolbarData(sidebar: HTMLElement, data: ToolbarData, optio
     group.classList.toggle('is-closed', !open); primary.append(group);
   }
   function collection(section: 'projects' | 'recent', value?: ToolbarCollection<ToolbarProject> & { createEnabled?: boolean }) {
+    value ??= { items: [] };
     const source = section === 'projects' ? 'projects' : 'history';
     const group = sidebar.querySelector<HTMLElement>(`[data-flyout-source="${source}"]`)!;
     const trigger = sidebar.querySelector<HTMLElement>(`[data-collapsed-flyout="${source}"]`)!;
-    group.hidden = trigger.hidden = !value; group.dataset.toolbarGroup = section;
+    group.hidden = trigger.hidden = false; group.dataset.toolbarGroup = section;
     group.classList.toggle('is-closed', previous.get(section) === false);
     const label = value?.label ?? text(`sidebar.${section === 'projects' ? 'projects' : 'recent'}`, section === 'projects' ? '项目列表' : '最近');
     setText(group, section === 'projects' ? '[data-project-count]' : '[data-recent-count]', `${label}(${value?.total ?? value?.items.length ?? 0})`);
@@ -142,10 +168,10 @@ export function renderToolbarData(sidebar: HTMLElement, data: ToolbarData, optio
     if (!value.loading) for (const item of value.items) {
       const button = itemButton({ ...item, icon: item.icon || (section === 'projects' ? 'wenjian2' : undefined) }, section, true);
       if (section === 'projects') button.setAttribute('data-project', '');
-      body.append(withActions(item, button, section, text('toolbar.more', '更多操作')));
+      body.append(withActions(item, button, section, text));
       if (item.children) {
         const children = element('div', ''); children.dataset.projectChats = '';
-        for (const child of item.children) children.append(withActions({ ...child, disabled: item.disabled || child.disabled }, itemButton({ ...child, disabled: item.disabled || child.disabled }, section, true, item.id), section, text('toolbar.more', '更多操作')));
+        for (const child of item.children) children.append(withActions({ ...child, disabled: item.disabled || child.disabled }, itemButton({ ...child, disabled: item.disabled || child.disabled }, section, true, item.id), section, text));
         if (!item.children.length) { children.dataset.toolbarText = 'empty'; children.textContent = text('sidebar.empty', '暂无内容'); }
         body.append(children);
       }
@@ -153,8 +179,9 @@ export function renderToolbarData(sidebar: HTMLElement, data: ToolbarData, optio
     if (value.hasMore && !value.loading) { const more = element('button', 'nav-item nav-sub', text('toolbar.loadMore', '查看更多')); more.type = 'button'; request(more, 'action', `${section}-more`, section); body.append(more); }
   }
   collection('projects', data.projects); collection('recent', data.recent);
-  const user = data.user; const account = sidebar.querySelector<HTMLElement>('[data-user-menu]')!; account.hidden = !user;
-  setText(account, '.sidebar-user-meta b', user?.name ?? ''); setText(account, '.user-menu-name', user?.name ?? ''); avatar(account, '.sidebar-user-avatar', user?.avatarUrl);
+  const user = data.user; const account = sidebar.querySelector<HTMLElement>('[data-user-menu]')!; account.hidden = false;
+  const accountName = user?.name || text('sidebar.account', '个人中心');
+  setText(account, '.sidebar-user-meta b', accountName); setText(account, '.user-menu-name', accountName); avatar(account, '.sidebar-user-avatar', user?.avatarUrl);
   const stats = account.querySelectorAll<HTMLElement>('.user-menu-stat');
   if (stats[0]) { stats[0].hidden = user?.plan === undefined; setText(stats[0], 'span', text('toolbar.plan', '套餐')); setText(stats[0], 'strong', user?.plan ?? ''); }
   if (stats[1]) { stats[1].hidden = user?.credits === undefined; setText(stats[1], 'span', text('toolbar.credits', '积分余额')); setText(stats[1], 'strong', String(user?.credits ?? '')); }
@@ -196,8 +223,15 @@ export function renderToolbarData(sidebar: HTMLElement, data: ToolbarData, optio
 
 
 export function syncToolbarText(sidebar: HTMLElement, data: ToolbarData, text: Translate) {
+  if (!data.user?.name) {
+    setText(sidebar, '.sidebar-user-meta b', text('sidebar.account', '个人中心'));
+    setText(sidebar, '.user-menu-name', text('sidebar.account', '个人中心'));
+  }
+  sidebar.querySelectorAll<HTMLElement>('[data-toolbar-builtin]').forEach(node => {
+    setText(node, 'span', text(`toolbar.${node.dataset.toolbarBuiltin}`, node.dataset.toolbarBuiltin === 'rename' ? '重命名' : '删除'));
+  });
   for (const section of ['projects', 'recent'] as const) {
-    const value = data[section], key = section === 'projects' ? 'projects' : 'history';
+    const value = data[section] ?? { items: [] }, key = section === 'projects' ? 'projects' : 'history';
     const group = sidebar.querySelector(`[data-flyout-source="${key}"]`);
     if (group && value) {
       const label = value.label ?? text(`sidebar.${section}`, section === 'projects' ? '项目列表' : '最近');

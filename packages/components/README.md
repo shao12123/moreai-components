@@ -125,8 +125,12 @@ t('dialog.close'); // 'Close'
 
 ## 工具栏接入前端
 
-`mai-toolbar` 通过 `data` 接收组织、导航、项目/会话和账户数据。未提供或清空数据时显示空工具栏，不需要模式参数。组件不包含演示数据、不读写演示存储、不跳转路由、不请求或保存业务数据。演示页单独加载页面控制器，提供示例数据并监听相同的公开事件。
+`mai-toolbar` 通过 `data` 接收组织、导航、项目/会话和账户数据。未提供或清空数据时保留常驻区域，显示空列表与通用账户占位，不需要模式参数。组件不包含演示数据、不读写演示存储、不跳转路由、不请求或保存业务数据。演示页单独加载页面控制器，提供示例数据并监听相同的公开事件。
 
 `activeId` 由宿主控制选中项；`state` 和 `expandedGroups` 管理展开状态；`footerContent` 可承载稳定的 React portal 节点。监听 `navigate`、`action` 处理路由/接口，监听 `state-change`、`group-change` 同步视图状态，路由完成后可调用 `closePanels()`。
 
 相关类型：`ToolbarData`、`ToolbarItem`、`ToolbarNavItem`、`ToolbarProject`、`ToolbarCollection`、`ToolbarAction`、`ToolbarNavigateDetail`、`ToolbarActionDetail`、`ToolbarStateChangeDetail`、`ToolbarGroupChangeDetail`。完整参数与事件 payload 见工具栏预览页；仍只需要统一的 Token、ui.css 与组件脚本。
+
+项目列表、最近会话与用户入口常驻；未传数据时为零条目和通用账户占位。项目/会话的 `actions` 默认 `['rename', 'delete']`，顺序即菜单位置，可插入自定义动作对象；`[]` 隐藏菜单，`{ builtin: 'delete', disabled: true }` 禁用内置项。
+
+内置重命名和删除复用 `mai-dialog`，确认后分别发出 `rename`（id/section/projectId?/previousLabel/label）和 `delete`（id/section/projectId?/label）。组件不改输入对象、不保存、不级联删除。事件可取消以保持弹窗打开，保存完成后可调用 `closePanels()`；数据项被移除、禁用或改名时关闭过期弹窗。

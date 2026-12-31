@@ -701,6 +701,8 @@ mai-toolbar [data-toolbar-managed] [hidden] {
   display: none !important;
 }
 
+mai-toolbar [data-toolbar-builtin="delete"] { color: var(--error-color); }
+
 mai-dialog .mai-dialog__close:hover {
   background: var(--btn-ghost-hover);
   color: var(--text-color-primary);

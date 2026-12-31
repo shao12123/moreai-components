@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import source from '../../../../library/toolbar-app-demo.js?raw';
 import { MaiToolbar } from './mai-toolbar';
 async function mount(kind:string) {
-  document.body.innerHTML='<article><button data-select-item="child"></button><button data-list-state="loading"></button><button data-list-state="empty"></button><pre data-toolbar-events></pre><mai-toolbar></mai-toolbar></article>';
+  document.body.innerHTML='<article><button data-select-item="child"></button><button data-list-state="loading"></button><button data-list-state="empty"></button><button data-builtin-order="delete-first"></button><details><pre data-toolbar-events></pre></details><mai-toolbar></mai-toolbar></article>';
   new Function(source)();
   const setup=(window as unknown as {setupToolbarAppDemo:(frame:unknown,copy:(zh:string,en:string)=>string)=>()=>void}).setupToolbarAppDemo;
   setup({contentDocument:document,closest:()=>document.querySelector('article'),dataset:{layoutPreview:kind}},zh=>zh);
@@ -33,5 +33,15 @@ describe('minimal toolbar feature previews',()=>{
     expect(toolbar.data?.projects?.loading).toBe(true);
     document.querySelector<HTMLButtonElement>('[data-list-state="empty"]')!.click();await toolbar.updateComplete;
     expect(toolbar.data?.projects?.items).toHaveLength(0);
+    for(const selector of ['[data-user-menu]','[data-flyout-source=projects]','[data-flyout-source=history]']) expect(toolbar.querySelector<HTMLElement>(selector)!.hidden).toBe(false);
+  });
+  it('reorders built-ins while the preview only records confirmed events',async()=>{
+    const toolbar=await mount('builtin');
+    document.querySelector<HTMLButtonElement>('[data-builtin-order]')!.click();await toolbar.updateComplete;
+    expect([...toolbar.querySelectorAll('[data-project-entry=project] [role=menuitem]')].map(n=>(n as HTMLElement).dataset.toolbarId)).toEqual(['delete','rename']);
+    toolbar.querySelector<HTMLButtonElement>('[data-toolbar-builtin=delete]')!.click();
+    const dialog=toolbar.querySelector<HTMLElementTagNameMap['mai-dialog']>('[data-toolbar-item-dialog]')!;await dialog.updateComplete;
+    dialog.querySelector('form')!.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+    expect(toolbar.data?.projects?.items).toHaveLength(1);expect(document.querySelector('[data-toolbar-events]')!.textContent).toContain('delete');
   });
 });
