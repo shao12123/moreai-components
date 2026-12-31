@@ -40,7 +40,7 @@ export function toolbarItemActions(item: ToolbarItem, text: Translate): (Toolbar
     const builtin = typeof action === 'string' ? action : action.builtin;
     if ((builtin !== 'rename' && builtin !== 'delete') || seen.has(builtin)) return [];
     seen.add(builtin);
-    return [{ id: builtin, builtin, label: text(`toolbar.${builtin}`, builtin === 'rename' ? '重命名' : '删除'), disabled: typeof action !== 'string' && action.disabled }];
+    return [{ id: builtin, builtin, icon: builtin === 'rename' ? 'qianbi' : 'shanchu1', label: text(`toolbar.${builtin}`, builtin === 'rename' ? '重命名' : '删除'), disabled: typeof action !== 'string' && action.disabled }];
   });
 }
 export function findToolbarItem(data: ToolbarData | undefined, ref: ToolbarItemRef): ToolbarItem | undefined {
@@ -296,7 +296,7 @@ export function syncToolbarText(sidebar: HTMLElement, data: ToolbarData, text: T
     setText(sidebar, '.user-menu-name', text('sidebar.account', '个人中心'));
   }
   sidebar.querySelectorAll<HTMLElement>('[data-toolbar-builtin]').forEach(node => {
-    setText(node, 'span', text(`toolbar.${node.dataset.toolbarBuiltin}`, node.dataset.toolbarBuiltin === 'rename' ? '重命名' : '删除'));
+    setText(node, ':scope > span', text(`toolbar.${node.dataset.toolbarBuiltin}`, node.dataset.toolbarBuiltin === 'rename' ? '重命名' : '删除'));
   });
   for (const section of ['projects', 'recent'] as const) {
     const value = data[section] ?? { items: [] }, key = section === 'projects' ? 'projects' : 'history';
