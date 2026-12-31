@@ -12,12 +12,12 @@ function data(): ToolbarData {
   };
 }
 async function mount(model: ToolbarData | undefined = data()) {
-  const host = document.createElement('mai-toolbar') as MaiToolbar; host.mode = 'app'; host.data = model; host.activeId = 'home'; document.body.append(host); await host.updateComplete; return host;
+  const host = document.createElement('mai-toolbar') as MaiToolbar; host.data = model; host.activeId = 'home'; document.body.append(host); await host.updateComplete; return host;
 }
 const button = (host: Element, id: string) => [...host.querySelectorAll<HTMLButtonElement>('[data-toolbar-id]')].find(node => node.dataset.toolbarId === id)!;
 
 describe('mai-toolbar application API', () => {
-  beforeEach(() => { document.body.innerHTML = ''; delete window.MoreAIPartialSources; delete window.MoreAIPartials; });
+  beforeEach(() => { document.body.innerHTML = ''; Reflect.deleteProperty(window, 'MoreAIPartialSources'); Reflect.deleteProperty(window, 'MoreAIPartials'); });
   afterEach(() => { document.body.innerHTML = ''; vi.restoreAllMocks(); });
 
   it('renders caller data without reading/writing demo stores or exposing fixture content', async () => {
@@ -60,7 +60,7 @@ describe('mai-toolbar application API', () => {
   });
 
   it('supports delayed data, empty collections and loading states', async () => {
-    const host = document.createElement('mai-toolbar') as MaiToolbar; host.mode = 'app'; document.body.append(host); await host.updateComplete;
+    const host = document.createElement('mai-toolbar') as MaiToolbar; document.body.append(host); await host.updateComplete;
     expect(host.textContent).not.toContain('Tourists'); expect(host.querySelectorAll('[data-toolbar-request="navigate"]')).toHaveLength(0);
     host.data = { navigation: [], projects: { items: [], loading: true }, recent: { items: [] } }; await host.updateComplete;
     expect(host.querySelector('[data-flyout-source="projects"]')!.getAttribute('aria-busy')).toBe('true'); expect(host.textContent).toContain('加载中');
@@ -90,8 +90,8 @@ describe('mai-toolbar application API', () => {
     host.remove(); document.body.append(host); await host.updateComplete; button(host, 'settings').click(); expect(action).toHaveBeenCalledTimes(2);
   });
 
-  it('preserves a frontend-owned footer and ignores legacy partial overrides in app mode', async () => {
-    window.MoreAIPartialSources = { toolbar: '<aside data-sidebar>Wrong fixture</aside>' };
+  it('preserves a frontend-owned footer and ignores legacy partial overrides ', async () => {
+    Object.assign(window, { MoreAIPartialSources: { toolbar: '<aside data-sidebar>Wrong fixture</aside>' } });
     const host = await mount();
     const footer = document.createElement('div'); const input = document.createElement('input'); input.value = 'host state';footer.append(input);
     host.footerContent = footer;await host.updateComplete;

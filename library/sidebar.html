@@ -124,7 +124,7 @@
 &lt;link rel=&quot;stylesheet&quot; href=&quot;packages/components/dist/ui.css&quot;&gt;
 &lt;script src=&quot;packages/components/dist/mai.iife.js&quot;&gt;&lt;/script&gt;
 
-&lt;mai-toolbar id=&quot;toolbar&quot; mode=&quot;app&quot; active-id=&quot;home&quot;&gt;&lt;/mai-toolbar&gt;
+&lt;mai-toolbar id=&quot;toolbar&quot; active-id=&quot;home&quot;&gt;&lt;/mai-toolbar&gt;
 &lt;script&gt;
   const toolbar = document.getElementById(&#x27;toolbar&#x27;);
   toolbar.data = {
@@ -224,14 +224,12 @@
 </div>
 </section>
 <section class="lib-api" aria-labelledby="api"><h2 id="api" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Parameters and events">参数与事件</h2><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th data-i18n data-i18n-en="Name">名称</th><th data-i18n data-i18n-en="Type / payload">类型 / 数据</th><th data-i18n data-i18n-en="Default / flags">默认 / 行为</th><th data-i18n data-i18n-en="Description">说明</th></tr></thead><tbody>
-<tr><td><code>mode</code></td><td><code>&quot;app&quot; | &quot;demo&quot;</code></td><td>demo</td><td data-i18n data-i18n-en="Use app in production, including before data arrives. Demo mode preserves legacy fixtures and interactions.">前端明确设 app；数据未到时显示空态，不启用演示路由、缓存或项目操作。demo 保留现有演示兼容。</td></tr>
-<tr><td><code>data</code></td><td><code>ToolbarData</code></td><td>undefined</td><td data-i18n data-i18n-en="JS property. Supplying data opts into app mode. Update with new objects/arrays; the component never mutates them.">JS 属性。传入数据也会进入业务模式。使用新对象/数组更新；组件不修改调用方数据。</td></tr>
+<tr><td><code>data</code></td><td><code>ToolbarData</code></td><td>undefined</td><td data-i18n data-i18n-en="JS property. No data means an empty toolbar. Update with new objects/arrays; the component never mutates them.">JS 属性。未提供数据时显示空工具栏。使用新对象/数组更新；组件不修改调用方数据。</td></tr>
 <tr><td><code>activeId / active-id</code></td><td><code>string</code></td><td>&#x27;&#x27;</td><td data-i18n data-i18n-en="Controlled selection. Navigation clicks request a change; the host writes back the active ID.">当前选中 ID，完全由前端回写。点击导航只发出请求，不自行更改。</td></tr>
 <tr><td><code>state</code></td><td><code>&quot;expanded&quot; | &quot;collapsed&quot;</code></td><td>expanded</td><td data-i18n data-i18n-en="Reflected expansion state. User and responsive changes emit state-change; property writes do not.">双向展开状态，反射到 attribute。用户操作或响应式切换发出 state-change；JS 写回不发出。</td></tr>
 <tr><td><code>expandedGroups</code></td><td><code>readonly string[]</code></td><td>undefined</td><td data-i18n data-i18n-en="JS property. Expanded group IDs; omit for local state. Group changes include the complete list. Collection IDs are projects/recent.">JS 属性。分组 ID 列表；省略时组件维护展开状态。用户切换时发出 group-change，提供完整列表。集合分组 ID 为 projects/recent。</td></tr>
 <tr><td><code>locale</code></td><td><code>string</code></td><td>&#x27;&#x27;</td><td data-i18n data-i18n-en="Locale for built-in copy; empty inherits global locale. The host translates data labels. Locale updates preserve navigation nodes.">内置文案语言；空值跟随全局。业务数据中的名称由前端翻译，不因语言变更重建导航节点。</td></tr>
 <tr><td><code>footerContent</code></td><td><code>HTMLElement</code></td><td>undefined</td><td data-i18n data-i18n-en="JS property. A stable host-owned node replacing the promotion area, suitable for check-in/billing React portals.">JS 属性。签到/套餐等业务区的稳定 DOM 节点，替换升级卡位置，可挂载 React portal。</td></tr>
-<tr><td><code>children</code></td><td><code>HTMLElement[]</code></td><td>—</td><td data-i18n data-i18n-en="Legacy demo markup only. Application mode uses the built-in structure and data.">仅用于旧演示模式接入已有侧栏结构；业务模式使用内置结构与 data。</td></tr>
 </tbody></table></div><h3 class="text-titleMedium" data-i18n data-i18n-en="Application data">业务数据</h3><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th data-i18n data-i18n-en="Name">名称</th><th data-i18n data-i18n-en="Type / payload">类型 / 数据</th><th data-i18n data-i18n-en="Default / flags">默认 / 行为</th><th data-i18n data-i18n-en="Description">说明</th></tr></thead><tbody>
 <tr><td><code>data.organization</code></td><td><code>{ id, name, avatarUrl? }</code></td><td>undefined</td><td data-i18n data-i18n-en="Organization identity; clicking requests organization-switch with an anchor for the host popup.">组织名称与可选头像；点击发出 organization-switch 操作，前端可用 anchor 定位切换器。</td></tr>
 <tr><td><code>data.navigation</code></td><td><code>readonly ToolbarNavItem[]</code></td><td>[]</td><td data-i18n data-i18n-en="Navigation and one-level groups. Groups may provide children and a defaultId.">导航与一级分组。项目字段见下表，分组可有 children 和 defaultId。</td></tr>
@@ -265,7 +263,7 @@
 <tr><td><code>state-change</code></td><td><code>{ state, reason }</code></td><td>bubbles / composed</td><td data-i18n data-i18n-en="Reason is user or responsive; the state is already updated.">reason 为 user 或 responsive。事件发出时状态已更新。</td></tr>
 <tr><td><code>group-change</code></td><td><code>{ id, expanded, expandedGroups }</code></td><td>bubbles / composed</td><td data-i18n data-i18n-en="Notification after a user toggles a group. Property writes emit nothing.">用户展开/收起分组后的通知。属性更新不派发。</td></tr>
 <tr><td><code>closePanels()</code></td><td><code>() =&gt; void</code></td><td>方法</td><td data-i18n data-i18n-en="Closes account, mobile and item-action panels, e.g. after routing.">关闭账户、移动端和条目操作面板，可在路由完成后调用。</td></tr>
-</tbody></table></div><p data-i18n data-i18n-en="TypeScript exports include ToolbarData, ToolbarNavigateDetail, ToolbarActionDetail, ToolbarStateChangeDetail and ToolbarGroupChangeDetail. Application mode does not fetch data, read demo storage, navigate or save changes.">TypeScript 导出 ToolbarData、ToolbarNavigateDetail、ToolbarActionDetail、ToolbarStateChangeDetail 和 ToolbarGroupChangeDetail。业务模式不请求接口、不读写演示缓存、不自行跳转或保存业务数据。</p></section>
+</tbody></table></div><p data-i18n data-i18n-en="TypeScript exports include ToolbarData, ToolbarNavigateDetail, ToolbarActionDetail, ToolbarStateChangeDetail and ToolbarGroupChangeDetail. The component contains no sample data and does not fetch data, read demo storage, navigate or save changes.">TypeScript 导出 ToolbarData、ToolbarNavigateDetail、ToolbarActionDetail、ToolbarStateChangeDetail 和 ToolbarGroupChangeDetail。组件不包含演示数据，不请求接口、不读写演示缓存、不自行跳转或保存业务数据。</p></section>
       </div>
 </main>
 </div>

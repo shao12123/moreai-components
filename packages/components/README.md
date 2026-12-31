@@ -125,7 +125,7 @@ t('dialog.close'); // 'Close'
 
 ## 工具栏接入前端
 
-`mai-toolbar` 提供业务模式：请先设置 `mode="app"`，再通过 `data` 传入组织、导航、项目/会话和账户数据。数据还未加载时也保持 app 模式；省略 mode/data 的旧用法仍为演示模式。业务模式不读写演示存储、不跳转路由、不请求或保存业务数据。
+`mai-toolbar` 通过 `data` 接收组织、导航、项目/会话和账户数据。未提供或清空数据时显示空工具栏，不需要模式参数。组件不包含演示数据、不读写演示存储、不跳转路由、不请求或保存业务数据。演示页单独加载页面控制器，提供示例数据并监听相同的公开事件。
 
 `activeId` 由宿主控制选中项；`state` 和 `expandedGroups` 管理展开状态；`footerContent` 可承载稳定的 React portal 节点。监听 `navigate`、`action` 处理路由/接口，监听 `state-change`、`group-change` 同步视图状态，路由完成后可调用 `closePanels()`。
 

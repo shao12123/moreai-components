@@ -97,8 +97,8 @@ export function renderToolbarData(sidebar: HTMLElement, data: ToolbarData, optio
     submenu: sidebar.querySelector<HTMLElement>('[data-user-submenu]')!.cloneNode(true) as HTMLElement,
   };
   const org = sidebar.querySelector<HTMLButtonElement>('[data-sidebar-org]')!;
-  org.dataset.toolbarRequest = 'action'; org.dataset.toolbarId = 'organization-switch'; org.dataset.toolbarSection = 'organization';
-  org.dataset.toolbarOwner = data.organization?.id ?? ''; org.disabled = !data.organization;
+  if (data.organization) org.dataset.toolbarRequest = 'action'; else delete org.dataset.toolbarRequest; org.dataset.toolbarId = 'organization-switch'; org.dataset.toolbarSection = 'organization';
+  org.dataset.toolbarOwner = data.organization?.id ?? ''; org.disabled = false;
   setText(sidebar, '.sidebar-org-name', data.organization?.name ?? '');
   setText(sidebar, '.sidebar-mark', data.organization?.name.slice(0, 1) ?? '');
   const orgLogo = imageUrl(data.organization?.avatarUrl);

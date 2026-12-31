@@ -8,19 +8,8 @@ import { renderToolbarData, syncToolbarSelection, syncToolbarGroups, syncToolbar
 export type { ToolbarData, ToolbarItem, ToolbarNavItem, ToolbarProject, ToolbarCollection, ToolbarAction, ToolbarSection, ToolbarNavigateDetail, ToolbarActionDetail, ToolbarStateChangeDetail, ToolbarGroupChangeDetail } from '../toolbar-data';
 
 export type ToolbarState = 'expanded' | 'collapsed';
-export type ToolbarMode = 'demo' | 'app';
 
 const STATES = new Set<ToolbarState>(['expanded', 'collapsed']);
-
-type PartialSources = Record<string, string> & {
-  toolbar?: string;
-  'toolbar-icons'?: string;
-};
-
-type PartialsGlobal = {
-  root?: string;
-  mountOne?: (host: Element) => Promise<Element | void>;
-};
 
 type SidebarGlobal = {
   init?: (sidebar: Element) => void;
@@ -29,29 +18,8 @@ type SidebarGlobal = {
   closeUserMenus?: (sidebar: Element) => void;
 };
 
-function partialRoot(): string {
-  const partials = window.MoreAIPartials;
-  if (partials?.root) return partials.root;
-  const script = document.querySelector('script[src*="partials.js"]');
-  if (script instanceof HTMLScriptElement && script.src) {
-    return script.src.replace(/js\/partials\.js(?:\?.*)?$/, '');
-  }
-  const href = document.baseURI;
-  try {
-    if (href.includes('/demos/') || href.includes('/templates/')) return new URL('../../', href).href;
-    if (href.includes('/library/')) return new URL('../', href).href;
-    return new URL('./', href).href;
-  } catch {
-    return './';
-  }
-}
-
-function rewriteAssets(html: string): string {
-  return html.split('__ROOT__/').join(partialRoot());
-}
-
-function ensureToolbarIcons(bundled = false): void {
-  const source = bundled ? toolbarIcons : window.MoreAIPartialSources?.['toolbar-icons'] ?? toolbarIcons;
+function ensureToolbarIcons(): void {
+  const source = toolbarIcons;
   const template = document.createElement('template');
   template.innerHTML = source;
   let sprite: Element | null = document.getElementById('mai-toolbar-icons');
@@ -96,10 +64,6 @@ function sidebarApi(): SidebarGlobal | undefined {
   return window.MoreAISidebar;
 }
 
-function toolbarHtml(bundled = false): string {
-  return rewriteAssets(bundled ? toolbarMarkup : window.MoreAIPartialSources?.toolbar ?? toolbarMarkup);
-}
-
 /**
  * 左侧工具栏。DOM 真源 `partials/toolbar.html`；交互 `js/sidebar.js`。
  * 结构、图标与插图随组件打包；页面只加载统一的 tokens、ui.css 与组件入口。
@@ -108,14 +72,12 @@ function toolbarHtml(bundled = false): string {
  * <mai-toolbar state="collapsed"></mai-toolbar>
  *
  * 宿主 `display: contents`，注入的 `aside.sidebar` 仍参与 `.app` flex。
- * 若作者已写 `[data-sidebar]` 子节点，只 init 并同步 `state`。
+ * 所有业务内容由 data 提供；未提供数据时只保留空的工具栏结构。
  */
 @customElement('mai-toolbar')
 export class MaiToolbar extends LitElement {
   @property({ reflect: true }) state: ToolbarState = 'expanded';
-  /** Demo preserves legacy fixtures. Use app before asynchronously loading data. */
-  @property({ reflect: true }) mode: ToolbarMode = 'demo';
-  /** Supplying data also opts into application mode. Never mutates the supplied object. */
+  /** Host-owned content. No fixtures, storage or routing are bundled. */
   @property({ attribute: false }) data?: ToolbarData;
   @property({ attribute: 'active-id', reflect: true }) activeId = '';
   /** Stable host-owned footer node, e.g. a React portal for check-in or billing. */
@@ -125,7 +87,6 @@ export class MaiToolbar extends LitElement {
   @property({ reflect: true }) locale = '';
 
   #sidebar: HTMLElement | null = null;
-  #app = false;
   #unsubscribe?: () => void;
   #localeChanged = false;
 
@@ -149,44 +110,36 @@ export class MaiToolbar extends LitElement {
     super.disconnectedCallback();
   }
   protected override updated(changed: PropertyValues<this>): void {
-    const app = this.mode === 'app' || this.data !== undefined;
-    const fresh = !this.#sidebar || this.#app !== app;
+    const fresh = !this.#sidebar;
     if (fresh) {
-      if (this.#sidebar) { sidebarApi()?.destroy?.(this.#sidebar); this.#sidebar.remove(); }
-      ensureToolbarIcons(app);
-      const existing = this.querySelector<HTMLElement>('[data-sidebar]');
-      if (existing && !app) this.#sidebar = existing;
-      else {
-        existing?.remove();
-        const wrap = document.createElement('template'); wrap.innerHTML = toolbarHtml(app).trim();
-        this.#sidebar = wrap.content.firstElementChild as HTMLElement;
-        applyToolbarState(this.#sidebar, STATES.has(this.state) ? this.state : 'expanded');
-      }
-      this.#app = app;
+      ensureToolbarIcons();
+      this.querySelector('[data-sidebar]')?.remove();
+      const template = document.createElement('template');
+      template.innerHTML = toolbarMarkup.trim();
+      this.#sidebar = template.content.firstElementChild as HTMLElement;
+      applyToolbarState(this.#sidebar, STATES.has(this.state) ? this.state : 'expanded');
+      this.#sidebar.setAttribute('data-toolbar-managed', '');
     }
     const sidebar = this.#sidebar!;
-    if (app) {
-      sidebar.setAttribute('data-toolbar-managed', '');
-      if (fresh || changed.has('data') || changed.has('footerContent')) {
-        renderToolbarData(sidebar, this.data ?? { navigation: [] }, {
-          activeId: this.activeId, expandedGroups: this.expandedGroups, footerContent: this.footerContent,
-          text: (key, fallback) => chromeText(key, fallback, this),
-        });
+    if (fresh || changed.has('data') || changed.has('footerContent')) {
+      renderToolbarData(sidebar, this.data ?? { navigation: [] }, {
+        activeId: this.activeId, expandedGroups: this.expandedGroups, footerContent: this.footerContent,
+        text: (key, fallback) => chromeText(key, fallback, this),
+      });
+      sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
+      sidebar.dispatchEvent(new Event('sidebar-history-changed'));
+    } else {
+      if (changed.has('locale') || this.#localeChanged) {
+        syncToolbarText(sidebar, this.data ?? { navigation: [] }, (key, fallback) => chromeText(key, fallback, this));
         sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
         sidebar.dispatchEvent(new Event('sidebar-history-changed'));
-      } else {
-        if (changed.has('locale') || this.#localeChanged) {
-          syncToolbarText(sidebar, this.data ?? { navigation: [] }, (key, fallback) => chromeText(key, fallback, this));
-          sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
-          sidebar.dispatchEvent(new Event('sidebar-history-changed'));
-        }
-        if (changed.has('activeId')) {
-          syncToolbarSelection(sidebar, this.activeId);
-          sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
-          sidebar.dispatchEvent(new Event('sidebar-history-changed'));
-        }
-        if (changed.has('expandedGroups')) syncToolbarGroups(sidebar, this.expandedGroups);
       }
+      if (changed.has('activeId')) {
+        syncToolbarSelection(sidebar, this.activeId);
+        sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
+        sidebar.dispatchEvent(new Event('sidebar-history-changed'));
+      }
+      if (changed.has('expandedGroups')) syncToolbarGroups(sidebar, this.expandedGroups);
     }
     this.#localeChanged = false;
     if (sidebar.parentElement !== this) this.append(sidebar);
@@ -232,7 +185,7 @@ export class MaiToolbar extends LitElement {
     this.#emit<ToolbarGroupChangeDetail>('group-change', { id: event.detail.id, expanded: event.detail.expanded, expandedGroups: groups });
   };
   #onClick = (event: MouseEvent) => {
-    if (!this.#app || !(event.target instanceof Element) || event.target.closest('mai-toolbar') !== this) return;
+    if (!(event.target instanceof Element) || event.target.closest('mai-toolbar') !== this) return;
     const more = event.target.closest<HTMLButtonElement>('[data-toolbar-more]');
     if (more) {
       event.preventDefault(); event.stopPropagation(); if (more.disabled) return;
@@ -267,8 +220,6 @@ export class MaiToolbar extends LitElement {
 
 declare global {
   interface Window {
-    MoreAIPartialSources?: PartialSources;
-    MoreAIPartials?: PartialsGlobal;
     MoreAISidebar?: SidebarGlobal;
   }
   interface HTMLElementTagNameMap {

@@ -37,9 +37,9 @@ mai-app-shell
 预览包含独立窄屏示例：375 / 600 / 1024px 真实视口切换，支持拖动调整宽度。在 560–1023px 时左侧导航默认收起为 64px，可手动展开。小于 560px 时使用 56px 顶栏，菜单和头像分别打开导航和个人面板，支持中英与明暗切换。
 
 
-## 前端业务模式
+## 前端接入
 
-先设置 `mode="app"`，再提供 `data: ToolbarData`；数据尚未加载时允许不提供 data。不要把演示模式作为真实前端的初始状态。默认 demo 用于兼容原来的静态页面。
+直接提供 `data: ToolbarData`；数据尚未加载时允许不提供 data。无模式参数，组件永远不携带演示数据。预览和整页示例由页面脚本提供数据、缓存和操作，同样使用 data 与公开事件。
 
 - 业务数据：organization、navigation、projects、recent、user、promotion、calendar。所有名称由前端翻译；loading、total、hasMore 和可用动作由前端提供。
 - 状态：activeId 为前端控制的选中 ID；state 为展开/收起；expandedGroups 为分组展开列表，可省略以使用组件本地状态。用新对象/数组更新 data，不修改已传入对象。

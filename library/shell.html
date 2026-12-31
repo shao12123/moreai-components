@@ -105,9 +105,14 @@
 &lt;script src=&quot;packages/components/dist/mai.iife.js&quot;&gt;&lt;/script&gt;
 
 &lt;mai-app-shell&gt;
-  &lt;mai-toolbar state=&quot;expanded&quot;&gt;&lt;/mai-toolbar&gt;
+  &lt;mai-toolbar id=&quot;toolbar&quot; state=&quot;expanded&quot;&gt;&lt;/mai-toolbar&gt;
   &lt;main class=&quot;main&quot;&gt;你的页面内容&lt;/main&gt;
-&lt;/mai-app-shell&gt;</code>
+&lt;/mai-app-shell&gt;
+&lt;script&gt;
+  document.getElementById(&quot;toolbar&quot;).data = {
+    navigation: [{ id: &quot;home&quot;, label: &quot;首页&quot;, icon: &quot;AIzhushou&quot; }]
+  };
+&lt;/script&gt;</code>
 </pre>
 <p  data-i18n data-i18n-en="You can use the equivalent npm imports. The shell and toolbar need no extra stylesheets, partial scripts or image resources.">也可通过 npm 引入相同的 Token、ui.css 和组件入口。应用壳与工具栏不需要额外的样式、片段脚本或图片资源。</p>
 </section>

@@ -103,8 +103,8 @@
 
 ### 工具栏 Toolbar（原导航项 + 左侧工具栏）
 
-- 前端接入：设置 `mode="app"`，通过 `data: ToolbarData` 提供组织、导航、项目/会话、账户与推广信息。异步加载前也应保持 app 模式，避免启用 demo 缓存和动作。提供 `data` 可自动启用业务模式；默认 demo 保持旧展示兼容。
-- 受控选择为 `activeId`；展开状态为 `state` / `expandedGroups`；`footerContent` 允许挂载稳定的业务节点（签到/套餐等）。业务模式不修改输入对象、不访问演示存储、不发请求或跳转。
+- 前端接入：通过 `data: ToolbarData` 提供组织、导航、项目/会话、账户与推广信息。未传或清空数据时显示空工具栏。没有模式参数；示例数据、缓存和业务操作仅由页面脚本 `js/toolbar-demo.js` 提供，不进入组件包。
+- 受控选择为 `activeId`；展开状态为 `state` / `expandedGroups`；`footerContent` 允许挂载稳定的业务节点（签到/套餐等）。组件不修改输入对象、不访问演示存储、不发请求或跳转。
 - 事件：`navigate` / `action` 为业务意图（可取消面板关闭），`state-change` / `group-change` 为用户或响应式状态变化；`closePanels()` 用于路由完成后清理面板。参数和 detail 类型从组件入口导出。
 
 

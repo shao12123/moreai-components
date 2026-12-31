@@ -681,11 +681,8 @@
         });
       }, true);
       host.addEventListener('suggest', () => host.updateComplete.then(() => field.focus()));
-      // The component gallery has no live sidebar. Use the same project fixtures
-      // and session data, without mounting a second navigation tree.
-      const sample = document.createElement('template');
-      sample.innerHTML = window.MoreAIPartialSources?.toolbar || '';
-      const store = window.MoreAISidebar.projectStore(document.querySelector('.sidebar[data-sidebar-ready]') || sample.content);
+      // Page-owned fixtures and session store are shared with the toolbar demo.
+      const store = window.MoreAIToolbarDemo.projectStore();
       const projects = () => store.items;
       document.addEventListener('sidebar-projects-changed', event => {
         store.items = event.detail;
@@ -714,7 +711,7 @@
           }));
           return;
         }
-        window.MoreAISidebar.projectDialog('create', null, (title, description) => {
+        window.MoreAIToolbarDemo.projectDialog('create', null, (title, description) => {
           const item = { id: crypto.randomUUID(), title, description };
           store.items.unshift(item); store.save(); syncProjects(); select('project', item, 'project:' + item.id);
         });
