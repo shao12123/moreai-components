@@ -55,3 +55,5 @@ mai-app-shell
 重命名交互对齐前端行内编辑：项目右侧显示重命名图标；项目、项目内会话和最近会话均直接在原条目显示输入框，聚焦全选，Enter/失焦提交、Escape 取消，空白或未改变值退出且不发事件。不要再用重命名弹窗。项目右侧图标与菜单内置 rename 共用禁用/可用配置。
 
 预览基础数据开启日历入口，桌面位于头像右侧；点击只展示 action 事件。页面顶部提供定位日历示例的链接，不加入日历业务页面。
+
+通用能力：badge 为正数时显示，超过 99 显示 99+；分组收起或侧栏收起显示父级角标。activeId=calendar 控制日历选中。项目 quickActions、集合 headerActions 仅提供图标和 action 事件。集合 previewCount 限制已加载列表，expanded 可受控，stickyHeader 吸顶；collection-change 可取消，远程分页不自动请求。headerContent 是稳定顶部扩展节点。响应式统一使用组件库 560/1024px 断点。

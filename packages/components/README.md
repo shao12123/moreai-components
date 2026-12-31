@@ -134,3 +134,7 @@ t('dialog.close'); // 'Close'
 项目列表、最近会话与用户入口常驻；未传数据时为零条目和通用账户占位。项目/会话的 `actions` 默认 `['rename', 'delete']`，顺序即菜单位置，可插入自定义动作对象；`[]` 隐藏菜单，`{ builtin: 'delete', disabled: true }` 禁用内置项。
 
 项目内置重命名在右侧提供图标按钮，菜单中的重命名顺序仍由 actions 控制。项目/会话重命名在条目内直接编辑，自动聚焦全选，Enter 或失焦提交、Escape 取消；空值和未改变名称只退出、不发事件。删除复用 `mai-dialog` 确认，分别发出 `rename`（id/section/projectId?/previousLabel/label）和 `delete`（id/section/projectId?/label）。组件不改输入对象、不保存、不级联删除。事件可取消以保持行内编辑或删除弹窗打开，保存完成后可调用 `closePanels()`；数据项被移除、禁用或改名时取消过期编辑/弹窗；无关数据刷新保留行内输入与光标。
+
+工具栏补充：导航/分组 `badge` 支持零值隐藏、99+ 和收起态；`activeId="calendar"` 控制日历高亮。项目 `quickActions` 和集合 `headerActions` 使用 `{ id, label, icon, disabled? }`，只发出 `action`。集合 `previewCount` / `expanded` / `stickyHeader` 管理已加载条目的展开、收起和吸顶，`collection-change` 可取消；`hasMore` 仍由宿主处理远程分页。顶部 `headerContent` 与底部 `footerContent` 都保留宿主节点及状态。
+
+应用壳可用 `toolbarContent`（mai-toolbar 节点）和 `mainContent`（带 main 类的主区节点）接收稳定挂载点，React 通过 portal 渲染主区；不要混用动态直属 children。`contained` 填满具有明确高度的父容器并保留主区滚动。响应式统一遵循组件库：小于 560px 顶栏、560–1023px 收起侧栏、1024px 起桌面布局。

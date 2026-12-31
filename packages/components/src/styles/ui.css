@@ -691,6 +691,8 @@ mai-dialog .mai-dialog__close {
 mai-app-shell {
   display: contents;
 }
+mai-app-shell > .app.is-contained { height: 100%; min-height: 0; overflow: hidden; }
+mai-app-shell > .app.is-contained > .main { min-height: 0; }
 
 mai-toolbar {
   display: contents;

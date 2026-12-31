@@ -7,8 +7,12 @@ export interface ToolbarBuiltinActionConfig { builtin: ToolbarBuiltinAction; dis
 export type ToolbarItemAction = ToolbarAction | ToolbarBuiltinAction | ToolbarBuiltinActionConfig;
 export interface ToolbarItem { id: string; label: string; icon?: string; href?: string; disabled?: boolean; badge?: string | number; actions?: readonly ToolbarItemAction[]; }
 export interface ToolbarNavItem extends ToolbarItem { children?: readonly ToolbarItem[]; defaultId?: string; }
-export interface ToolbarProject extends ToolbarItem { children?: readonly ToolbarItem[]; }
-export interface ToolbarCollection<T extends ToolbarItem = ToolbarItem> { items: readonly T[]; label?: string; total?: number; loading?: boolean; hasMore?: boolean; }
+export interface ToolbarShortcut { id: string; label: string; icon: string; disabled?: boolean; }
+export interface ToolbarProject extends ToolbarItem { children?: readonly ToolbarItem[]; quickActions?: readonly ToolbarShortcut[]; }
+export interface ToolbarCollection<T extends ToolbarItem = ToolbarItem> {
+  items: readonly T[]; label?: string; total?: number; loading?: boolean; hasMore?: boolean;
+  previewCount?: number; expanded?: boolean; stickyHeader?: boolean; headerActions?: readonly ToolbarShortcut[];
+}
 export interface ToolbarData {
   organization?: { id: string; name: string; avatarUrl?: string };
   navigation: readonly ToolbarNavItem[];
@@ -22,6 +26,7 @@ export interface ToolbarNavigateDetail { id: string; section: 'navigation' | 'pr
 export interface ToolbarActionDetail { action: string; section: ToolbarSection; id?: string; value?: string; projectId?: string; anchor?: HTMLElement; }
 export interface ToolbarStateChangeDetail { state: 'expanded' | 'collapsed'; reason: 'user' | 'responsive'; }
 export interface ToolbarGroupChangeDetail { id: string; expanded: boolean; expandedGroups: readonly string[]; }
+export interface ToolbarCollectionChangeDetail { section: 'projects' | 'recent'; expanded: boolean; }
 export interface ToolbarItemRef { id: string; section: 'projects' | 'recent'; projectId?: string; }
 export interface ToolbarRenameDetail extends ToolbarItemRef { label: string; previousLabel: string; }
 export interface ToolbarDeleteDetail extends ToolbarItemRef { label: string; }
@@ -45,11 +50,16 @@ export function findToolbarItem(data: ToolbarData | undefined, ref: ToolbarItemR
   const child = project?.children?.find(item => item.id === ref.id);
   return child && { ...child, disabled: project?.disabled || child.disabled };
 }
-type Options = { activeId: string; expandedGroups?: readonly string[]; footerContent?: HTMLElement; text: Translate };
+type Options = { activeId: string; expandedGroups?: readonly string[]; expandedCollections?: ReadonlySet<string>; headerContent?: HTMLElement; footerContent?: HTMLElement; text: Translate };
 const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) => {
   const node = document.createElement(tag); node.className = className; if (text !== undefined) node.textContent = text; return node;
 };
 function glyph(name: string) { const node = element('mai-icon', 'nav-glyph'); node.name = name; node.size = 'sm'; return node; }
+function appendBadge(parent: HTMLElement, value: ToolbarItem['badge']) {
+  if (value === undefined || (typeof value === 'number' && (!Number.isFinite(value) || value <= 0)) || String(value).trim() === '') return;
+  const label = typeof value === 'number' && value > 99 ? '99+' : String(value);
+  const badge = element('span', 'nav-count', label); badge.setAttribute('aria-label', String(value)); parent.append(badge);
+}
 function setText(root: Element, selector: string, text: string) { const node = root.querySelector(selector); if (node) node.textContent = text; }
 function imageUrl(value?: string): string | null {
   if (!value) return null;
@@ -74,7 +84,7 @@ function itemButton(item: ToolbarItem, section: ToolbarNavigateDetail['section']
   if (projectId) button.dataset.toolbarProject = projectId;
   if (item.icon) button.append(glyph(item.icon));
   button.append(element('span', 'nav-text', item.label));
-  if (item.badge !== undefined && item.badge !== '') button.append(element('span', 'nav-count', String(item.badge)));
+  appendBadge(button, item.badge);
   return button;
 }
 function actionButton(action: ToolbarAction, section: ToolbarSection, id?: string) {
@@ -82,10 +92,16 @@ function actionButton(action: ToolbarAction, section: ToolbarSection, id?: strin
   request(button, 'action', action.id, section); if (id !== undefined) button.dataset.toolbarOwner = id;
   if (action.icon) button.append(glyph(action.icon)); button.append(element('span', '', action.label)); return button;
 }
-function withActions(item: ToolbarItem, button: HTMLElement, section: 'projects' | 'recent', text: Translate) {
+function shortcutButton(action: ToolbarShortcut, section: 'projects' | 'recent', owner?: string, disabled = false) {
+  const button = actionButton({ ...action, disabled: disabled || action.disabled }, section, owner);
+  button.className = 'nav-add'; button.replaceChildren(glyph(action.icon)); button.setAttribute('aria-label', action.label);
+  button.dataset.toolbarShortcut = ''; return button;
+}
+function withActions(item: ToolbarProject, button: HTMLElement, section: 'projects' | 'recent', text: Translate) {
   const actions = toolbarItemActions(item, text);
-  if (!actions.length) return button;
   const project = section === 'projects' && !button.dataset.toolbarProject;
+  const shortcuts = project ? item.quickActions ?? [] : [];
+  if (!actions.length && !shortcuts.length) return button;
   const row = element('div', project ? '' : 'nav-recent-entry');
   if (project) row.dataset.projectEntry = item.id;
   const more = element('button', 'nav-add'); more.type = 'button'; more.disabled = Boolean(item.disabled); more.dataset.toolbarMore = ''; more.dataset.toolbarLabel = item.label;
@@ -103,6 +119,7 @@ function withActions(item: ToolbarItem, button: HTMLElement, section: 'projects'
     if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); menu.hidePopover(); more.focus(); }
   });
   row.append(button);
+  for (const shortcut of shortcuts) row.append(shortcutButton(shortcut, section, item.id, item.disabled));
   const rename = actions.find(action => action.builtin === 'rename');
   if (project && rename) {
     const edit = actionButton({ ...rename, disabled: item.disabled || rename.disabled }, section, item.id);
@@ -111,7 +128,7 @@ function withActions(item: ToolbarItem, button: HTMLElement, section: 'projects'
     edit.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14l3-1 9-9-2-2-9 9-1 3ZM10 4l2 2"/></svg>';
     row.append(edit);
   }
-  row.append(more, menu); return row;
+  if (actions.length) row.append(more, menu); return row;
 }
 export function syncToolbarSelection(sidebar: HTMLElement, activeId: string) {
   sidebar.querySelectorAll<HTMLElement>('[data-toolbar-request="navigate"]').forEach(node => {
@@ -119,6 +136,13 @@ export function syncToolbarSelection(sidebar: HTMLElement, activeId: string) {
     node.classList.toggle('is-active', active);
     if (active) node.setAttribute('aria-current', 'page'); else node.removeAttribute('aria-current');
   });
+  const calendar = sidebar.querySelector('.nav-calendar');
+  calendar?.classList.toggle('is-active', activeId === 'calendar');
+  if (activeId === 'calendar') calendar?.setAttribute('aria-current', 'page'); else calendar?.removeAttribute('aria-current');
+  for (const source of ['projects', 'history']) {
+    const active = !!sidebar.querySelector(`[data-flyout-source="${source}"] [aria-current="page"]`);
+    sidebar.querySelector(`[data-collapsed-flyout="${source}"]`)?.classList.toggle('is-active', active);
+  }
 }
 export function syncToolbarGroups(sidebar: HTMLElement, expanded?: readonly string[]) {
   if (!expanded) return;
@@ -132,8 +156,15 @@ export function syncToolbarGroups(sidebar: HTMLElement, expanded?: readonly stri
 /** Hydrate the shared toolbar skeleton; no routing, persistence or API calls live here. */
 export function renderToolbarData(sidebar: HTMLElement, data: ToolbarData, options: Options) {
   const { text } = options;
+  let header = sidebar.querySelector<HTMLElement>('[data-toolbar-header]');
+  if (!header) { header = element('div', 'toolbar-header-content'); header.dataset.toolbarHeader = ''; sidebar.prepend(header); }
+  header.hidden = !options.headerContent;
+  if (options.headerContent && header.firstChild !== options.headerContent) header.replaceChildren(options.headerContent);
+  if (!options.headerContent) header.replaceChildren();
   const previous = new Map([...sidebar.querySelectorAll<HTMLElement>('[data-toolbar-group]')].map(group => [group.dataset.toolbarGroup!, !group.classList.contains('is-closed')]));
-  const focused = sidebar.contains(document.activeElement) ? (document.activeElement as HTMLElement)?.dataset.toolbarId : undefined;
+  const focusedNode = sidebar.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined;
+  const focusKeys = ['toolbarId', 'toolbarSection', 'toolbarOwner', 'toolbarProject', 'toolbarValue'] as const;
+  const focused = focusedNode?.dataset.toolbarId ? focusKeys.map(key => focusedNode.dataset[key]) : undefined;
   const nav = sidebar.querySelector('nav')!; const scroll = nav.scrollTop;
   // Preserve source markup as reusable prototypes, including the same SVG disclosure icons.
   const templates = (sidebar as HTMLElement & { toolbarTemplates?: Record<string, HTMLElement> }).toolbarTemplates ??= {
@@ -153,6 +184,7 @@ export function renderToolbarData(sidebar: HTMLElement, data: ToolbarData, optio
     const group = templates.group.cloneNode(true) as HTMLElement; group.removeAttribute('data-nav-group-ready'); group.dataset.section = item.id; group.dataset.toolbarGroup = item.id;
     const main = group.querySelector<HTMLButtonElement>('.nav-parent-main')!; main.removeAttribute('data-nav-default'); main.disabled = Boolean(item.disabled); main.replaceChildren();
     if (item.icon) main.append(glyph(item.icon)); main.append(element('span', 'nav-text', item.label));
+    appendBadge(main, item.badge);
     if (item.defaultId) { request(main, 'navigate', item.defaultId, 'navigation'); const target = item.children.find(child => child.id === item.defaultId); if (target?.href) main.dataset.toolbarHref = target.href; main.disabled ||= Boolean(target?.disabled); }
     else main.setAttribute('data-nav-group-toggle', '');
     const toggle = group.querySelector<HTMLButtonElement>('.nav-disclosure')!; toggle.disabled = Boolean(item.disabled); toggle.setAttribute('aria-label', item.label);
@@ -167,14 +199,31 @@ export function renderToolbarData(sidebar: HTMLElement, data: ToolbarData, optio
     const trigger = sidebar.querySelector<HTMLElement>(`[data-collapsed-flyout="${source}"]`)!;
     group.hidden = trigger.hidden = false; group.dataset.toolbarGroup = section;
     group.classList.toggle('is-closed', previous.get(section) === false);
+    group.classList.toggle('has-sticky-header', Boolean(value.stickyHeader));
     const label = value?.label ?? text(`sidebar.${section === 'projects' ? 'projects' : 'recent'}`, section === 'projects' ? '项目列表' : '最近');
     setText(group, section === 'projects' ? '[data-project-count]' : '[data-recent-count]', `${label}(${value?.total ?? value?.items.length ?? 0})`);
     const create = group.querySelector<HTMLButtonElement>('[data-project-add]');
     if (create) { create.hidden = !value?.createEnabled; create.setAttribute('aria-label', text('toolbar.createProject', '新建项目')); request(create, 'action', 'project-create', 'projects'); }
+    group.querySelectorAll('[data-toolbar-header-action]').forEach(node => node.remove());
+    let heading = group.querySelector<HTMLElement>('.nav-section-head, .nav-label')!;
+    if (heading.matches('button')) {
+      const wrapper = element('div', 'nav-section-head'); heading.replaceWith(wrapper); wrapper.append(heading);
+      heading.classList.add('toolbar-collection-label'); heading = wrapper;
+    }
+    heading.classList.add('toolbar-collection-heading');
+    for (const action of value.headerActions ?? []) {
+      const control = shortcutButton(action, section); control.dataset.toolbarHeaderAction = '';
+      if (create) heading.insertBefore(control, create);
+      else heading.append(control);
+    }
     const body = group.querySelector<HTMLElement>('.nav-group-body')!; body.replaceChildren(); group.setAttribute('aria-busy', String(Boolean(value?.loading)));
     if (!value) return;
     if (value.loading || !value.items.length) { const placeholder = element('div', 'nav-project-empty', text(value.loading ? 'toolbar.loading' : 'sidebar.empty', value.loading ? '加载中…' : '暂无内容')); placeholder.dataset.toolbarText = value.loading ? 'loading' : 'empty'; if (value.loading) placeholder.setAttribute('role', 'status'); body.append(placeholder); }
-    if (!value.loading) for (const item of value.items) {
+    const limit = value.previewCount !== undefined && Number.isFinite(value.previewCount) && value.previewCount > 0 ? Math.max(1, Math.floor(value.previewCount)) : undefined;
+    const expanded = value.expanded ?? Boolean(options.expandedCollections?.has(section));
+    group.dataset.collectionExpanded = String(expanded);
+    const visible = limit && !expanded ? value.items.slice(0, limit) : value.items;
+    if (!value.loading) for (const item of visible) {
       const button = itemButton({ ...item, icon: item.icon || (section === 'projects' ? 'wenjian2' : undefined) }, section, true);
       if (section === 'projects') button.setAttribute('data-project', '');
       body.append(withActions(item, button, section, text));
@@ -185,7 +234,14 @@ export function renderToolbarData(sidebar: HTMLElement, data: ToolbarData, optio
         body.append(children);
       }
     }
-    if (value.hasMore && !value.loading) { const more = element('button', 'nav-item nav-sub', text('toolbar.loadMore', '查看更多')); more.type = 'button'; request(more, 'action', `${section}-more`, section); body.append(more); }
+    const canToggle = limit !== undefined && value.items.length > limit;
+    if (value.hasMore && !value.loading && (!canToggle || expanded)) { const more = element('button', 'nav-item nav-sub', text('toolbar.loadMore', '查看更多')); more.type = 'button'; request(more, 'action', `${section}-more`, section); body.append(more); }
+    if (canToggle && !value.loading) {
+      const toggle = element('button', 'nav-item nav-sub toolbar-collection-toggle'); toggle.type = 'button';
+      toggle.dataset.toolbarCollectionToggle = section; toggle.dataset.expandCollection = String(!expanded); toggle.dataset.hiddenCount = String(value.items.length - limit!);
+      toggle.textContent = expanded ? text('toolbar.collapseList', '收起列表') : `${text('toolbar.expandMore', '展开更多')} (${value.items.length - limit!})`;
+      toggle.setAttribute('aria-expanded', String(expanded)); body.append(toggle);
+    }
   }
   collection('projects', data.projects); collection('recent', data.recent);
   const user = data.user; const account = sidebar.querySelector<HTMLElement>('[data-user-menu]')!; account.hidden = false;
@@ -227,11 +283,14 @@ export function renderToolbarData(sidebar: HTMLElement, data: ToolbarData, optio
   const promote = promotion.querySelector<HTMLElement>('.home-upgrade')!; promote.hidden = Boolean(options.footerContent); promote.removeAttribute('data-destination'); request(promote, 'action', data.promotion?.action || 'upgrade', 'promotion'); setText(promote, ':scope > span', data.promotion?.label ?? '');
   const calendar = sidebar.querySelector<HTMLButtonElement>('.nav-calendar')!; calendar.hidden = !data.calendar; calendar.removeAttribute('data-demo-action'); request(calendar, 'action', 'calendar', 'account');
   syncToolbarText(sidebar, data, text); syncToolbarSelection(sidebar, options.activeId); syncToolbarGroups(sidebar, options.expandedGroups); nav.scrollTop = scroll;
-  if (focused) [...sidebar.querySelectorAll<HTMLElement>('[data-toolbar-id]')].find(node => node.dataset.toolbarId === focused)?.focus({ preventScroll: true });
+  if (focused) [...sidebar.querySelectorAll<HTMLElement>('[data-toolbar-id]')].find(node => focusKeys.every((key, index) => node.dataset[key] === focused[index]))?.focus({ preventScroll: true });
 }
 
 
 export function syncToolbarText(sidebar: HTMLElement, data: ToolbarData, text: Translate) {
+  sidebar.querySelectorAll<HTMLElement>('[data-toolbar-collection-toggle]').forEach(node => {
+    node.textContent = node.dataset.expandCollection === 'true' ? `${text('toolbar.expandMore', '展开更多')} (${node.dataset.hiddenCount})` : text('toolbar.collapseList', '收起列表');
+  });
   if (!data.user?.name) {
     setText(sidebar, '.sidebar-user-meta b', text('sidebar.account', '个人中心'));
     setText(sidebar, '.user-menu-name', text('sidebar.account', '个人中心'));

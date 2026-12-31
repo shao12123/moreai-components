@@ -25,7 +25,8 @@
     sidebar.querySelectorAll(".sidebar-nav-primary > .nav-item, .nav-parent-main").forEach(function (item) {
       var label = item.querySelector(".nav-text")?.textContent.trim();
       if (!label) return;
-      item.setAttribute("aria-label", label);
+      var badge = item.querySelector(".nav-count");
+      item.setAttribute("aria-label", label + (badge ? " " + badge.getAttribute("aria-label") : ""));
     });
     var collapse = sidebar.querySelector("[data-sidebar-collapse]");
     if (collapse) collapse.setAttribute("aria-label", maiText("sidebar.collapse", "收起侧栏", sidebar));

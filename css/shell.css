@@ -291,6 +291,16 @@ html.theme-dark .sidebar {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.nav-count { display: inline-flex; align-items: center; justify-content: center; flex: none; margin-left: auto; min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--radius-pill); background: var(--error-color); color: var(--color-white-1); font-size: 10px; line-height: 16px; }
+.sidebar :is(.nav-item, .nav-parent-main) { position: relative; }
+.sidebar:not(.is-collapsed) .nav-group:not(.is-closed) > .nav-parent .nav-count { display: none; }
+.sidebar.is-collapsed .nav-count { position: absolute; top: -3px; right: -5px; margin: 0; z-index: 1; }
+.sidebar.is-collapsed .nav-parent-main .nav-count { display: inline-flex; }
+.toolbar-header-content { flex: none; }
+.sidebar .toolbar-collection-heading .toolbar-collection-label { flex: 1; min-width: 0; height: 100%; padding: 0; }
+.sidebar .has-sticky-header > .toolbar-collection-heading { position: sticky; top: 0; z-index: 2; background: var(--sidebar-canvas); }
+.sidebar .toolbar-collection-toggle { height: 32px; font-size: 12px; color: var(--sidebar-muted-label); }
+.sidebar .nav-calendar.is-active { background: var(--toolbar-selected); color: var(--toolbar-ink); }
 
 .nav-item .nav-chevron,
 .nav-label .nav-chevron {
@@ -1222,6 +1232,7 @@ html[data-palette="neutral"] {
   top: 0;
   z-index: 40;
   flex-direction: row;
+  align-self: flex-start;
   align-items: center;
   width: 100%;
   height: 56px;
@@ -1232,6 +1243,10 @@ html[data-palette="neutral"] {
   transition: none;
 }
 .sidebar[data-compact] .sidebar-org { flex: 1; min-width: 0; padding: 0; }
+.sidebar[data-compact] .has-sticky-header > .toolbar-collection-heading { background: var(--toolbar-panel); }
+.sidebar[data-compact]:has(> [data-toolbar-header]:not([hidden])) { flex-wrap: wrap; height: auto; row-gap: 0; }
+.sidebar[data-compact] > [data-toolbar-header]:not([hidden]) { flex-basis: 100%; }
+.sidebar[data-compact]:has(> [data-toolbar-header]:not([hidden])) > :is(.sidebar-org, [data-mobile-nav], .sidebar-user) { margin-block: 8px; }
 .sidebar[data-compact] .sidebar-org-main { padding-inline: 0; }
 .sidebar[data-compact] :is(.sidebar-toggle, .sidebar-expand, .home-upgrade-wrap, .sidebar-user-meta, .sidebar-user-chevron) { display: none; }
 .sidebar[data-compact] .sidebar-user { display: flex; margin: 0; padding: 0; }

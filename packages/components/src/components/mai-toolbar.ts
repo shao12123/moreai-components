@@ -5,9 +5,9 @@ import '../../../../js/sidebar.js';
 import { toolbarMarkup, toolbarIcons } from '../toolbar-resources';
 import { subscribeLocale } from '../i18n';
 import { openToolbarInlineRename, openToolbarDeleteDialog, type ToolbarItemInteraction } from '../toolbar-item-actions';
-import type { ToolbarItemRef } from '../toolbar-data';
+import type { ToolbarItemRef, ToolbarCollectionChangeDetail } from '../toolbar-data';
 import { renderToolbarData, syncToolbarSelection, syncToolbarGroups, syncToolbarText, type ToolbarData, type ToolbarNavigateDetail, type ToolbarActionDetail, type ToolbarStateChangeDetail, type ToolbarGroupChangeDetail } from '../toolbar-data';
-export type { ToolbarData, ToolbarItem, ToolbarNavItem, ToolbarProject, ToolbarCollection, ToolbarAction, ToolbarSection, ToolbarNavigateDetail, ToolbarActionDetail, ToolbarStateChangeDetail, ToolbarGroupChangeDetail, ToolbarBuiltinAction, ToolbarBuiltinActionConfig, ToolbarItemAction, ToolbarItemRef, ToolbarRenameDetail, ToolbarDeleteDetail } from '../toolbar-data';
+export type { ToolbarData, ToolbarItem, ToolbarNavItem, ToolbarProject, ToolbarCollection, ToolbarAction, ToolbarSection, ToolbarNavigateDetail, ToolbarActionDetail, ToolbarStateChangeDetail, ToolbarGroupChangeDetail, ToolbarBuiltinAction, ToolbarBuiltinActionConfig, ToolbarItemAction, ToolbarItemRef, ToolbarRenameDetail, ToolbarDeleteDetail, ToolbarShortcut, ToolbarCollectionChangeDetail } from '../toolbar-data';
 
 export type ToolbarState = 'expanded' | 'collapsed';
 
@@ -84,6 +84,8 @@ export class MaiToolbar extends LitElement {
   @property({ attribute: 'active-id', reflect: true }) activeId = '';
   /** Stable host-owned footer node, e.g. a React portal for check-in or billing. */
   @property({ attribute: false }) footerContent?: HTMLElement;
+  /** Stable host-owned top region, e.g. desktop window controls. */
+  @property({ attribute: false }) headerContent?: HTMLElement;
   /** Omit to let the toolbar keep group expansion locally. */
   @property({ attribute: false }) expandedGroups?: readonly string[];
   @property({ reflect: true }) locale = '';
@@ -92,6 +94,10 @@ export class MaiToolbar extends LitElement {
   #unsubscribe?: () => void;
   #localeChanged = false;
   #itemInteraction?: ToolbarItemInteraction;
+  #expandedCollections = new Set<string>();
+  #collectionsChanged = false;
+  #scrollToCollection?: string;
+  #collectionFocus?: { section: string; trigger: HTMLElement };
 
   protected override createRenderRoot(): HTMLElement { return this; }
   protected override render() { return nothing; }
@@ -125,10 +131,10 @@ export class MaiToolbar extends LitElement {
       this.#sidebar.setAttribute('data-toolbar-managed', '');
     }
     const sidebar = this.#sidebar!;
-    if (fresh || changed.has('data') || changed.has('footerContent')) {
+    if (fresh || changed.has('data') || changed.has('footerContent') || changed.has('headerContent') || this.#collectionsChanged) {
       this.#itemInteraction?.beforeRender?.();
       renderToolbarData(sidebar, this.data ?? { navigation: [] }, {
-        activeId: this.activeId, expandedGroups: this.expandedGroups, footerContent: this.footerContent,
+        activeId: this.activeId, expandedGroups: this.expandedGroups, expandedCollections: this.#expandedCollections, headerContent: this.headerContent, footerContent: this.footerContent,
         text: (key, fallback) => chromeText(key, fallback, this),
       });
       sidebar.dispatchEvent(new Event('sidebar-projects-changed'));
@@ -146,12 +152,27 @@ export class MaiToolbar extends LitElement {
       }
       if (changed.has('expandedGroups')) syncToolbarGroups(sidebar, this.expandedGroups);
     }
-    this.#localeChanged = false;
+    this.#localeChanged = false; this.#collectionsChanged = false;
     if (sidebar.parentElement !== this) this.append(sidebar);
     if (changed.has('state') && !fresh) this.#syncState();
     sidebarApi()?.init?.(sidebar);
     if (changed.has('locale')) this.#syncState();
     this.#itemInteraction?.refresh();
+    if (this.#collectionFocus) {
+      const { section, trigger } = this.#collectionFocus; this.#collectionFocus = undefined;
+      if (document.activeElement === trigger || document.activeElement === document.body) {
+        const target = sidebar.querySelector<HTMLElement>(`[data-toolbar-collection-toggle="${section}"]`) ?? sidebar.querySelector<HTMLElement>(`[data-toolbar-group="${section}"] [data-nav-group-toggle]`);
+        target?.focus({ preventScroll: true });
+      }
+    }
+    if (this.#scrollToCollection) {
+      const section = this.#scrollToCollection;this.#scrollToCollection = undefined;
+      const group = sidebar.querySelector<HTMLElement>(`[data-toolbar-group="${section}"]`);
+      const nav = sidebar.querySelector('nav');
+      if (group?.dataset.collectionExpanded === 'true' && group.classList.contains('has-sticky-header') && nav) {
+        nav.scrollTop += group.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+      }
+    }
   }
 
   /** Close account, mobile and item-action panels, for example after a router transition. */
@@ -197,6 +218,20 @@ export class MaiToolbar extends LitElement {
   };
   #onClick = (event: MouseEvent) => {
     if (!(event.target instanceof Element) || event.target.closest('mai-toolbar') !== this) return;
+    const collection = event.target.closest<HTMLButtonElement>('[data-toolbar-collection-toggle]');
+    if (collection) {
+      event.preventDefault();event.stopPropagation();
+      const section = collection.dataset.toolbarCollectionToggle as 'projects' | 'recent';
+      const expanded = collection.dataset.expandCollection === 'true';
+      if (!this.#emit<ToolbarCollectionChangeDetail>('collection-change', { section, expanded }, true)) return;
+      if (document.activeElement === collection) this.#collectionFocus = { section, trigger: collection };
+      if (this.data?.[section]?.expanded === undefined) {
+        if (expanded) this.#expandedCollections.add(section); else this.#expandedCollections.delete(section);
+        this.#collectionsChanged = true;this.requestUpdate();
+      }
+      if (expanded) this.#scrollToCollection = section;
+      return;
+    }
     const more = event.target.closest<HTMLButtonElement>('[data-toolbar-more]');
     if (more) {
       event.preventDefault(); event.stopPropagation(); if (more.disabled) return;

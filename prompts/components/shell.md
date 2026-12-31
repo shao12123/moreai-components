@@ -42,3 +42,5 @@
 3. 禁止混用两种主区画布（首页不要套 Workbench 缝；对话内页不要用首页洗光顶满）。
 4. `.kit-bar` 不是产品界面。
 5. 颜色只写 `var(--…)`。
+
+React 动态页面使用 toolbarContent / mainContent 稳定节点及 portal，避免与声明式 children 混用。contained=true 要求父容器明确高度并将滚动保留在主区。预览只做最小布局与节点保留演示，不再嵌入业务整页。响应式沿用工具栏的 560/1024px 断点，平台窗口控件由宿主通过工具栏 headerContent 提供。

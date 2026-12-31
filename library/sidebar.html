@@ -6,10 +6,10 @@
   <title>工具栏 · 组件 · MOREAI</title>
   <link rel="stylesheet" href="../tokens/tokens.css?v=neutral-avatar-2">
   <link rel="stylesheet" href="../css/base.css?v=20261230-tip">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=toolbar-entries-20261231">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=layout-gaps-20261231">
   <link rel="stylesheet" href="../css/preview.css">
   <link rel="stylesheet" href="library.css?v=20261230-nav-unified">
-  <link rel="stylesheet" href="layout-previews.css?v=toolbar-entries-20261231">
+  <link rel="stylesheet" href="layout-previews.css?v=layout-gaps-20261231">
 </head>
 <body data-lib-page="sidebar">
   <header class="kit-bar">
@@ -89,6 +89,46 @@
 </div>
 <p class="layout-preview-status" data-preview-status="narrow" role="status"></p>
 
+</article>
+<article class="lib-feature lib-feature--wide" id="feature-badges">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="08 · Unread badges">08 · 未读角标</h3>
+<p data-i18n data-i18n-en="Expanded groups show child badges; closed groups and collapsed toolbars show the supplied aggregate. Counts above 99 use 99+.">展开分组显示子项角标；收起分组或工具栏显示汇总角标，超过 99 显示 99+。</p>
+<div class="layout-preview-controls"><button type="button" data-target="badges" data-toolbar-state="expanded" data-i18n data-i18n-en="Expand toolbar">展开工具栏</button><button type="button" data-target="badges" data-toolbar-state="collapsed" data-i18n data-i18n-en="Collapse toolbar">收起工具栏</button><button type="button" data-badge-update data-i18n data-i18n-en="Toggle unread count">切换未读数量</button></div>
+<div class="layout-preview layout-preview--minimal"><iframe title="08 · 未读角标" data-i18n-title data-i18n-title-en="08 · Unread badges" data-layout-preview="badges" data-preview-page="sidebar" data-state="expanded"></iframe></div>
+<p class="layout-preview-status" data-preview-status="badges" role="status"></p>
+<details><summary data-i18n data-i18n-en="Emitted events">查看触发事件</summary><pre class="lib-code" data-toolbar-events="badges" data-i18n data-i18n-en="Interact to inspect an event.">操作后查看事件。</pre></details>
+</article>
+<article class="lib-feature lib-feature--wide" id="feature-calendar">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="09 · Calendar selection">09 · 日历选中态</h3>
+<p data-i18n data-i18n-en="Change the active selection to highlight the calendar. Clicking only emits an event.">切换选中参数，查看日历入口高亮。点击入口只发事件。</p>
+<div class="layout-preview-controls"><button type="button" data-calendar-active="true" data-i18n data-i18n-en="Select calendar">选中日历</button><button type="button" data-calendar-active="false" data-i18n data-i18n-en="Clear selection">清除选中</button></div>
+<div class="layout-preview layout-preview--minimal"><iframe title="09 · 日历选中态" data-i18n-title data-i18n-title-en="09 · Calendar selection" data-layout-preview="calendar" data-preview-page="sidebar" data-state="expanded"></iframe></div>
+<p class="layout-preview-status" data-preview-status="calendar" role="status"></p>
+<details><summary data-i18n data-i18n-en="Emitted events">查看触发事件</summary><pre class="lib-code" data-toolbar-events="calendar" data-i18n data-i18n-en="Interact to inspect an event.">操作后查看事件。</pre></details>
+</article>
+<article class="lib-feature lib-feature--wide" id="feature-shortcuts">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="10 · Project shortcuts">10 · 项目快捷操作</h3>
+<p data-i18n data-i18n-en="Header and project-row icon shortcuts are configurable and only emit action events.">项目标题区与条目右侧可配置图标按钮，点击只发出操作事件。</p>
+
+<div class="layout-preview layout-preview--minimal"><iframe title="10 · 项目快捷操作" data-i18n-title data-i18n-title-en="10 · Project shortcuts" data-layout-preview="shortcuts" data-preview-page="sidebar" data-state="expanded"></iframe></div>
+<p class="layout-preview-status" data-preview-status="shortcuts" role="status"></p>
+<details><summary data-i18n data-i18n-en="Emitted events">查看触发事件</summary><pre class="lib-code" data-toolbar-events="shortcuts" data-i18n data-i18n-en="Interact to inspect an event.">操作后查看事件。</pre></details>
+</article>
+<article class="lib-feature lib-feature--wide" id="feature-history">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="11 · Long lists and sticky headers">11 · 长列表与吸顶</h3>
+<p data-i18n data-i18n-en="Initially show three loaded conversations. Expand and scroll to keep the header visible; collapse to return to three.">先展示三条已加载会话。展开更多后滚动列表，标题保持吸顶；可收回三条。</p>
+
+<div class="layout-preview layout-preview--minimal"><iframe title="11 · 长列表与吸顶" data-i18n-title data-i18n-title-en="11 · Long lists and sticky headers" data-layout-preview="history" data-preview-page="sidebar" data-state="expanded"></iframe></div>
+<p class="layout-preview-status" data-preview-status="history" role="status"></p>
+<details><summary data-i18n data-i18n-en="Emitted events">查看触发事件</summary><pre class="lib-code" data-toolbar-events="history" data-i18n data-i18n-en="Interact to inspect an event.">操作后查看事件。</pre></details>
+</article>
+<article class="lib-feature lib-feature--wide" id="feature-header">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="12 · Header content">12 · 顶部扩展区</h3>
+<p data-i18n data-i18n-en="Supply a stable node for host content such as window controls.">传入一个稳定的静态节点，供前端挂载窗口控件等内容。</p>
+
+<div class="layout-preview layout-preview--minimal"><iframe title="12 · 顶部扩展区" data-i18n-title data-i18n-title-en="12 · Header content" data-layout-preview="header" data-preview-page="sidebar" data-state="expanded"></iframe></div>
+<p class="layout-preview-status" data-preview-status="header" role="status"></p>
+<details><summary data-i18n data-i18n-en="Emitted events">查看触发事件</summary><pre class="lib-code" data-toolbar-events="header" data-i18n data-i18n-en="Interact to inspect an event.">操作后查看事件。</pre></details>
 </article>
 </div></section>
 <section class="lib-usage" aria-labelledby="usage">
@@ -201,6 +241,9 @@
 <td data-value="light">读取中</td>
 <td data-value="dark">读取中</td>
 </tr>
+<tr data-token="--error-color" data-kind="color"><td><code>--error-color</code></td><td data-i18n data-i18n-en="Unread badge background">未读角标背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--color-white-1" data-kind="color"><td><code>--color-white-1</code></td><td data-i18n data-i18n-en="Unread badge text">未读角标文字</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
+<tr data-token="--radius-pill" data-kind="text"><td><code>--radius-pill</code></td><td data-i18n data-i18n-en="Badge radius">角标圆角</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--ring" data-kind="color"><td><code>--ring</code></td><td data-i18n data-i18n-en="Inline rename border">行内重命名输入边框</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--toolbar-avatar-bg" data-kind="color"><td><code>--toolbar-avatar-bg</code></td><td data-i18n data-i18n-en="Sidebar and account avatar background">侧栏与个人菜单头像背景</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
 <tr data-token="--toolbar-avatar-fg" data-kind="color"><td><code>--toolbar-avatar-fg</code></td><td data-i18n data-i18n-en="Sidebar and account avatar icon">侧栏与个人菜单头像图标</td><td data-value="light">读取中</td><td data-value="dark">读取中</td></tr>
@@ -210,10 +253,11 @@
 </section>
 <section class="lib-api" aria-labelledby="api"><h2 id="api" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Parameters and events">参数与事件</h2><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th data-i18n data-i18n-en="Name">名称</th><th data-i18n data-i18n-en="Type / payload">类型 / 数据</th><th data-i18n data-i18n-en="Default / flags">默认 / 行为</th><th data-i18n data-i18n-en="Description">说明</th></tr></thead><tbody>
 <tr><td><code>data</code></td><td><code>ToolbarData</code></td><td>undefined</td><td data-i18n data-i18n-en="JS property. Missing data preserves permanent areas with empty lists and an account placeholder. Update with new objects/arrays; the component never mutates them.">JS 属性。未提供数据时保留常驻区域并显示空态。使用新对象/数组更新；组件不修改调用方数据。</td></tr>
-<tr><td><code>activeId / active-id</code></td><td><code>string</code></td><td>&#x27;&#x27;</td><td data-i18n data-i18n-en="Controlled selection. Navigation clicks request a change; the host writes back the active ID.">当前选中 ID，完全由前端回写。点击导航只发出请求，不自行更改。</td></tr>
+<tr><td><code>activeId / active-id</code></td><td><code>string</code></td><td>&#x27;&#x27;</td><td data-i18n data-i18n-en="Controlled selection. The reserved ID calendar highlights the calendar. Navigation and calendar clicks do not change the active ID.">当前选中 ID，完全由前端回写。设为 calendar 时选中日历；点击导航或日历不自行更改。</td></tr>
 <tr><td><code>state</code></td><td><code>&quot;expanded&quot; | &quot;collapsed&quot;</code></td><td>expanded</td><td data-i18n data-i18n-en="Reflected expansion state. User and responsive changes emit state-change; property writes do not.">双向展开状态，反射到 attribute。用户操作或响应式切换发出 state-change；JS 写回不发出。</td></tr>
 <tr><td><code>expandedGroups</code></td><td><code>readonly string[]</code></td><td>undefined</td><td data-i18n data-i18n-en="JS property. Expanded group IDs; omit for local state. Group changes include the complete list. Collection IDs are projects/recent.">JS 属性。分组 ID 列表；省略时组件维护展开状态。用户切换时发出 group-change，提供完整列表。集合分组 ID 为 projects/recent。</td></tr>
 <tr><td><code>locale</code></td><td><code>string</code></td><td>&#x27;&#x27;</td><td data-i18n data-i18n-en="Locale for built-in copy; empty inherits global locale. The host translates data labels. Locale updates preserve navigation nodes.">内置文案语言；空值跟随全局。业务数据中的名称由前端翻译，不因语言变更重建导航节点。</td></tr>
+<tr><td><code>headerContent</code></td><td><code>HTMLElement</code></td><td>undefined</td><td data-i18n data-i18n-en="Stable header node for host window controls. Data updates preserve it; platform behavior and drag regions remain host-owned.">稳定的顶部扩展节点，可承载前端窗口控件。更新数据不会替换该节点，控件逻辑与拖拽区域由宿主负责。</td></tr>
 <tr><td><code>footerContent</code></td><td><code>HTMLElement</code></td><td>undefined</td><td data-i18n data-i18n-en="JS property. A stable host-owned node replacing the promotion area, suitable for check-in/billing React portals.">JS 属性。签到/套餐等业务区的稳定 DOM 节点，替换升级卡位置，可挂载 React portal。</td></tr>
 </tbody></table></div><h3 class="text-titleMedium" data-i18n data-i18n-en="Application data">业务数据</h3><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th data-i18n data-i18n-en="Name">名称</th><th data-i18n data-i18n-en="Type / payload">类型 / 数据</th><th data-i18n data-i18n-en="Default / flags">默认 / 行为</th><th data-i18n data-i18n-en="Description">说明</th></tr></thead><tbody>
 <tr><td><code>data.organization</code></td><td><code>{ id, name, avatarUrl? }</code></td><td>undefined</td><td data-i18n data-i18n-en="Organization identity; clicking requests organization-switch with an anchor for the host popup.">组织名称与可选头像；点击发出 organization-switch 操作，前端可用 anchor 定位切换器。</td></tr>
@@ -229,12 +273,21 @@
 <tr><td><code>collection.loading</code></td><td><code>boolean</code></td><td>false</td><td data-i18n data-i18n-en="Displays loading and aria-busy without requesting data.">显示加载状态及 aria-busy，不发起网络请求。</td></tr>
 <tr><td><code>collection.hasMore</code></td><td><code>boolean</code></td><td>false</td><td data-i18n data-i18n-en="Shows a more button requesting projects-more/recent-more.">显示查看更多，发出 projects-more/recent-more 操作。</td></tr>
 </tbody></table></div><h3 class="text-titleMedium" data-i18n data-i18n-en="Items and actions">条目与操作</h3><div class="lib-table-wrap"><table class="lib-table"><thead><tr><th data-i18n data-i18n-en="Name">名称</th><th data-i18n data-i18n-en="Type / payload">类型 / 数据</th><th data-i18n data-i18n-en="Default / flags">默认 / 行为</th><th data-i18n data-i18n-en="Description">说明</th></tr></thead><tbody>
+<tr><td><code>collection.previewCount</code></td><td><code>number</code></td><td>undefined</td><td data-i18n data-i18n-en="Initial visible count of loaded items, greater than zero. Omit to show all. Excess items enable expand/collapse.">初始展示的已加载条目数量（大于 0）；省略时全部展示。超出时提供展开／收起按钮。</td></tr>
+<tr><td><code>collection.expanded</code></td><td><code>boolean</code></td><td>undefined</td><td data-i18n data-i18n-en="Whether the loaded list is expanded. Omit for internal state; supply for controlled state. Property writes emit no event.">已加载列表是否展开；省略时组件维护状态，提供时由前端回写。属性赋值不触发事件。</td></tr>
+<tr><td><code>collection.stickyHeader</code></td><td><code>boolean</code></td><td>false</td><td data-i18n data-i18n-en="Keeps the heading sticky in the toolbar scroller. Expanding loaded items aligns it to the scroller top.">分组标题在工具栏滚动区吸顶。展开更多时将标题对齐到滚动区顶部。</td></tr>
+<tr><td><code>collection.headerActions</code></td><td><code>readonly ToolbarShortcut[]</code></td><td>[]</td><td data-i18n data-i18n-en="Header icon shortcuts that only emit action, such as an open-folder request.">分组标题区的图标快捷操作，仅派发 action；例如打开文件夹入口。</td></tr>
+<tr><td><code>project.quickActions</code></td><td><code>readonly ToolbarShortcut[]</code></td><td>[]</td><td data-i18n data-i18n-en="Project row icon shortcuts in array order, before rename and more controls.">项目行右侧快捷图标，按数组顺序展示在重命名与更多按钮前。</td></tr>
+<tr><td><code>shortcut.id</code></td><td><code>string</code></td><td>必填</td><td data-i18n data-i18n-en="Action identifier returned by the action event.">操作标识，通过 action 事件返回。</td></tr>
+<tr><td><code>shortcut.label</code></td><td><code>string</code></td><td>必填</td><td data-i18n data-i18n-en="Accessible name translated by the host.">可访问名称，由前端翻译。</td></tr>
+<tr><td><code>shortcut.icon</code></td><td><code>string</code></td><td>必填</td><td data-i18n data-i18n-en="Library icon name.">组件库图标名称。</td></tr>
+<tr><td><code>shortcut.disabled</code></td><td><code>boolean</code></td><td>false</td><td data-i18n data-i18n-en="Disabled shortcuts emit nothing. A disabled project disables its row shortcuts.">禁用时不触发事件；项目禁用会同时禁用行快捷操作。</td></tr>
 <tr><td><code>item.id</code></td><td><code>string</code></td><td>必填</td><td data-i18n data-i18n-en="Stable business ID used by selection and events.">稳定业务 ID，用于选择与事件识别。</td></tr>
 <tr><td><code>item.label</code></td><td><code>string</code></td><td>必填</td><td data-i18n data-i18n-en="Rendered as text, never HTML.">按纯文本展示，不插入 HTML。</td></tr>
 <tr><td><code>item.icon</code></td><td><code>string</code></td><td>undefined</td><td data-i18n data-i18n-en="Library icon name.">组件库图标名称。</td></tr>
 <tr><td><code>item.href</code></td><td><code>string</code></td><td>undefined</td><td data-i18n data-i18n-en="Passed to navigate; the component never follows the URL.">只通过 navigate 事件交给前端，不自动跳转。</td></tr>
 <tr><td><code>item.disabled</code></td><td><code>boolean</code></td><td>false</td><td data-i18n data-i18n-en="Disabled items emit no navigation or action events.">禁用项不发出导航/操作事件。</td></tr>
-<tr><td><code>item.badge</code></td><td><code>string | number</code></td><td>undefined</td><td data-i18n data-i18n-en="Optional count or unread indicator.">可选计数/未读提示。</td></tr>
+<tr><td><code>item.badge</code></td><td><code>string | number</code></td><td>undefined</td><td data-i18n data-i18n-en="Optional badge: non-positive/non-finite numbers are hidden and numbers above 99 show 99+. Open groups show child badges; closed groups and rails show the supplied group total.">可选角标。数字 0/负数/非有限值不显示，超过 99 显示 99+。分组展开时显示子项角标，收起时显示调用方提供的分组总数。</td></tr>
 <tr><td><code>item.actions</code></td><td><code>readonly ToolbarItemAction[]</code></td><td>['rename', 'delete']</td><td data-i18n data-i18n-en="Array order is menu order. Built-in rename also supplies a project-row icon button. An empty array hides the menu and shortcut; repeated built-ins are deduplicated.">数组顺序即菜单顺序。字符串 rename/delete 使用内置操作；id 对象为自定义操作。项目包含内置 rename 时同时显示右侧快捷图标。显式 [] 隐藏菜单与快捷图标；重复内置项只保留一次。</td></tr>
 <tr><td><code>item.actions[].builtin</code></td><td><code>'rename' | 'delete'</code></td><td>—</td><td data-i18n data-i18n-en="Object form for a built-in, e.g. { builtin: 'delete', disabled: true }. Item disabled also disables every action.">内置项的对象写法，如 { builtin: 'delete', disabled: true }。条目 disabled 同时禁用所有操作。</td></tr>
 <tr><td><code>navigation.children / project.children</code></td><td><code>readonly ToolbarItem[]</code></td><td>undefined</td><td data-i18n data-i18n-en="Navigation children or project sessions.">导航子项或项目会话。</td></tr>
@@ -249,13 +302,14 @@
 <tr><td><code>rename</code></td><td><code>{ id, section, projectId?, previousLabel, label }</code></td><td>bubbles / composed / cancelable</td><td data-i18n data-i18n-en="Enter or blur commits the inline editor. Trims whitespace; empty/unchanged names exit without an event. Escape cancels. preventDefault keeps editing; the host saves and writes back data.">行内输入框 Enter 或失焦后触发，去除首尾空白。空名称或未改变时退出且不发事件；Escape 取消。preventDefault 保持编辑，前端保存并回写。</td></tr>
 <tr><td><code>delete</code></td><td><code>{ id, section, projectId?, label }</code></td><td>bubbles / composed / cancelable</td><td data-i18n data-i18n-en="Emitted after built-in delete confirmation. Does not mutate supplied lists or cascade deletion; the host owns persistence. No event on cancel.">内置删除确认后触发；不自行修改列表或级联删除，由前端处理。取消不触发事件。projectId 区分项目内会话。</td></tr>
 <tr><td><code>state-change</code></td><td><code>{ state, reason }</code></td><td>bubbles / composed</td><td data-i18n data-i18n-en="Reason is user or responsive; the state is already updated.">reason 为 user 或 responsive。事件发出时状态已更新。</td></tr>
+<tr><td><code>collection-change</code></td><td><code>{ section, expanded }</code></td><td>bubbles / composed / cancelable</td><td data-i18n data-i18n-en="Request to expand/collapse loaded items in projects/recent. preventDefault cancels the default state change. Remote hasMore pagination still emits projects-more/recent-more; no fetching is performed.">展开／收起已加载列表的请求，section 为 projects/recent。preventDefault 可取消默认状态变化。hasMore 的远程分页继续使用 projects-more/recent-more 操作，不自动请求接口。</td></tr>
 <tr><td><code>group-change</code></td><td><code>{ id, expanded, expandedGroups }</code></td><td>bubbles / composed</td><td data-i18n data-i18n-en="Notification after a user toggles a group. Property writes emit nothing.">用户展开/收起分组后的通知。属性更新不派发。</td></tr>
 <tr><td><code>closePanels()</code></td><td><code>() =&gt; void</code></td><td>方法</td><td data-i18n data-i18n-en="Cancels inline editing and closes account, mobile, action and delete-confirmation panels.">取消行内编辑，并关闭账户、移动端、条目菜单和删除确认弹窗。</td></tr>
 </tbody></table></div><p data-i18n data-i18n-en="TypeScript exports include ToolbarData, ToolbarNavigateDetail, ToolbarActionDetail, ToolbarRenameDetail, ToolbarDeleteDetail, ToolbarStateChangeDetail and ToolbarGroupChangeDetail. The component contains no sample data and does not fetch data, read demo storage, navigate or save changes.">TypeScript 导出 ToolbarData、ToolbarNavigateDetail、ToolbarActionDetail、ToolbarRenameDetail、ToolbarDeleteDetail、ToolbarStateChangeDetail 和 ToolbarGroupChangeDetail。组件不包含演示数据，不请求接口、不读写演示缓存、不自行跳转或保存业务数据。</p></section>
       </div>
 </main>
 </div>
-  <script src="../packages/components/dist/mai.iife.js?v=toolbar-entries-20261231">
+  <script src="../packages/components/dist/mai.iife.js?v=layout-gaps-20261231">
 </script>
   <script src="../js/kit.js">
 </script>
@@ -263,8 +317,8 @@
 </script>
   <script src="spec.js?v=20261230-palette">
 </script>
-  <script src="toolbar-app-demo.js?v=toolbar-entries-20261231"></script>
-  <script src="layout-previews.js?v=toolbar-entries-20261231">
+  <script src="toolbar-app-demo.js?v=layout-gaps-20261231"></script>
+  <script src="layout-previews.js?v=layout-gaps-20261231">
 </script>
 </body>
 </html>

@@ -119,11 +119,16 @@
 - 状态：导航默认/悬停/选中/禁用；分组开合；侧栏展开/收起；收起态整栏 hover 时组织钮 36×36 内字标↔展开图标（对齐线上）；历史/项目 hover 浮层；升级区（展开可见）；底部个人中心
 - 禁止：选中整条黑底或左边框；收起自造二级抽屉；去掉侧栏改顶栏；收起宽写回 50；在组件内部直接处理真实路由/账单（应由宿主监听事件处理）；浮层色写死 hex；library「整栏」与 demos 各维护一份侧栏 HTML
 
+- 通用接入：导航与分组 badge 支持 99+ 及收起态角标；activeId=calendar 选中日历；project.quickActions / collection.headerActions 为图标快捷操作。collection.previewCount / expanded / stickyHeader 管理已加载列表展开与吸顶，collection-change 为可取消请求；远程分页仍交给宿主。
+- headerContent / footerContent 为稳定的宿主扩展节点，桌面平台控件仍由宿主实现。响应式以组件库的 560 / 1024px 为准。
+
 ### 应用壳 App shell
+
+- React 集成可传 toolbarContent / mainContent 稳定节点，主区使用 portal；contained 适配明确高度的父容器，避免页面整体被撑高。属性挂载和静态 children 二选一，不修改业务路由与上下文。
 
 - 应用壳与工具栏预览各提供独立窄屏示例，可切换 375 / 600 / 1024px 的实际 iframe 视口，支持在 320–1280px 间拖动。在 560–1023px 时左侧导航默认收起为 64px，可手动展开。小于 560px 时工具栏变为 56px 顶栏，菜单和头像分别打开顶部导航与个人面板，恢复桌面时沿用原来的展开或收起状态。
 
-- 应用壳响应式示例直接嵌入灵感社区整页。主区变窄时搜索和收藏移到上方，一级工作类型与二级分类各占一行。二级分类支持横向滚动、箭头翻动和向下浏览时吸顶。
+- 应用壳预览只展示最小布局、响应式与稳定节点挂载；灵感社区的搜索、收藏和分类等业务演示留在整页 demo。
 - 助手首页 `demos/assistant-home/index.html` 通过 `mai-app-shell` + `mai-toolbar` 接入正式组件；工具栏使用包内资源，保留首页画布与响应式布局，无需额外样式或片段脚本。
 
 - 现网：`src/layouts/DashboardLayout/index.tsx`；对话主区对照 `workbench-pane-card.tsx`（`WorkbenchShell` + `WorkbenchPaneCard`）

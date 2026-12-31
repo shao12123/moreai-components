@@ -6,10 +6,10 @@
   <title>应用壳 · 组件 · MOREAI</title>
     <link rel="stylesheet" href="../tokens/tokens.css?v=neutral-avatar-2">
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=expand-icon-1">
+  <link rel="stylesheet" href="../packages/components/dist/ui.css?v=layout-gaps-20261231">
   <link rel="stylesheet" href="../css/preview.css">
   <link rel="stylesheet" href="library.css?v=20261230-nav-unified">
-  <link rel="stylesheet" href="layout-previews.css?v=tablet-rail-1">
+  <link rel="stylesheet" href="layout-previews.css?v=layout-gaps-20261231">
 </head>
 <body data-lib-page="shell">
   <header class="kit-bar">
@@ -38,8 +38,8 @@
 </header>
 <section aria-labelledby="features">
 <h2 id="features" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Feature demos">特性演示</h2>
-<p  data-i18n data-i18n-en="Each example runs independently. The responsive example loads the inspiration gallery.">每个示例独立运行，响应式示例直接加载灵感社区整页。</p>
-<p><a class="layout-preview-jump" href="#feature-narrow" data-i18n data-i18n-en="Try the responsive inspiration gallery ↓">查看灵感社区的响应式布局 ↓</a></p>
+<p  data-i18n data-i18n-en="Each specimen isolates a built-in layout capability and uses minimal data.">每个示例仅展示内置布局能力，使用最小数据。</p>
+<p><a class="layout-preview-jump" href="#feature-narrow" data-i18n data-i18n-en="Try the responsive layout ↓">查看应用壳的响应式布局 ↓</a></p>
 <div class="lib-features">
 <article class="lib-feature lib-feature--wide" id="feature-basic">
 <h3 class="text-titleMedium" data-i18n data-i18n-en="01 · Basic layout">01 · 基础布局</h3>
@@ -80,9 +80,9 @@
 </p>
 </article>
 <article class="lib-feature lib-feature--wide" id="feature-narrow">
-<h3 class="text-titleMedium" data-i18n data-i18n-en="04 · Responsive inspiration gallery">04 · 响应式布局 · 灵感社区</h3>
+<h3 class="text-titleMedium" data-i18n data-i18n-en="04 · Responsive layout">04 · 响应式布局</h3>
 <p data-i18n data-i18n-en="From 560 to 1023px, the sidebar starts collapsed at 64px. Click the workspace icon to expand it. Below 560px, navigation moves to the top.">560–1023px 时，左侧导航默认收起为 64px，点击空间图标可展开。小于 560px 时切换为顶部导航。</p>
-<p data-i18n data-i18n-en="On narrow screens, pick a task on the first row, then swipe the second row or use the arrows to filter templates.">小屏下，一级标签选择工作类型，二级分类可左右滑动或点击箭头切换。下滑浏览时，二级分类保留在顶部。</p>
+<p data-i18n data-i18n-en="Use the component breakpoints: below 560px is a top header; 560–1023px is a collapsed rail; desktop restores its previous state.">按组件断点切换：小于 560px 为顶部导航，560–1023px 默认收起侧栏，回到桌面恢复原来的展开状态。</p>
 <div class="layout-preview-controls" role="group" aria-label="预览宽度" data-i18n-aria-label data-i18n-aria-label-en="Preview width">
 <button type="button" data-preview-width="375" data-target="narrow" aria-pressed="true" data-i18n data-i18n-en="Phone · 375px">手机 · 375px</button>
 <button type="button" data-preview-width="600" data-target="narrow" aria-pressed="false" data-i18n data-i18n-en="Tablet · 600px">平板 · 600px</button>
@@ -90,9 +90,16 @@
 </div>
 <label class="layout-preview-slider"><span data-i18n data-i18n-en="Viewport width">视口宽度</span><input type="range" min="320" max="1280" step="1" value="375" data-preview-slider><output>375px</output></label>
 <div class="layout-preview layout-preview--resizable">
-<iframe title="04 · 响应式布局 · 灵感社区" data-i18n-title data-i18n-title-en="04 · Responsive inspiration gallery" data-layout-preview="narrow" data-preview-page="shell" data-state="expanded"></iframe>
+<iframe title="04 · 响应式布局" data-i18n-title data-i18n-title-en="04 · Responsive layout" data-layout-preview="narrow" data-preview-page="shell" data-state="expanded"></iframe>
 </div>
 <p class="layout-preview-status" data-preview-status="narrow" role="status"></p>
+</article>
+<article class="lib-feature lib-feature--wide" id="feature-mounts">
+<h3 class="text-titleMedium" data-i18n data-i18n-en="05 · Stable content mounts">05 · 稳定内容挂载</h3>
+<p data-i18n data-i18n-en="Type a draft, then update the toolbar or toggle the sidebar. Host-owned content nodes and input state stay intact. The shell fills this container.">输入草稿后更新工具栏或切换收起状态，传入的内容节点和输入状态保持不变。应用壳在此示例中填满容器。</p>
+<div class="layout-preview-controls"><button type="button" data-mount-update data-i18n data-i18n-en="Update toolbar data">更新工具栏数据</button><button type="button" data-target="mounts" data-toolbar-state="collapsed" data-i18n data-i18n-en="Collapse">收起侧栏</button><button type="button" data-target="mounts" data-toolbar-state="expanded" data-i18n data-i18n-en="Expand">展开侧栏</button></div>
+<div class="layout-preview"><iframe title="05 · 稳定内容挂载" data-i18n-title data-i18n-title-en="05 · Stable content mounts" data-layout-preview="mounts" data-preview-page="shell" data-state="expanded"></iframe></div>
+<p class="layout-preview-status" data-preview-status="mounts" role="status"></p>
 </article>
 </div>
 </section>
@@ -115,6 +122,14 @@
 &lt;/script&gt;</code>
 </pre>
 <p  data-i18n data-i18n-en="You can use the equivalent npm imports. The shell and toolbar need no extra stylesheets, partial scripts or image resources.">也可通过 npm 引入相同的 Token、ui.css 和组件入口。应用壳与工具栏不需要额外的样式、片段脚本或图片资源。</p>
+<p data-i18n data-i18n-en="For React, create the toolbar/main nodes once and render page content into mainContent using createPortal. Keep providers and routing in React; do not also pass dynamic direct children.">React 接入时只创建一次工具栏与主区节点，通过 createPortal 将页面渲染到 mainContent；业务上下文和路由仍由 React 管理，不再同时传动态直属 children。</p>
+<pre class="lib-code"><code>const toolbar = document.createElement('mai-toolbar');
+const main = document.createElement('main');
+main.className = 'main';
+shell.toolbarContent = toolbar;
+shell.mainContent = main;
+shell.contained = true; // parent must have a definite height
+// React: createPortal(pageContent, main)</code></pre>
 </section>
 <section class="lib-spec" aria-labelledby="spec">
 <h2 id="spec" class="text-titleLarge lib-section-title" data-i18n data-i18n-en="Specifications">规格</h2>
@@ -194,6 +209,10 @@
 </tr>
 </thead>
 <tbody>
+<tr><td><code>toolbarContent</code></td><td><code>HTMLElement</code></td><td>undefined</td><td data-i18n data-i18n-en="Stable mai-toolbar node; use with mainContent instead of authored children.">稳定的 mai-toolbar 节点；与 mainContent 一起使用时替代声明式 children。</td></tr>
+<tr><td><code>mainContent</code></td><td><code>HTMLElement</code></td><td>undefined</td><td data-i18n data-i18n-en="Stable main node with the main class, suitable for a React portal. Content updates do not remount the toolbar.">带 main 类的稳定主区节点，可作为 React portal 容器。更新节点内内容不会重新挂载工具栏。</td></tr>
+<tr><td><code>contained</code></td><td><code>boolean</code></td><td>false</td><td data-i18n data-i18n-en="Fills a parent with a definite height and keeps scrolling inside. Defaults to the existing full-page layout.">填满具有明确高度的父容器，主区内部滚动。默认保持原来的整页布局。</td></tr>
+
 <tr>
 <td>
 <code>locale</code>
@@ -212,7 +231,7 @@
 <code>Node[]</code>
 </td>
 <td data-i18n data-i18n-en="Empty">空</td>
-<td data-i18n data-i18n-en="Accepts a toolbar and main content while preserving their nodes and state.">接收工具栏与主区，保留原始节点及其交互状态。</td>
+<td data-i18n data-i18n-en="Static authored-child usage. React dynamic pages should use stable node properties and portals to avoid competing ownership of direct children.">静态声明式用法，接收工具栏与主区。React 动态页面建议使用稳定节点属性和 portal，避免框架与组件同时管理直属子节点。</td>
 </tr>
 </tbody>
 </table>
@@ -222,7 +241,7 @@
       </div>
 </main>
 </div>
-  <script src="../packages/components/dist/mai.iife.js?v=expand-icon-1">
+  <script src="../packages/components/dist/mai.iife.js?v=layout-gaps-20261231">
 </script>
   <script src="../js/kit.js">
 </script>
@@ -230,7 +249,8 @@
 </script>
   <script src="spec.js?v=20261230-palette">
 </script>
-  <script src="layout-previews.js?v=community-rail-1">
+  <script src="toolbar-app-demo.js?v=layout-gaps-20261231"></script>
+  <script src="layout-previews.js?v=layout-gaps-20261231">
 </script>
 </body>
 </html>

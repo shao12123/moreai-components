@@ -70,7 +70,7 @@ export {
 export { MaiErrorCard, type ErrorCardState } from './components/mai-error-card';
 export { createComposerAttachment, type ComposerAttachment, type ComposerAttachmentOptions, type ComposerProject, type ComposerSendState, type ComposerMention, type ComposerEditorSnapshot, type ComposerEditor, type ComposerMentionIconRenderer, type ComposerMentionIconView, MaiComposer, type ComposerVariant, type ComposerSuggestion } from './components/mai-composer';
 export { MaiChatStage } from './components/mai-chat-stage';
-export { MaiToolbar, type ToolbarState, type ToolbarData, type ToolbarItem, type ToolbarNavItem, type ToolbarProject, type ToolbarCollection, type ToolbarAction, type ToolbarSection, type ToolbarNavigateDetail, type ToolbarActionDetail, type ToolbarStateChangeDetail, type ToolbarGroupChangeDetail, type ToolbarBuiltinAction, type ToolbarBuiltinActionConfig, type ToolbarItemAction, type ToolbarItemRef, type ToolbarRenameDetail, type ToolbarDeleteDetail } from './components/mai-toolbar';
+export { MaiToolbar, type ToolbarState, type ToolbarData, type ToolbarItem, type ToolbarNavItem, type ToolbarProject, type ToolbarCollection, type ToolbarAction, type ToolbarSection, type ToolbarNavigateDetail, type ToolbarActionDetail, type ToolbarStateChangeDetail, type ToolbarGroupChangeDetail, type ToolbarBuiltinAction, type ToolbarBuiltinActionConfig, type ToolbarItemAction, type ToolbarItemRef, type ToolbarRenameDetail, type ToolbarDeleteDetail, type ToolbarShortcut, type ToolbarCollectionChangeDetail } from './components/mai-toolbar';
 export { MaiAppShell } from './components/mai-app-shell';
 export { MaiTabs } from './components/mai-tabs';
 export { MaiTab } from './components/mai-tab';

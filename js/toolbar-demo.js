@@ -199,7 +199,7 @@
       const recent = navigation(fixtures.recent).filter(item => recentEdits[item.id] !== null).map(item => ({ ...item, label:recentEdits[item.id] || item.label, actions:[actions[0],{ id:'share',label:copy('分享','Share') },{ id:'usage',label:copy('查看用量','Usage') },actions[1]] }));
       toolbar.data = {
         organization:fixtures.organization, navigation:navigation(fixtures.navigation),
-        projects:{ createEnabled:true,items:projects.items.map(item => ({ id:item.id,label:item.title,actions:[{ id:'new-chat',label:copy('新建对话','New conversation') },{ id:'detail',label:copy('项目详情','Project details') },...actions],children:expanded.has(item.id) ? (liveChat?.id === item.id ? [{ id:'live-chat',label:liveChat.title }] : item.id === '0' ? recent : []) : undefined })) },
+        projects:{ createEnabled:true,items:projects.items.map(item => ({ id:item.id,label:item.title,quickActions:[{ id:'new-chat',label:copy('新建对话','New conversation'),icon:'jia' }],actions:[{ id:'detail',label:copy('项目详情','Project details') },...actions],children:expanded.has(item.id) ? (liveChat?.id === item.id ? [{ id:'live-chat',label:liveChat.title }] : item.id === '0' ? recent : []) : undefined })) },
         recent:{items:recent}, calendar:true, promotion:{label:copy('升级到 Pro','Upgrade to Pro')},
         user:{id:'demo-user',name:'Tourists',plan:copy('体验版','Trial'),credits:99999,upgradeLabel:copy('升级套餐','Upgrade plan'),purchaseLabel:copy('购买积分','Buy credits'),actions:[
           {id:'settings',label:copy('系统设置','Settings'),icon:'shezhi'}, {id:'logs',label:copy('AI 日志','AI logs'),icon:'wenjian2'},
