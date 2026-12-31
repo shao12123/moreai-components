@@ -3,14 +3,16 @@
   const appLocales = new WeakMap();
   const frames = [...document.querySelectorAll('[data-layout-preview]')];
   const copy = (zh, en) => MoreAI.getLocale() === 'en-US' ? en : zh;
+  const readingCopy = (zh, en) => (document.body.dataset.readingLocale || MoreAI.getLocale()) === 'en-US' ? en : zh;
   function syncFrame(frame) {
     const doc = frame.contentDocument, win = frame.contentWindow;
     if (!doc || !win?.MoreAI) return;
     win.MoreAI.setLocale(MoreAI.getLocale());
+    doc.documentElement.lang = win.MoreAI.getLocale();
     appLocales.get(frame)?.();
     doc.documentElement.classList.toggle('dark', document.documentElement.classList.contains('dark') || document.documentElement.classList.contains('theme-dark'));
     doc.querySelectorAll('[data-copy-zh]').forEach(el => { el.textContent = copy(el.dataset.copyZh, el.dataset.copyEn); });
-    const title = copy(frame.getAttribute('data-i18n-title') || frame.title, frame.getAttribute('data-i18n-title-en'));
+    const title = readingCopy(frame.getAttribute('data-i18n-title') || frame.title, frame.getAttribute('data-i18n-title-en'));
     frame.title = title;
     status(frame);
   }
@@ -23,12 +25,12 @@
       const narrow = toolbar.querySelector('.sidebar')?.hasAttribute('data-compact');
       const toolbarWidth = Math.round(toolbar.querySelector('.sidebar')?.getBoundingClientRect().width || 0);
       output.textContent = narrow
-        ? copy(`视口 ${width}px · 顶部导航 · 工具栏 ${toolbarWidth}px`, `Viewport ${width}px · Top navigation · Toolbar ${toolbarWidth}px`)
-        : copy(`视口 ${width}px · 左侧导航 · 工具栏 ${toolbarWidth}px`, `Viewport ${width}px · Side navigation · Toolbar ${toolbarWidth}px`);
+        ? readingCopy(`视口 ${width}px · 顶部导航 · 工具栏 ${toolbarWidth}px`, `Viewport ${width}px · Top navigation · Toolbar ${toolbarWidth}px`)
+        : readingCopy(`视口 ${width}px · 左侧导航 · 工具栏 ${toolbarWidth}px`, `Viewport ${width}px · Side navigation · Toolbar ${toolbarWidth}px`);
       return;
     }
     output.textContent = toolbar?.state === 'collapsed'
-      ? copy('当前：收起 · 64px', 'Current: collapsed · 64px') : copy('当前：展开 · 210px', 'Current: expanded · 210px');
+      ? readingCopy('当前：收起 · 64px', 'Current: collapsed · 64px') : readingCopy('当前：展开 · 210px', 'Current: expanded · 210px');
   }
   for (const frame of frames) {
     frame.setAttribute('data-i18n-title', frame.title);

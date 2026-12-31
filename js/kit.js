@@ -1,7 +1,7 @@
 (function () {
   const root = document.documentElement;
   const key = "moreai-theme";
-  const localeKey = "moreai-locale";
+  const localeKey = document.body?.dataset.readingLocale ? "moreai-demo-locale" : "moreai-locale";
 
   function paintSwatches() {
     document.querySelectorAll("[data-swatch]").forEach((el) => {
@@ -49,8 +49,9 @@
   }
 
   function updateLocaleButtons(locale) {
-    const label = locale === "en-US" ? "En" : "中";
-    const ariaLabel = locale === "en-US" ? "Switch to Chinese" : "切换到英文";
+    const demoOnly = document.body.dataset.readingLocale === "zh-CN";
+    const label = demoOnly ? (locale === "en-US" ? "演示：英文" : "演示：中文") : (locale === "en-US" ? "En" : "中");
+    const ariaLabel = demoOnly ? (locale === "en-US" ? "将演示切换为中文" : "将演示切换为英文") : (locale === "en-US" ? "Switch to Chinese" : "切换到英文");
     document.querySelectorAll("[data-locale-toggle]").forEach((btn) => {
       btn.textContent = label;
       btn.setAttribute("aria-label", ariaLabel);
@@ -196,9 +197,16 @@
     });
   }
 
+  function readingLocale(locale = getCurrentLocale()) {
+    const fixed = document.body.dataset.readingLocale;
+    return fixed === "zh-CN" || fixed === "en-US" ? fixed : locale;
+  }
+
   function applyPageI18n(locale) {
     if (!isLibraryPage()) return;
-    document.querySelectorAll("[data-i18n]").forEach((el) => applyI18nElement(el, locale));
+    const language = readingLocale(locale);
+    if (document.body.dataset.readingLocale) root.lang = language;
+    document.querySelectorAll("[data-i18n]").forEach((el) => applyI18nElement(el, language));
   }
 
   function syncComponentLocale(locale) {
@@ -212,7 +220,7 @@
     locale: getCurrentLocale,
     configuredText(el, fallback) {
       if (!el) return fallback;
-      if (getCurrentLocale() === "en-US" && el.getAttribute("data-i18n-en")) {
+      if (readingLocale() === "en-US" && el.getAttribute("data-i18n-en")) {
         return el.getAttribute("data-i18n-en");
       }
       const state = i18nState.get(el);
@@ -220,7 +228,7 @@
       return fallback;
     },
     configuredAttr(el, name, fallback) {
-      if (getCurrentLocale() === "en-US" && el) {
+      if (readingLocale() === "en-US" && el) {
         const en = el.getAttribute("data-i18n-" + name + "-en");
         if (en) return en;
       }
