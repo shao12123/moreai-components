@@ -211,12 +211,13 @@ html.theme-dark .sidebar {
 }
 
 .sidebar nav {
+  --toolbar-scroll-inset: 8px;
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 8px;
   min-height: 0;
-  padding: 8px;
+  padding: var(--toolbar-scroll-inset);
   overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
@@ -298,7 +299,9 @@ html.theme-dark .sidebar {
 .sidebar.is-collapsed .nav-parent-main .nav-count { display: inline-flex; }
 .toolbar-header-content { flex: none; }
 .sidebar .toolbar-collection-heading .toolbar-collection-label { flex: 1; min-width: 0; height: 100%; padding: 0; }
-.sidebar .has-sticky-header > .toolbar-collection-heading { position: sticky; top: 0; z-index: 2; background: var(--sidebar-canvas); }
+.sidebar .has-sticky-header > .toolbar-collection-heading { position: sticky; top: calc(-1 * var(--toolbar-scroll-inset)); z-index: 2; background: var(--sidebar-canvas); }
+/* Cover the scroller's side gutters as well as its content; no text can peek around the pinned heading. */
+.sidebar .has-sticky-header > .toolbar-collection-heading::before { content: ''; position: absolute; inset: 0 calc(-1 * var(--toolbar-scroll-inset)); z-index: -1; background: inherit; pointer-events: none; }
 .sidebar .toolbar-collection-toggle { height: 32px; font-size: 12px; color: var(--sidebar-muted-label); }
 .sidebar .nav-calendar.is-active { background: var(--toolbar-selected); color: var(--toolbar-ink); }
 
@@ -1291,7 +1294,7 @@ html[data-palette="neutral"] {
   padding: 8px 12px 8px 16px;
   border-bottom: 1px solid var(--toolbar-divider);
 }
-.sidebar .sidebar-sheet nav { flex: auto; padding: 16px; max-height: 80dvh; overscroll-behavior: contain; }
+.sidebar .sidebar-sheet nav { --toolbar-scroll-inset: 16px; flex: auto; padding: var(--toolbar-scroll-inset); max-height: 80dvh; overscroll-behavior: contain; }
 .sidebar-sheet .user-menu.is-open {
   position: static;
   width: 100%;

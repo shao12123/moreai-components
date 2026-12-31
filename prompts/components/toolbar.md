@@ -57,3 +57,5 @@ mai-app-shell
 预览基础数据开启日历入口，桌面位于头像右侧；点击只展示 action 事件。页面顶部提供定位日历示例的链接，不加入日历业务页面。
 
 通用能力：badge 为正数时显示，超过 99 显示 99+；分组收起或侧栏收起显示父级角标。activeId=calendar 控制日历选中。项目 quickActions、集合 headerActions 仅提供图标和 action 事件。集合 previewCount 限制已加载列表，expanded 可受控，stickyHeader 吸顶；collection-change 可取消，远程分页不自动请求。headerContent 是稳定顶部扩展节点。响应式统一使用组件库 560/1024px 断点。
+
+吸顶标题应覆盖滚动视口的完整宽度，并抵消滚动区顶部留白，禁止会话文字从标题上方或两侧透出；移动端导航面板与深色主题同样适用。

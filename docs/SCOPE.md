@@ -119,7 +119,7 @@
 - 状态：导航默认/悬停/选中/禁用；分组开合；侧栏展开/收起；收起态整栏 hover 时组织钮 36×36 内字标↔展开图标（对齐线上）；历史/项目 hover 浮层；升级区（展开可见）；底部个人中心
 - 禁止：选中整条黑底或左边框；收起自造二级抽屉；去掉侧栏改顶栏；收起宽写回 50；在组件内部直接处理真实路由/账单（应由宿主监听事件处理）；浮层色写死 hex；library「整栏」与 demos 各维护一份侧栏 HTML
 
-- 通用接入：导航与分组 badge 支持 99+ 及收起态角标；activeId=calendar 选中日历；project.quickActions / collection.headerActions 为图标快捷操作。collection.previewCount / expanded / stickyHeader 管理已加载列表展开与吸顶，collection-change 为可取消请求；远程分页仍交给宿主。
+- 通用接入：导航与分组 badge 支持 99+ 及收起态角标；activeId=calendar 选中日历；project.quickActions / collection.headerActions 为图标快捷操作。collection.previewCount / expanded / stickyHeader 管理已加载列表展开与吸顶；吸顶背景覆盖滚动视口边缘，不留内容透出缝隙，collection-change 为可取消请求；远程分页仍交给宿主。
 - headerContent / footerContent 为稳定的宿主扩展节点，桌面平台控件仍由宿主实现。响应式以组件库的 560 / 1024px 为准。
 
 ### 应用壳 App shell
